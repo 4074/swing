@@ -1,0 +1,94 @@
+//
+//  File.swift
+//  huanono
+//
+//  Created by wen on 2016/12/24.
+//  Copyright © 2016年 wenfeng. All rights reserved.
+//
+
+import Foundation
+import Alamofire
+import PromiseKit
+import SwiftyJSON
+
+class Request {
+    static let host: String = {
+        return ["https://api.4074.name/", "https://api.4074.name/", "http://localhost:4070/"][Config.env]
+    }()
+    
+    static func get(_ url: String, params: [String: Any] = [:]) -> Promise<JSON> {
+        return post(url, params: params, method: .get)
+    }
+    
+    static func post(_ url: String, params: [String: Any] = [:], method: HTTPMethod = .post) -> Promise<JSON> {
+        let url = host + url
+        print("Request: \(url)")
+        print(params)
+        return Promise{ fulfill, reject in
+            Alamofire.request(url, method: method, parameters: params).responseJSON { response in
+                let result = response.result
+                if result.isFailure || result.value == nil {
+                    print("===============================================\n")
+                    print("请求出错: \(url)")
+                    print((String.init(data: response.data!, encoding: String.Encoding.utf8) ?? "")!)
+                    print("\n===============================================")
+                    
+                    reject(result.error!)
+                    
+                    return
+                }
+                if let json = response.result.value {
+                    fulfill(JSON(json))
+                }
+            }
+        }
+    }
+    
+    static func upload(_ url: String, params: [String: Any] = [:], urls: [URL] = []) -> Promise<JSON> {
+        let url = host + url
+        
+        return Promise{ fulfill, reject in
+            Alamofire.upload(
+                multipartFormData: { (multipartFormData) in
+                    
+                    for (key, value) in params {
+                        if let string = value as? String {
+                            multipartFormData.append(string.data(using: String.Encoding.utf8)!, withName: key)
+                        }
+                    }
+                    
+                    var index = 0
+                    for url in urls {
+                        multipartFormData.append(url, withName: "file-" + String(index))
+                        index += 1
+                    }
+                },
+                to: url,
+                encodingCompletion: { encodingResult in
+                    switch encodingResult {
+                    case .success(let upload, _, _):
+                        upload.responseJSON{ response in
+                            let result = response.result
+                            if result.isFailure || result.value == nil {
+                                print("===============================================\n")
+                                print("请求出错: \(url)")
+                                print((String.init(data: response.data!, encoding: String.Encoding.utf8) ?? "")!)
+                                print("\n===============================================")
+                                
+                                reject(result.error!)
+                                
+                                return
+                            }
+                            if let json = response.result.value {
+                                fulfill(JSON(json))
+                            }
+                        }
+                    case .failure(let encodingError):
+                        print(encodingError)
+                        reject(encodingError)
+                    }
+                }
+            )
+        }
+    }
+}

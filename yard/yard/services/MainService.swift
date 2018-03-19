@@ -22,8 +22,9 @@ class MainService {
     
     static func getRootViewController() -> UINavigationController {
         let result = UINavigationController(rootViewController: TabViewController())
-        //result.navigationBar.isHidden = true
+//        result.navigationBar.isHidden = true
         result.isNavigationBarHidden = true
+
         return result
     }
 }

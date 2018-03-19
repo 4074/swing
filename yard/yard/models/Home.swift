@@ -7,3 +7,9 @@
 //
 
 import Foundation
+
+struct HomePoem {
+    let title: String
+    let soul: [String]
+    let author: String
+}

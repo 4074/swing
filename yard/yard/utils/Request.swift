@@ -13,7 +13,22 @@ import SwiftyJSON
 
 class Request {
     static let host: String = {
-        return ["https://api.4074.name/", "https://api.4074.name/", "http://localhost:4070/"][Config.env]
+        return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://localhost:4080/api/"][Config.env]
+    }()
+    
+    fileprivate static let stp: [String: ServerTrustPolicy] = [
+        "localhost": .disableEvaluation,
+        "yard.4074.name": .disableEvaluation
+    ]
+    
+    static let requestManager: SessionManager = {
+        let config = URLSessionConfiguration.default
+        config.timeoutIntervalForRequest = 20
+        
+        return SessionManager (
+            configuration: config,
+            serverTrustPolicyManager: ServerTrustPolicyManager(policies: stp)
+        )
     }()
     
     static func get(_ url: String, params: [String: Any] = [:]) -> Promise<JSON> {
@@ -25,7 +40,7 @@ class Request {
         print("Request: \(url)")
         print(params)
         return Promise{ fulfill, reject in
-            Alamofire.request(url, method: method, parameters: params).responseJSON { response in
+            requestManager.request(url, method: method, parameters: params).responseJSON { response in
                 let result = response.result
                 if result.isFailure || result.value == nil {
                     print("===============================================\n")

@@ -24,10 +24,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         navigationController = MainService.getRootViewController()
         self.window = UIWindow(frame: UIScreen.main.bounds)
-        self.window?.tintColor = Theme.color.green
+        self.window?.tintColor = Theme.color.tint
         self.window?.rootViewController = navigationController
         self.window?.backgroundColor = UIColor.white
         self.window?.makeKeyAndVisible()
+        
+//        for n in UIFont.familyNames {
+//            print(n)
+//        }
         
         return true
     }

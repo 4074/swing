@@ -25,7 +25,7 @@ enum PostRouter: URLRequestConvertible {
                 path = "post/create"
             }
             
-            return URL(string: Config.host + path)!
+            return URL(string: Request.host + path)!
         }()
         
         var method: HTTPMethod {

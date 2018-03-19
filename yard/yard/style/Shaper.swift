@@ -16,8 +16,27 @@ class Shaper {
         bar.pushItem(UINavigationItem(title: title), animated: false)
         bar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.textColor.navigation]
         bar.barTintColor = UIColor.white
-        bar.tintColor = Theme.color.green
-        bar.layer.shadowColor = Theme.color.grayBorder.cgColor
+        bar.tintColor = Theme.color.tint
+        
+        self.addDefaultNavigationBarShadow(bar)
+    }
+    
+    static func addDefaultNavigationBarShadow(_ bar: DefaultNavigationBar) {
+        let height: CGFloat = 0.4
+        let color = Theme.color.darkBorder.cgColor
+        let imageRect = CGRect(x: 0, y: 0, width: bar.frame.width, height: height)
+        UIGraphicsBeginImageContext(imageRect.size)
+        let context = UIGraphicsGetCurrentContext()!
+        
+        context.move(to: CGPoint(x: 0, y: 0))
+        context.addLine(to: CGPoint(x: bar.frame.width, y: 0))
+        context.setLineWidth(height)
+        context.setStrokeColor(color)
+        context.strokePath()
+        
+        let image = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        bar.shadowImage = image
     }
     
     static func addDefaultNavigationBar(view: UIView, title: String = "") -> DefaultNavigationBar {
@@ -38,7 +57,7 @@ class Shaper {
     static func addBackButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
         let image = UIImage.ionicon(with: .iosArrowLeft, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
-        
+        backButton.tintColor = Theme.textColor.darkGray
         navigationBar.topItem?.leftBarButtonItem = backButton
         backButton.action = action
         
@@ -57,5 +76,11 @@ class Shaper {
         collectionView.backgroundColor = .white
         
         return collectionView
+    }
+    
+    static func setCellSelectedView(_ cell: UITableViewCell) {
+        let selectedView = UIView()
+        selectedView.backgroundColor = Theme.color.grayBackgroundCellSelected
+        cell.selectedBackgroundView = selectedView
     }
 }

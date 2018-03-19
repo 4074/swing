@@ -18,17 +18,20 @@ class TabViewController: UITabBarController {
     
     func initView() {
         self.viewControllers = [HomeViewController(), DiscoverViewController(), WikiViewController(), MineViewController()]
-        
-        let titles = ["首页", "发现", "百科", "我的"]
+        let titles = ["首页", "发现", "文库", "我的"]
         let icons: [[String: Ionicons]] = [
-            ["default": .iosHomeOutline, "selected": .iosHome],
-            ["default": .iosChatboxesOutline, "selected": .iosChatboxes],
-            ["default": .iosBookOutline, "selected": .iosBook],
-            ["default": .iosPersonOutline, "selected": .iosPerson]
+            ["default": .iosHomeOutline, "selected": .iosHomeOutline],
+            ["default": .iosChatboxesOutline, "selected": .iosChatboxesOutline],
+            ["default": .iosBookOutline, "selected": .iosBookOutline],
+            ["default": .iosPersonOutline, "selected": .iosPersonOutline]
         ]
         let imageSize = CGSize(width: 28, height: 28)
         
-        for (index, item) in self.tabBar.items!.enumerated() {
+        tabBar.layer.borderWidth = 0
+        tabBar.layer.masksToBounds = true
+        tabBar.isTranslucent = false
+        tabBar.backgroundColor = Theme.color.white
+        for (index, item) in tabBar.items!.enumerated() {
             let title = titles[index]
             let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: UIColor.orange, size: imageSize)
             let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: UIColor.orange, size: imageSize)
@@ -37,6 +40,19 @@ class TabViewController: UITabBarController {
             item.selectedImage = imageSelected
             item.tag = index
         }
+        
+        let shadowView = UIView()
+        view.addSubview(shadowView)
+        shadowView.snp.makeConstraints { (make) in
+            make.edges.equalTo(self.tabBar).offset(-0.4)
+        }
+        shadowView.backgroundColor = Theme.color.grayBorder
+        shadowView.layer.shadowColor = Theme.color.grayBorder.cgColor
+        shadowView.layer.shadowRadius = 8
+        shadowView.layer.shadowOpacity = 0.8
+        
+        
+        view.bringSubview(toFront: tabBar)
     }
     
 }

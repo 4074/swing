@@ -9,13 +9,30 @@
 import UIKit
 
 class SealLabel: UILabel {
-
-    /*
-    // Only override draw() if you perform custom drawing.
-    // An empty implementation adversely affects performance during animation.
-    override func draw(_ rect: CGRect) {
-        // Drawing code
+    var rect = CGRect(x: 0, y: 0, width: 20, height: 20)
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        initView()
     }
-    */
-
+    
+    init() {
+        super.init(frame: rect)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        self.font = UIFont.boldSystemFont(ofSize: 14)
+        self.backgroundColor = Theme.color.red
+        self.textAlignment = .center
+        self.textColor = Theme.textColor.white
+        self.text = "院"
+        
+        self.layer.cornerRadius = 2
+        self.layer.masksToBounds = true
+    }
 }

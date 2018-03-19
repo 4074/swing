@@ -7,3 +7,38 @@
 //
 
 import Foundation
+
+struct WikiMeta {
+    let category: [WikiCategoryGroup]
+    let famous: [WikiPoemSummaryItem]
+    let author: [WikiAuthorGroup]
+}
+
+struct WikiCategoryItem {
+    let title: String
+    let description: String
+}
+
+struct WikiCategoryGroup {
+    let type: String
+    let items: [WikiCategoryItem]
+}
+
+struct WikiPoemSummaryItem {
+    let title: String
+    let description: String
+    let author: String
+    let dynasty: String
+}
+
+struct WikiAuthorGroup {
+    let letter: String
+    let authors: [WikiAuthorGroupItem]
+}
+
+struct WikiAuthorGroupItem {
+    let name: String
+    let sentence: String
+    let description: String
+    let dynasty: String
+}

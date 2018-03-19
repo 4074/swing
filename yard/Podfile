@@ -1,0 +1,26 @@
+#source 'https://git.coding.net/hging/Specs.git'
+platform :ios, '9.0'
+use_frameworks!
+
+def pods
+    pod 'Alamofire'
+    pod 'SwiftyJSON'
+    pod 'CryptoSwift'
+    pod 'SwiftDate'
+    pod 'PromiseKit'
+    pod 'SnapKit'
+    pod 'Bugrpt'
+    pod 'TextFieldEffects'
+    pod 'STRegex'
+    pod 'DeviceKit'
+    pod 'ReachabilitySwift'
+    pod 'IoniconsKit'
+    pod 'ExtensionKit', :git => 'https://github.com/4074/ExtensionKit'
+    pod 'PullToRefresher'
+    pod 'ZLSwipeableViewSwift', :git => 'https://github.com/zhxnlai/ZLSwipeableViewSwift'
+end
+
+target ‘yard’ do
+    pods
+end
+

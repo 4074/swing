@@ -31,17 +31,24 @@
 		FB458A632049317C001B769E /* TabViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A612049317B001B769E /* TabViewController.swift */; };
 		FB458A6720493299001B769E /* DefaultNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A6620493299001B769E /* DefaultNavigationBar.swift */; };
 		FB458A6A20494C70001B769E /* fz_song_fan.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FB458A6920494C70001B769E /* fz_song_fan.ttf */; };
-		FB458A6D204CE15B001B769E /* HomeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A6C204CE15B001B769E /* HomeCardView.swift */; };
+		FB458A6D204CE15B001B769E /* HomeCardPoetryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A6C204CE15B001B769E /* HomeCardPoetryView.swift */; };
 		FB458A6F204CE281001B769E /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A6E204CE281001B769E /* Home.swift */; };
 		FB458A72204D15B9001B769E /* SealLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A71204D15B9001B769E /* SealLabel.swift */; };
 		FB458A74204D1E8F001B769E /* USegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A73204D1E8F001B769E /* USegmentedControl.swift */; };
 		FB458A77204D4BFA001B769E /* WikiCategoryTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A76204D4BFA001B769E /* WikiCategoryTableView.swift */; };
 		FB458A7B20515F24001B769E /* Wiki.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A7A20515F24001B769E /* Wiki.swift */; };
+		FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */; };
+		FB7FDFE220690C8600DFB6A0 /* Discover.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE120690C8600DFB6A0 /* Discover.swift */; };
+		FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE320690E9D00DFB6A0 /* FlatSelector.swift */; };
+		FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE520691D9400DFB6A0 /* DiscoverService.swift */; };
+		FB816D652060B458001703A7 /* HomeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB816D642060B458001703A7 /* HomeCardView.swift */; };
 		FBA30E5E20567B2E00FA53E8 /* WikiPoemTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E5D20567B2E00FA53E8 /* WikiPoemTableView.swift */; };
 		FBA30E602057788000FA53E8 /* UTabControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E5F2057788000FA53E8 /* UTabControl.swift */; };
 		FBA30E622057AAC100FA53E8 /* WikiAuthorTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E612057AAC100FA53E8 /* WikiAuthorTableView.swift */; };
 		FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E63205A1D0300FA53E8 /* WikiService.swift */; };
 		FBA30E66205A494500FA53E8 /* WikiAuthorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */; };
+		FBF195552062877600BA49D4 /* WikiPoetryDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF195542062877600BA49D4 /* WikiPoetryDetailViewController.swift */; };
+		FBF1955720628EA900BA49D4 /* WikiPoetryContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF1955620628EA900BA49D4 /* WikiPoetryContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -73,17 +80,24 @@
 		FB458A612049317B001B769E /* TabViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TabViewController.swift; sourceTree = "<group>"; };
 		FB458A6620493299001B769E /* DefaultNavigationBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DefaultNavigationBar.swift; sourceTree = "<group>"; };
 		FB458A6920494C70001B769E /* fz_song_fan.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = fz_song_fan.ttf; sourceTree = "<group>"; };
-		FB458A6C204CE15B001B769E /* HomeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardView.swift; sourceTree = "<group>"; };
+		FB458A6C204CE15B001B769E /* HomeCardPoetryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardPoetryView.swift; sourceTree = "<group>"; };
 		FB458A6E204CE281001B769E /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
 		FB458A71204D15B9001B769E /* SealLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SealLabel.swift; sourceTree = "<group>"; };
 		FB458A73204D1E8F001B769E /* USegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USegmentedControl.swift; sourceTree = "<group>"; };
 		FB458A76204D4BFA001B769E /* WikiCategoryTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCategoryTableView.swift; sourceTree = "<group>"; };
 		FB458A7A20515F24001B769E /* Wiki.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wiki.swift; sourceTree = "<group>"; };
+		FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverHeadPoetryViewController.swift; sourceTree = "<group>"; };
+		FB7FDFE120690C8600DFB6A0 /* Discover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Discover.swift; sourceTree = "<group>"; };
+		FB7FDFE320690E9D00DFB6A0 /* FlatSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlatSelector.swift; sourceTree = "<group>"; };
+		FB7FDFE520691D9400DFB6A0 /* DiscoverService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverService.swift; sourceTree = "<group>"; };
+		FB816D642060B458001703A7 /* HomeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardView.swift; sourceTree = "<group>"; };
 		FBA30E5D20567B2E00FA53E8 /* WikiPoemTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoemTableView.swift; sourceTree = "<group>"; };
 		FBA30E5F2057788000FA53E8 /* UTabControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTabControl.swift; sourceTree = "<group>"; };
 		FBA30E612057AAC100FA53E8 /* WikiAuthorTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiAuthorTableView.swift; sourceTree = "<group>"; };
 		FBA30E63205A1D0300FA53E8 /* WikiService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiService.swift; sourceTree = "<group>"; };
 		FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiAuthorViewController.swift; sourceTree = "<group>"; };
+		FBF195542062877600BA49D4 /* WikiPoetryDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryDetailViewController.swift; sourceTree = "<group>"; };
+		FBF1955620628EA900BA49D4 /* WikiPoetryContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryContentView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -172,6 +186,7 @@
 				FB458A3C20492E44001B769E /* AuthService.swift */,
 				FB458A3D20492E44001B769E /* MainService.swift */,
 				FBA30E63205A1D0300FA53E8 /* WikiService.swift */,
+				FB7FDFE520691D9400DFB6A0 /* DiscoverService.swift */,
 			);
 			path = services;
 			sourceTree = "<group>";
@@ -183,6 +198,7 @@
 				FB458A3A20492E2E001B769E /* User.swift */,
 				FB458A6E204CE281001B769E /* Home.swift */,
 				FB458A7A20515F24001B769E /* Wiki.swift */,
+				FB7FDFE120690C8600DFB6A0 /* Discover.swift */,
 			);
 			path = models;
 			sourceTree = "<group>";
@@ -227,6 +243,7 @@
 			isa = PBXGroup;
 			children = (
 				FB458A59204930D3001B769E /* DiscoverViewController.swift */,
+				FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */,
 			);
 			path = discover;
 			sourceTree = "<group>";
@@ -236,6 +253,7 @@
 			children = (
 				FB458A5B204930DB001B769E /* WikiViewController.swift */,
 				FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */,
+				FBF195542062877600BA49D4 /* WikiPoetryDetailViewController.swift */,
 			);
 			path = wiki;
 			sourceTree = "<group>";
@@ -270,7 +288,8 @@
 		FB458A6B204CE136001B769E /* home */ = {
 			isa = PBXGroup;
 			children = (
-				FB458A6C204CE15B001B769E /* HomeCardView.swift */,
+				FB458A6C204CE15B001B769E /* HomeCardPoetryView.swift */,
+				FB816D642060B458001703A7 /* HomeCardView.swift */,
 			);
 			path = home;
 			sourceTree = "<group>";
@@ -281,6 +300,7 @@
 				FB458A71204D15B9001B769E /* SealLabel.swift */,
 				FB458A73204D1E8F001B769E /* USegmentedControl.swift */,
 				FBA30E5F2057788000FA53E8 /* UTabControl.swift */,
+				FB7FDFE320690E9D00DFB6A0 /* FlatSelector.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -291,6 +311,7 @@
 				FB458A76204D4BFA001B769E /* WikiCategoryTableView.swift */,
 				FBA30E5D20567B2E00FA53E8 /* WikiPoemTableView.swift */,
 				FBA30E612057AAC100FA53E8 /* WikiAuthorTableView.swift */,
+				FBF1955620628EA900BA49D4 /* WikiPoetryContentView.swift */,
 			);
 			path = wiki;
 			sourceTree = "<group>";
@@ -461,17 +482,23 @@
 				FB458A58204930C6001B769E /* HomeViewController.swift in Sources */,
 				FB458A77204D4BFA001B769E /* WikiCategoryTableView.swift in Sources */,
 				FB458A5C204930DB001B769E /* WikiViewController.swift in Sources */,
+				FB816D652060B458001703A7 /* HomeCardView.swift in Sources */,
 				FB458A72204D15B9001B769E /* SealLabel.swift in Sources */,
 				FB458A3420492D6B001B769E /* Routers.swift in Sources */,
 				FB458A602049314A001B769E /* Setting.swift in Sources */,
 				FBA30E602057788000FA53E8 /* UTabControl.swift in Sources */,
+				FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */,
+				FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */,
 				FB458A3220492D6B001B769E /* Consts.swift in Sources */,
 				FB458A3020492D6B001B769E /* DeviceInfo.swift in Sources */,
 				FBA30E5E20567B2E00FA53E8 /* WikiPoemTableView.swift in Sources */,
 				FB458A5A204930D3001B769E /* DiscoverViewController.swift in Sources */,
+				FB7FDFE220690C8600DFB6A0 /* Discover.swift in Sources */,
+				FBF195552062877600BA49D4 /* WikiPoetryDetailViewController.swift in Sources */,
 				FB2FB4A9204900B300764D80 /* AppDelegate.swift in Sources */,
+				FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */,
 				FB458A6F204CE281001B769E /* Home.swift in Sources */,
-				FB458A6D204CE15B001B769E /* HomeCardView.swift in Sources */,
+				FB458A6D204CE15B001B769E /* HomeCardPoetryView.swift in Sources */,
 				FB458A5E204930E3001B769E /* MineViewController.swift in Sources */,
 				FB458A3120492D6B001B769E /* Utils.swift in Sources */,
 				FB458A4320492E6E001B769E /* Theme.swift in Sources */,
@@ -479,6 +506,7 @@
 				FB458A74204D1E8F001B769E /* USegmentedControl.swift in Sources */,
 				FBA30E66205A494500FA53E8 /* WikiAuthorViewController.swift in Sources */,
 				FB458A3B20492E2E001B769E /* User.swift in Sources */,
+				FBF1955720628EA900BA49D4 /* WikiPoetryContentView.swift in Sources */,
 				FB458A3F20492E44001B769E /* MainService.swift in Sources */,
 				FB458A632049317C001B769E /* TabViewController.swift in Sources */,
 			);

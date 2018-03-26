@@ -18,9 +18,9 @@ class TabViewController: UITabBarController {
     
     func initView() {
         self.viewControllers = [HomeViewController(), DiscoverViewController(), WikiViewController(), MineViewController()]
-        let titles = ["首页", "发现", "文库", "我的"]
+        let titles = ["今日", "发现", "文库", "我的"]
         let icons: [[String: Ionicons]] = [
-            ["default": .iosHomeOutline, "selected": .iosHomeOutline],
+            ["default": .iosBrowsersOutline, "selected": .iosBrowsersOutline],
             ["default": .iosChatboxesOutline, "selected": .iosChatboxesOutline],
             ["default": .iosBookOutline, "selected": .iosBookOutline],
             ["default": .iosPersonOutline, "selected": .iosPersonOutline]
@@ -44,7 +44,10 @@ class TabViewController: UITabBarController {
         let shadowView = UIView()
         view.addSubview(shadowView)
         shadowView.snp.makeConstraints { (make) in
-            make.edges.equalTo(self.tabBar).offset(-0.4)
+            make.leading.equalTo(tabBar)
+            make.trailing.equalTo(tabBar)
+            make.bottom.equalTo(tabBar)
+            make.top.equalTo(tabBar).offset(-0.6)
         }
         shadowView.backgroundColor = Theme.color.grayBorder
         shadowView.layer.shadowColor = Theme.color.grayBorder.cgColor

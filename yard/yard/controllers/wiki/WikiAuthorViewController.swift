@@ -43,6 +43,7 @@ class WikiAuthorViewController: UIViewController {
         
         let tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 200))
         tableView.tableHeaderView = tableHeaderView
+        tableView.didSelected = poetryCellDidSelected
         
         nameLabel = UILabel()
         tableHeaderView.addSubview(nameLabel)
@@ -108,6 +109,12 @@ class WikiAuthorViewController: UIViewController {
     
     @objc func goBack() {
         navigationController?.popViewController(animated: true)
+    }
+    
+    func poetryCellDidSelected(_ data: WikiPoemSummaryItem, _ cell: WikiPoemTableViewCell) {
+        let controller = WikiPoetryDetailViewController()
+        controller.poetry = data
+        navigationController?.pushViewController(controller, animated: true)
     }
 
 }

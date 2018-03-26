@@ -16,9 +16,14 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
     var modes = ["分类", "名作", "作者"]
     var meta: WikiMeta?
     
+    var scrollView: UIScrollView!
+    var contentView: UIView!
+    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
+    
     var categoryTableView: WikiCategoryTableView!
     var poemTableView: WikiPoemTableView!
     var authorTableView: WikiAuthorTableView!
+    var modeWidth = DeviceInfo.resolution.width
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -36,14 +41,13 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
     }
     
     func initView() {
-//        view.backgroundColor = Theme.color.grayBackground
         navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "文库")
         
         searchButton = UIBarButtonItem(barButtonSystemItem: .search, target: self, action: #selector(self.handleSearch(sender:)))
         searchButton.tintColor = Theme.textColor.darkGray
         navigationBar.topItem?.rightBarButtonItem = searchButton
         
-        tabControl = UTabControl(items: modes)
+        tabControl = UTabControl(items: modes, itemWidth: DeviceInfo.resolution.width / CGFloat(modes.count))
         view.addSubview(tabControl)
         tabControl.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -54,45 +58,72 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
         tabControl.backgroundColor = UIColor.white.withAlphaComponent(0.88)
         tabControl.addTarget(self, action: #selector(self.handleSegmentedChange), for: .valueChanged)
         
-        categoryTableView = WikiCategoryTableView()
-        view.addSubview(categoryTableView)
-        categoryTableView.snp.makeConstraints { (make) in
+        scrollView = UIScrollView(frame: CGRect(x: 0, y: 0, width: modeWidth, height: view.frame.height - Consts.height.navigationBar - Consts.height.tabBar - tabControl.frame.height))
+        view.addSubview(scrollView)
+        scrollView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(tabControl.snp.bottom)
             make.bottom.equalToSuperview()
         }
-        let group = WikiCategoryGroup(
-            type: "选集", items: [
-                WikiCategoryItem(title: "诗经全集", description: "最古老的诗集"),
-                WikiCategoryItem(title: "诗经全集", description: "最古老的诗集"),
-                WikiCategoryItem(title: "诗经全集", description: "最古老的诗集"),
-                WikiCategoryItem(title: "诗经全集", description: "最古老的诗集"),
-                WikiCategoryItem(title: "诗经全集", description: "最古老的诗集")
-            ]
-        )
-        categoryTableView.data = [group]
+        scrollView.isPagingEnabled = true
+        scrollView.showsHorizontalScrollIndicator = false
+        scrollView.delegate = self
+        
+        contentView = UIView()
+        scrollView.addSubview(contentView)
+        contentView.snp.makeConstraints { (make) in
+            make.edges.equalTo(scrollView)
+            make.centerY.equalTo(scrollView)
+            make.width.equalTo(modeWidth * 3)
+        }
+        
+        categoryTableView = WikiCategoryTableView()
+        contentView.addSubview(categoryTableView)
+        categoryTableView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.width.equalTo(modeWidth)
+        }
         
         poemTableView = WikiPoemTableView()
-        view.addSubview(poemTableView)
+        contentView.addSubview(poemTableView)
         poemTableView.snp.makeConstraints { (make) in
-            make.edges.equalTo(categoryTableView)
+            make.leading.equalTo(categoryTableView.snp.trailing)
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.width.equalTo(modeWidth)
         }
-        poemTableView.isHidden = true
+        poemTableView.didSelected = poetryCellDidSelected
         
         authorTableView = WikiAuthorTableView()
-        view.addSubview(authorTableView)
+        contentView.addSubview(authorTableView)
         authorTableView.snp.makeConstraints { (make) in
-            make.edges.equalTo(categoryTableView)
+            make.leading.equalTo(poemTableView.snp.trailing)
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.width.equalTo(modeWidth)
         }
-        authorTableView.isHidden = true
         authorTableView.didSelected = authorCellDidSelected
+        
+        spinView = Shaper.createSpinView(view: scrollView)
+        view.addSubview(spinView.component)
+        spinView.component.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.top.equalTo(scrollView)
+        }
     }
     
     func loadMeta() {
+        scrollView.toggleSpinView(spinView, visible: true)
         WikiService.loadMeta().then{ result -> Void in
             self.meta = result
             self.renderView()
+        }.always {
+            self.scrollView.toggleSpinView(self.spinView, visible: false)
         }
     }
     
@@ -110,9 +141,7 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
 
     @objc func handleSegmentedChange() {
         let index = tabControl.selectedIndex
-        categoryTableView.isHidden = index != 0
-        poemTableView.isHidden = index != 1
-        authorTableView.isHidden = index != 2
+        scrollView.setContentOffset(CGPoint(x: modeWidth * CGFloat(index), y: 0), animated: false)
     }
     
     func authorCellDidSelected(_ data: WikiAuthorGroupItem, _ cell: WikiAuthorTableViewCell) {
@@ -121,8 +150,28 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
         navigationController?.pushViewController(controller, animated: true)
     }
     
+    func poetryCellDidSelected(_ data: WikiPoemSummaryItem, _ cell: WikiPoemTableViewCell) {
+        let controller = WikiPoetryDetailViewController()
+        controller.poetry = data
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
     @objc func handleSearch(sender: UIBarButtonItem) {
         
+    }
+}
+
+extension WikiViewController: UIScrollViewDelegate {
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let x = scrollView.contentOffset.x
+        if x <= modeWidth * 2 && x >= 0 {
+            tabControl.setLinePosition(x / CGFloat(modes.count))
+        }
+    }
+    
+    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
+        let index = Int(scrollView.contentOffset.x / modeWidth)
+        tabControl.selectedIndex = index
     }
 }
 

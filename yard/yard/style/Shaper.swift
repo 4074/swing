@@ -37,6 +37,7 @@ class Shaper {
         let image = UIGraphicsGetImageFromCurrentImageContext()
         UIGraphicsEndImageContext()
         bar.shadowImage = image
+        bar.shadowImage = UIImage()
     }
     
     static func addDefaultNavigationBar(view: UIView, title: String = "") -> DefaultNavigationBar {
@@ -82,5 +83,12 @@ class Shaper {
         let selectedView = UIView()
         selectedView.backgroundColor = Theme.color.grayBackgroundCellSelected
         cell.selectedBackgroundView = selectedView
+    }
+    
+    static func createSpinView(view: UIView) -> (component: UIView, spin: UIActivityIndicatorView) {
+        let spinView = view.createSpinView()
+        spinView.spin.color = Theme.color.tint
+        spinView.spin.frame = spinView.spin.frame.offsetBy(dx: 0, dy: 80 - (spinView.component.frame.height / 2))
+        return spinView
     }
 }

@@ -25,10 +25,22 @@ struct WikiCategoryGroup {
 }
 
 struct WikiPoemSummaryItem {
+    let id: String
     let title: String
     let description: String
     let author: String
     let dynasty: String
+}
+
+struct WikiPoetryContent {
+    let id: String
+    let title: String
+    let author: String
+    let paragraghs: [String]
+}
+
+struct WikiPoetry {
+    let content: WikiPoetryContent
 }
 
 struct WikiAuthorGroup {

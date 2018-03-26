@@ -23,6 +23,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         MainService.loadSetting()
         
         navigationController = MainService.getRootViewController()
+        
         self.window = UIWindow(frame: UIScreen.main.bounds)
         self.window?.tintColor = Theme.color.tint
         self.window?.rootViewController = navigationController

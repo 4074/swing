@@ -15,26 +15,26 @@ class UTabControl: UIControl {
             renderItems()
         }
     }
+    var itemWidth: CGFloat = 0
     var itemViews = [UIView]()
     var itemLabels = [UILabel?]()
     var lineView: UIView?
     var activeLineView: UIView?
     var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.gray, Theme.textColor.darkRed)
-    var selectedIndex: Int = -1 {
-        didSet {
-            renderActive()
-        }
-    }
+    var selectedIndex: Int = -1
+    
+    var isAnimating = false
 
     override init(frame: CGRect) {
         super.init(frame: frame)
         initView()
     }
     
-    init(items: [Any]) {
+    init(items: [Any], itemWidth: CGFloat) {
         super.init(frame: .zero)
         initView()
         self.items = items
+        self.itemWidth = itemWidth
         renderItems()
     }
     
@@ -57,7 +57,7 @@ class UTabControl: UIControl {
                 let itemLabel = UILabel()
                 itemView.addSubview(itemLabel)
                 itemLabel.snp.makeConstraints({ (make) in
-                    make.center.equalToSuperview()
+                    make.edges.equalToSuperview()
                 })
                 itemLabel.textAlignment = .center
                 itemLabel.font = Theme.font.text.withSize(14)
@@ -75,15 +75,15 @@ class UTabControl: UIControl {
         
         if !items.isEmpty {
             selectedIndex = 0
+            renderActive()
         }
     }
     
     func renderLine() {
-        
         if lineView == nil {
             let line = UIView()
             self.addSubview(line)
-            line.snp.makeConstraints { (make) in
+            line.snp.makeConstraints{ (make) in
                 make.leading.equalToSuperview()
                 make.trailing.equalToSuperview()
                 make.bottom.equalToSuperview()
@@ -96,6 +96,12 @@ class UTabControl: UIControl {
         if activeLineView == nil && !items.isEmpty {
             activeLineView = UIView()
             self.addSubview(activeLineView!)
+            activeLineView!.snp.makeConstraints{ (make) in
+                make.leading.equalToSuperview()
+                make.bottom.equalToSuperview()
+                make.height.equalTo(1.2)
+                make.width.equalTo(itemWidth)
+            }
             activeLineView!.backgroundColor = colors.active
         }
     }
@@ -131,15 +137,47 @@ class UTabControl: UIControl {
         }
         
         if let line = activeLineView {
-            line.snp.remakeConstraints{ (make) in
-                make.leading.equalTo(itemViews[selectedIndex])
-                make.bottom.equalToSuperview()
-                make.height.equalTo(1.2)
-                make.trailing.equalTo(itemViews[selectedIndex])
+            line.snp.updateConstraints{ (make) in
+                make.leading.equalToSuperview().offset(itemWidth * CGFloat(selectedIndex))
             }
+            
+            isAnimating = true
             UIView.animate(withDuration: 0.2, animations: {
                 self.layoutIfNeeded()
+            }, completion: { bool in
+                self.isAnimating = false
             })
+        }
+    }
+    
+    func setLinePosition(_ x: CGFloat) {
+        if isAnimating {
+            return
+        }
+        
+        let itemWidth = getItemWidth(0)
+        let left = x, right = x + itemWidth
+        for (index, item) in itemLabels.enumerated() {
+            guard let label = item else {
+                continue
+            }
+            
+            let itemLeft = CGFloat(index) * itemWidth
+            let itemRight = itemLeft + itemWidth
+            
+            if itemLeft <= left && itemRight >= left {
+                label.textColor = colors.active.to(target: colors.normal, ratio: (left - itemLeft) / itemWidth)
+            } else if itemRight <= left {
+                label.textColor = colors.normal
+            } else if itemLeft <= right && itemRight >= right {
+                label.textColor = colors.normal.to(target: colors.active, ratio: (right - itemLeft) / itemWidth)
+            }
+        }
+        
+        if let line = activeLineView {
+            line.snp.updateConstraints{ (make) in
+                make.leading.equalToSuperview().offset(x)
+            }
         }
     }
     
@@ -149,6 +187,7 @@ class UTabControl: UIControl {
                 return
             }
             selectedIndex = view.tag
+            renderActive()
             sendActions(for: .valueChanged)
         }
     }
@@ -159,5 +198,9 @@ class UTabControl: UIControl {
         }
         itemViews.removeAll()
         itemLabels.removeAll()
+    }
+    
+    func getItemWidth(_ index: Int) -> CGFloat {
+        return itemWidth
     }
 }

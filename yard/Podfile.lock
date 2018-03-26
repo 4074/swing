@@ -50,7 +50,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   ExtensionKit:
-    :commit: c142ca825f66853754616c5fa0d95a115d0393bd
+    :commit: d019ae198f9fb4237420fa021bc3c3925ac7b7e0
     :git: https://github.com/4074/ExtensionKit
   ZLSwipeableViewSwift:
     :commit: 59826e2b77aebbfba53d0206238dda527dfd6951

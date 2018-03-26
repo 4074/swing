@@ -7,58 +7,81 @@
 //
 
 import UIKit
-import ZLSwipeableViewSwift
 
 class HomeViewController: UIViewController {
 
     var navigationBar: DefaultNavigationBar!
-    var swipeableView: ZLSwipeableView!
-    var cardCount = 5
-    var cardIndex = 0
+    var scrollView: UIScrollView!
+    var contentView: UIView!
+    var cardViews = [HomeCardView]()
+    var dataSource: [String] = ["", "", "", "", ""]
+    var cardWidth: CGFloat = 0
+    var cardSpace: CGFloat = 16
+    var cardInset: CGFloat = 20
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        cardWidth = DeviceInfo.resolution.width - (cardSpace + cardInset) * 2
+        
         initView()
+        renderCardView()
     }
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        swipeableView.nextView = {
-            return self.nextCardView()
-        }
     }
     
     func initView() {
         view.backgroundColor = Theme.color.grayBackground
-        navigationBar = Shaper.addDefaultNavigationBar(view: view)
+        navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "今日")
+        navigationBar.setBackgroundImage(UIImage(), for: .default)
+        navigationBar.isTranslucent = true
         
-        let swipeableViewFrame = CGRect(x: 0, y: 0, width: view.bounds.width - 64, height: view.bounds.height - 120 - Consts.height.navigationBar - Consts.height.tabBar)
-        swipeableView = ZLSwipeableView(frame: swipeableViewFrame)
-        view.addSubview(swipeableView)
-        swipeableView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview().inset(32)
-            make.trailing.equalToSuperview().inset(32)
-            make.top.equalTo(navigationBar.snp.bottom).offset(60)
-            make.height.equalTo(swipeableViewFrame.height)
+        scrollView = UIScrollView()
+        view.addSubview(scrollView)
+        scrollView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.width.equalTo(cardWidth + cardSpace)
+            make.top.equalTo(navigationBar.snp.bottom).offset(8)
+            make.bottom.equalToSuperview()
+        }
+        scrollView.isPagingEnabled = true
+        scrollView.clipsToBounds = false
+        scrollView.showsHorizontalScrollIndicator = false
+        view.addGestureRecognizer(scrollView.panGestureRecognizer)
+        
+        contentView = UIView()
+        scrollView.addSubview(contentView)
+        contentView.snp.makeConstraints { (make) in
+            make.edges.equalTo(scrollView)
+            make.centerY.equalTo(scrollView)
+            make.width.equalTo(CGFloat(dataSource.count) * (cardWidth + cardSpace))
         }
     }
     
-    func nextCardView() -> UIView? {
-        if cardIndex >= cardCount {
-//            return nil
+    func renderCardView() {
+        for (index, _) in dataSource.enumerated() {
+            let card = HomeCardView()
+            card.tag = index
+            
+            contentView.addSubview(card)
+            card.snp.makeConstraints({ (make) in
+                if let last = cardViews.last {
+                    make.leading.equalTo(last.snp.trailing).offset(cardSpace)
+                } else {
+                    make.leading.equalToSuperview().inset(cardSpace + cardInset)
+                }
+                make.top.equalToSuperview()
+                make.bottom.equalToSuperview().inset(cardSpace)
+                make.width.equalTo(cardWidth)
+            })
+            
+            cardViews.append(card)
         }
-        
-        let card = HomeCardView(frame: swipeableView.bounds)
-        let poem = HomePoem(title: "", soul: ["座中泣下谁最多", "江州司马青衫湿"], author: "白居易")
-        card.dataSource = poem
-        card.backgroundColor = Theme.color.white
-        card.layer.addBorder(Theme.color.grayBorder)
-        card.layer.shadowColor = Theme.color.darkBorder.cgColor
-        card.layer.shadowRadius = 4
-        card.tag = cardIndex
-        
-        cardIndex += 1
-        
-        return card
     }
 }
+
+
+
+

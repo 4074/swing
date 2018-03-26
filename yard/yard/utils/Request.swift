@@ -16,6 +16,8 @@ class Request {
         return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://localhost:4080/api/"][Config.env]
     }()
     
+    static let appkey = "bnNslGIs4NyMHx3e"
+    
     fileprivate static let stp: [String: ServerTrustPolicy] = [
         "localhost": .disableEvaluation,
         "yard.4074.name": .disableEvaluation
@@ -37,6 +39,8 @@ class Request {
     
     static func post(_ url: String, params: [String: Any] = [:], method: HTTPMethod = .post) -> Promise<JSON> {
         let url = host + url
+        var params = params
+        params["appkey"] = appkey
         print("Request: \(url)")
         print(params)
         return Promise{ fulfill, reject in
@@ -52,8 +56,15 @@ class Request {
                     
                     return
                 }
-                if let json = response.result.value {
-                    fulfill(JSON(json))
+                if let source = response.result.value {
+                    let json = JSON(source)
+                    if json["status"].boolValue {
+                        fulfill(json["data"])
+                    } else {
+                        let error = NSError(domain: url, code: 601, userInfo: nil)
+                        reject(error)
+                        return
+                    }
                 }
             }
         }

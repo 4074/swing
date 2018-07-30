@@ -20,7 +20,7 @@ class UTabControl: UIControl {
     var itemLabels = [UILabel?]()
     var lineView: UIView?
     var activeLineView: UIView?
-    var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.gray, Theme.textColor.darkRed)
+    var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.gray, Theme.color.tint)
     var selectedIndex: Int = -1
     
     var isAnimating = false
@@ -99,7 +99,7 @@ class UTabControl: UIControl {
             activeLineView!.snp.makeConstraints{ (make) in
                 make.leading.equalToSuperview()
                 make.bottom.equalToSuperview()
-                make.height.equalTo(1.2)
+                make.height.equalTo(1)
                 make.width.equalTo(itemWidth)
             }
             activeLineView!.backgroundColor = colors.active

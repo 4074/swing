@@ -73,6 +73,8 @@ extension WikiAuthorTableView: UITableViewDataSource, UITableViewDelegate {
         let cell = tableView.cellForRow(at: indexPath) as! WikiAuthorTableViewCell
         let item = data[indexPath.section].authors[indexPath.row]
         
+        tableView.deselectRow(at: indexPath, animated: true)
+        
         if let didSelected = self.didSelected {
             didSelected(item, cell)
         }
@@ -83,7 +85,7 @@ extension WikiAuthorTableView: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        return 32
+        return 28
     }
 }
 
@@ -139,15 +141,15 @@ class WikiAuthorTableViewHeader: UITableViewHeaderFooterView {
     
     override init(reuseIdentifier: String?) {
         super.init(reuseIdentifier: reuseIdentifier)
-        
+        contentView.backgroundColor = UIColor.groupTableViewBackground
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(16)
             make.centerY.equalToSuperview()
         }
-        titleLabel.setFont(Theme.font.text.withSize(16))
-        titleLabel.setTextColor(Theme.textColor.darkRed)
+        titleLabel.setFont(Theme.font.text.withSize(12))
+        titleLabel.setTextColor(Theme.textColor.darkGray)
     }
     
     required init?(coder aDecoder: NSCoder) {

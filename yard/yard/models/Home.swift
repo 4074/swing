@@ -13,3 +13,9 @@ struct HomePoem {
     let soul: [String]
     let author: String
 }
+
+struct HomeRecommendData {
+    let image: String
+    let content: String
+    let author: String
+}

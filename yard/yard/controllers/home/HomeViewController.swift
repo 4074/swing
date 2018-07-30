@@ -14,7 +14,7 @@ class HomeViewController: UIViewController {
     var scrollView: UIScrollView!
     var contentView: UIView!
     var cardViews = [HomeCardView]()
-    var dataSource: [String] = ["", "", "", "", ""]
+    var dataSource: [Any] = []
     var cardWidth: CGFloat = 0
     var cardSpace: CGFloat = 16
     var cardInset: CGFloat = 20
@@ -25,7 +25,7 @@ class HomeViewController: UIViewController {
         cardWidth = DeviceInfo.resolution.width - (cardSpace + cardInset) * 2
         
         initView()
-        renderCardView()
+        loadData()
     }
     
     override func viewDidLayoutSubviews() {
@@ -60,24 +60,38 @@ class HomeViewController: UIViewController {
         }
     }
     
+    func loadData() {
+        HomeServive.loadList().then{ result -> Void in
+            self.dataSource = result
+            self.renderCardView()
+        }
+    }
+    
     func renderCardView() {
-        for (index, _) in dataSource.enumerated() {
-            let card = HomeCardView()
-            card.tag = index
-            
-            contentView.addSubview(card)
-            card.snp.makeConstraints({ (make) in
-                if let last = cardViews.last {
-                    make.leading.equalTo(last.snp.trailing).offset(cardSpace)
-                } else {
-                    make.leading.equalToSuperview().inset(cardSpace + cardInset)
-                }
-                make.top.equalToSuperview()
-                make.bottom.equalToSuperview().inset(cardSpace)
-                make.width.equalTo(cardWidth)
-            })
-            
-            cardViews.append(card)
+        for (index, item) in dataSource.enumerated() {
+            if let recommend = item as? HomeRecommendData {
+                let card = HomeCardRecommendView()
+                card.tag = index
+                card.dataSource = recommend
+                
+                contentView.addSubview(card)
+                card.snp.makeConstraints({ (make) in
+                    if let last = cardViews.last {
+                        make.leading.equalTo(last.snp.trailing).offset(cardSpace)
+                    } else {
+                        make.leading.equalToSuperview().inset(cardSpace + cardInset)
+                    }
+                    make.top.equalToSuperview()
+                    make.bottom.equalToSuperview().inset(cardSpace)
+                    make.width.equalTo(cardWidth)
+                })
+                
+                cardViews.append(card)
+            }
+        }
+        
+        contentView.snp.updateConstraints { (make) in
+            make.width.equalTo(CGFloat(dataSource.count) * (cardWidth + cardSpace))
         }
     }
 }

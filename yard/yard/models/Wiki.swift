@@ -7,11 +7,25 @@
 //
 
 import Foundation
+import CoreData
 
 struct WikiMeta {
-    let category: [WikiCategoryGroup]
-    let famous: [WikiPoemSummaryItem]
+    let collection: [WikiCollectionGroup]
+    let category: [WikiCollectionGroup]
     let author: [WikiAuthorGroup]
+}
+
+struct WikiCollectionItem {
+    let id: String
+    let title: String
+    let icon: String
+    let description: String
+    let poetrys: [String]
+}
+
+struct WikiCollectionGroup {
+    let type: String
+    let items: [WikiCollectionItem]
 }
 
 struct WikiCategoryItem {
@@ -24,7 +38,12 @@ struct WikiCategoryGroup {
     let items: [WikiCategoryItem]
 }
 
-struct WikiPoemSummaryItem {
+struct WikiCollectionPoetryGroup {
+    let title: String
+    let data: [WikiPoetrySummaryItem]
+}
+
+struct WikiPoetrySummaryItem {
     let id: String
     let title: String
     let description: String
@@ -36,7 +55,21 @@ struct WikiPoetryContent {
     let id: String
     let title: String
     let author: String
+    let dynasty: String
+    let genre: WikiPoetryContentGenre
+    let description: String
     let paragraghs: [String]
+    let translate: [String]
+    let annotate: [String]
+    let appreciation: [String]
+    let background: [String]
+    let tags: [String]
+}
+
+enum WikiPoetryContentGenre {
+    case 诗
+    case 词
+    case 文
 }
 
 struct WikiPoetry {
@@ -53,4 +86,12 @@ struct WikiAuthorGroupItem {
     let sentence: String
     let description: String
     let dynasty: String
+    let count: Int
 }
+
+
+
+
+
+
+

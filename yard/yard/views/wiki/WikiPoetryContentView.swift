@@ -33,6 +33,7 @@ class WikiPoetryContentView: UIView {
         let width = DeviceInfo.resolution.width
         var height: CGFloat = 0
         
+        height += 16
         height += titleLabel.frame.height
         height += 16
         
@@ -48,7 +49,7 @@ class WikiPoetryContentView: UIView {
         let width = DeviceInfo.resolution.width - 32
         
         titleLabel = UILabel()
-        titleLabel.setFont(Theme.font.text.withSize(18))
+        titleLabel.setFont(Theme.font.text.withSize(20))
         titleLabel.setTextColor(Theme.textColor.black)
         titleLabel.numberOfLines = 0
         titleLabel.textAlignment = .center
@@ -58,7 +59,7 @@ class WikiPoetryContentView: UIView {
         self.addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
-            make.top.equalToSuperview()
+            make.top.equalToSuperview().inset(16)
             make.width.equalTo(titleLabel.frame.width)
             make.height.equalTo(titleLabel.frame.height)
         }
@@ -78,32 +79,47 @@ class WikiPoetryContentView: UIView {
             make.height.equalTo(authorLabel.frame.height)
         }
         
-        
         textView = UITextView()
-        textView.setFont(Theme.font.text.withSize(14))
+        textView.isEditable = false
+        textView.setFont(Theme.font.text.withSize(16))
         textView.setTextColor(Theme.textColor.black)
+        textView.textContainerInset = .zero
+        textView.contentInset = .zero
+        textView.textContainer.lineFragmentPadding = 0
         
         let style = NSMutableParagraphStyle()
         style.paragraphSpacing = 8
         style.lineSpacing = 4
         style.alignment = .center
         
-        textView.attributedText = NSAttributedString(string: dataSource.paragraghs.joined(separator: "\n"), attributes: [
+        if dataSource.genre != .诗 {
+            style.alignment = .left
+            style.firstLineHeadIndent = 28
+        }
+        let textAttributes: [NSAttributedStringKey : Any] = [
             NSAttributedStringKey.paragraphStyle: style,
             NSAttributedStringKey.font: textView.font!,
             NSAttributedStringKey.foregroundColor: textView.textColor!
-        ])
+        ]
+        let text = dataSource.paragraghs.joined(separator: "\n")
+        textView.attributedText = NSAttributedString(string: text, attributes: textAttributes)
         
+        let textViewWidth = dataSource.genre != .诗 ? (width - 32) : width
         var textViewHeight: CGFloat = 24
-        let size = textView.sizeThatFits(CGSize(width: width, height: CGFloat.greatestFiniteMagnitude))
-        textViewHeight = max(textViewHeight, size.height) + 32
+        let textHeight = text.height(width: textViewWidth, attributes: textAttributes)
+        textViewHeight = max(textViewHeight, textHeight) + 32
         
-        textView.frame = CGRect(x: 0, y: 0, width: width, height: textViewHeight)
+//        if dataSource.genre != "诗" {
+//            textViewHeight -= min(0, CGFloat(dataSource.paragraghs.count) - 2) * style.paragraphSpacing
+//        }
+        
+        textView.frame = CGRect(x: 0, y: 0, width: textViewWidth, height: textViewHeight)
         self.addSubview(textView)
+        
         textView.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview()
+            make.leading.equalToSuperview().inset(dataSource.genre != .诗 ? 16 : 0)
+            make.trailing.equalToSuperview().inset(dataSource.genre != .诗 ? 16 : 0)
             make.top.equalTo(authorLabel.snp.bottom).offset(16)
-            make.width.equalTo(DeviceInfo.resolution.width)
             make.height.equalTo(textViewHeight)
         }
         

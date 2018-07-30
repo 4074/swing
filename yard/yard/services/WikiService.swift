@@ -13,14 +13,16 @@ class WikiService {
     static let urls = [
         "meta": "wiki/meta",
         "poetry": "wiki/poetry",
-        "poetry_detail": "wiki/poetry_detail"
+        "poetry_detail": "wiki/poetry_detail",
+        "poetry_by_collection": "wiki/poetry_by_collection",
+        "search": "wiki/search"
     ]
     
     static func loadMeta() -> Promise<WikiMeta> {
         return Request.post(urls["meta"]!).then{ response -> WikiMeta in
-            var category = [WikiCategoryGroup]()
-            var famous = [WikiPoemSummaryItem]()
+            var category = [WikiCollectionGroup]()
             var author = [WikiAuthorGroup]()
+            var collection = [WikiCollectionGroup]()
             
 
             for (_, item) in response["author"] {
@@ -30,9 +32,10 @@ class WikiService {
                         letter_author.append(
                             WikiAuthorGroupItem(
                                 name: a["name"].stringValue,
-                                sentence: a["sentence"].stringValue,
+                                sentence: a["poetry"].stringValue,
                                 description: a["desc"].stringValue,
-                                dynasty: a["dynasty"].stringValue
+                                dynasty: a["dynasty"].stringValue,
+                                count: a["count"].intValue
                             )
                         )
                     }
@@ -41,41 +44,84 @@ class WikiService {
                 }
             }
             
-            for (_, item) in response["famous"] {
-                famous.append(
-                    WikiPoemSummaryItem(
-                        id: item["_id"].stringValue,
-                        title: item["title"].stringValue,
-                        description: item["description"].stringValue,
-                        author: item["author"].stringValue,
-                        dynasty: item["dynasty"].stringValue
-                    )
-                )
-            }
-            
             for (_, item) in response["category"] {
                 let type = item["type"].stringValue
-                var list = [WikiCategoryItem]()
+                var list = [WikiCollectionItem]()
                 
                 for (_, c) in item["data"] {
-                    list.append(WikiCategoryItem(title: c["title"].stringValue, description: c["desc"].stringValue))
+                    list.append(
+                        WikiCollectionItem(
+                            id: c["_id"].stringValue,
+                            title: c["title"].stringValue,
+                            icon: "",
+                            description: c["desc"].stringValue,
+                            poetrys: []
+                        )
+                    )
                 }
                 
-                category.append(WikiCategoryGroup(type: type, items: list))
+                category.append(WikiCollectionGroup(type: type, items: list))
             }
             
-            
-            return WikiMeta(category: category, famous: famous, author: author)
+            for (_, item) in response["collection"] {
+                let type = item["type"].stringValue
+                var list = [WikiCollectionItem]()
+                
+                for (_, c) in item["data"] {
+                    list.append(
+                        WikiCollectionItem(
+                            id: c["_id"].stringValue,
+                            title: c["title"].stringValue,
+                            icon: "",
+                            description: c["desc"].stringValue,
+                            poetrys: []
+                        )
+                    )
+                }
+                
+                collection.append(WikiCollectionGroup(type: type, items: list))
+            }
+
+            return WikiMeta(collection: collection, category: category, author: author)
         }
     }
     
-    static func loadAuthorPoetry(_ author: WikiAuthorGroupItem) -> Promise<[WikiPoemSummaryItem]> {
-        return Request.post(urls["poetry"]!, params: ["author": author.name]).then{ response -> [WikiPoemSummaryItem] in
-            var result = [WikiPoemSummaryItem]()
+    static func loadCollectionPoetry(collection: WikiCollectionItem) -> Promise<[WikiCollectionPoetryGroup]> {
+        return Request.post(urls["poetry_by_collection"]!, params: ["id": collection.id]).then{ response -> [WikiCollectionPoetryGroup] in
+            var result = [WikiCollectionPoetryGroup]()
+            
+            for (_, group) in response {
+                let title = group["title"].stringValue
+                var data = [WikiPoetrySummaryItem]()
+                
+                for (_, item) in group["data"] {
+                    data.append(
+                        WikiPoetrySummaryItem(
+                            id: item["_id"].stringValue,
+                            title: item["title"].stringValue,
+                            description: item["description"].stringValue,
+                            author: item["author"].stringValue,
+                            dynasty: item["dynasty"].stringValue
+                        )
+                    )
+                }
+                
+                result.append(
+                    WikiCollectionPoetryGroup(title: title, data: data)
+                )
+            }
+            
+            return result
+        }
+    }
+    
+    static func loadAuthorPoetry(_ author: WikiAuthorGroupItem) -> Promise<[WikiPoetrySummaryItem]> {
+        return Request.post(urls["poetry"]!, params: ["author": author.name]).then{ response -> [WikiPoetrySummaryItem] in
+            var result = [WikiPoetrySummaryItem]()
             
             for (_, item) in response {
                 result.append(
-                    WikiPoemSummaryItem(
+                    WikiPoetrySummaryItem(
                         id: item["_id"].stringValue,
                         title: item["title"].stringValue,
                         description: item["description"].stringValue,
@@ -89,23 +135,141 @@ class WikiService {
         }
     }
     
-    static func loadPoetryDetail(_ poetry: WikiPoemSummaryItem) -> Promise<WikiPoetry> {
+    static func loadPoetryDetail(_ poetry: WikiPoetrySummaryItem) -> Promise<WikiPoetry> {
         return Request.post(urls["poetry_detail"]!, params: ["id": poetry.id]).then{ response -> WikiPoetry in
+            let content = response["content"]
             var paragraghs = [String]()
+            
             for (_, p) in response["content"]["paragraphs"] {
                 paragraghs.append(p.stringValue)
             }
             
-            let content = WikiPoetryContent(
-                id: response["content"]["_id"].stringValue,
-                title: response["content"]["title"].stringValue,
-                author: response["content"]["author"].stringValue,
-                paragraghs: paragraghs
+            var genre: WikiPoetryContentGenre = .诗
+            if content["genre"].stringValue == "词" {
+                genre = .词
+            } else if content["genre"].stringValue == "文" {
+                genre = .文
+            }
+            
+            let poetryContent = WikiPoetryContent(
+                id: content["_id"].stringValue,
+                title: content["title"].stringValue,
+                author: content["author"].stringValue,
+                dynasty: content["dynasty"].stringValue,
+                genre: genre,
+                description: content["desc"].stringValue,
+                paragraghs: Utils.getStringFromJSON(source: content["paragraphs"]),
+                translate: Utils.getStringFromJSON(source: content["translate"]),
+                annotate: Utils.getStringFromJSON(source: content["annotate"]),
+                appreciation: Utils.getStringFromJSON(source: content["appreciation"]),
+                background: Utils.getStringFromJSON(source: content["background"]),
+                tags: Utils.getStringFromJSON(source: content["tags"])
             )
 
-            let result = WikiPoetry(content: content)
+            let result = WikiPoetry(content: poetryContent)
             return result
         }
+    }
+    
+    static func search(keyword: String) -> Promise<(authors: [WikiAuthorGroupItem], poetrys: [WikiPoetrySummaryItem])> {
+        return Request.post(urls["search"]!, params: ["keyword": keyword]).then{ response -> (authors: [WikiAuthorGroupItem], poetrys: [WikiPoetrySummaryItem]) in
+            var authors = [WikiAuthorGroupItem]()
+            var poetrys = [WikiPoetrySummaryItem]()
+            
+            for (_, item) in response["authors"] {
+                authors.append(
+                    WikiAuthorGroupItem(
+                        name: item["name"].stringValue,
+                        sentence: item["poetry"].stringValue,
+                        description: item["desc"].stringValue,
+                        dynasty: item["dynasty"].stringValue,
+                        count: item["count"].intValue
+                    )
+                )
+            }
+            
+            for (_, item) in response["poetrys"] {
+                poetrys.append(
+                    WikiPoetrySummaryItem(
+                        id: item["_id"].stringValue,
+                        title: item["title"].stringValue,
+                        description: item["description"].stringValue,
+                        author: item["author"].stringValue,
+                        dynasty: item["dynasty"].stringValue
+                    )
+                )
+            }
+            
+            return (authors, poetrys)
+        }
+        
+    }
+    
+    static func getIconColorForCollection(collection: WikiCollectionItem) -> ((light: UIColor, dark: UIColor)?) {
+        let colors: [String: (light: UIColor, dark: UIColor)] = [
+            "小学": Theme.color.yixinList.green,
+            "初中": Theme.color.yixinList.red,
+            "高中": Theme.color.yixinList.orange,
+            
+            "唐诗三百": Theme.color.yixinList.cyan,
+            "宋词三百": Theme.color.yixinList.red,
+            "古诗十九": Theme.color.yixinList.green,
+            "诗经": Theme.color.yixinList.yellow,
+            "楚辞": Theme.color.yixinList.blue,
+            "乐府": Theme.color.yixinList.red,
+            
+            "婉约": Theme.color.yixinList.cyan,
+            "豪放": Theme.color.yixinList.red,
+            "田园": Theme.color.yixinList.green,
+            "边塞": Theme.color.yixinList.yellow,
+            "哲理": Theme.color.yixinList.blue,
+            
+            "爱国": Theme.color.yixinList.red,
+            "离别": Theme.color.yixinList.orange,
+            "思乡": Theme.color.yixinList.blueGray,
+            "送别": Theme.color.yixinList.blue,
+            "爱情": Theme.color.yixinList.red,
+            
+            "思念": Theme.color.yixinList.bluePurple,
+            "闺怨": Theme.color.yixinList.red,
+            "友情": Theme.color.yixinList.cyanLight,
+            "悼亡": Theme.color.yixinList.purple,
+            
+            "春天": Theme.color.yixinList.green,
+            "夏天": Theme.color.yixinList.red,
+            "秋天": Theme.color.yixinList.orange,
+            "冬天": Theme.color.yixinList.bluePurple,
+            
+            "春节": Theme.color.yixinList.red,
+            "元宵": Theme.color.yixinList.bluePurple,
+            "寒食": Theme.color.yixinList.cyanLight,
+            "清明": Theme.color.yixinList.green,
+            "端午": Theme.color.yixinList.blueGray,
+            
+            "七夕": Theme.color.yixinList.bluePurple,
+            "中秋": Theme.color.yixinList.cyan,
+            "重阳": Theme.color.yixinList.yellow,
+            
+            "雨": Theme.color.yixinList.cyanLight,
+            "雪": Theme.color.yixinList.purple,
+            "风": Theme.color.yixinList.green,
+            "花": Theme.color.yixinList.red,
+            "鸟": Theme.color.yixinList.greenBlue,
+            
+            "梅花": Theme.color.yixinList.blueGray,
+            "荷花": Theme.color.yixinList.red,
+            "菊花": Theme.color.yixinList.orange,
+            "柳树": Theme.color.yixinList.blue,
+            "月亮": Theme.color.yixinList.purple,
+            
+            "山": Theme.color.yixinList.bluePurple,
+            "水": Theme.color.yixinList.cyanLight,
+            "马": Theme.color.yixinList.red,
+            "长江": Theme.color.yixinList.cyan,
+            "黄河": Theme.color.yixinList.yellow,
+        ]
+        
+        return colors[collection.title]
     }
 }
 

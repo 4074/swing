@@ -20,10 +20,10 @@ class FlatSelector: UIView {
     var resultLabel: UILabel!
     var collectionView: UICollectionView!
     
-    var colors: (normal: UIColor, active: UIColor)! = (Theme.textColor.black, Theme.textColor.red)
+    var colors: (normal: UIColor, active: UIColor)! = (Theme.textColor.darkGray, Theme.color.tint)
     var cols = 3
     var maxRows = 10
-    var cellHeight: CGFloat = 28
+    var cellHeight: CGFloat = 30
     var needRenderNext = false
     var selectedKey: String? {
         didSet {
@@ -156,14 +156,15 @@ class FlatSelectorCollectionViewCell: UICollectionViewCell {
             make.edges.equalToSuperview()
         }
         titleLabel.textAlignment = .center
-        titleLabel.font = UIFont.ionicon(of: 12)
+        titleLabel.font = UIFont.ionicon(of: 13)
         titleLabel.layer.borderWidth = 1
-        titleLabel.backgroundColor = Theme.color.grayBackground
+        titleLabel.backgroundColor = Theme.color.grayBackgroundCellSelected
         titleLabel.layer.cornerRadius = 4
         titleLabel.layer.masksToBounds = true
     }
     
     func renderView(title: String, selected: Bool) {
+        titleLabel.backgroundColor = selected ? UIColor.clear : Theme.color.grayBackgroundCellSelected
         titleLabel.textColor = selected ? colors.active : colors.normal
         titleLabel.text = selected ? (String.ionicon(with: .checkmark) + " " + title) : title
         titleLabel.layer.borderColor = selected ? colors.active.cgColor : UIColor.groupTableViewBackground.cgColor

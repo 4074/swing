@@ -9,5 +9,28 @@
 import Foundation
 
 struct DiscoverApplication {
+    let key: String
     let name: String
 }
+
+struct PickupWord {
+    let text: String
+    var active: Bool
+}
+
+struct PickupQuestion {
+    let poetry: (id: String, title: String)
+    let answer: String
+    let got: Bool
+}
+
+struct PickupMatch {
+    let index: Int
+    let questions: [PickupQuestion]
+    var words: [PickupWord]
+    let got: Bool
+}
+
+
+
+

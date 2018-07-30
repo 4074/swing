@@ -19,29 +19,24 @@ class AuthServive {
     
     static var user: User?
     
-    static func login(username: String, password: String) -> Promise<(User?, String)> {
+    static func login(username: String, password: String) -> Promise<User> {
         let url = urls["login"]!
         let params = [
             "email": username,
             "password": password
         ]
-        return Request.post(url, params: params).then { response -> (User?, String) in
+        return Request.post(url, params: params).then { response -> User in
             print(response)
-            if response["status"].boolValue {
-                let data = response["data"]
-                let user = User(
-                    username: data["username"].stringValue,
-                    email: data["email"].stringValue,
-                    mobile: data["mobile"].intValue,
-                    role: data["role"].intValue,
-                    level: data["level"].intValue,
-                    token: data["token"].stringValue
-                )
-                
-                return (user, "")
-            } else {
-                return (nil, response["message"].string ?? "登录失败")
-            }
+            let user = User(
+                username: response["username"].stringValue,
+                email: response["email"].stringValue,
+                mobile: response["mobile"].intValue,
+                role: response["role"].intValue,
+                level: response["level"].intValue,
+                token: response["token"].stringValue
+            )
+            
+            return user
         }
     }
     

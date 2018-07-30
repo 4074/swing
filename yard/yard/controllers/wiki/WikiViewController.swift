@@ -13,15 +13,15 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
     var navigationBar: UINavigationBar!
     var searchButton: UIBarButtonItem!
     var tabControl: UTabControl!
-    var modes = ["分类", "名作", "作者"]
+    var modes = ["书籍", "分类", "作者"]
     var meta: WikiMeta?
     
     var scrollView: UIScrollView!
     var contentView: UIView!
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
+    var collectionTableView: WikiCategoryTableView!
     var categoryTableView: WikiCategoryTableView!
-    var poemTableView: WikiPoemTableView!
     var authorTableView: WikiAuthorTableView!
     var modeWidth = DeviceInfo.resolution.width
     
@@ -56,6 +56,7 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
             make.height.equalTo(32)
         }
         tabControl.backgroundColor = UIColor.white.withAlphaComponent(0.88)
+        tabControl.lineView?.isHidden = true
         tabControl.addTarget(self, action: #selector(self.handleSegmentedChange), for: .valueChanged)
         
         scrollView = UIScrollView(frame: CGRect(x: 0, y: 0, width: modeWidth, height: view.frame.height - Consts.height.navigationBar - Consts.height.tabBar - tabControl.frame.height))
@@ -78,29 +79,30 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
             make.width.equalTo(modeWidth * 3)
         }
         
-        categoryTableView = WikiCategoryTableView()
-        contentView.addSubview(categoryTableView)
-        categoryTableView.snp.makeConstraints { (make) in
+        collectionTableView = WikiCategoryTableView()
+        contentView.addSubview(collectionTableView)
+        collectionTableView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.top.equalToSuperview()
             make.bottom.equalToSuperview()
             make.width.equalTo(modeWidth)
         }
+        collectionTableView.didSelected = collectionCellDidSelected
         
-        poemTableView = WikiPoemTableView()
-        contentView.addSubview(poemTableView)
-        poemTableView.snp.makeConstraints { (make) in
-            make.leading.equalTo(categoryTableView.snp.trailing)
+        categoryTableView = WikiCategoryTableView()
+        contentView.addSubview(categoryTableView)
+        categoryTableView.snp.makeConstraints { (make) in
+            make.leading.equalTo(collectionTableView.snp.trailing)
             make.top.equalToSuperview()
             make.bottom.equalToSuperview()
             make.width.equalTo(modeWidth)
         }
-        poemTableView.didSelected = poetryCellDidSelected
+        categoryTableView.didSelected = collectionCellDidSelected
         
         authorTableView = WikiAuthorTableView()
         contentView.addSubview(authorTableView)
         authorTableView.snp.makeConstraints { (make) in
-            make.leading.equalTo(poemTableView.snp.trailing)
+            make.leading.equalTo(categoryTableView.snp.trailing)
             make.top.equalToSuperview()
             make.bottom.equalToSuperview()
             make.width.equalTo(modeWidth)
@@ -129,12 +131,12 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
     
     func renderView() {
         if let meta = self.meta {
+            print(meta.collection.count)
             print(meta.category.count)
-            print(meta.famous.count)
             print(meta.author.count)
             
+            collectionTableView.data = meta.collection
             categoryTableView.data = meta.category
-            poemTableView.data = meta.famous
             authorTableView.data = meta.author
         }
     }
@@ -150,14 +152,16 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
         navigationController?.pushViewController(controller, animated: true)
     }
     
-    func poetryCellDidSelected(_ data: WikiPoemSummaryItem, _ cell: WikiPoemTableViewCell) {
-        let controller = WikiPoetryDetailViewController()
-        controller.poetry = data
+    func collectionCellDidSelected(_ data: WikiCollectionItem, _ cell: UICollectionViewCell?) {
+        let controller = WikiPoetryViewController()
+        controller.collection = data
         navigationController?.pushViewController(controller, animated: true)
     }
     
-    @objc func handleSearch(sender: UIBarButtonItem) {
-        
+    @objc
+    func handleSearch(sender: UIBarButtonItem) {
+        let controller = WikiSearchViewController()
+        navigationController?.pushViewController(controller, animated: true)
     }
 }
 

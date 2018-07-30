@@ -10,5 +10,5 @@ import UIKit
 
 class Config {
     // 0 for production, 1 for test, 2 for development
-    static let env = 1
+    static let env = 0
 }

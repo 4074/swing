@@ -15,8 +15,9 @@ class Shaper {
     static func setDefaultNavigationBar(bar: DefaultNavigationBar, title: String = "") {
         bar.pushItem(UINavigationItem(title: title), animated: false)
         bar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.textColor.navigation]
-        bar.barTintColor = UIColor.white
+        bar.barTintColor = Theme.color.white
         bar.tintColor = Theme.color.tint
+        bar.isTranslucent = false
         
         self.addDefaultNavigationBarShadow(bar)
     }
@@ -56,13 +57,25 @@ class Shaper {
     }
     
     static func addBackButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
-        let image = UIImage.ionicon(with: .iosArrowLeft, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
+        let image = self.createBackButtonImage(size: CGSize(width: 27, height: 27))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.darkGray
         navigationBar.topItem?.leftBarButtonItem = backButton
         backButton.action = action
         
         return backButton
+    }
+    
+    static func createBackButtonImage(size: CGSize) -> UIImage {
+        let iconImage = UIImage.ionicon(with: .iosArrowLeft, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
+        UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
+        
+        iconImage.draw(in: CGRect(x: -6, y: 0, width: size.width, height: size.height))
+        
+        let image = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        
+        return image!
     }
     
     static func createDefaultCollectionView(_ width: CGFloat, count: Int, cellSpacing: CGFloat, insets: UIEdgeInsets = UIEdgeInsets.zero, cellHeight: CGFloat? = nil) -> TouchThroughCollectionView {
@@ -90,5 +103,23 @@ class Shaper {
         spinView.spin.color = Theme.color.tint
         spinView.spin.frame = spinView.spin.frame.offsetBy(dx: 0, dy: 80 - (spinView.component.frame.height / 2))
         return spinView
+    }
+    
+    static func setPickupBackground(view: UIView) {
+        view.backgroundColor = Theme.color.white
+//        let backgroundImageView = UIImageView()
+//        view.addSubview(backgroundImageView)
+//        backgroundImageView.snp.makeConstraints { (make) in
+//            make.edges.equalToSuperview()
+//        }
+//        backgroundImageView.image = UIImage(named: "b")
+//        backgroundImageView.backgroundColor = Theme.color.tint
+    
+//        let gradient = CAGradientLayer()
+//        print(view.bounds)
+//        gradient.frame = view.bounds
+//        gradient.opacity = 0.6
+//        gradient.colors = Theme.color.pickup.background
+//        view.layer.insertSublayer(gradient, at: 0)
     }
 }

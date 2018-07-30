@@ -18,6 +18,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
         DeviceInfo.setup()
         Consts.setup()
+        Store.shared.setup()
         
         AuthServive.user = User.loadUser()
         MainService.loadSetting()

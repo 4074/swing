@@ -20,13 +20,14 @@ class TabViewController: UITabBarController {
         self.viewControllers = [HomeViewController(), DiscoverViewController(), WikiViewController(), MineViewController()]
         let titles = ["今日", "发现", "文库", "我的"]
         let icons: [[String: Ionicons]] = [
-            ["default": .iosBrowsersOutline, "selected": .iosBrowsersOutline],
-            ["default": .iosChatboxesOutline, "selected": .iosChatboxesOutline],
-            ["default": .iosBookOutline, "selected": .iosBookOutline],
-            ["default": .iosPersonOutline, "selected": .iosPersonOutline]
+            ["default": .iosBrowsersOutline, "selected": .iosBrowsers],
+            ["default": .iosChatboxesOutline, "selected": .iosChatboxes],
+            ["default": .iosBookOutline, "selected": .iosBook],
+            ["default": .iosPersonOutline, "selected": .iosPerson]
         ]
         let imageSize = CGSize(width: 28, height: 28)
         
+        tabBar.tintColor = Theme.color.barTint
         tabBar.layer.borderWidth = 0
         tabBar.layer.masksToBounds = true
         tabBar.isTranslucent = false

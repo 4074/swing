@@ -10,13 +10,15 @@ import UIKit
 
 class WikiPoemTableView: UITableView {
 
-    var data = [WikiPoemSummaryItem]() {
+    var data = [WikiPoetrySummaryItem]() {
         didSet {
             self.reloadData()
         }
     }
     
-    var didSelected: ((_ data: WikiPoemSummaryItem, _ cell: WikiPoemTableViewCell) -> Void)?
+    var didScroll: ((_ scrollView: UIScrollView) -> Void)?
+    
+    var didSelected: ((_ data: WikiPoetrySummaryItem, _ cell: WikiPoemTableViewCell) -> Void)?
     
     override init(frame: CGRect, style: UITableViewStyle) {
         super.init(frame: frame, style: style)
@@ -28,6 +30,7 @@ class WikiPoemTableView: UITableView {
     }
     
     func initView() {
+        self.backgroundColor = Theme.color.grayBackground
         self.tableFooterView = UIView()
         self.register(WikiPoemTableViewCell.self, forCellReuseIdentifier: "Cell")
         self.dataSource = self
@@ -58,8 +61,16 @@ extension WikiPoemTableView: UITableViewDataSource, UITableViewDelegate {
         let cell = tableView.cellForRow(at: indexPath) as! WikiPoemTableViewCell
         let item = data[indexPath.row]
         
+        tableView.deselectRow(at: indexPath, animated: true)
+        
         if let didSelected = self.didSelected {
             didSelected(item, cell)
+        }
+    }
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        if let did = didScroll {
+            did(scrollView)
         }
     }
 }
@@ -70,7 +81,7 @@ class WikiPoemTableViewCell: UITableViewCell {
     var summaryLabel: UILabel!
     var authorLabel: UILabel!
     
-    var dataSource: WikiPoemSummaryItem! {
+    var dataSource: WikiPoetrySummaryItem! {
         didSet {
             titleLabel.text = dataSource.title
             summaryLabel.text = dataSource.description

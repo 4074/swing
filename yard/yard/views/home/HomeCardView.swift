@@ -10,6 +10,8 @@ import UIKit
 
 class HomeCardView: UIView {
 
+    var contentView: UIView!
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         initView()
@@ -26,6 +28,14 @@ class HomeCardView: UIView {
         self.layer.shadowOpacity = 0.4
         
         self.layer.roundCornersWithShadow(radius: 8)
+        
+        contentView = UIView()
+        self.addSubview(contentView)
+        contentView.snp.makeConstraints { (make) in
+            make.edges.equalToSuperview()
+        }
+        contentView.layer.cornerRadius = 8
+        contentView.layer.masksToBounds = true
     }
 
 }

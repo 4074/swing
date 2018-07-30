@@ -61,7 +61,9 @@ class Request {
                     if json["status"].boolValue {
                         fulfill(json["data"])
                     } else {
-                        let error = NSError(domain: url, code: 601, userInfo: nil)
+                        let error = NSError(domain: url, code: 601, userInfo: [
+                            NSLocalizedDescriptionKey: json["message"].stringValue
+                        ])
                         reject(error)
                         return
                     }

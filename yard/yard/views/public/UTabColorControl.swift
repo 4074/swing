@@ -19,7 +19,8 @@ class UTabColorControl: UIControl {
     var lineView: UIView?
     var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.gray, Theme.color.tint)
     var selectedIndex: Int = -1
-    var inset = 16
+    var inset: CGFloat = 0
+    var spacing: CGFloat = 16
     var isAnimating = false
     
     override init(frame: CGRect) {
@@ -53,13 +54,13 @@ class UTabColorControl: UIControl {
                     make.top.equalToSuperview()
                     make.bottom.equalToSuperview()
                     if let last = itemLabels.last {
-                        make.leading.equalTo(last.snp.trailing).offset(inset)
+                        make.leading.equalTo(last.snp.trailing).offset(spacing)
                     } else {
                         make.leading.equalToSuperview().inset(inset)
                     }
                 })
                 itemLabel.textAlignment = .center
-                itemLabel.font = Theme.font.text.withSize(16)
+                itemLabel.font = Theme.font.text.withSize(14)
                 itemLabel.text = s
                 itemLabel.tag = index
                 

@@ -20,6 +20,7 @@ def pods
     pod 'PullToRefresher'
     pod 'ZLSwipeableViewSwift', :git => 'https://github.com/zhxnlai/ZLSwipeableViewSwift'
     pod 'Toast-Swift'
+    pod 'OpenShare', :git => 'https://github.com/100apps/openshare'
 end
 
 target ‘yard’ do

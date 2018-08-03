@@ -12,7 +12,7 @@ import SwiftyJSON
 
 class AuthServive {
     
-    static let urls = [
+    private static let urls = [
         "login": "auth/signin",
         "logout": "auth/logout"
     ]

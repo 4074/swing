@@ -78,6 +78,10 @@ class Utils {
         }
         return result
     }
+    
+    static func getTimestamp() -> Int {
+       return Int(ceil(Date().timeIntervalSince1970 * 1000))
+    }
 }
 
 class TableViewSeparatorCell: UITableViewCell {

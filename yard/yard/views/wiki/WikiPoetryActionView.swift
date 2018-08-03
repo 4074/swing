@@ -11,6 +11,7 @@ import IoniconsKit
 
 class WikiPoetryActionView: UIView {
 
+    var controller: UIViewController?
     var actionView: ActionView?
     var didSelected: ((_ key: String) -> Void)?
     var keys: [String] = ["comment", "like", "collect", "share"]
@@ -26,7 +27,7 @@ class WikiPoetryActionView: UIView {
     var likeCount: Int = 0 {
         didSet {
             if let actionView = actionView {
-                actionView.itemViews[1].label.text = "喜欢 " + String(commentCount)
+                actionView.itemViews[1].label.text = "喜欢 " + String(likeCount)
             }
         }
     }
@@ -58,6 +59,8 @@ class WikiPoetryActionView: UIView {
     }
     
     func initView() {
+        Shaper.addTopShadowView(view: self)
+        
         var items: [(image: UIImage, title: String)] = []
         items.append((
             UIImage.ionicon(with: Ionicons.iosChatbubbleOutline, textColor: color, size: size),
@@ -90,12 +93,14 @@ class WikiPoetryActionView: UIView {
     
     @objc
     func handleTap(_ sender: UITapGestureRecognizer) {
-        if let user = AuthServive.user {
+        if AuthServive.user != nil {
             if let tag = sender.view?.tag, let d = didSelected {
                 d(keys[tag])
             }
         } else {
-            
+            if let c = controller {
+                c.present(LoginViewController(), animated: true, completion: nil)
+            }
         }
     }
 }

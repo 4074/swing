@@ -105,6 +105,34 @@ class Shaper {
         return spinView
     }
     
+    @discardableResult
+    static func addTopShadowView(view: UIView) -> UIView {
+        let shadowView = UIView()
+        view.addSubview(shadowView)
+        shadowView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.top.equalToSuperview().offset(-0.6)
+        }
+        shadowView.backgroundColor = .white
+        shadowView.layer.shadowColor = Theme.color.grayBorder.cgColor
+        shadowView.layer.shadowRadius = 8
+        shadowView.layer.shadowOpacity = 0.8
+        
+        let lineView = UIView()
+        shadowView.addSubview(lineView)
+        lineView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalToSuperview()
+            make.height.equalTo(0.6)
+        }
+        lineView.backgroundColor = Theme.color.grayBorder
+        
+        return shadowView
+    }
+    
     static func setPickupBackground(view: UIView) {
         view.backgroundColor = Theme.color.white
 //        let backgroundImageView = UIImageView()

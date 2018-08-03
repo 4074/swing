@@ -69,6 +69,7 @@
 		FBD30A9421129CCD00083838 /* BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD30A9321129CCD00083838 /* BaseViewController.swift */; };
 		FBD30A962112DA9400083838 /* ActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD30A952112DA9400083838 /* ActionView.swift */; };
 		FBD30A982112DFAF00083838 /* WikiPoetryActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD30A972112DFAF00083838 /* WikiPoetryActionView.swift */; };
+		FBD30A9A2114447C00083838 /* InputEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD30A992114447C00083838 /* InputEditor.swift */; };
 		FBEA0FEA2085E5E5002E4F6A /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */; };
 		FBEA0FED2085E7AB002E4F6A /* MineTableViewCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEA0FEC2085E7AB002E4F6A /* MineTableViewCells.swift */; };
 		FBEA0FEF20887990002E4F6A /* WikiSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEA0FEE20887990002E4F6A /* WikiSearchViewController.swift */; };
@@ -147,6 +148,7 @@
 		FBD30A9321129CCD00083838 /* BaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseViewController.swift; sourceTree = "<group>"; };
 		FBD30A952112DA9400083838 /* ActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionView.swift; sourceTree = "<group>"; };
 		FBD30A972112DFAF00083838 /* WikiPoetryActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryActionView.swift; sourceTree = "<group>"; };
+		FBD30A992114447C00083838 /* InputEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputEditor.swift; sourceTree = "<group>"; };
 		FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
 		FBEA0FEC2085E7AB002E4F6A /* MineTableViewCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineTableViewCells.swift; sourceTree = "<group>"; };
 		FBEA0FEE20887990002E4F6A /* WikiSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiSearchViewController.swift; sourceTree = "<group>"; };
@@ -378,6 +380,7 @@
 				FB6393B72080619E00511361 /* MiBackgroundView.swift */,
 				FBEA0FF0208881F3002E4F6A /* EmptyView.swift */,
 				FBEEE566208A12D900F1A0BF /* HistoryTableView.swift */,
+				FBD30A992114447C00083838 /* InputEditor.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -519,6 +522,7 @@
 				"${BUILT_PRODUCTS_DIR}/DeviceKit/DeviceKit.framework",
 				"${BUILT_PRODUCTS_DIR}/ExtensionKit/ExtensionKit.framework",
 				"${BUILT_PRODUCTS_DIR}/IoniconsKit/IoniconsKit.framework",
+				"${BUILT_PRODUCTS_DIR}/OpenShare/OpenShare.framework",
 				"${BUILT_PRODUCTS_DIR}/PromiseKit/PromiseKit.framework",
 				"${BUILT_PRODUCTS_DIR}/PullToRefresher/PullToRefresh.framework",
 				"${BUILT_PRODUCTS_DIR}/ReachabilitySwift/Reachability.framework",
@@ -538,6 +542,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/DeviceKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ExtensionKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/IoniconsKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenShare.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/PromiseKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/PullToRefresh.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Reachability.framework",
@@ -587,6 +592,7 @@
 				FB6393B62080604500511361 /* DiscoverPickupAnswerCollectionView.swift in Sources */,
 				FB458A72204D15B9001B769E /* SealLabel.swift in Sources */,
 				FB458A3420492D6B001B769E /* Routers.swift in Sources */,
+				FBD30A9A2114447C00083838 /* InputEditor.swift in Sources */,
 				FB458A602049314A001B769E /* Setting.swift in Sources */,
 				FBA30E602057788000FA53E8 /* UTabControl.swift in Sources */,
 				FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */,
@@ -767,7 +773,7 @@
 				INFOPLIST_FILE = yard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.wenfeng.yard;
+				PRODUCT_BUNDLE_IDENTIFIER = name.4074.poetry;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -784,7 +790,7 @@
 				INFOPLIST_FILE = yard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.wenfeng.yard;
+				PRODUCT_BUNDLE_IDENTIFIER = name.4074.poetry;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

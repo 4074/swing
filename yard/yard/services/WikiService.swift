@@ -8,6 +8,7 @@
 
 import Foundation
 import PromiseKit
+import SwiftyJSON
 
 class WikiService {
     static let urls = [
@@ -18,7 +19,8 @@ class WikiService {
         "poetry_by_collection": "wiki/poetry_by_collection",
         "search": "wiki/search",
         
-        "like": "poetry/like"
+        "like": "poetry/like",
+        "comment": "poetry/comment"
     ]
     
     static func loadMeta() -> Promise<WikiMeta> {
@@ -172,10 +174,15 @@ class WikiService {
             )
             
             let info = response["info"]
-            let poetryInfo = WikiPoetryInfo(
+            var poetryInfo = WikiPoetryInfo(
                 likeCount: info["likeCount"].intValue,
                 comments: []
             )
+            for (_, item) in info["comments"] {
+                poetryInfo.comments.append(
+                    getCommentFromJSON(json: item)
+                )
+            }
             
             let result = WikiPoetry(content: poetryContent, action: poetryAction, info: poetryInfo)
             return result
@@ -221,6 +228,24 @@ class WikiService {
             print(response)
             return true
         }
+    }
+    
+    static func commentPoetry(uid: Int, pid: String, content: String) -> Promise<WikiPoetryComment> {
+        let time = Utils.getTimestamp()
+        return Request.post(urls["comment"]!, params: ["uid": uid, "pid": pid, "content": content, "time": time]).then{ response -> WikiPoetryComment in
+            let comment = response["comment"]
+            return getCommentFromJSON(json: comment)
+        }
+    }
+    
+    static func getCommentFromJSON(json: JSON) -> WikiPoetryComment {
+        return WikiPoetryComment(
+            uid: json["uid"].intValue,
+            name: json["name"].stringValue,
+            avatar: json["avatar"].stringValue,
+            content: json["content"].stringValue,
+            date: json["date"].stringValue
+        )
     }
     
     static func getIconColorForCollection(collection: WikiCollectionItem) -> ((light: UIColor, dark: UIColor)?) {

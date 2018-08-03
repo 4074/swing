@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import Toast_Swift
 
 class WikiPoetryDetailViewController: BaseViewController {
 
@@ -16,6 +17,7 @@ class WikiPoetryDetailViewController: BaseViewController {
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var poetry: WikiPoetrySummaryItem!
     var dataSource: WikiPoetry!
+    var dataDidLoad: Bool = false
     
     var poetryContentView: WikiPoetryContentView!
     var descriptionTab: UTabColorControl!
@@ -24,15 +26,38 @@ class WikiPoetryDetailViewController: BaseViewController {
     var descriptionTextViews = [UITextView]()
     
     var actionView: WikiPoetryActionView!
+    var inputEditor: InputEditor!
+    var keyboardHeight: CGFloat = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
+
         initView()
         loadData()
     }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        if dataDidLoad {
+            listen()
+        }
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        
+        if dataDidLoad {
+            NotificationCenter.default.removeObserver(self)
+        }
+    }
+    
+    func listen() {
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow), name: NSNotification.Name.UIKeyboardWillShow, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: NSNotification.Name.UIKeyboardWillHide, object: nil)
+    }
 
     func initView() {
-        view.backgroundColor = Theme.color.grayBackground
         initNavigationBar()
         
         let moreImage = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
@@ -77,6 +102,7 @@ class WikiPoetryDetailViewController: BaseViewController {
         scrollView.toggleSpinView(spinView, visible: true)
         WikiService.loadPoetryDetail(poetry).then{ result -> Void in
             self.dataSource = result
+            self.dataDidLoad = true
             self.renderView()
         }.always {
             self.scrollView.toggleSpinView(self.spinView, visible: false)
@@ -84,7 +110,6 @@ class WikiPoetryDetailViewController: BaseViewController {
     }
     
     func renderView() {
-        
         actionView = WikiPoetryActionView(poetry: dataSource)
         view.addSubview(actionView)
         actionView.snp.makeConstraints { (make) in
@@ -93,7 +118,26 @@ class WikiPoetryDetailViewController: BaseViewController {
             make.bottom.equalToSuperview()
             make.height.equalTo(actionView.frame.height)
         }
+        actionView.controller = self
         actionView.didSelected = handleAction
+        
+        inputEditor = InputEditor(frame: CGRect(x: 0, y: view.frame.height - actionView.frame.height - 46, width: view.frame.width, height: 46))
+        let inputEditorMask = UIView()
+        inputEditor.addSubview(inputEditorMask)
+        inputEditorMask.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(inputEditor.snp.bottom)
+            make.height.equalTo(20)
+        }
+        inputEditorMask.backgroundColor = .white
+        inputEditor.isHidden = true
+        inputEditor.heightDidChange = inputHeightDidChange
+        inputEditor.didSend = inputDidSend
+        view.addSubview(inputEditor)
+        listen()
+        
+        view.bringSubview(toFront: actionView)
         
         poetryContentView = WikiPoetryContentView(poetry: dataSource.content)
         poetryContentView.backgroundColor = Theme.color.white
@@ -119,8 +163,8 @@ class WikiPoetryDetailViewController: BaseViewController {
         descriptionTab = UTabColorControl(items: descriptionTabs)
         descriptionView.addSubview(descriptionTab)
         descriptionTab.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
+            make.leading.equalToSuperview().inset(16)
+            make.trailing.equalToSuperview().inset(16)
             make.top.equalToSuperview()
             make.height.equalTo(32)
         }
@@ -172,13 +216,25 @@ class WikiPoetryDetailViewController: BaseViewController {
         case "like":
             likePoetry()
             break
+        case "comment":
+            displayEditor()
+            break
         default:
             break
         }
     }
     
+    func displayEditor() {
+        inputEditor.isHidden = false
+        inputEditor.textView.becomeFirstResponder()
+    }
+    
     func likePoetry() {
-        _ = WikiService.likePoetry(uid: AuthServive.user!.id, pid: dataSource.content.id, like: !dataSource.action.like)
+        UIImpactFeedbackGenerator().impactOccurred()
+        actionView.like = !actionView.like
+        dataSource.action.like = !dataSource.action.like
+        actionView.likeCount += dataSource.action.like ? 1 : -1
+        _ = WikiService.likePoetry(uid: AuthServive.user!.id, pid: dataSource.content.id, like: dataSource.action.like)
     }
     
     func getTextAttributes(textView: UITextView) -> [NSAttributedStringKey : Any] {
@@ -206,7 +262,7 @@ class WikiPoetryDetailViewController: BaseViewController {
             make.height.equalTo(descriptionHeight)
         }
         contentView.snp.updateConstraints { (make) in
-            make.height.equalTo(max(scrollView.frame.height, height))
+            make.height.equalTo(max(scrollView.frame.height + 1, height))
         }
     }
     
@@ -234,17 +290,73 @@ class WikiPoetryDetailViewController: BaseViewController {
     }
 }
 
+extension WikiPoetryDetailViewController {
+    @objc func keyboardWillShow(notification: NSNotification) {
+        if inputEditor.isHidden == false, let keyboardSize = (notification.userInfo?[UIKeyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
+            keyboardHeight = keyboardSize.height
+            inputEditor.frame.origin.y = view.frame.height - keyboardSize.height - inputEditor.frame.height
+        }
+    }
+    
+    @objc func keyboardWillHide(notification: NSNotification) {
+        inputEditor.frame.origin.y = view.frame.height - actionView.frame.height - inputEditor.frame.height
+    }
+    
+    func inputHeightDidChange(_ height: CGFloat, _ line: Int) {
+        UIView.animate(withDuration: 0.2) {
+            self.inputEditor.frame = CGRect(x: 0, y: self.view.frame.height - self.keyboardHeight - height, width: self.inputEditor.frame.width, height: height)
+        }
+    }
+    
+    func inputDidSend(_ text: String) {
+        if let user = AuthServive.user {
+            WikiService.commentPoetry(
+                uid: user.id,
+                pid: dataSource.content.id,
+                content: text
+                ).then{ comment -> Void in
+                    self.inputEditor.textView.text = ""
+                    self.displayToast(message: "发送成功")
+                    self.dataSource.info.comments.append(
+                        comment
+                    )
+                    self.actionView.commentCount += 1
+                }.catch { (error) in
+                    self.displayToast(message: "发送失败")
+            }
+        }
+    }
+    
+    func displayToast(message: String) {
+        var style = ToastStyle()
+        style.backgroundColor = Theme.color.toastBackground
+        self.view.makeToast(
+            message,
+            duration: 2,
+            point: CGPoint(x: self.view.frame.width / 2, y: self.view.frame.height / 2 - 120),
+            title: nil,
+            image: nil,
+            style: style,
+            completion: nil
+        )
+    }
+}
+
 extension WikiPoetryDetailViewController: UIScrollViewDelegate {
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         let y = scrollView.contentOffset.y
         
-        let title = y > 20 ? dataSource.content.title : ""
+        let title = y > 80 ? dataSource.content.title : ""
         if navigationBar.topItem?.title != title {
             navigationBar.topItem?.title = title
         }
         
-        let opacity: Float = y > 20 ? 0 : 1
+        let opacity: Float = y > 80 ? 0 : 1
         poetryContentView.titleLabel.layer.opacity = opacity
+        
+        if dataDidLoad && inputEditor.textView.isFirstResponder {
+            inputEditor.textView.resignFirstResponder()
+        }
     }
 }
 

@@ -5,6 +5,7 @@ PODS:
   - DeviceKit (1.7.0)
   - ExtensionKit (0.1.1)
   - IoniconsKit (1.1.0)
+  - OpenShare (0.0.1)
   - PromiseKit (4.5.2):
     - PromiseKit/Foundation (= 4.5.2)
     - PromiseKit/QuartzCore (= 4.5.2)
@@ -34,6 +35,7 @@ DEPENDENCIES:
   - DeviceKit
   - ExtensionKit (from `https://github.com/4074/ExtensionKit`)
   - IoniconsKit
+  - OpenShare (from `https://github.com/100apps/openshare`)
   - PromiseKit (~> 4.5.0)
   - PullToRefresher
   - ReachabilitySwift
@@ -67,6 +69,8 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   ExtensionKit:
     :git: https://github.com/4074/ExtensionKit
+  OpenShare:
+    :git: https://github.com/100apps/openshare
   ZLSwipeableViewSwift:
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
 
@@ -74,6 +78,9 @@ CHECKOUT OPTIONS:
   ExtensionKit:
     :commit: a49198fa99a77051ce9f9f367bb280f5bf728619
     :git: https://github.com/4074/ExtensionKit
+  OpenShare:
+    :commit: 5f124c33c715dcc40ac6ccb5d3758c2119627cba
+    :git: https://github.com/100apps/openshare
   ZLSwipeableViewSwift:
     :commit: d3fed8fc65d1388ba2e37e8ec4af05028f0473c8
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
@@ -85,6 +92,7 @@ SPEC CHECKSUMS:
   DeviceKit: 6a5bdeb103c03757bb94aef1ccb01e08bc8ef4ee
   ExtensionKit: b8e89558c1ef71a855fb03426a13df8988cda4a1
   IoniconsKit: 11e04bb11af3d052bcdd34a837e0421affe6f3bd
+  OpenShare: b852b286bcd8e67504205393b481bc5c379bdbbf
   PromiseKit: 743e497a5f505a470d3bbbf4ce0663c1268af0a4
   PullToRefresher: 25a367871a70b1da0b28e8e7cecceb4ef04f5f56
   ReachabilitySwift: 6849231cd4e06559f3b9ef4a97a0a0f96d41e09f
@@ -97,6 +105,6 @@ SPEC CHECKSUMS:
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 971af74c70fb13d2acd1273345f49f60408461e7
+PODFILE CHECKSUM: 66901bc174211060439b219387005c51072f8b18
 
 COCOAPODS: 1.5.2

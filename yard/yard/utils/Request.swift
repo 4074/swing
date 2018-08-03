@@ -47,7 +47,7 @@ class Request {
         }
         
         print("Request: \(url)")
-        print(params)
+        print(params["data"] ?? [])
         return Promise{ fulfill, reject in
             requestManager.request(url, method: method, parameters: params, encoding: JSONEncoding.default).responseJSON { response in
                 let result = response.result

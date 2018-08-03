@@ -72,8 +72,8 @@ enum WikiPoetryContentGenre {
 
 struct WikiPoetry {
     let content: WikiPoetryContent
-    let action: WikiPoetryAction
-    let info: WikiPoetryInfo
+    var action: WikiPoetryAction
+    var info: WikiPoetryInfo
 }
 
 struct WikiPoetryAction {
@@ -83,12 +83,16 @@ struct WikiPoetryAction {
 }
 
 struct WikiPoetryInfo {
-    let likeCount: Int
-    let comments: [WikiPoetryComment]
+    var likeCount: Int
+    var comments: [WikiPoetryComment]
 }
 
 struct WikiPoetryComment {
-    
+    let uid: Int
+    let name: String
+    let avatar: String
+    let content: String
+    let date: String
 }
 
 struct WikiAuthorGroup {

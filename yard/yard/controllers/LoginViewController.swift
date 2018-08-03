@@ -115,6 +115,8 @@ class LoginViewController: UIViewController {
         usernameTextField.autocapitalizationType = .none
         usernameTextField.autocorrectionType = .no
         usernameTextField.placeholder = "用户名/手机号/邮箱"
+        usernameTextField.delegate = self
+        usernameTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         styleTextField(usernameTextField)
         
         passwordTextField = UITextField(frame: usernameTextField.frame)
@@ -127,6 +129,8 @@ class LoginViewController: UIViewController {
         }
         passwordTextField.isSecureTextEntry = true
         passwordTextField.placeholder = "密码"
+        passwordTextField.delegate = self
+        passwordTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         styleTextField(passwordTextField)
         
         loginButton = UIButton()
@@ -138,7 +142,8 @@ class LoginViewController: UIViewController {
             make.height.equalTo(48)
         }
         loginButton.setCornerRadius(4)
-        loginButton.backgroundColor = Theme.color.tint
+        loginButton.backgroundColor = Theme.color.tint.withAlphaComponent(0.2)
+        loginButton.isEnabled = false
         loginButton.setTitle("登录", for: .normal)
         loginButton.setFont(16)
         loginButton.setTextColor(Theme.textColor.whiteButton)
@@ -231,12 +236,20 @@ class LoginViewController: UIViewController {
     }
     
     @objc func handleLoginButton() {
+        if verifyTextField() {
+            login(username: usernameTextField.text!, password: passwordTextField.text!)
+            return
+        }
+    }
+    
+    func verifyTextField() -> Bool {
+        var verified = false
         if let username = usernameTextField.text, let password = passwordTextField.text {
-            if !username.isEmpty && !password.isEmpty {
-                login(username: username, password: password)
-                return
+            if username.contains("@") && password.count >= 6 {
+                verified = true
             }
         }
+        return verified
     }
     
     func login(username: String, password: String) {
@@ -255,4 +268,21 @@ class LoginViewController: UIViewController {
             self.loading = false
         }
     }
+    
+    @objc
+    func textFieldDidChange(_ textField: UITextField) {
+        let verified = verifyTextField()
+        if verified {
+            loginButton.isEnabled = true
+            loginButton.backgroundColor = Theme.color.tint
+        } else {
+            loginButton.isEnabled = false
+            loginButton.backgroundColor = Theme.color.tint.withAlphaComponent(0.2)
+        }
+        
+    }
+}
+
+extension LoginViewController: UITextFieldDelegate {
+    
 }

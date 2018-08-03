@@ -12,7 +12,7 @@ import ExtensionKit
 class Theme {
     
     struct color {
-        static let tint = UIColor.fromHexString("46BC5A") //("444444") //("e0453e")
+        static let tint = UIColor.fromHexString("46BC5A") //("46BC5A") //("e0453e")
         static let barTint = UIColor.fromHexString("46BC5A") //("787878")
         static let white = UIColor.white
         static let black = UIColor.black

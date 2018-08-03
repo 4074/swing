@@ -20,7 +20,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Consts.setup()
         Store.shared.setup()
         
-        AuthServive.user = User.loadUser()
+        AuthServive.user = User.load()
         MainService.loadSetting()
         
         navigationController = MainService.getRootViewController()

@@ -12,20 +12,30 @@ import PromiseKit
 class WikiService {
     static let urls = [
         "meta": "wiki/meta",
+        "group": "wiki/group",
         "poetry": "wiki/poetry",
         "poetry_detail": "wiki/poetry_detail",
         "poetry_by_collection": "wiki/poetry_by_collection",
-        "search": "wiki/search"
+        "search": "wiki/search",
+        
+        "like": "poetry/like"
     ]
     
     static func loadMeta() -> Promise<WikiMeta> {
         return Request.post(urls["meta"]!).then{ response -> WikiMeta in
-            var category = [WikiCollectionGroup]()
-            var author = [WikiAuthorGroup]()
-            var collection = [WikiCollectionGroup]()
+            var group: [(key: String, title: String)] = []
+            for (_, item) in response["group"] {
+                group.append((item["key"].stringValue, item["title"].stringValue))
+            }
             
-
-            for (_, item) in response["author"] {
+            return WikiMeta(group: group)
+        }
+    }
+    
+    static func loadAuthorGroup() -> Promise<[WikiAuthorGroup]> {
+        return Request.post(urls["group"]!, params: ["type": "author"]).then{ response -> [WikiAuthorGroup] in
+            var author = [WikiAuthorGroup]()
+            for (_, item) in response["group"] {
                 if let letter = item["letter"].string {
                     var letter_author = [WikiAuthorGroupItem]()
                     for (_, a) in item["data"] {
@@ -39,31 +49,19 @@ class WikiService {
                             )
                         )
                     }
-                    
                     author.append(WikiAuthorGroup(letter: letter, authors: letter_author))
                 }
             }
             
-            for (_, item) in response["category"] {
-                let type = item["type"].stringValue
-                var list = [WikiCollectionItem]()
-                
-                for (_, c) in item["data"] {
-                    list.append(
-                        WikiCollectionItem(
-                            id: c["_id"].stringValue,
-                            title: c["title"].stringValue,
-                            icon: "",
-                            description: c["desc"].stringValue,
-                            poetrys: []
-                        )
-                    )
-                }
-                
-                category.append(WikiCollectionGroup(type: type, items: list))
-            }
+            return author
+        }
+    }
+    
+    static func loadGroup(type: String) -> Promise<[WikiCollectionGroup]> {
+        return Request.post(urls["group"]!, params: ["type": type]).then{ response -> [WikiCollectionGroup] in
+            var collection = [WikiCollectionGroup]()
             
-            for (_, item) in response["collection"] {
+            for (_, item) in response["group"] {
                 let type = item["type"].stringValue
                 var list = [WikiCollectionItem]()
                 
@@ -82,7 +80,7 @@ class WikiService {
                 collection.append(WikiCollectionGroup(type: type, items: list))
             }
 
-            return WikiMeta(collection: collection, category: category, author: author)
+            return collection
         }
     }
     
@@ -166,7 +164,20 @@ class WikiService {
                 tags: Utils.getStringFromJSON(source: content["tags"])
             )
 
-            let result = WikiPoetry(content: poetryContent)
+            let action = response["action"]
+            let poetryAction = WikiPoetryAction(
+                uid: action["uid"].intValue,
+                pid: content["_id"].stringValue,
+                like: action["like"].boolValue
+            )
+            
+            let info = response["info"]
+            let poetryInfo = WikiPoetryInfo(
+                likeCount: info["likeCount"].intValue,
+                comments: []
+            )
+            
+            let result = WikiPoetry(content: poetryContent, action: poetryAction, info: poetryInfo)
             return result
         }
     }
@@ -203,6 +214,13 @@ class WikiService {
             return (authors, poetrys)
         }
         
+    }
+    
+    static func likePoetry(uid: Int, pid: String, like: Bool) -> Promise<Bool> {
+        return Request.post(urls["like"]!, params: ["uid": uid, "pid": pid, "like": like]).then{ response -> Bool in
+            print(response)
+            return true
+        }
     }
     
     static func getIconColorForCollection(collection: WikiCollectionItem) -> ((light: UIColor, dark: UIColor)?) {

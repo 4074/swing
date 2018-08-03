@@ -21,6 +21,7 @@ PODS:
   - SnapKit (4.0.0)
   - STRegex (1.1.0)
   - SwiftDate (5.0.4)
+  - SwiftIconFont (2.8.0)
   - SwiftyJSON (4.1.0)
   - TextFieldEffects (1.4.0)
   - Toast-Swift (3.0.1)
@@ -39,6 +40,7 @@ DEPENDENCIES:
   - SnapKit
   - STRegex
   - SwiftDate
+  - SwiftIconFont
   - SwiftyJSON
   - TextFieldEffects
   - Toast-Swift
@@ -57,6 +59,7 @@ SPEC REPOS:
     - SnapKit
     - STRegex
     - SwiftDate
+    - SwiftIconFont
     - SwiftyJSON
     - TextFieldEffects
     - Toast-Swift
@@ -69,7 +72,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   ExtensionKit:
-    :commit: d019ae198f9fb4237420fa021bc3c3925ac7b7e0
+    :commit: a49198fa99a77051ce9f9f367bb280f5bf728619
     :git: https://github.com/4074/ExtensionKit
   ZLSwipeableViewSwift:
     :commit: d3fed8fc65d1388ba2e37e8ec4af05028f0473c8
@@ -88,11 +91,12 @@ SPEC CHECKSUMS:
   SnapKit: a42d492c16e80209130a3379f73596c3454b7694
   STRegex: eb1f4c2fe9e2f0265b8df8634774cd8cd8914018
   SwiftDate: d9827f0e7edfeb8be52882beb67e75c773b634c3
+  SwiftIconFont: ddaccaa3bb90fc21ebc528cfdf793342618a5cc2
   SwiftyJSON: c29297daf073d2aa016295d5809cdd68045c39b3
   TextFieldEffects: 4ee41b5216e674d55fb6ac25107bf1af7629176f
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: fa835b2df496bb51da345f21da5cfd24d4f563f5
+PODFILE CHECKSUM: 971af74c70fb13d2acd1273345f49f60408461e7
 
 COCOAPODS: 1.5.2

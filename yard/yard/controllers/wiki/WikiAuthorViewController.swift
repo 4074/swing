@@ -8,9 +8,7 @@
 
 import UIKit
 
-class WikiAuthorViewController: UIViewController {
-
-    var navigationBar: UINavigationBar!
+class WikiAuthorViewController: BaseViewController {
     
     var author: WikiAuthorGroupItem?
     var dataSource = [WikiCollectionPoetryGroup]()
@@ -32,8 +30,7 @@ class WikiAuthorViewController: UIViewController {
     
     func initView() {
         view.backgroundColor = Theme.color.white
-        navigationBar = Shaper.addDefaultNavigationBar(view: view)
-        _ = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
+        initNavigationBar()
         
         tableView = WikiPoetryTableView()
         view.addSubview(tableView)
@@ -137,10 +134,6 @@ class WikiAuthorViewController: UIViewController {
             self.dataSource = [WikiCollectionPoetryGroup(title: "", data: result)]
             self.tableView.data = self.dataSource
         }
-    }
-    
-    @objc func goBack() {
-        navigationController?.popViewController(animated: true)
     }
     
     func poetryCellDidSelected(_ data: WikiPoetrySummaryItem, _ cell: UITableViewCell) {

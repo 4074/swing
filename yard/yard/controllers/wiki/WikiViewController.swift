@@ -8,13 +8,11 @@
 
 import UIKit
 
-class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
+class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
 
-    var navigationBar: UINavigationBar!
     var searchButton: UIBarButtonItem!
     var tabControl: UTabControl!
-    var modes = ["书籍", "分类", "作者"]
-    var meta: WikiMeta?
+    var meta: WikiMeta!
     
     var scrollView: UIScrollView!
     var contentView: UIView!
@@ -29,7 +27,12 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
         super.viewDidLoad()
         navigationController?.interactivePopGestureRecognizer?.delegate = self
         
-        initView()
+        initNavigationBar(title: "文库", withBack: false)
+        
+        searchButton = UIBarButtonItem(barButtonSystemItem: .search, target: self, action: #selector(self.handleSearch(sender:)))
+        searchButton.tintColor = Theme.textColor.darkGray
+        navigationBar.topItem?.rightBarButtonItem = searchButton
+        
         loadMeta()
     }
     
@@ -41,12 +44,9 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
     }
     
     func initView() {
-        navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "文库")
-        
-        searchButton = UIBarButtonItem(barButtonSystemItem: .search, target: self, action: #selector(self.handleSearch(sender:)))
-        searchButton.tintColor = Theme.textColor.darkGray
-        navigationBar.topItem?.rightBarButtonItem = searchButton
-        
+        let modes: [String] = meta.group.map { (item) -> String in
+            return item.title
+        }
         tabControl = UTabControl(items: modes, itemWidth: DeviceInfo.resolution.width / CGFloat(modes.count))
         view.addSubview(tabControl)
         tabControl.snp.makeConstraints { (make) in
@@ -119,30 +119,58 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
         }
     }
     
-    func loadMeta() {
-        scrollView.toggleSpinView(spinView, visible: true)
-        WikiService.loadMeta().then{ result -> Void in
-            self.meta = result
-            self.renderView()
-        }.always {
-            self.scrollView.toggleSpinView(self.spinView, visible: false)
+    func toggleSpin(visible: Bool) {
+        if visible {
+            view.toggleSpinView(spinView, visible: true)
+        } else {
+            view.toggleSpinView(spinView, visible: false)
         }
     }
     
-    func renderView() {
-        if let meta = self.meta {
-            print(meta.collection.count)
-            print(meta.category.count)
-            print(meta.author.count)
+    func loadMeta() {
+        WikiService.loadMeta().then{ result -> Void in
+            self.meta = result
+            self.initView()
+            self.loadData()
+        }
+    }
+    
+    func loadData() {
+        let key = meta.group[tabControl.selectedIndex].key
+        if key == "author" {
+            if authorTableView.data.isEmpty {
+                toggleSpin(visible: true)
+                WikiService.loadAuthorGroup().then{ result -> Void in
+                    self.authorTableView.data = result
+                    }.always {
+                        self.toggleSpin(visible: false)
+                }
+            }
             
-            collectionTableView.data = meta.collection
-            categoryTableView.data = meta.category
-            authorTableView.data = meta.author
+        } else if key == "collection" {
+            if collectionTableView.data.isEmpty {
+                toggleSpin(visible: true)
+                WikiService.loadGroup(type: key).then{ result -> Void in
+                    self.collectionTableView.data = result
+                }.always {
+                   self.toggleSpin(visible: false)
+                }
+            }
+        } else if key == "category" {
+            if categoryTableView.data.isEmpty {
+                toggleSpin(visible: true)
+                WikiService.loadGroup(type: key).then{ result -> Void in
+                    self.categoryTableView.data = result
+                }.always {
+                    self.toggleSpin(visible: false)
+                }
+            }
         }
     }
 
     @objc func handleSegmentedChange() {
         let index = tabControl.selectedIndex
+        loadData()
         scrollView.setContentOffset(CGPoint(x: modeWidth * CGFloat(index), y: 0), animated: false)
     }
     
@@ -167,20 +195,18 @@ class WikiViewController: UIViewController, UIGestureRecognizerDelegate {
 
 extension WikiViewController: UIScrollViewDelegate {
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        guard let meta = meta else {
+            return
+        }
         let x = scrollView.contentOffset.x
         if x <= modeWidth * 2 && x >= 0 {
-            tabControl.setLinePosition(x / CGFloat(modes.count))
+            tabControl.setLinePosition(x / CGFloat(meta.group.count))
         }
     }
     
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
         let index = Int(scrollView.contentOffset.x / modeWidth)
         tabControl.selectedIndex = index
+        loadData()
     }
 }
-
-
-
-
-
-

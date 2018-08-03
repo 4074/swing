@@ -15,6 +15,7 @@ def pods
     pod 'DeviceKit'
     pod 'ReachabilitySwift'
     pod 'IoniconsKit'
+    pod 'SwiftIconFont'
     pod 'ExtensionKit', :git => 'https://github.com/4074/ExtensionKit'
     pod 'PullToRefresher'
     pod 'ZLSwipeableViewSwift', :git => 'https://github.com/zhxnlai/ZLSwipeableViewSwift'

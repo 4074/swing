@@ -24,8 +24,13 @@ class MineViewController: UIViewController, UIGestureRecognizerDelegate {
     var wealthLabels: (title: UILabel, value: UILabel)!
     
     let cellTypes = [
-        ["message", "动态", "favorite"],
-        ["modify"]
+        ["message", "opinion"],
+        ["follow", "favorite", "modify", "history"]
+    ]
+    
+    let cellTitles = [
+        ["消息中心", "我的动态"],
+        ["我的关注", "我的收藏", "我的编辑", "阅读历史"],
     ]
     
     override func viewDidLoad() {
@@ -197,7 +202,8 @@ class MineViewController: UIViewController, UIGestureRecognizerDelegate {
     
     @objc
     func handleSetting() {
-        
+        let controler = SettingViewController()
+        navigationController?.pushViewController(controler, animated: true)
     }
 }
 
@@ -212,68 +218,43 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        switch indexPath.section {
-        case 0:
-            let cell = MineTableViewIconCell()
-            if indexPath.row == 0 {
-                cell.iconLabel.text = String.ionicon(with: .iosBell)
-                cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.red.light.cgColor
-                cell.iconLabel.textColor = Theme.color.yixinList.red.dark
-                cell.titleLabel.text = "消息"
-                cell.hasTopSeparator = false
-            } else if indexPath.row == 1 {
-                cell.iconLabel.text = String.ionicon(with: .iosEmail)
-                cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.cyan.light.cgColor
-                cell.iconLabel.textColor = Theme.color.yixinList.cyan.dark
-                cell.titleLabel.text = "关注"
-            } else {
-                cell.iconLabel.text = String.ionicon(with: .iosStar)
-                cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.yellow.light.cgColor
-                cell.iconLabel.textColor = Theme.color.yixinList.yellow.dark
-                cell.titleLabel.text = "收藏"
-                cell.hasBottomSeparator = false
-            }
-            return cell
-        case 1:
-            let cell = MineTableViewIconCell()
-            if indexPath.row == 0 {
-                cell.iconLabel.text = String.ionicon(with: .iosBox)
-                cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.blue.light.cgColor
-                cell.iconLabel.textColor = Theme.color.yixinList.blue.dark
-                cell.titleLabel.text = "我的勘误"
-                cell.hasTopSeparator = false
-                cell.hasBottomSeparator = false
-            }
-            return cell
-        case 2:
-            let cell = MineTableViewIconCell()
-            if indexPath.row == 0 {
-                cell.iconLabel.text = String.ionicon(with: .iosGear)
-                cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.blue.light.cgColor
-                cell.iconLabel.textColor = Theme.color.yixinList.blue.dark
-                cell.titleLabel.text = "设置"
-                cell.hasTopSeparator = false
-                cell.hasBottomSeparator = false
-            }
-            return cell
+        let type = cellTypes[indexPath.section][indexPath.row]
+        let title = cellTitles[indexPath.section][indexPath.row]
+        let cell = MineTableViewIconCell()
+        cell.titleLabel.text = title
+        
+        switch type {
+        case "message":
+            cell.iconLabel.text = String.ionicon(with: .iosBell)
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.red.light.cgColor
+            cell.iconLabel.textColor = Theme.color.yixinList.red.dark
+            cell.hasTopSeparator = false
+            cell.hasBottomSeparator = false
+        case "opinion":
+            cell.iconLabel.text = String.ionicon(with: .iosPaper)
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.green.light.cgColor
+            cell.iconLabel.textColor = Theme.color.yixinList.green.dark
+        case "follow":
+            cell.iconLabel.text = String.ionicon(with: .iosEmail)
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.cyan.light.cgColor
+            cell.iconLabel.textColor = Theme.color.yixinList.cyan.dark
+        case "favorite":
+            cell.iconLabel.text = String.ionicon(with: .iosStar)
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.yellow.light.cgColor
+            cell.iconLabel.textColor = Theme.color.yixinList.yellow.dark
+        case "modify":
+            cell.iconLabel.text = String.ionicon(with: .iosBox)
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.blue.light.cgColor
+            cell.iconLabel.textColor = Theme.color.yixinList.blue.dark
+        case "history":
+            cell.iconLabel.text = String.ionicon(with: .iosCloudyNight)
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.purple.light.cgColor
+            cell.iconLabel.textColor = Theme.color.yixinList.purple.dark
         default:
-            return UITableViewCell()
+            break
         }
-    }
-    
-    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-//        let count = tableView.numberOfRows(inSection: indexPath.section)
-//        if indexPath.row == 0 {
-//            if cell.subviews.count == 3 {
-//                cell.subviews.first?.removeFromSuperview()
-//            }
-//
-//        }
-//        if indexPath.row == count - 1 {
-//            if cell.subviews.count == 3 {
-//                cell.subviews.last?.removeFromSuperview()
-//            }
-//        }
+        
+        return cell
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -287,13 +268,6 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             return
         }
         
-        switch indexPath.section {
-        case 3:
-            if indexPath.row == 0 {
-//                self.navigationController?.pushViewController(SettingViewController(), animated: true)
-            }
-        default:
-            break
-        }
+        let type = cellTypes[indexPath.section][indexPath.row]
     }
 }

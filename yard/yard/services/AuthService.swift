@@ -28,6 +28,7 @@ class AuthServive {
         return Request.post(url, params: params).then { response -> User in
             print(response)
             let user = User(
+                id: response["id"].intValue,
                 username: response["username"].stringValue,
                 email: response["email"].stringValue,
                 mobile: response["mobile"].intValue,
@@ -48,6 +49,7 @@ class AuthServive {
                 "token": user.token
             ]
             self.user = nil
+            User.remove()
             MainService.setting = MainService.defaultSetting
             _ = MainService.setting.save()
             

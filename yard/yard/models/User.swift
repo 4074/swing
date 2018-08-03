@@ -9,6 +9,7 @@
 import Foundation
 
 class User: NSObject, NSCoding {
+    var id: Int
     var username: String
     var email: String
     var mobile: Int
@@ -19,7 +20,7 @@ class User: NSObject, NSCoding {
     
     // MARK: Archiving Paths
     
-    static let DocumentsDirectory = FileManager().urls(for: .documentDirectory, in: .userDomainMask).first!
+    static var DocumentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
     static let url = DocumentsDirectory.appendingPathComponent("user")
     //static let ArchiveURL = DocumentsDirectory
     
@@ -27,11 +28,16 @@ class User: NSObject, NSCoding {
         return NSKeyedArchiver.archiveRootObject(self, toFile: User.url.path)
     }
     
-    static func loadUser() -> User? {
+    static func remove() {
+        try? FileManager.default.removeItem(at: url)
+    }
+    
+    static func load() -> User? {
         return NSKeyedUnarchiver.unarchiveObject(withFile: User.url.path) as? User
     }
     
-    init(username: String, email: String, mobile: Int, role: Int, level: Int, token: String) {
+    init(id: Int, username: String, email: String, mobile: Int, role: Int, level: Int, token: String) {
+        self.id = id
         self.username = username
         self.email = email
         self.mobile = mobile
@@ -43,6 +49,7 @@ class User: NSObject, NSCoding {
     }
     
     required convenience init(coder decoder: NSCoder) {
+        let id = decoder.decodeInteger(forKey: "id")
         let username = decoder.decodeObject(forKey: "username") as! String
         let email = decoder.decodeObject(forKey: "email") as! String
         let mobile = decoder.decodeInteger(forKey: "mobile")
@@ -50,10 +57,11 @@ class User: NSObject, NSCoding {
         let level = decoder.decodeInteger(forKey: "level")
         let token = (decoder.decodeObject(forKey: "token") as? String) ?? ""
         
-        self.init(username: username, email: email, mobile: mobile, role: role, level: level, token: token)
+        self.init(id: id, username: username, email: email, mobile: mobile, role: role, level: level, token: token)
     }
     
     func encode(with coder: NSCoder) {
+        coder.encode(id, forKey: "id")
         coder.encode(username, forKey: "username")
         coder.encode(email, forKey: "email")
         coder.encode(mobile, forKey: "mobile")

@@ -39,12 +39,17 @@ class Request {
     
     static func post(_ url: String, params: [String: Any] = [:], method: HTTPMethod = .post) -> Promise<JSON> {
         let url = host + url
-        var params = params
+        var params: [String: Any] = ["data": params]
         params["appkey"] = appkey
+        
+        if let user = AuthServive.user {
+            params["userid"] = user.id
+        }
+        
         print("Request: \(url)")
         print(params)
         return Promise{ fulfill, reject in
-            requestManager.request(url, method: method, parameters: params).responseJSON { response in
+            requestManager.request(url, method: method, parameters: params, encoding: JSONEncoding.default).responseJSON { response in
                 let result = response.result
                 if result.isFailure || result.value == nil {
                     print("===============================================\n")

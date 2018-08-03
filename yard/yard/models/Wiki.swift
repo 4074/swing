@@ -10,9 +10,7 @@ import Foundation
 import CoreData
 
 struct WikiMeta {
-    let collection: [WikiCollectionGroup]
-    let category: [WikiCollectionGroup]
-    let author: [WikiAuthorGroup]
+    let group: [(key: String, title: String)]
 }
 
 struct WikiCollectionItem {
@@ -74,6 +72,23 @@ enum WikiPoetryContentGenre {
 
 struct WikiPoetry {
     let content: WikiPoetryContent
+    let action: WikiPoetryAction
+    let info: WikiPoetryInfo
+}
+
+struct WikiPoetryAction {
+    let uid: Int
+    let pid: String
+    var like: Bool
+}
+
+struct WikiPoetryInfo {
+    let likeCount: Int
+    let comments: [WikiPoetryComment]
+}
+
+struct WikiPoetryComment {
+    
 }
 
 struct WikiAuthorGroup {

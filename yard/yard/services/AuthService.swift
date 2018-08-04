@@ -30,6 +30,7 @@ class AuthServive {
             let user = User(
                 id: response["id"].intValue,
                 username: response["username"].stringValue,
+                avatar: response["avatar"].stringValue,
                 email: response["email"].stringValue,
                 mobile: response["mobile"].intValue,
                 role: response["role"].intValue,

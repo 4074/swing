@@ -4,6 +4,7 @@ PODS:
   - CryptoSwift (0.10.0)
   - DeviceKit (1.7.0)
   - ExtensionKit (0.1.1)
+  - HanekeSwift (1.1)
   - IoniconsKit (1.1.0)
   - OpenShare (0.0.1)
   - PromiseKit (4.5.2):
@@ -34,6 +35,7 @@ DEPENDENCIES:
   - CryptoSwift
   - DeviceKit
   - ExtensionKit (from `https://github.com/4074/ExtensionKit`)
+  - HanekeSwift (from `https://github.com/Haneke/HanekeSwift.git`)
   - IoniconsKit
   - OpenShare (from `https://github.com/100apps/openshare`)
   - PromiseKit (~> 4.5.0)
@@ -69,6 +71,8 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   ExtensionKit:
     :git: https://github.com/4074/ExtensionKit
+  HanekeSwift:
+    :git: https://github.com/Haneke/HanekeSwift.git
   OpenShare:
     :git: https://github.com/100apps/openshare
   ZLSwipeableViewSwift:
@@ -78,6 +82,9 @@ CHECKOUT OPTIONS:
   ExtensionKit:
     :commit: a49198fa99a77051ce9f9f367bb280f5bf728619
     :git: https://github.com/4074/ExtensionKit
+  HanekeSwift:
+    :commit: a6dfc25c343d2fcdeefd8cbf251a3d7b755adc3a
+    :git: https://github.com/Haneke/HanekeSwift.git
   OpenShare:
     :commit: 5f124c33c715dcc40ac6ccb5d3758c2119627cba
     :git: https://github.com/100apps/openshare
@@ -91,6 +98,7 @@ SPEC CHECKSUMS:
   CryptoSwift: 6c778d69282bed3b4e975ff97a79d074f20bb011
   DeviceKit: 6a5bdeb103c03757bb94aef1ccb01e08bc8ef4ee
   ExtensionKit: b8e89558c1ef71a855fb03426a13df8988cda4a1
+  HanekeSwift: cb662a1f22b10ff3ff1d7b5030ae451da5d93831
   IoniconsKit: 11e04bb11af3d052bcdd34a837e0421affe6f3bd
   OpenShare: b852b286bcd8e67504205393b481bc5c379bdbbf
   PromiseKit: 743e497a5f505a470d3bbbf4ce0663c1268af0a4
@@ -105,6 +113,6 @@ SPEC CHECKSUMS:
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 66901bc174211060439b219387005c51072f8b18
+PODFILE CHECKSUM: 1a89baba83161beb81d2eec5b8a35cd334e4b0be
 
 COCOAPODS: 1.5.2

@@ -21,6 +21,7 @@ def pods
     pod 'ZLSwipeableViewSwift', :git => 'https://github.com/zhxnlai/ZLSwipeableViewSwift'
     pod 'Toast-Swift'
     pod 'OpenShare', :git => 'https://github.com/100apps/openshare'
+    pod 'HanekeSwift', :git => 'https://github.com/Haneke/HanekeSwift.git'
 end
 
 target ‘yard’ do

@@ -83,7 +83,7 @@ struct WikiPoetryAction {
 }
 
 struct WikiPoetryInfo {
-    var likeCount: Int
+    var likes: [WikiPoetryLike]
     var comments: [WikiPoetryComment]
 }
 
@@ -93,6 +93,14 @@ struct WikiPoetryComment {
     let avatar: String
     let content: String
     let date: String
+    let time: Int
+}
+
+struct WikiPoetryLike {
+    let uid: Int
+    let name: String
+    let avatar: String
+    let time: Int
 }
 
 struct WikiAuthorGroup {

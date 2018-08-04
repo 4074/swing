@@ -1,0 +1,97 @@
+//
+//  WikiLikeListView.swift
+//  yard
+//
+//  Created by wen on 2018/8/4.
+//  Copyright © 2018年 wenfeng. All rights reserved.
+//
+
+import UIKit
+
+class WikiLikeListView: UIView {
+
+    var iconLabel: UILabel!
+    var imageWrapView: UIView!
+    var imageViews: [UIImageView] = []
+    var countLabel: UILabel!
+    
+    var imageWidth: CGFloat = 24
+    var imageSpacing: CGFloat = 4
+    var dataSource: [WikiPoetryLike] = []
+
+    init(width: CGFloat, likes: [WikiPoetryLike]) {
+        super.init(frame: CGRect(x: 0, y: 0, width: width, height: 40))
+        dataSource = likes
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        iconLabel = UILabel()
+        self.addSubview(iconLabel)
+        iconLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.leading.equalToSuperview()
+            make.width.equalTo(16)
+        }
+        iconLabel.font = UIFont.ionicon(of: 14)
+        iconLabel.textColor = Theme.textColor.gray
+        iconLabel.text = String.ionicon(with: .iosHeart)
+        
+        imageWrapView = UIView()
+        self.addSubview(imageWrapView)
+        imageWrapView.snp.makeConstraints { (make) in
+            make.leading.equalTo(iconLabel.snp.trailing).offset(imageSpacing)
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.width.equalTo(getImageWrapWidth())
+        }
+        
+        for item in dataSource {
+            AddImageView(like: item)
+        }
+        
+        countLabel = UILabel()
+        self.addSubview(countLabel)
+        countLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.leading.equalTo(imageWrapView.snp.trailing).offset(imageSpacing)
+        }
+        countLabel.font = Theme.font.text.withSize(12)
+        countLabel.textColor = Theme.textColor.darkGray
+        countLabel.text = "\(dataSource.count)人喜欢"
+        
+    }
+    
+    func getImageWrapWidth() -> CGFloat {
+        return CGFloat(dataSource.count) * (imageWidth + imageSpacing)
+    }
+    
+    func AddImageView(like: WikiPoetryLike) {
+        if frame.width - 14 - 60 - (CGFloat(imageViews.count + 1) * imageWidth + imageSpacing) < 0 {
+            return
+        }
+        
+        let imageView = UIImageView(frame: CGRect(x: 0, y: 0, width: imageWidth, height: imageWidth))
+        imageWrapView.addSubview(imageView)
+        imageView.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.width.equalTo(imageWidth)
+            make.height.equalTo(imageWidth)
+            if let last = imageViews.last {
+                make.leading.equalTo(last.snp.trailing).offset(imageSpacing)
+            } else {
+                make.leading.equalToSuperview()
+            }
+        }
+        imageView.layer.cornerRadius = imageWidth / 2
+        imageView.layer.masksToBounds = true
+        if let url = URL(string: like.avatar) {
+            imageView.hnk_setImageFromURL(url)
+        }
+        imageViews.append(imageView)
+    }
+}

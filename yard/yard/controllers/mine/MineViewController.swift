@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import Haneke
 
 class MineViewController: UIViewController, UIGestureRecognizerDelegate {
 
@@ -105,7 +106,7 @@ class MineViewController: UIViewController, UIGestureRecognizerDelegate {
         tableHeaderView.backgroundColor = Theme.color.white
         tableView.tableHeaderView = tableHeaderView
         
-        avatarImageView = UIImageView()
+        avatarImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
         tableHeaderView.addSubview(avatarImageView)
         avatarImageView.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
@@ -174,7 +175,9 @@ class MineViewController: UIViewController, UIGestureRecognizerDelegate {
     func renderTableHeaderView() {
         if let user = AuthServive.user {
             nameLabel.text = user.username
-            avatarImageView.image = UIImage(named: "avatar")
+            if let url = URL(string: user.avatar) {
+                avatarImageView.hnk_setImageFromURL(url)
+            }
         }
     }
     

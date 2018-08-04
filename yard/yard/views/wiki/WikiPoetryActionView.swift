@@ -42,7 +42,7 @@ class WikiPoetryActionView: UIView {
     init(poetry: WikiPoetry) {
         super.init(frame: CGRect(x: 0, y: 0, width: DeviceInfo.resolution.width, height: Consts.height.tabBar))
         like = poetry.action.like
-        likeCount = poetry.info.likeCount
+        likeCount = poetry.info.likes.count
         commentCount = poetry.info.comments.count
         initView()
     }

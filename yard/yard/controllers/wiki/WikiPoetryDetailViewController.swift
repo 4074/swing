@@ -29,6 +29,8 @@ class WikiPoetryDetailViewController: BaseViewController {
     var inputEditor: InputEditor!
     var keyboardHeight: CGFloat = 0
     
+    var likeListView: WikiLikeListView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -139,6 +141,19 @@ class WikiPoetryDetailViewController: BaseViewController {
         
         view.bringSubview(toFront: actionView)
         
+        renderContentView()
+        
+        likeListView = WikiLikeListView(width: view.frame.width - 32, likes: dataSource.info.likes)
+        view.addSubview(likeListView)
+        likeListView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview().inset(16)
+            make.trailing.equalToSuperview().inset(16)
+            make.top.equalTo(descriptionView.snp.bottom).offset(16)
+            make.height.equalTo(likeListView.frame.height)
+        }
+    }
+    
+    func renderContentView() {
         poetryContentView = WikiPoetryContentView(poetry: dataSource.content)
         poetryContentView.backgroundColor = Theme.color.white
         contentView.addSubview(poetryContentView)
@@ -193,7 +208,7 @@ class WikiPoetryDetailViewController: BaseViewController {
             textView.attributedText = NSAttributedString(string: text.joined(separator: "\n"), attributes: textAttributes)
             textView.isEditable = false
             
-
+            
             let textHeight = text.joined(separator: "\n").height(width: view.frame.width - 32, attributes: textAttributes)
             
             textView.frame = CGRect(x: 0, y: 0, width: view.frame.width - 32, height: textHeight)

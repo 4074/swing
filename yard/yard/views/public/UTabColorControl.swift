@@ -60,7 +60,7 @@ class UTabColorControl: UIControl {
                     }
                 })
                 itemLabel.textAlignment = .center
-                itemLabel.font = Theme.font.text.withSize(14)
+                itemLabel.font = Theme.font.text.withSize(16)
                 itemLabel.text = s
                 itemLabel.tag = index
                 
@@ -74,7 +74,7 @@ class UTabColorControl: UIControl {
             }
         }
         
-        renderLine()
+//        renderLine()
         
         if !items.isEmpty {
             selectedIndex = 0

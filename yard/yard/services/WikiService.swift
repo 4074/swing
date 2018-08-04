@@ -175,12 +175,17 @@ class WikiService {
             
             let info = response["info"]
             var poetryInfo = WikiPoetryInfo(
-                likeCount: info["likeCount"].intValue,
+                likes: [],
                 comments: []
             )
             for (_, item) in info["comments"] {
                 poetryInfo.comments.append(
                     getCommentFromJSON(json: item)
+                )
+            }
+            for (_, item) in info["likes"] {
+                poetryInfo.likes.append(
+                    getLikeFromJSON(json: item)
                 )
             }
             
@@ -224,7 +229,7 @@ class WikiService {
     }
     
     static func likePoetry(uid: Int, pid: String, like: Bool) -> Promise<Bool> {
-        return Request.post(urls["like"]!, params: ["uid": uid, "pid": pid, "like": like]).then{ response -> Bool in
+        return Request.post(urls["like"]!, params: ["uid": uid, "pid": pid, "like": like, "time": Utils.getTimestamp()]).then{ response -> Bool in
             print(response)
             return true
         }
@@ -244,7 +249,17 @@ class WikiService {
             name: json["name"].stringValue,
             avatar: json["avatar"].stringValue,
             content: json["content"].stringValue,
-            date: json["date"].stringValue
+            date: json["date"].stringValue,
+            time: json["time"].intValue
+        )
+    }
+    
+    static func getLikeFromJSON(json: JSON) -> WikiPoetryLike {
+        return WikiPoetryLike(
+            uid: json["uid"].intValue,
+            name: json["name"].stringValue,
+            avatar: json["avatar"].stringValue,
+            time: json["time"].intValue
         )
     }
     

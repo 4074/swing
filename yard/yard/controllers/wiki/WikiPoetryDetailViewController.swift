@@ -27,9 +27,11 @@ class WikiPoetryDetailViewController: BaseViewController {
     
     var actionView: WikiPoetryActionView!
     var inputEditor: InputEditor!
+    var inputEditorMaskView: UIView!
     var keyboardHeight: CGFloat = 0
     
     var likeListView: WikiLikeListView!
+    var commentListView: WikiCommentListView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -123,6 +125,15 @@ class WikiPoetryDetailViewController: BaseViewController {
         actionView.controller = self
         actionView.didSelected = handleAction
         
+        inputEditorMaskView = UIView()
+        view.addSubview(inputEditorMaskView)
+        inputEditorMaskView.snp.makeConstraints { (make) in
+            make.edges.equalToSuperview()
+        }
+        let tap = UITapGestureRecognizer(target: self, action: #selector(handleMaskView))
+        inputEditorMaskView.addGestureRecognizer(tap)
+        inputEditorMaskView.isHidden = true
+        
         inputEditor = InputEditor(frame: CGRect(x: 0, y: view.frame.height - actionView.frame.height - 46, width: view.frame.width, height: 46))
         let inputEditorMask = UIView()
         inputEditor.addSubview(inputEditorMask)
@@ -139,18 +150,32 @@ class WikiPoetryDetailViewController: BaseViewController {
         view.addSubview(inputEditor)
         listen()
         
-        view.bringSubview(toFront: actionView)
-        
         renderContentView()
         
         likeListView = WikiLikeListView(width: view.frame.width - 32, likes: dataSource.info.likes)
-        view.addSubview(likeListView)
+        contentView.addSubview(likeListView)
         likeListView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(16)
             make.trailing.equalToSuperview().inset(16)
             make.top.equalTo(descriptionView.snp.bottom).offset(16)
             make.height.equalTo(likeListView.frame.height)
         }
+        
+        commentListView = WikiCommentListView(frame: CGRect(x: 0, y: 0, width: view.frame.width - 32, height: 80))
+        commentListView.dataSource = dataSource.info.comments
+        commentListView.frame = CGRect(x: 0, y: 0, width: view.frame.width - 32, height: commentListView.getHeight())
+        contentView.addSubview(commentListView)
+        commentListView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(likeListView.snp.bottom)
+            make.height.equalTo(commentListView.frame.height)
+        }
+        
+        view.bringSubview(toFront: inputEditorMaskView)
+        view.bringSubview(toFront: inputEditor)
+        view.bringSubview(toFront: actionView)
+        toggleDescriptionTextView()
     }
     
     func renderContentView() {
@@ -222,7 +247,6 @@ class WikiPoetryDetailViewController: BaseViewController {
             
             descriptionTextViews.append(textView)
         }
-        toggleDescriptionTextView()
     }
     
     func handleAction(_ key: String) {
@@ -239,7 +263,14 @@ class WikiPoetryDetailViewController: BaseViewController {
         }
     }
     
+    @objc
+    func handleMaskView() {
+        inputEditorMaskView.isHidden = true
+        inputEditor.textView.resignFirstResponder()
+    }
+    
     func displayEditor() {
+        inputEditorMaskView.isHidden = false
         inputEditor.isHidden = false
         inputEditor.textView.becomeFirstResponder()
     }
@@ -249,6 +280,28 @@ class WikiPoetryDetailViewController: BaseViewController {
         actionView.like = !actionView.like
         dataSource.action.like = !dataSource.action.like
         actionView.likeCount += dataSource.action.like ? 1 : -1
+        
+        if let user = AuthServive.user {
+            if dataSource.action.like {
+                dataSource.info.likes.append(
+                    WikiPoetryLike(
+                        uid: user.id,
+                        name: user.username,
+                        avatar: user.avatar,
+                        time: Utils.getTimestamp()
+                    )
+                )
+            } else {
+                if let index = dataSource.info.likes.firstIndex(where: { (item) -> Bool in
+                    return item.uid == user.id
+                }) {
+                    dataSource.info.likes.remove(at: index)
+                }
+            }
+            
+            likeListView.renderView(likes: dataSource.info.likes)
+        }
+        
         _ = WikiService.likePoetry(uid: AuthServive.user!.id, pid: dataSource.content.id, like: dataSource.action.like)
     }
     
@@ -273,6 +326,14 @@ class WikiPoetryDetailViewController: BaseViewController {
         
         height += descriptionHeight
         height += 12
+        
+        height += 16
+        height += likeListView.frame.height
+        
+        height += commentListView.frame.height
+        
+        height += 16
+        
         descriptionView.snp.updateConstraints { (make) in
             make.height.equalTo(descriptionHeight)
         }
@@ -332,14 +393,25 @@ extension WikiPoetryDetailViewController {
                 ).then{ comment -> Void in
                     self.inputEditor.textView.text = ""
                     self.displayToast(message: "发送成功")
-                    self.dataSource.info.comments.append(
-                        comment
-                    )
-                    self.actionView.commentCount += 1
+                    self.updateComment(comment: comment)
                 }.catch { (error) in
                     self.displayToast(message: "发送失败")
             }
         }
+    }
+    
+    func updateComment(comment: WikiPoetryComment) {
+        dataSource.info.comments.append(
+            comment
+        )
+        actionView.commentCount = dataSource.info.comments.count
+        commentListView.dataSource = dataSource.info.comments
+        let height = commentListView.getHeight()
+        commentListView.frame = CGRect(x: commentListView.frame.minX, y: commentListView.frame.minY, width: commentListView.frame.width, height: height)
+        commentListView.snp.updateConstraints { (make) in
+            make.height.equalTo(height)
+        }
+        setContentHeight()
     }
     
     func displayToast(message: String) {

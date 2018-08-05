@@ -8,6 +8,7 @@
 
 import UIKit
 import SwiftyJSON
+import SwiftDate
 
 class Utils {
     /**
@@ -82,6 +83,32 @@ class Utils {
     static func getTimestamp() -> Int {
        return Int(ceil(Date().timeIntervalSince1970 * 1000))
     }
+    
+    static func getDateTextSinceNow(time: Int) -> String {
+        let now = DateInRegion(Date())
+        let date = DateInRegion(Date(milliseconds: time))
+        var result = ""
+        
+        let diff = now.timeIntervalSince(date)
+        
+        if diff < 60 {
+            result = "刚刚"
+        } else if diff < 3600 {
+            result = "\(Int(diff/60))分钟前"
+        } else if diff < 10800 {
+            result = "\(Int(diff/3600))小时前"
+        } else if date.year != now.year {
+            result = date.toString(.custom("yy年M月d日 HH:mm"))
+        } else if date.month != date.month {
+            result = date.toString(.custom("M月d日 HH:mm"))
+        } else if date.day != date.day {
+            result = date.toString(.custom("M月d日 HH:mm"))
+        } else {
+            result = date.toString(.custom("HH:mm"))
+        }
+        
+        return result
+    }
 }
 
 class TableViewSeparatorCell: UITableViewCell {
@@ -109,6 +136,28 @@ public class TouchThroughScrollView: UIScrollView {
         self.next?.touchesBegan(touches, with: event)
         super.touchesBegan(touches, with: event)
     }
+}
+
+public class TouchThroughTableView: UITableView {
+    override public func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        self.next?.touchesBegan(touches, with: event)
+        super.touchesBegan(touches, with: event)
+    }
+    
+//    override public func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+//        self.next?.touchesMoved(touches, with: event)
+//        super.touchesMoved(touches, with: event)
+//    }
+//    
+//    override public func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+//        self.next?.touchesEnded(touches, with: event)
+//        super.touchesEnded(touches, with: event)
+//    }
+//    
+//    override public func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+//        self.next?.touchesCancelled(touches, with: event)
+//        super.touchesCancelled(touches, with: event)
+//    }
 }
 
 extension UIColor {

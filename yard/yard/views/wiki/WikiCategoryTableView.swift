@@ -72,7 +72,7 @@ class WikiCategoryTableViewCell: WikiCollectionTableViewCell {
             make.top.equalTo(titleLabel.snp.bottom).offset(6)
             make.height.equalTo(0.6)
         }
-        lineView.backgroundColor = Theme.color.grayBorder
+        lineView.backgroundColor = Theme.color.lightGrayBorder
         
         collectionView.snp.updateConstraints { (make) in
             make.top.equalToSuperview().offset(12 + 32)

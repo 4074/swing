@@ -132,7 +132,7 @@ class DiscoverHeadPoetryViewController: UIViewController {
         poetryView.bringSubview(toFront: poetryErrorView)
         
         keywordField = UITextField(frame: CGRect(x: 0, y: 0, width: width, height: 32))
-        keywordField.layer.addBorder(Theme.color.grayBorder, thickness: 1, edge: .bottom)
+        keywordField.layer.addBorder(Theme.color.lightGrayBorder, thickness: 1, edge: .bottom)
         keywordField.placeholder = "填写藏头的句子，最多八个字哦～"
         keywordField.font = Theme.font.text.withSize(16)
         editorView.addSubview(keywordField)

@@ -48,7 +48,7 @@ class UTitleView: UIView {
             make.bottom.equalToSuperview()
             make.height.equalTo(lineHeight)
         }
-        lineView.backgroundColor = Theme.color.grayBorder
+        lineView.backgroundColor = Theme.color.lightGrayBorder
     }
 }
 

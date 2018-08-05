@@ -195,7 +195,7 @@ class LoginViewController: UIViewController {
     }
     
     func styleTextField(_ textField: UITextField) {
-        textField.layer.addBorder(Theme.color.grayBorder, edge: .bottom)
+        textField.layer.addBorder(Theme.color.lightGrayBorder, edge: .bottom)
         textField.clipsToBounds = true
         textField.setFont(14)
         textField.setTextColor(Theme.textColor.black)

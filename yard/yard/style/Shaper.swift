@@ -116,7 +116,7 @@ class Shaper {
             make.top.equalToSuperview().offset(-0.6)
         }
         shadowView.backgroundColor = .white
-        shadowView.layer.shadowColor = Theme.color.grayBorder.cgColor
+        shadowView.layer.shadowColor = Theme.color.lightGrayBorder.cgColor
         shadowView.layer.shadowRadius = 8
         shadowView.layer.shadowOpacity = 0.8
         
@@ -128,9 +128,17 @@ class Shaper {
             make.top.equalToSuperview()
             make.height.equalTo(0.6)
         }
-        lineView.backgroundColor = Theme.color.grayBorder
+        lineView.backgroundColor = Theme.color.lightGrayBorder
         
         return shadowView
+    }
+    
+    static func setImage(imageView: UIImageView, url: String) {
+        if let url = URL(string: url) {
+            imageView.hnk_setImageFromURL(url)
+        } else {
+            
+        }
     }
     
     static func setPickupBackground(view: UIView) {

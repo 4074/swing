@@ -158,7 +158,7 @@ class WikiOldCategoryCollectionViewCell: UICollectionViewCell {
             make.width.equalTo(60)
             make.height.equalTo(2)
         }
-        borderView.backgroundColor = Theme.color.grayBorder
+        borderView.backgroundColor = Theme.color.lightGrayBorder
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)

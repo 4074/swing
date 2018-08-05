@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import SwiftDate
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -19,6 +20,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         DeviceInfo.setup()
         Consts.setup()
         Store.shared.setup()
+        SwiftDate.defaultRegion = Region.local
         
         AuthServive.user = User.load()
         MainService.loadSetting()

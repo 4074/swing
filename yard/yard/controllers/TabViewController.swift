@@ -50,8 +50,8 @@ class TabViewController: UITabBarController {
             make.bottom.equalTo(tabBar)
             make.top.equalTo(tabBar).offset(-0.6)
         }
-        shadowView.backgroundColor = Theme.color.grayBorder
-        shadowView.layer.shadowColor = Theme.color.grayBorder.cgColor
+        shadowView.backgroundColor = Theme.color.lightGrayBorder
+        shadowView.layer.shadowColor = Theme.color.lightGrayBorder.cgColor
         shadowView.layer.shadowRadius = 8
         shadowView.layer.shadowOpacity = 0.8
         

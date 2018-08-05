@@ -71,6 +71,7 @@
 		FBD30A982112DFAF00083838 /* WikiPoetryActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD30A972112DFAF00083838 /* WikiPoetryActionView.swift */; };
 		FBD30A9A2114447C00083838 /* InputEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD30A992114447C00083838 /* InputEditor.swift */; };
 		FBD30A9C21154E2E00083838 /* WikiLikeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD30A9B21154E2E00083838 /* WikiLikeListView.swift */; };
+		FBD30A9E2115F04100083838 /* WikiCommentListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD30A9D2115F04000083838 /* WikiCommentListView.swift */; };
 		FBEA0FEA2085E5E5002E4F6A /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */; };
 		FBEA0FED2085E7AB002E4F6A /* MineTableViewCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEA0FEC2085E7AB002E4F6A /* MineTableViewCells.swift */; };
 		FBEA0FEF20887990002E4F6A /* WikiSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEA0FEE20887990002E4F6A /* WikiSearchViewController.swift */; };
@@ -151,6 +152,7 @@
 		FBD30A972112DFAF00083838 /* WikiPoetryActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryActionView.swift; sourceTree = "<group>"; };
 		FBD30A992114447C00083838 /* InputEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputEditor.swift; sourceTree = "<group>"; };
 		FBD30A9B21154E2E00083838 /* WikiLikeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiLikeListView.swift; sourceTree = "<group>"; };
+		FBD30A9D2115F04000083838 /* WikiCommentListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCommentListView.swift; sourceTree = "<group>"; };
 		FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
 		FBEA0FEC2085E7AB002E4F6A /* MineTableViewCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineTableViewCells.swift; sourceTree = "<group>"; };
 		FBEA0FEE20887990002E4F6A /* WikiSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiSearchViewController.swift; sourceTree = "<group>"; };
@@ -401,6 +403,7 @@
 				FB56E1E7207CEA6200B1D7D2 /* WikiPoetryTableView.swift */,
 				FBD30A972112DFAF00083838 /* WikiPoetryActionView.swift */,
 				FBD30A9B21154E2E00083838 /* WikiLikeListView.swift */,
+				FBD30A9D2115F04000083838 /* WikiCommentListView.swift */,
 			);
 			path = wiki;
 			sourceTree = "<group>";
@@ -580,6 +583,7 @@
 				FB458A3520492D6B001B769E /* Request.swift in Sources */,
 				FBBDF8E721109B86000CFF3D /* SettingViewController.swift in Sources */,
 				FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */,
+				FBD30A9E2115F04100083838 /* WikiCommentListView.swift in Sources */,
 				FBA0416E210D877500F5DB3B /* HomeCardRecommendView.swift in Sources */,
 				FB458A7B20515F24001B769E /* Wiki.swift in Sources */,
 				FB458A3E20492E44001B769E /* AuthService.swift in Sources */,

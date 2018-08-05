@@ -20,7 +20,7 @@ class WikiLikeListView: UIView {
     var dataSource: [WikiPoetryLike] = []
 
     init(width: CGFloat, likes: [WikiPoetryLike]) {
-        super.init(frame: CGRect(x: 0, y: 0, width: width, height: 40))
+        super.init(frame: CGRect(x: 0, y: 0, width: width, height: 60))
         dataSource = likes
         initView()
     }
@@ -38,7 +38,7 @@ class WikiLikeListView: UIView {
             make.width.equalTo(16)
         }
         iconLabel.font = UIFont.ionicon(of: 14)
-        iconLabel.textColor = Theme.textColor.gray
+        iconLabel.textColor = Theme.textColor.lightGray
         iconLabel.text = String.ionicon(with: .iosHeart)
         
         imageWrapView = UIView()
@@ -64,6 +64,30 @@ class WikiLikeListView: UIView {
         countLabel.textColor = Theme.textColor.darkGray
         countLabel.text = "\(dataSource.count)人喜欢"
         
+        toggle()
+    }
+    
+    func toggle() {
+        isHidden = dataSource.count == 0
+    }
+    
+    func renderView(likes: [WikiPoetryLike]) {
+        dataSource = likes
+        
+        for v in imageViews {
+            v.removeFromSuperview()
+        }
+        imageViews.removeAll()
+        
+        for item in dataSource {
+            AddImageView(like: item)
+        }
+        
+        imageWrapView.snp.updateConstraints { (make) in
+            make.width.equalTo(getImageWrapWidth())
+        }
+        
+        toggle()
     }
     
     func getImageWrapWidth() -> CGFloat {

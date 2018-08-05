@@ -92,7 +92,7 @@ class UTabColorControl: UIControl {
                 make.bottom.equalToSuperview()
                 make.height.equalTo(0.8)
             }
-            line.backgroundColor = Theme.color.grayBorder
+            line.backgroundColor = Theme.color.lightGrayBorder
             lineView = line
         }
     }

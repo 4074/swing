@@ -18,8 +18,9 @@ class Theme {
         static let black = UIColor.black
         static let toastBackground = Theme.color.black.withAlphaComponent(0.8)
         static let darkBorder = UIColor.fromHexString("c8c8c8")
+        static let grayBorder = UIColor.fromHexString("e8e8e8")
         
-        static let grayBorder = UIColor.groupTableViewBackground
+        static let lightGrayBorder = UIColor.groupTableViewBackground
         static let grayBackground = UIColor.fromHexString("f0F2f0")
         static let grayBackgroundCellSelected = UIColor.black.withAlphaComponent(0.04)
         

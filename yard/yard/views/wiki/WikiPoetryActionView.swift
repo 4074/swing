@@ -8,6 +8,7 @@
 
 import UIKit
 import IoniconsKit
+import SwiftIconFont
 
 class WikiPoetryActionView: UIView {
 
@@ -70,8 +71,11 @@ class WikiPoetryActionView: UIView {
             getLikeImage(),
             "喜欢 " + String(likeCount)
         ))
+        
+        UIImage.ionicon(with: Ionicons.iosFolderOutline, textColor: color, size: size)
         items.append((
-            UIImage.ionicon(with: Ionicons.iosBookOutline, textColor: color, size: size),
+            
+            UIImage(from: Fonts.ionicon, code: "ios-add", textColor: color, backgroundColor: .clear,  size: size),
             "收入诗单"
         ))
         items.append((

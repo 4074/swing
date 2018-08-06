@@ -14,7 +14,6 @@ class WikiCommentListView: UIView {
     var tableView: TouchThroughTableView!
     var dataSource: [WikiPoetryComment] = [] {
         didSet {
-            print(dataSource)
             tableView.reloadData()
         }
     }

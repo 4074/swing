@@ -14,7 +14,7 @@ def pods
     pod 'STRegex'
     pod 'DeviceKit'
     pod 'ReachabilitySwift'
-    pod 'SwiftIconFont'
+    pod 'IoniconsKit', :git => 'https://github.com/4074/IoniconsKit.git'
     pod 'ExtensionKit', :git => 'https://github.com/4074/ExtensionKit'
     pod 'PullToRefresher'
     pod 'ZLSwipeableViewSwift', :git => 'https://github.com/zhxnlai/ZLSwipeableViewSwift'

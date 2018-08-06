@@ -166,7 +166,7 @@ class FlatSelectorCollectionViewCell: UICollectionViewCell {
     func renderView(title: String, selected: Bool) {
         titleLabel.backgroundColor = selected ? UIColor.clear : Theme.color.grayBackgroundCellSelected
         titleLabel.textColor = selected ? colors.active : colors.normal
-        titleLabel.text = selected ? (String.ionicon(with: .checkmark) + " " + title) : title
+        titleLabel.text = selected ? (String.ionicon(with: .mdCheckmark) + " " + title) : title
         titleLabel.layer.borderColor = selected ? colors.active.cgColor : UIColor.groupTableViewBackground.cgColor
     }
 }

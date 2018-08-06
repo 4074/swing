@@ -228,7 +228,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
         
         switch type {
         case "message":
-            cell.iconLabel.text = String.ionicon(with: .iosBell)
+            cell.iconLabel.text = String.ionicon(with: .iosNotifications)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.red.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.red.dark
             cell.hasTopSeparator = false
@@ -238,7 +238,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.green.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.green.dark
         case "follow":
-            cell.iconLabel.text = String.ionicon(with: .iosEmail)
+            cell.iconLabel.text = String.ionicon(with: .iosMail)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.cyan.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.cyan.dark
         case "favorite":
@@ -246,7 +246,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.yellow.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.yellow.dark
         case "modify":
-            cell.iconLabel.text = String.ionicon(with: .iosBox)
+            cell.iconLabel.text = String.ionicon(with: .iosBrush)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.blue.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.blue.dark
         case "history":

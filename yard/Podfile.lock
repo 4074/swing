@@ -5,6 +5,7 @@ PODS:
   - DeviceKit (1.7.0)
   - ExtensionKit (0.1.1)
   - HanekeSwift (1.1)
+  - IoniconsKit (1.1.0)
   - OpenShare (0.0.1)
   - PromiseKit (4.5.2):
     - PromiseKit/Foundation (= 4.5.2)
@@ -22,7 +23,6 @@ PODS:
   - SnapKit (4.0.0)
   - STRegex (1.1.0)
   - SwiftDate (5.0.4)
-  - SwiftIconFont (2.8.0)
   - SwiftyJSON (4.1.0)
   - TextFieldEffects (1.4.0)
   - Toast-Swift (3.0.1)
@@ -35,6 +35,7 @@ DEPENDENCIES:
   - DeviceKit
   - ExtensionKit (from `https://github.com/4074/ExtensionKit`)
   - HanekeSwift (from `https://github.com/Haneke/HanekeSwift.git`)
+  - IoniconsKit (from `https://github.com/4074/IoniconsKit.git`)
   - OpenShare (from `https://github.com/100apps/openshare`)
   - PromiseKit (~> 4.5.0)
   - PullToRefresher
@@ -42,7 +43,6 @@ DEPENDENCIES:
   - SnapKit
   - STRegex
   - SwiftDate
-  - SwiftIconFont
   - SwiftyJSON
   - TextFieldEffects
   - Toast-Swift
@@ -60,7 +60,6 @@ SPEC REPOS:
     - SnapKit
     - STRegex
     - SwiftDate
-    - SwiftIconFont
     - SwiftyJSON
     - TextFieldEffects
     - Toast-Swift
@@ -70,6 +69,8 @@ EXTERNAL SOURCES:
     :git: https://github.com/4074/ExtensionKit
   HanekeSwift:
     :git: https://github.com/Haneke/HanekeSwift.git
+  IoniconsKit:
+    :git: https://github.com/4074/IoniconsKit.git
   OpenShare:
     :git: https://github.com/100apps/openshare
   ZLSwipeableViewSwift:
@@ -82,6 +83,9 @@ CHECKOUT OPTIONS:
   HanekeSwift:
     :commit: a6dfc25c343d2fcdeefd8cbf251a3d7b755adc3a
     :git: https://github.com/Haneke/HanekeSwift.git
+  IoniconsKit:
+    :commit: 7e1a369e506312de2836a300f11a32a217756d45
+    :git: https://github.com/4074/IoniconsKit.git
   OpenShare:
     :commit: 5f124c33c715dcc40ac6ccb5d3758c2119627cba
     :git: https://github.com/100apps/openshare
@@ -96,6 +100,7 @@ SPEC CHECKSUMS:
   DeviceKit: 6a5bdeb103c03757bb94aef1ccb01e08bc8ef4ee
   ExtensionKit: b8e89558c1ef71a855fb03426a13df8988cda4a1
   HanekeSwift: cb662a1f22b10ff3ff1d7b5030ae451da5d93831
+  IoniconsKit: 11e04bb11af3d052bcdd34a837e0421affe6f3bd
   OpenShare: b852b286bcd8e67504205393b481bc5c379bdbbf
   PromiseKit: 743e497a5f505a470d3bbbf4ce0663c1268af0a4
   PullToRefresher: 25a367871a70b1da0b28e8e7cecceb4ef04f5f56
@@ -103,12 +108,11 @@ SPEC CHECKSUMS:
   SnapKit: a42d492c16e80209130a3379f73596c3454b7694
   STRegex: eb1f4c2fe9e2f0265b8df8634774cd8cd8914018
   SwiftDate: d9827f0e7edfeb8be52882beb67e75c773b634c3
-  SwiftIconFont: ddaccaa3bb90fc21ebc528cfdf793342618a5cc2
   SwiftyJSON: c29297daf073d2aa016295d5809cdd68045c39b3
   TextFieldEffects: 4ee41b5216e674d55fb6ac25107bf1af7629176f
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 5b364506e2d0550d31b38016b2a345c685c82a9f
+PODFILE CHECKSUM: 32b795f05034c4ce516f1539ce84526db264f74d
 
 COCOAPODS: 1.5.2

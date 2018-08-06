@@ -125,7 +125,7 @@ class DiscoverHeadPoetryViewController: UIViewController {
         }
         changeButton.setTitleColor(Theme.color.tint, for: .normal)
         changeButton.titleLabel?.font = UIFont.ionicon(of: 14)
-        changeButton.setTitle(String.ionicon(with: .iosLoopStrong) + " 换一换", for: .normal)
+        changeButton.setTitle(String.ionicon(with: .iosRefresh) + " 换一换", for: .normal)
         changeButton.addTarget(self, action: #selector(self.handleChangePoetry), for: .touchUpInside)
         changeButton.isHidden = true
         

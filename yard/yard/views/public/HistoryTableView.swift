@@ -107,7 +107,7 @@ class HistoryTableViewCell: UITableViewCell {
         }
         
         deleteButton = UIButton()
-        deleteButton.setTitle(String.ionicon(with: .iosCloseEmpty), for: .normal)
+        deleteButton.setTitle(String.ionicon(with: .iosClose), for: .normal)
         deleteButton.setTitleColor(Theme.textColor.darkGray, for: .normal)
         deleteButton.titleLabel?.font = UIFont.ionicon(of: 20)
         contentView.addSubview(deleteButton)

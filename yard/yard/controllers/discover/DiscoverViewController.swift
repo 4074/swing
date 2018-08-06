@@ -194,7 +194,7 @@ class DiscoverTableViewApplicationCell: UITableViewCell {
             iconLabel.textColor = Theme.color.yixinList.red.dark
         case "exam":
             iconLabel.layer.backgroundColor = Theme.color.yixinList.blue.light.cgColor
-            iconLabel.text = String.ionicon(with: .iosCompose)
+            iconLabel.text = String.ionicon(with: .iosCompass)
             iconLabel.textColor = Theme.color.yixinList.blue.dark
         default:
             break

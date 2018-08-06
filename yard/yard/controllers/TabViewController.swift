@@ -21,7 +21,7 @@ class TabViewController: UITabBarController {
         let titles = ["今日", "发现", "文库", "我的"]
         let icons: [[String: Ionicons]] = [
             ["default": .iosBrowsersOutline, "selected": .iosBrowsers],
-            ["default": .iosChatboxesOutline, "selected": .iosChatboxes],
+            ["default": .iosCompassOutline, "selected": .iosCompass],
             ["default": .iosBookOutline, "selected": .iosBook],
             ["default": .iosPersonOutline, "selected": .iosPerson]
         ]

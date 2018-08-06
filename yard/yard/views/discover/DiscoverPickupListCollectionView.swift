@@ -117,7 +117,7 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
         }
         checkLabel.setFont(UIFont.ionicon(of: 12))
         checkLabel.textColor = Theme.color.tint
-        checkLabel.text = String.ionicon(with: .checkmark)
+        checkLabel.text = String.ionicon(with: .mdCheckmark)
         
         lockLabel = UILabel()
         contentView.addSubview(lockLabel)
@@ -127,7 +127,7 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
         lockLabel.setFont(UIFont.ionicon(of: 20))
         lockLabel.textColor = Theme.textColor.gray
         lockLabel.textAlignment = .center
-        lockLabel.text = String.ionicon(with: .iosLocked)
+        lockLabel.text = String.ionicon(with: .iosLock)
         lockLabel.backgroundColor = Theme.color.grayBackground.withAlphaComponent(0.4)
     }
     
@@ -146,7 +146,7 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
         } else if match.got {
 //            checkLabel.isHidden = false
             titleLabel.setFont(UIFont.ionicon(of: 14))
-            titleLabel.text = String.ionicon(with: .checkmark)
+            titleLabel.text = String.ionicon(with: .mdCheckmark)
             titleLabel.textColor = Theme.color.pickup.cyan
             titleLabel.backgroundColor = Theme.color.pickup.cyanLight.withAlphaComponent(0.2)
         } else {

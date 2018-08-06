@@ -67,7 +67,7 @@ class Shaper {
     }
     
     static func createBackButtonImage(size: CGSize) -> UIImage {
-        let iconImage = UIImage.ionicon(with: .iosArrowLeft, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
+        let iconImage = UIImage.ionicon(with: .iosArrowBack, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
         UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
         
         iconImage.draw(in: CGRect(x: -6, y: 0, width: size.width, height: size.height))

@@ -23,6 +23,7 @@ PODS:
   - SnapKit (4.0.0)
   - STRegex (1.1.0)
   - SwiftDate (5.0.4)
+  - SwiftIcons (2.2.0)
   - SwiftyJSON (4.1.0)
   - TextFieldEffects (1.4.0)
   - Toast-Swift (3.0.1)
@@ -43,6 +44,7 @@ DEPENDENCIES:
   - SnapKit
   - STRegex
   - SwiftDate
+  - SwiftIcons (~> 2.2.0)
   - SwiftyJSON
   - TextFieldEffects
   - Toast-Swift
@@ -60,6 +62,7 @@ SPEC REPOS:
     - SnapKit
     - STRegex
     - SwiftDate
+    - SwiftIcons
     - SwiftyJSON
     - TextFieldEffects
     - Toast-Swift
@@ -84,7 +87,7 @@ CHECKOUT OPTIONS:
     :commit: a6dfc25c343d2fcdeefd8cbf251a3d7b755adc3a
     :git: https://github.com/Haneke/HanekeSwift.git
   IoniconsKit:
-    :commit: 7e1a369e506312de2836a300f11a32a217756d45
+    :commit: 9997db80eb3d3ffa47760d03fb22e40b33bf4cad
     :git: https://github.com/4074/IoniconsKit.git
   OpenShare:
     :commit: 5f124c33c715dcc40ac6ccb5d3758c2119627cba
@@ -108,11 +111,12 @@ SPEC CHECKSUMS:
   SnapKit: a42d492c16e80209130a3379f73596c3454b7694
   STRegex: eb1f4c2fe9e2f0265b8df8634774cd8cd8914018
   SwiftDate: d9827f0e7edfeb8be52882beb67e75c773b634c3
+  SwiftIcons: e7eb9bf2b475d6bdd8b37c5bdedc6d120aab0829
   SwiftyJSON: c29297daf073d2aa016295d5809cdd68045c39b3
   TextFieldEffects: 4ee41b5216e674d55fb6ac25107bf1af7629176f
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 32b795f05034c4ce516f1539ce84526db264f74d
+PODFILE CHECKSUM: 11414739edcb762ab1ebccd63fbf73116a5ccdc9
 
 COCOAPODS: 1.5.2

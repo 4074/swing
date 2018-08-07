@@ -72,7 +72,7 @@ class WikiPoetryActionView: UIView {
         ))
         
         items.append((
-             UIImage.ionicon(with: Ionicons.iosFolderOutline, textColor: color, size: size),
+             UIImage.ionicon(with: Ionicons.iosFolderOpenOutline, textColor: color, size: size),
             "收入诗单"
         ))
         items.append((

@@ -31,7 +31,7 @@ class MineViewController: UIViewController, UIGestureRecognizerDelegate {
     
     let cellTitles = [
         ["消息中心", "我的动态"],
-        ["我的关注", "我的收藏", "我的编辑", "阅读历史"],
+        ["我的关注", "我的诗单", "我的编辑", "阅读历史"],
     ]
     
     override func viewDidLoad() {
@@ -70,8 +70,8 @@ class MineViewController: UIViewController, UIGestureRecognizerDelegate {
 //        messageButton = UIBarButtonItem(image: messageImage, style: .plain, target: self, action: #selector(self.handleSetting))
 //        messageButton.tintColor = Theme.textColor.darkGray
 //        navigationBar.topItem?.leftBarButtonItem = messageButton
-        
-        let settingImage = UIImage.ionicon(with: .iosSettings, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
+//        UIImage.ionicon(with: .iosSettings, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
+        let settingImage = UIImage.init(icon: .ionicons(.iosSettings), size: CGSize(width: 34, height: 34))
         settingButton = UIBarButtonItem(image: settingImage, style: .plain, target: self, action: #selector(self.handleSetting))
         settingButton.tintColor = Theme.textColor.darkGray
         navigationBar.topItem?.rightBarButtonItem = settingButton
@@ -242,7 +242,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.cyan.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.cyan.dark
         case "favorite":
-            cell.iconLabel.text = String.ionicon(with: .iosStar)
+            cell.iconLabel.text = String.ionicon(with: .iosFolderOpenOutline)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.yellow.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.yellow.dark
         case "modify":

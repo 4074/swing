@@ -8,6 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		718C64CAF9B8D6C140786F3C /* Pods_yard.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA0FE9476CAD9C7189E2B830 /* Pods_yard.framework */; };
+		FB066263211B0A2B0043F136 /* MineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066262211B0A2B0043F136 /* MineService.swift */; };
+		FB1BDFA3211AB438008A063E /* FavoriteListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA2211AB438008A063E /* FavoriteListViewController.swift */; };
+		FB1BDFA5211ABD45008A063E /* FavoriteEditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA4211ABD45008A063E /* FavoriteEditorViewController.swift */; };
+		FB1BDFA7211ABDD4008A063E /* Mine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA6211ABDD4008A063E /* Mine.swift */; };
 		FB209E15206F6B590002C476 /* WikiCollectionTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB209E14206F6B590002C476 /* WikiCollectionTableView.swift */; };
 		FB209E1720721BCE0002C476 /* WikiCategoryTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB209E1620721BCE0002C476 /* WikiCategoryTableView.swift */; };
 		FB209E1D207353760002C476 /* WikiCategoryListTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB209E1C207353750002C476 /* WikiCategoryListTableView.swift */; };
@@ -87,6 +91,10 @@
 		79591A3EEA7A87F0E81E6BA4 /* Pods-yard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-yard.release.xcconfig"; path = "Pods/Target Support Files/Pods-yard/Pods-yard.release.xcconfig"; sourceTree = "<group>"; };
 		BA0FE9476CAD9C7189E2B830 /* Pods_yard.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_yard.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D26D70795BF5F81CEBC65544 /* Pods-yard.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-yard.debug.xcconfig"; path = "Pods/Target Support Files/Pods-yard/Pods-yard.debug.xcconfig"; sourceTree = "<group>"; };
+		FB066262211B0A2B0043F136 /* MineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineService.swift; sourceTree = "<group>"; };
+		FB1BDFA2211AB438008A063E /* FavoriteListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListViewController.swift; sourceTree = "<group>"; };
+		FB1BDFA4211ABD45008A063E /* FavoriteEditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteEditorViewController.swift; sourceTree = "<group>"; };
+		FB1BDFA6211ABDD4008A063E /* Mine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mine.swift; sourceTree = "<group>"; };
 		FB209E14206F6B590002C476 /* WikiCollectionTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCollectionTableView.swift; sourceTree = "<group>"; };
 		FB209E1620721BCE0002C476 /* WikiCategoryTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCategoryTableView.swift; sourceTree = "<group>"; };
 		FB209E1C207353750002C476 /* WikiCategoryListTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCategoryListTableView.swift; sourceTree = "<group>"; };
@@ -193,6 +201,15 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		FB1BDFA1211AB40F008A063E /* public */ = {
+			isa = PBXGroup;
+			children = (
+				FB1BDFA2211AB438008A063E /* FavoriteListViewController.swift */,
+				FB1BDFA4211ABD45008A063E /* FavoriteEditorViewController.swift */,
+			);
+			path = public;
+			sourceTree = "<group>";
+		};
 		FB2FB49C204900B300764D80 = {
 			isa = PBXGroup;
 			children = (
@@ -254,6 +271,7 @@
 				FBA30E63205A1D0300FA53E8 /* WikiService.swift */,
 				FB7FDFE520691D9400DFB6A0 /* DiscoverService.swift */,
 				FBA0416F210DC25700F5DB3B /* HomeService.swift */,
+				FB066262211B0A2B0043F136 /* MineService.swift */,
 			);
 			path = services;
 			sourceTree = "<group>";
@@ -266,6 +284,7 @@
 				FB458A6E204CE281001B769E /* Home.swift */,
 				FB458A7A20515F24001B769E /* Wiki.swift */,
 				FB7FDFE120690C8600DFB6A0 /* Discover.swift */,
+				FB1BDFA6211ABDD4008A063E /* Mine.swift */,
 			);
 			path = models;
 			sourceTree = "<group>";
@@ -289,6 +308,7 @@
 		FB458A5220493089001B769E /* controllers */ = {
 			isa = PBXGroup;
 			children = (
+				FB1BDFA1211AB40F008A063E /* public */,
 				FB458A5320493097001B769E /* home */,
 				FB458A54204930A4001B769E /* discover */,
 				FB458A55204930AB001B769E /* wiki */,
@@ -582,10 +602,13 @@
 				FB458A6720493299001B769E /* DefaultNavigationBar.swift in Sources */,
 				FB458A3520492D6B001B769E /* Request.swift in Sources */,
 				FBBDF8E721109B86000CFF3D /* SettingViewController.swift in Sources */,
+				FB1BDFA7211ABDD4008A063E /* Mine.swift in Sources */,
+				FB066263211B0A2B0043F136 /* MineService.swift in Sources */,
 				FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */,
 				FBD30A9E2115F04100083838 /* WikiCommentListView.swift in Sources */,
 				FBA0416E210D877500F5DB3B /* HomeCardRecommendView.swift in Sources */,
 				FB458A7B20515F24001B769E /* Wiki.swift in Sources */,
+				FB1BDFA3211AB438008A063E /* FavoriteListViewController.swift in Sources */,
 				FB458A3E20492E44001B769E /* AuthService.swift in Sources */,
 				FBBDF8E921109BF6000CFF3D /* SettingTableViewCells.swift in Sources */,
 				FB458A5120493024001B769E /* Config.swift in Sources */,
@@ -637,6 +660,7 @@
 				FB35641D20776EEC005FEB0D /* UTabColorControl.swift in Sources */,
 				FB458A74204D1E8F001B769E /* USegmentedControl.swift in Sources */,
 				FBA30E66205A494500FA53E8 /* WikiAuthorViewController.swift in Sources */,
+				FB1BDFA5211ABD45008A063E /* FavoriteEditorViewController.swift in Sources */,
 				FB209E1D207353760002C476 /* WikiCategoryListTableView.swift in Sources */,
 				FB6393B82080619E00511361 /* MiBackgroundView.swift in Sources */,
 				FB458A3B20492E2E001B769E /* User.swift in Sources */,

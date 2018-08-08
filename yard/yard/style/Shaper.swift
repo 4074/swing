@@ -58,7 +58,7 @@ class Shaper {
     }
     
     static func addBackButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
-        let image = self.createBackButtonImage(size: CGSize(width: 32, height: 32))
+        let image = self.createBackButtonImage(size: CGSize(width: 34, height: 34))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.darkGray
         navigationBar.topItem?.leftBarButtonItem = backButton
@@ -70,6 +70,28 @@ class Shaper {
     static func createBackButtonImage(size: CGSize) -> UIImage {
 //        let iconImage = UIImage.ionicon(with: .iosArrowBack, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
         let iconImage = UIImage.init(icon: .ionicons(.iosArrowLeft), size: size, textColor: .red)
+        UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
+        
+        iconImage.draw(in: CGRect(x: -6, y: 0, width: size.width, height: size.height))
+        
+        let image = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        
+        return image!
+    }
+    
+    static func addCloseButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
+        let image = self.createCloseButtonImage(size: CGSize(width: 34, height: 34))
+        let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
+        backButton.tintColor = Theme.textColor.darkGray
+        navigationBar.topItem?.leftBarButtonItem = backButton
+        backButton.action = action
+        
+        return backButton
+    }
+    
+    static func createCloseButtonImage(size: CGSize) -> UIImage {
+        let iconImage = UIImage.ionicon(with: .iosClose, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
         UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
         
         iconImage.draw(in: CGRect(x: -6, y: 0, width: size.width, height: size.height))

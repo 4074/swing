@@ -258,6 +258,9 @@ class WikiPoetryDetailViewController: BaseViewController {
         case "comment":
             displayEditor()
             break
+        case "favorite":
+            displayFavorite()
+            break
         default:
             break
         }
@@ -303,6 +306,12 @@ class WikiPoetryDetailViewController: BaseViewController {
         }
         
         _ = WikiService.likePoetry(uid: AuthServive.user!.id, pid: dataSource.content.id, like: dataSource.action.like)
+    }
+    
+    func displayFavorite() {
+        let controller = FavoriteListViewController()
+        controller.pid = dataSource.content.id
+        self.present(controller, animated: true, completion: nil)
     }
     
     func getTextAttributes(textView: UITextView) -> [NSAttributedStringKey : Any] {

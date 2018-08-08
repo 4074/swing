@@ -49,6 +49,13 @@ class InputEditor: UIView {
         textView.returnKeyType = .send
         textView.textContainer.lineFragmentPadding = 0
         textView.isScrollEnabled = false
+        
+        let style = NSMutableParagraphStyle()
+        style.lineSpacing = lineSpacing
+        textView.typingAttributes = [
+            NSAttributedStringKey.paragraphStyle.rawValue: style,
+            NSAttributedStringKey.font.rawValue: textView.font!
+        ]
     }
 }
 
@@ -71,6 +78,7 @@ extension InputEditor: UITextViewDelegate {
         var text = textView.text ?? ""
         if text.count > maxTextCount {
             text = String(text.prefix(maxTextCount))
+            textView.text = text
         }
         
         let style = NSMutableParagraphStyle()
@@ -79,7 +87,6 @@ extension InputEditor: UITextViewDelegate {
             NSAttributedStringKey.paragraphStyle: style,
             NSAttributedStringKey.font: textView.font!
         ]
-        textView.attributedText = NSAttributedString(string: text, attributes: attributes)
         
         var height = text.height(width: self.frame.width - 24, attributes: attributes)
         if text.isEmpty {

@@ -58,7 +58,7 @@ class Shaper {
     }
     
     static func addBackButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
-        let image = self.createBackButtonImage(size: CGSize(width: 34, height: 34))
+        let image = self.createBackButtonImage(size: CGSize(width: 36, height: 36))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.darkGray
         navigationBar.topItem?.leftBarButtonItem = backButton
@@ -68,11 +68,10 @@ class Shaper {
     }
     
     static func createBackButtonImage(size: CGSize) -> UIImage {
-//        let iconImage = UIImage.ionicon(with: .iosArrowBack, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
         let iconImage = UIImage.init(icon: .ionicons(.iosArrowLeft), size: size, textColor: .red)
         UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
         
-        iconImage.draw(in: CGRect(x: -6, y: 0, width: size.width, height: size.height))
+        iconImage.draw(in: CGRect(x: -12, y: 0, width: size.width, height: size.height))
         
         let image = UIGraphicsGetImageFromCurrentImageContext()
         UIGraphicsEndImageContext()
@@ -81,7 +80,7 @@ class Shaper {
     }
     
     static func addCloseButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
-        let image = self.createCloseButtonImage(size: CGSize(width: 34, height: 34))
+        let image = self.createCloseButtonImage(size: CGSize(width: 36, height: 36))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.darkGray
         navigationBar.topItem?.leftBarButtonItem = backButton
@@ -91,10 +90,10 @@ class Shaper {
     }
     
     static func createCloseButtonImage(size: CGSize) -> UIImage {
-        let iconImage = UIImage.ionicon(with: .iosClose, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
+        let iconImage = UIImage.ionicon(with: .iosClose, textColor: UIColor.orange, size: size)
         UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
         
-        iconImage.draw(in: CGRect(x: -6, y: 0, width: size.width, height: size.height))
+        iconImage.draw(in: CGRect(x: -8, y: 0, width: size.width, height: size.height))
         
         let image = UIGraphicsGetImageFromCurrentImageContext()
         UIGraphicsEndImageContext()

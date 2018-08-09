@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import SwiftyJSON
 
 class MainService {
     static var defaultSetting: Setting = Setting(withoutImageOnWifi: true)
@@ -26,5 +27,9 @@ class MainService {
         result.isNavigationBarHidden = true
 
         return result
+    }
+    
+    static func getUserLiteFromJSON(json: JSON) -> UserLite {
+        return UserLite(id: json["id"].intValue, username: json["username"].stringValue, avatar: json["avatar"].stringValue)
     }
 }

@@ -99,9 +99,9 @@ class Utils {
             result = "\(Int(diff/3600))小时前"
         } else if date.year != now.year {
             result = date.toString(.custom("yy年M月d日 HH:mm"))
-        } else if date.month != date.month {
+        } else if date.month != now.month {
             result = date.toString(.custom("M月d日 HH:mm"))
-        } else if date.day != date.day {
+        } else if date.day != now.day {
             result = date.toString(.custom("M月d日 HH:mm"))
         } else {
             result = date.toString(.custom("HH:mm"))

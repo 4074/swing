@@ -83,6 +83,8 @@ class WikiLikeListView: UIView {
             AddImageView(like: item)
         }
         
+        countLabel.text = "\(dataSource.count)人喜欢"
+        
         imageWrapView.snp.updateConstraints { (make) in
             make.width.equalTo(getImageWrapWidth())
         }

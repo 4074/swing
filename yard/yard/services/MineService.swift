@@ -13,7 +13,9 @@ import SwiftyJSON
 fileprivate enum urls: String {
     case save_favorite = "poetry/save_favorite"
     case favorite_list = "poetry/favorite_list"
+    case follow_favorite_list = "mine/follow_favorite_list"
     case favorite_poetry = "poetry/favorite_poetry"
+    case favorite_poetry_list = "poetry/favorite_poetry_list"
 }
 
 class MineService {
@@ -34,12 +36,50 @@ class MineService {
         }
     }
     
+    static func loadFollowFavoriteList(uid: Int) -> Promise<[FavoriteItem]> {
+        let url = urls.follow_favorite_list.rawValue
+        
+        return Request.post(url, params: ["uid": uid]).then{ result -> [FavoriteItem] in
+            var list = [FavoriteItem]()
+            
+            for (_, item) in result {
+                list.append(
+                    getFavoriteItemFromJSON(json: item)
+                )
+            }
+            
+            return list
+        }
+    }
+    
+    static func loadFavoritePoetry(id: Int) -> Promise<[WikiPoetrySummaryItem]> {
+        let url = urls.favorite_poetry_list.rawValue
+        
+        return Request.post(url, params: ["id": id]).then{ result -> [WikiPoetrySummaryItem] in
+            var list = [WikiPoetrySummaryItem]()
+            
+            for (_, item) in result {
+                list.append(
+                    WikiPoetrySummaryItem(
+                        id: item["_id"].stringValue,
+                        title: item["title"].stringValue,
+                        description: item["description"].stringValue,
+                        author: item["author"].stringValue,
+                        dynasty: item["dynasty"].stringValue
+                    )
+                )
+            }
+            
+            return list
+        }
+    }
+    
     static func savePoetryFavorite(source: FavoriteItem) -> Promise<FavoriteItem> {
         let url = urls.save_favorite.rawValue
         
         return Request.post(url, params: [
             "id": source.id,
-            "uid": source.uid,
+            "uid": source.author.id,
             "pids": source.pids,
             "name": source.name,
             "description": source.description,
@@ -53,14 +93,23 @@ class MineService {
         var pids = [String]()
         do {
             try pids = JSONDecoder().decode([String].self, from: json["pids"].rawData())
-        } catch {}
+        } catch {
+            pids = []
+        }
+        
+        var followers = [UserLite]()
+        for (_, item) in json["followers"] {
+            followers.append(MainService.getUserLiteFromJSON(json: item))
+        }
+        
         return FavoriteItem(
             id: json["id"].intValue,
-            uid: json["uid"].intValue,
+            author: MainService.getUserLiteFromJSON(json: json["author"]),
             pids: pids,
             name: json["name"].stringValue,
             description: json["description"].stringValue,
-            privacy: json["privacy"].boolValue
+            privacy: json["privacy"].boolValue,
+            followers: followers
         )
     }
     

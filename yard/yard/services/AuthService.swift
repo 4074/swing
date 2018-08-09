@@ -42,7 +42,7 @@ class AuthServive {
         }
     }
     
-    class func logout() {
+    static func logout() {
         if let user = self.user {
             let url = urls["logout"]!
             let params = [
@@ -58,5 +58,13 @@ class AuthServive {
                 print(response["status"].boolValue ? "logout success" : "logout fail")
             }
         }
+    }
+    
+    static func getUserLite() -> UserLite? {
+        guard let user = user else {
+            return nil
+        }
+        
+        return UserLite(id: user.id, username: user.username, avatar: user.avatar)
     }
 }

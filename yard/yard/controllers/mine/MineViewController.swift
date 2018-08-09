@@ -9,9 +9,8 @@
 import UIKit
 import Haneke
 
-class MineViewController: UIViewController, UIGestureRecognizerDelegate {
+class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
 
-    var navigationBar: UINavigationBar!
     var tableView: UITableView!
     
     var messageButton: UIBarButtonItem!
@@ -31,11 +30,12 @@ class MineViewController: UIViewController, UIGestureRecognizerDelegate {
     
     let cellTitles = [
         ["消息中心", "我的动态"],
-        ["我的关注", "我的诗单", "我的编辑", "阅读历史"],
+        ["关注", "诗单", "我的编辑", "阅读历史"],
     ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.interactivePopGestureRecognizer?.delegate = self
         
         initView()
     }
@@ -48,6 +48,13 @@ class MineViewController: UIViewController, UIGestureRecognizerDelegate {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         unlisten()
+    }
+    
+    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        if(navigationController!.viewControllers.count > 1){
+            return true
+        }
+        return false
     }
     
     func listen() {
@@ -63,7 +70,7 @@ class MineViewController: UIViewController, UIGestureRecognizerDelegate {
     }
     
     func initView() {
-        navigationBar = Shaper.addDefaultNavigationBar(view: view)
+        initNavigationBar(title: "", withBack: false)
         view.clipsToBounds = false
         
 //        let messageImage = UIImage.ionicon(with: .email, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
@@ -242,7 +249,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.cyan.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.cyan.dark
         case "favorite":
-            cell.iconLabel.text = String.ionicon(with: .iosFolderOpenOutline)
+            cell.iconLabel.text = String.ionicon(with: .iosFolderOpen)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.yellow.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.yellow.dark
         case "modify":
@@ -272,5 +279,13 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
         }
         
         let type = cellTypes[indexPath.section][indexPath.row]
+        
+        switch type {
+        case "favorite":
+            let controller = FavoriteListViewController()
+            navigationController?.pushViewController(controller, animated: true)
+        default:
+            break
+        }
     }
 }

@@ -47,14 +47,15 @@ class FavoriteEditorViewController: BaseViewController {
     func initView() {
         let title = (dataSource == nil ? "创建" : "编辑") + "诗单"
         
-        if dataSource == nil {
+        if dataSource == nil, let user = AuthServive.getUserLite() {
             dataSource = FavoriteItem(
                 id: 0,
-                uid: AuthServive.user!.id,
+                author: user,
                 pids: [],
                 name: "",
                 description: "",
-                privacy: false
+                privacy: false,
+                followers: []
             )
         }
         
@@ -86,7 +87,7 @@ class FavoriteEditorViewController: BaseViewController {
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalToSuperview().inset(16)
-            make.height.equalTo(164)
+            make.height.equalTo(128)
         }
         editorView.backgroundColor = Theme.color.white
         
@@ -121,7 +122,7 @@ class FavoriteEditorViewController: BaseViewController {
             make.bottom.equalToSuperview().inset(16)
         }
         descriptionTextView.font = Theme.font.text.withSize(16)
-        descriptionTextView.addPlaceholder("描述(可选)")
+        descriptionTextView.addPlaceholder("一句话介绍诗单")
         descriptionTextView.textContainerInset = .zero
         descriptionTextView.contentInset = .zero
         descriptionTextView.textContainer.lineFragmentPadding = 0

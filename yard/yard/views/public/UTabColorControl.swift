@@ -20,8 +20,10 @@ class UTabColorControl: UIControl {
     var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.gray, Theme.color.tint)
     var selectedIndex: Int = -1
     var inset: CGFloat = 0
+    var itemWidth: CGFloat = 0
     var spacing: CGFloat = 16
     var isAnimating = false
+    var contentView: UIView!
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -41,6 +43,11 @@ class UTabColorControl: UIControl {
     
     func initView() {
         self.backgroundColor = .clear
+        contentView = UIView()
+        self.addSubview(contentView)
+        contentView.snp.makeConstraints { (make) in
+            make.edges.equalToSuperview()
+        }
     }
     
     func renderItems() {
@@ -57,6 +64,9 @@ class UTabColorControl: UIControl {
                         make.leading.equalTo(last.snp.trailing).offset(spacing)
                     } else {
                         make.leading.equalToSuperview().inset(inset)
+                    }
+                    if itemWidth > 0 {
+                        make.width.equalTo(itemWidth)
                     }
                 })
                 itemLabel.textAlignment = .center
@@ -90,11 +100,31 @@ class UTabColorControl: UIControl {
                 make.leading.equalToSuperview()
                 make.trailing.equalToSuperview()
                 make.bottom.equalToSuperview()
-                make.height.equalTo(0.8)
+                make.height.equalTo(0.4)
             }
             line.backgroundColor = Theme.color.lightGrayBorder
             lineView = line
         }
+    }
+    
+    func renderShadow() {
+//        renderLine()
+        contentView.backgroundColor = Theme.color.white
+        let shadowView = UIView()
+        self.addSubview(shadowView)
+        shadowView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview().offset(-0.6)
+            make.height.equalTo(10)
+        }
+        shadowView.backgroundColor = Theme.color.lightGrayBorder
+        shadowView.layer.shadowColor = Theme.color.lightGrayBorder.cgColor
+        shadowView.layer.shadowRadius = 8
+        shadowView.layer.shadowOpacity = 1
+        shadowView.layer.shadowOffset = CGSize(width: 0, height: 2)
+        
+        self.sendSubview(toBack: shadowView)
     }
 
     

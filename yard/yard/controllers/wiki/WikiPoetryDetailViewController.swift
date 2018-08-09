@@ -309,7 +309,7 @@ class WikiPoetryDetailViewController: BaseViewController {
     }
     
     func displayFavorite() {
-        let controller = FavoriteListViewController()
+        let controller = FavoriteSelectViewController()
         controller.pid = dataSource.content.id
         self.present(controller, animated: true, completion: nil)
     }
@@ -405,6 +405,8 @@ extension WikiPoetryDetailViewController {
                     self.updateComment(comment: comment)
                 }.catch { (error) in
                     self.displayToast(message: "发送失败")
+                }.always {
+                    self.inputEditorMaskView.isHidden = true
             }
         }
     }

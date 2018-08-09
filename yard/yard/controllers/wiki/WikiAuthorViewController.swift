@@ -18,7 +18,8 @@ class WikiAuthorViewController: BaseViewController {
     var countLabel: UILabel!
     var descriptionTitleLabel: UTitleView!
     var descriptionLabel: UILabel!
-    var poetryTitleSplitView: UIView!
+//    var poetryTitleSplitView: UIView!
+    var poetryTitleLabel: UTitleView!
     var tableView: WikiPoetryTableView!
     
     override func viewDidLoad() {
@@ -40,11 +41,11 @@ class WikiAuthorViewController: BaseViewController {
             make.top.equalTo(navigationBar.snp.bottom).offset(1)
             make.bottom.equalToSuperview()
         }
-        tableView.didScroll = scrollViewDidScroll
         
         let tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 200))
         tableHeaderView.backgroundColor = Theme.color.white
         tableView.tableHeaderView = tableHeaderView
+        tableView.didScroll = scrollViewDidScroll
         tableView.didSelected = poetryCellDidSelected
         tableView.controller = self
         tableView.previewDelegate = self
@@ -87,15 +88,25 @@ class WikiAuthorViewController: BaseViewController {
         }
         descriptionTitleLabel.lineView.isHidden = true
         
-        poetryTitleSplitView = UIView()
-        tableHeaderView.addSubview(poetryTitleSplitView)
-        poetryTitleSplitView.snp.makeConstraints { (make) in
+//        poetryTitleSplitView = UIView()
+//        tableHeaderView.addSubview(poetryTitleSplitView)
+//        poetryTitleSplitView.snp.makeConstraints { (make) in
+//            make.leading.equalToSuperview()
+//            make.trailing.equalToSuperview()
+//            make.bottom.equalToSuperview()
+//            make.height.equalTo(12)
+//        }
+//        poetryTitleSplitView.backgroundColor = tableView.backgroundColor
+        
+        poetryTitleLabel = UTitleView()
+        tableHeaderView.addSubview(poetryTitleLabel)
+        poetryTitleLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.height.equalTo(12)
+            make.bottom.equalToSuperview().inset(4)
+            make.height.equalTo(24)
         }
-        poetryTitleSplitView.backgroundColor = tableView.backgroundColor
+        poetryTitleLabel.lineView.isHidden = true
         
         descriptionLabel = UILabel()
         tableHeaderView.addSubview(descriptionLabel)
@@ -120,10 +131,12 @@ class WikiAuthorViewController: BaseViewController {
         descriptionTitleLabel.titleLabel.text = "简介"
         descriptionLabel.text = author.description
         
+        poetryTitleLabel.titleLabel.text = "作品"
+        
         var height: CGFloat = 16 + 32 + 12 + 24 + 8
         let w = DeviceInfo.resolution.width - 32
         height += author.description.height(withConstrainedWidth: w, font: descriptionLabel.font)
-        height += 16 + 12
+        height += 16 + 24 + 4
         tableView.tableHeaderView?.frame = CGRect(x: 0, y: 0, width: DeviceInfo.resolution.width, height: height)
         
         loadData(author)
@@ -145,13 +158,13 @@ class WikiAuthorViewController: BaseViewController {
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         let y = scrollView.contentOffset.y
         
-        let title = y > 20 ? author?.name : ""
+        let title = y > 80 ? author?.name : ""
         if navigationBar.topItem?.title != title {
             navigationBar.topItem?.title = title
         }
         
-        let opacity: Float = y > 20 ? 0 : 1
-        nameView.layer.opacity = opacity
+//        let opacity: Float = y > 80 ? 0 : 1
+//        nameView.layer.opacity = opacity
     }
 
 }

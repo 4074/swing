@@ -10,9 +10,16 @@ import Foundation
 
 struct FavoriteItem {
     var id: Int
-    var uid: Int
+    var author: UserLite
     var pids: [String]
     var name: String
     var description: String
     var privacy: Bool
+    var followers: [UserLite]
+}
+
+struct UserLite {
+    var id: Int
+    var username: String
+    var avatar: String
 }

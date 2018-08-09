@@ -14,6 +14,7 @@ class WikiCommentListView: UIView {
     var tableView: TouchThroughTableView!
     var dataSource: [WikiPoetryComment] = [] {
         didSet {
+            lineView.isHidden = dataSource.isEmpty
             tableView.reloadData()
         }
     }
@@ -37,6 +38,7 @@ class WikiCommentListView: UIView {
             make.height.equalTo(0.4)
         }
         lineView.backgroundColor = Theme.color.grayBorder
+        lineView.isHidden = true
         
         tableView = TouchThroughTableView()
         self.addSubview(tableView)

@@ -36,7 +36,7 @@ class FavoriteListViewController: BaseViewController {
         initNavigationBar()
         
         let image = UIImage.ionicon(with: .iosAdd, textColor: .black, size: CGSize(width: 36, height: 36))
-        addButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(handleAdd))
+        addButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(create))
         addButton.tintColor = Theme.textColor.darkGray
         navigationBar.topItem?.rightBarButtonItem = addButton
         
@@ -90,6 +90,7 @@ class FavoriteListViewController: BaseViewController {
         if tabControl.selectedIndex == 0 {
             
             _ = MineService.loadPoetryFavoriteList(uid: user.id).then{ result -> Void in
+                self.mineFavorite = result
                 self.mineTableView.data = result
                 self.dataStatus[self.tabControl.selectedIndex] = true
             }
@@ -105,12 +106,35 @@ class FavoriteListViewController: BaseViewController {
     }
     
     @objc
-    func handleAdd() {
+    func create() {
+        let controller = FavoriteEditorViewController()
+        controller.didSave = handleDidChange
+        present(controller, animated: true, completion: nil)
+    }
+    
+    func handleDidChange(_ data: FavoriteItem, _ isRemove: Bool) {
+        if isRemove {
+            if let index = mineFavorite.firstIndex(where: { (item) -> Bool in
+                return item.id == data.id
+            }) {
+                mineFavorite.remove(at: index)
+            }
+        } else {
+            if let index = mineFavorite.firstIndex(where: { (item) -> Bool in
+                return item.id == data.id
+            }) {
+                mineFavorite[index] = data
+            } else {
+                mineFavorite.insert(data, at: 0)
+            }
+        }
         
+        mineTableView.data = mineFavorite
     }
     
     func handleDidSelected(_ favorite: FavoriteItem) {
         let controller = FavoriteDetailViewController()
+        controller.didChange = handleDidChange
         controller.favorite = favorite
         navigationController?.pushViewController(controller, animated: true)
     }

@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import LCActionSheet
 
 class FavoriteEditorViewController: BaseViewController {
     
@@ -14,6 +15,9 @@ class FavoriteEditorViewController: BaseViewController {
     var tableView: TouchThroughTableView!
     var dataSource: FavoriteItem?
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
+    var removeButton: UIButton!
+    var actionSheet: LCActionSheet?
+    var removeVisible: Bool = true
     
     var verified: Bool = false {
         didSet {
@@ -31,7 +35,7 @@ class FavoriteEditorViewController: BaseViewController {
         false: "这个诗单未来被关注后，将无法设置为私密"
     ]
     
-    var didSave: ((_ data: FavoriteItem) -> Void)?
+    var didSave: ((_ data: FavoriteItem, _ isRemove: Bool) -> Void)?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -48,6 +52,7 @@ class FavoriteEditorViewController: BaseViewController {
         let title = (dataSource == nil ? "创建" : "编辑") + "诗单"
         
         if dataSource == nil, let user = AuthServive.getUserLite() {
+            removeVisible = false
             dataSource = FavoriteItem(
                 id: 0,
                 author: user,
@@ -79,7 +84,7 @@ class FavoriteEditorViewController: BaseViewController {
         tableView.tableFooterView = UIView()
         tableView.backgroundColor = Theme.color.grayBackground
         
-        let tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 240))
+        let tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 320))
         
         let editorView = UIView()
         tableHeaderView.addSubview(editorView)
@@ -166,6 +171,22 @@ class FavoriteEditorViewController: BaseViewController {
         }
         privacySwitch.addTarget(self, action: #selector(handleSwitch), for: .valueChanged)
         
+        if removeVisible {
+            removeButton = UIButton()
+            tableHeaderView.addSubview(removeButton)
+            removeButton.snp.makeConstraints { (make) in
+                make.leading.equalToSuperview()
+                make.trailing.equalToSuperview()
+                make.top.equalTo(privacyView.snp.bottom).offset(40)
+                make.height.equalTo(48)
+            }
+            removeButton.setTitle("删除诗单", for: .normal)
+            removeButton.setTitleColor(Theme.textColor.red, for: .normal)
+            removeButton.backgroundColor = Theme.color.white
+            removeButton.titleLabel?.font = Theme.font.text.withSize(16)
+            removeButton.addTarget(self, action: #selector(handleRemove), for: .touchUpInside)
+        }
+        
         tableView.tableHeaderView = tableHeaderView
         
         spinView = Shaper.createSpinView(view: view)
@@ -175,6 +196,11 @@ class FavoriteEditorViewController: BaseViewController {
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
             make.top.equalTo(tableView)
+        }
+        
+        if let item = dataSource {
+            verified = !item.name.isEmpty
+            privacySwitch.isEnabled = item.followers.isEmpty
         }
         
         renderView()
@@ -211,6 +237,36 @@ class FavoriteEditorViewController: BaseViewController {
     }
     
     @objc
+    func handleRemove() {
+        if actionSheet == nil {
+            actionSheet = Shaper.createActionSheet(title: "确定要删除此诗单吗？", buttons: ["删除"], didSelected: {index in
+                
+                if index == 1 {
+                    self.remove()
+                }
+                
+            }, color: Theme.color.red)
+        }
+        
+        actionSheet!.show()
+    }
+    
+    func remove() {
+        guard let item = dataSource else {
+            return
+        }
+        view.toggleSpinView(spinView, visible: true)
+        MineService.removePoetryFavorite(source: item).then{ _ -> Void in
+            if let d = self.didSave {
+                d(item, true)
+            }
+            self.close()
+        }.always {
+            self.view.toggleSpinView(self.spinView, visible: false)
+        }
+    }
+    
+    @objc
     func done() {
         guard let item = dataSource else {
             return
@@ -219,9 +275,9 @@ class FavoriteEditorViewController: BaseViewController {
         MineService.savePoetryFavorite(source: item).then{ result -> Void in
             self.dataSource = result
             if let d = self.didSave {
-                d(result)
-                self.close()
+                d(result, false)
             }
+            self.close()
         }.always {
             self.view.toggleSpinView(self.spinView, visible: false)
         }
@@ -229,6 +285,11 @@ class FavoriteEditorViewController: BaseViewController {
     
     @objc
     func close() {
+        if nameTextField.isFirstResponder {
+            nameTextField.resignFirstResponder()
+        } else if descriptionTextView.isFirstResponder {
+            descriptionTextView.resignFirstResponder()
+        }
         self.dismiss(animated: true, completion: nil)
     }
 }

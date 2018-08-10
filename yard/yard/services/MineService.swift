@@ -12,6 +12,7 @@ import SwiftyJSON
 
 fileprivate enum urls: String {
     case save_favorite = "poetry/save_favorite"
+    case remove_favorite = "poetry/remove_favorite"
     case favorite_list = "poetry/favorite_list"
     case follow_favorite_list = "mine/follow_favorite_list"
     case favorite_poetry = "poetry/favorite_poetry"
@@ -87,6 +88,12 @@ class MineService {
         ]).then{ result -> FavoriteItem in
             return getFavoriteItemFromJSON(json: result)
         }
+    }
+    
+    static func removePoetryFavorite(source: FavoriteItem) -> Promise<Void> {
+        let url = urls.remove_favorite.rawValue
+        
+        return Request.post(url, params: ["id": source.id]).then{ result -> Void in}
     }
     
     static func getFavoriteItemFromJSON(json: JSON) -> FavoriteItem {

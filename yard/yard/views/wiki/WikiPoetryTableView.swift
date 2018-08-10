@@ -19,9 +19,11 @@ class WikiPoetryTableView: UITableView {
     var didScroll: ((_ scrollView: UIScrollView) -> Void)?
     
     var didSelected: ((_ data: WikiPoetrySummaryItem, _ cell: UITableViewCell) -> Void)?
+    var didRemove: ((_ data: WikiPoetrySummaryItem) -> Void)?
     
     var controller: UIViewController?
     var previewDelegate: UIViewControllerPreviewingDelegate?
+    var editable: Bool = false
     
     override init(frame: CGRect, style: UITableViewStyle) {
         super.init(frame: frame, style: style)
@@ -60,7 +62,7 @@ extension WikiPoetryTableView: UITableViewDataSource, UITableViewDelegate {
         if let c = controller, let p = previewDelegate {
             c.registerForPreviewing(with: p, sourceView: cell)
         }
-        
+        cell.hasBottomSeparator = indexPath.row < data[indexPath.section].data.count - 1
         cell.dataSource = item
         return cell
     }
@@ -97,9 +99,28 @@ extension WikiPoetryTableView: UITableViewDataSource, UITableViewDelegate {
             did(scrollView)
         }
     }
+    
+    func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+        return editable
+    }
+    
+    func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath) -> [UITableViewRowAction]? {
+        if !editable {
+            return nil
+        }
+        
+        let removeAction = UITableViewRowAction(style: .normal, title: "删除") { (action, indexPath) in
+            if let d = self.didRemove {
+                d(self.data[indexPath.section].data[indexPath.row])
+            }
+        }
+        removeAction.backgroundColor = Theme.color.red
+        
+        return [removeAction]
+    }
 }
 
-class WikiPoetryTableViewCell: UITableViewCell {
+class WikiPoetryTableViewCell: TableViewSeparatorCell {
     
     var titleLabel: UILabel!
     var summaryLabel: UILabel!

@@ -22,6 +22,7 @@ def pods
     pod 'OpenShare', :git => 'https://github.com/100apps/openshare'
     pod 'HanekeSwift', :git => 'https://github.com/Haneke/HanekeSwift.git'
     pod 'SwiftIcons', '~> 2.2.0'
+    pod 'LCActionSheet'
 end
 
 target ‘yard’ do

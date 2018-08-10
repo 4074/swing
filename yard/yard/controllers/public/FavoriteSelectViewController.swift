@@ -78,7 +78,7 @@ class FavoriteSelectViewController: BaseViewController {
         tableView.separatorColor = Theme.color.grayBorder
     }
     
-    func handleCreate(_ data: FavoriteItem) {
+    func handleCreate(_ data: FavoriteItem, _ isRemove: Bool) {
         favoriteList.insert(data, at: 0)
     }
     

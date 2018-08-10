@@ -11,6 +11,7 @@ import SnapKit
 import IoniconsKit
 import ExtensionKit
 import SwiftIcons
+import LCActionSheet
 
 class Shaper {
     static func setDefaultNavigationBar(bar: DefaultNavigationBar, title: String = "") {
@@ -162,6 +163,23 @@ class Shaper {
         } else {
             
         }
+    }
+    
+    static func createActionSheet(title: String, buttons: [String], didSelected: ((_ index: Int) -> Void)? = nil, color: UIColor? = nil) -> LCActionSheet {
+        let sheet = LCActionSheet(title: title, cancelButtonTitle: "取消", clicked: { (actionSheet, buttonIndex) in
+            var index = buttonIndex
+            if buttonIndex == actionSheet.cancelButtonIndex {
+                index = 0
+            }
+            if let d = didSelected {
+                d(index)
+            }
+            
+        }, otherButtonTitleArray: buttons)
+        sheet.buttonColor = color ?? Theme.textColor.black
+        sheet.cancelButtonColor = Theme.textColor.black
+        sheet.destructiveButtonBgColor = Theme.color.grayBackgroundCellSelected
+        return sheet
     }
     
     static func setPickupBackground(view: UIView) {

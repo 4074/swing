@@ -12,17 +12,19 @@ class FavoriteDetailViewController: BaseViewController {
 
     var favorite: FavoriteItem!
     var editButton: UIBarButtonItem!
+    var unfollowButton: UIBarButtonItem!
     var tableView: WikiPoetryTableView!
     var tableHeaderView: UIView!
     var nameLabel: UILabel!
     var lockLabel: UILabel!
     var descriptionLabel: UILabel!
-    var avatarImageView: UIImageView!
-    var authorLabel: UILabel!
+    var avatarNameView: AvatarNameView!
     var countLabel: UILabel!
     var followerLabel: UILabel!
     
     var dataSource: [WikiPoetrySummaryItem] = []
+    
+    var didChange: ((_ data: FavoriteItem, _ isRemove: Bool) -> Void)?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -38,7 +40,9 @@ class FavoriteDetailViewController: BaseViewController {
         editButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(handleEdit))
         editButton.tintColor = Theme.textColor.darkGray
         
-        navigationBar.topItem?.rightBarButtonItem = editButton
+        if let user = AuthServive.user, user.id == favorite.author.id {
+            navigationBar.topItem?.rightBarButtonItem = editButton
+        }
         
         tableView = WikiPoetryTableView()
         view.addSubview(tableView)
@@ -52,8 +56,10 @@ class FavoriteDetailViewController: BaseViewController {
         tableView.didSelected = handleDidSelected
         tableView.controller = self
         tableView.previewDelegate = self
+        tableView.editable = true
+        tableView.didRemove = handlePoetryRemove
         
-        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 120))
+        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 160))
         tableHeaderView.backgroundColor = Theme.color.white
         tableView.tableHeaderView = tableHeaderView
         tableHeaderView.snp.makeConstraints { (make) in
@@ -94,42 +100,30 @@ class FavoriteDetailViewController: BaseViewController {
         descriptionLabel.textColor = Theme.textColor.darkGray
         descriptionLabel.textAlignment = .center
         
+        avatarNameView = AvatarNameView(avatar: favorite.author.avatar, name: favorite.author.username)
+        tableHeaderView.addSubview(avatarNameView)
+        avatarNameView.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalTo(descriptionLabel.snp.bottom).offset(24)
+            make.width.equalTo(avatarNameView.frame.width)
+            make.height.equalTo(avatarNameView.frame.height)
+        }
+        
         let line = UIView()
         tableHeaderView.addSubview(line)
         line.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(16)
             make.trailing.equalToSuperview().inset(16)
-            make.top.equalTo(descriptionLabel.snp.bottom).offset(16)
+            make.top.equalTo(avatarNameView.snp.bottom).offset(16)
             make.height.equalTo(0.4)
         }
         line.backgroundColor = Theme.color.grayBorder
         
-        avatarImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 20, height: 20))
-        tableHeaderView.addSubview(avatarImageView)
-        avatarImageView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview().inset(16)
-            make.top.equalTo(line.snp.bottom).offset(8)
-            make.width.equalTo(avatarImageView.frame.width)
-            make.height.equalTo(avatarImageView.frame.height)
-        }
-        avatarImageView.layer.cornerRadius = avatarImageView.frame.width / 2
-        avatarImageView.layer.masksToBounds = true
-        
-        authorLabel = UILabel()
-        tableHeaderView.addSubview(authorLabel)
-        authorLabel.snp.makeConstraints { (make) in
-            make.centerY.equalTo(avatarImageView)
-            make.leading.equalTo(avatarImageView.snp.trailing).offset(4)
-        }
-        authorLabel.font = Theme.font.text.withSize(12)
-        authorLabel.textColor = Theme.textColor.darkGray
-        
         countLabel = UILabel()
         tableHeaderView.addSubview(countLabel)
         countLabel.snp.makeConstraints { (make) in
-            make.centerY.equalTo(avatarImageView)
-            make.centerX.equalToSuperview()
-            
+            make.centerX.equalToSuperview().offset(DeviceInfo.resolution.width / -4)
+            make.top.equalTo(line.snp.bottom).offset(10)
         }
         countLabel.font = Theme.font.text.withSize(12)
         countLabel.textColor = Theme.textColor.darkGray
@@ -137,8 +131,8 @@ class FavoriteDetailViewController: BaseViewController {
         followerLabel = UILabel()
         tableHeaderView.addSubview(followerLabel)
         followerLabel.snp.makeConstraints { (make) in
-            make.centerY.equalTo(avatarImageView)
-            make.trailing.equalToSuperview().inset(16)
+            make.centerY.equalTo(countLabel)
+            make.centerX.equalToSuperview().offset(DeviceInfo.resolution.width / 4)
         }
         followerLabel.font = Theme.font.text.withSize(12)
         followerLabel.textColor = Theme.textColor.darkGray
@@ -154,14 +148,16 @@ class FavoriteDetailViewController: BaseViewController {
         }
         grayView.backgroundColor = Theme.color.grayBackground
         
+        renderFavorite()
+    }
+    
+    func renderFavorite() {
         nameLabel.text = favorite.name
         descriptionLabel.text = favorite.description.isEmpty ? "暂无简介～" : favorite.description
-        countLabel.text = "\(favorite.pids.count)首诗词"
+        countLabel.text = "\(favorite.pids.count) 首诗词"
         lockLabel.isHidden = !favorite.privacy
         
-        Shaper.setImage(imageView: avatarImageView, url: favorite.author.avatar)
-        authorLabel.text = favorite.author.username
-        followerLabel.text = "\(favorite.followers.count)个关注"
+        followerLabel.text = "\(favorite.followers.count) 个关注"
     }
 
     func loadData() {
@@ -180,6 +176,23 @@ class FavoriteDetailViewController: BaseViewController {
         }
     }
     
+    func handlePoetryRemove(_ data: WikiPoetrySummaryItem) {
+        if let index = dataSource.firstIndex(where: { (item) -> Bool in
+            return item.id == data.id
+        }) {
+            _ = MineService.setFavoritePoetry(pid: dataSource[index].id, addIds: [], removeIds: [favorite.id])
+            dataSource.remove(at: index)
+            tableView.data = [WikiCollectionPoetryGroup(title: "", data: dataSource)]
+            
+            if let i = favorite.pids.firstIndex(of: data.id) {
+                favorite.pids.remove(at: i)
+                if let d = didChange {
+                    d(favorite, false)
+                }
+            }
+        }
+    }
+    
     func handleDidSelected(_ data: WikiPoetrySummaryItem, _ cell: UITableViewCell) {
         let controller = WikiPoetryDetailViewController()
         controller.poetry = data
@@ -188,7 +201,23 @@ class FavoriteDetailViewController: BaseViewController {
     
     @objc
     func handleEdit() {
+        let controller = FavoriteEditorViewController()
+        controller.dataSource = favorite
+        controller.didSave = handleEditSuccess
+        present(controller, animated: true, completion: nil)
+    }
+    
+    func handleEditSuccess(_ data: FavoriteItem, _ isRemove: Bool) {
+        if let d = didChange {
+            d(data, isRemove)
+        }
         
+        if isRemove {
+            navigationController?.popViewController(animated: true)
+        } else {
+            favorite = data
+            renderFavorite()
+        }
     }
 }
 

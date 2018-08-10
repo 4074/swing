@@ -64,7 +64,7 @@ extension FavoriteListTableView: UITableViewDataSource, UITableViewDelegate {
     }
 }
 
-class FavoriteListTableViewCell: UITableViewCell {
+class FavoriteListTableViewCell: TableViewSeparatorCell {
     
     var nameLabel: UILabel!
     var lockLabel: UILabel!
@@ -176,6 +176,10 @@ class FavoriteListTableViewCell: UITableViewCell {
         
         Shaper.setImage(imageView: avatarImageView, url: data.author.avatar)
         authorLabel.text = data.author.username
-        followerLabel.text = "\(data.followers.count)个关注"
+        if data.privacy {
+            followerLabel.text = "私密诗单"
+        } else {
+            followerLabel.text = "\(data.followers.count)个关注"
+        }
     }
 }

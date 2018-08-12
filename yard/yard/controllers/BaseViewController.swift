@@ -11,6 +11,7 @@ import UIKit
 class BaseViewController: UIViewController {
 
     var navigationBar: UINavigationBar!
+    var backButton: UIBarButtonItem?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -20,7 +21,7 @@ class BaseViewController: UIViewController {
     func initNavigationBar(title: String = "", withBack: Bool = true) {
         navigationBar = Shaper.addDefaultNavigationBar(view: view, title: title.isEmpty ? (self.title ?? "") : title)
         if withBack {
-            _ = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
+            backButton = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
         }
     }
     

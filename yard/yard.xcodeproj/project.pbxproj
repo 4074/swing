@@ -62,6 +62,10 @@
 		FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE320690E9D00DFB6A0 /* FlatSelector.swift */; };
 		FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE520691D9400DFB6A0 /* DiscoverService.swift */; };
 		FB816D652060B458001703A7 /* HomeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB816D642060B458001703A7 /* HomeCardView.swift */; };
+		FB8E7F96211DBF1900D7CCCB /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F95211DBF1900D7CCCB /* Share.swift */; };
+		FB8E7F98211F0CD600D7CCCB /* FavoriteFollowViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F97211F0CD600D7CCCB /* FavoriteFollowViewController.swift */; };
+		FB8E7F9A21204FE000D7CCCB /* TableLoadingFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F9921204FE000D7CCCB /* TableLoadingFooterView.swift */; };
+		FB8E7F9C21206D4900D7CCCB /* FollowButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F9B21206D4900D7CCCB /* FollowButton.swift */; };
 		FB9D5E6C206A45B0000D813C /* DiscoverApplicationCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9D5E6B206A45B0000D813C /* DiscoverApplicationCollectionView.swift */; };
 		FBA0416E210D877500F5DB3B /* HomeCardRecommendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA0416D210D877500F5DB3B /* HomeCardRecommendView.swift */; };
 		FBA04170210DC25700F5DB3B /* HomeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA0416F210DC25700F5DB3B /* HomeService.swift */; };
@@ -151,6 +155,10 @@
 		FB7FDFE320690E9D00DFB6A0 /* FlatSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlatSelector.swift; sourceTree = "<group>"; };
 		FB7FDFE520691D9400DFB6A0 /* DiscoverService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverService.swift; sourceTree = "<group>"; };
 		FB816D642060B458001703A7 /* HomeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardView.swift; sourceTree = "<group>"; };
+		FB8E7F95211DBF1900D7CCCB /* Share.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Share.swift; sourceTree = "<group>"; };
+		FB8E7F97211F0CD600D7CCCB /* FavoriteFollowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteFollowViewController.swift; sourceTree = "<group>"; };
+		FB8E7F9921204FE000D7CCCB /* TableLoadingFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableLoadingFooterView.swift; sourceTree = "<group>"; };
+		FB8E7F9B21206D4900D7CCCB /* FollowButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowButton.swift; sourceTree = "<group>"; };
 		FB9D5E6B206A45B0000D813C /* DiscoverApplicationCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverApplicationCollectionView.swift; sourceTree = "<group>"; };
 		FBA0416D210D877500F5DB3B /* HomeCardRecommendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardRecommendView.swift; sourceTree = "<group>"; };
 		FBA0416F210DC25700F5DB3B /* HomeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeService.swift; sourceTree = "<group>"; };
@@ -216,6 +224,7 @@
 				FB1BDFA4211ABD45008A063E /* FavoriteEditorViewController.swift */,
 				FB066264211BE13B0043F136 /* FavoriteListViewController.swift */,
 				FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */,
+				FB8E7F97211F0CD600D7CCCB /* FavoriteFollowViewController.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -269,6 +278,7 @@
 				FB458A2E20492D6B001B769E /* Routers.swift */,
 				FB458A2B20492D6B001B769E /* Utils.swift */,
 				FBF161452089C0E100F7F611 /* Store.swift */,
+				FB8E7F95211DBF1900D7CCCB /* Share.swift */,
 			);
 			path = utils;
 			sourceTree = "<group>";
@@ -416,6 +426,8 @@
 				FBEEE566208A12D900F1A0BF /* HistoryTableView.swift */,
 				FBD30A992114447C00083838 /* InputEditor.swift */,
 				FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */,
+				FB8E7F9921204FE000D7CCCB /* TableLoadingFooterView.swift */,
+				FB8E7F9B21206D4900D7CCCB /* FollowButton.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -622,6 +634,7 @@
 				FBAC6682211C5E91001EFE89 /* FavoriteDetailViewController.swift in Sources */,
 				FB066263211B0A2B0043F136 /* MineService.swift in Sources */,
 				FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */,
+				FB8E7F98211F0CD600D7CCCB /* FavoriteFollowViewController.swift in Sources */,
 				FBD30A9E2115F04100083838 /* WikiCommentListView.swift in Sources */,
 				FBA0416E210D877500F5DB3B /* HomeCardRecommendView.swift in Sources */,
 				FB458A7B20515F24001B769E /* Wiki.swift in Sources */,
@@ -631,6 +644,7 @@
 				FB458A5120493024001B769E /* Config.swift in Sources */,
 				FB4C88A4208319C200617407 /* DiscoverPickupListViewController.swift in Sources */,
 				FB458A3320492D6B001B769E /* NotificationName.swift in Sources */,
+				FB8E7F96211DBF1900D7CCCB /* Share.swift in Sources */,
 				FBEA0FEF20887990002E4F6A /* WikiSearchViewController.swift in Sources */,
 				FBD30A982112DFAF00083838 /* WikiPoetryActionView.swift in Sources */,
 				FB458A58204930C6001B769E /* HomeViewController.swift in Sources */,
@@ -675,6 +689,7 @@
 				FB56E1E6207CDDF600B1D7D2 /* WikiPoetryViewController.swift in Sources */,
 				FB458A3120492D6B001B769E /* Utils.swift in Sources */,
 				FB458A4320492E6E001B769E /* Theme.swift in Sources */,
+				FB8E7F9C21206D4900D7CCCB /* FollowButton.swift in Sources */,
 				FBA30E622057AAC100FA53E8 /* WikiAuthorTableView.swift in Sources */,
 				FB35641D20776EEC005FEB0D /* UTabColorControl.swift in Sources */,
 				FB458A74204D1E8F001B769E /* USegmentedControl.swift in Sources */,
@@ -687,6 +702,7 @@
 				FB56E1E8207CEA6200B1D7D2 /* WikiPoetryTableView.swift in Sources */,
 				FB209E1F20766EBF0002C476 /* UTitleView.swift in Sources */,
 				FBF1955720628EA900BA49D4 /* WikiPoetryContentView.swift in Sources */,
+				FB8E7F9A21204FE000D7CCCB /* TableLoadingFooterView.swift in Sources */,
 				FB458A3F20492E44001B769E /* MainService.swift in Sources */,
 				FB458A632049317C001B769E /* TabViewController.swift in Sources */,
 			);

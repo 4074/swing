@@ -15,8 +15,10 @@ fileprivate enum urls: String {
     case remove_favorite = "poetry/remove_favorite"
     case favorite_list = "poetry/favorite_list"
     case follow_favorite_list = "mine/follow_favorite_list"
+    case follow_favorite = "mine/follow_favorite"
     case favorite_poetry = "poetry/favorite_poetry"
     case favorite_poetry_list = "poetry/favorite_poetry_list"
+    case favorite_follow_list = "poetry/favorite_follow_list"
 }
 
 class MineService {
@@ -41,6 +43,22 @@ class MineService {
         let url = urls.follow_favorite_list.rawValue
         
         return Request.post(url, params: ["uid": uid]).then{ result -> [FavoriteItem] in
+            var list = [FavoriteItem]()
+            
+            for (_, item) in result {
+                list.append(
+                    getFavoriteItemFromJSON(json: item)
+                )
+            }
+            
+            return list
+        }
+    }
+    
+    static func loadFavoriteFollowList(uid: Int, keyword: String, offset: Int) -> Promise<[FavoriteItem]> {
+        let url = urls.favorite_follow_list.rawValue
+        
+        return Request.post(url, params: ["uid": uid, "keyword": keyword, "offset": offset]).then{ result -> [FavoriteItem] in
             var list = [FavoriteItem]()
             
             for (_, item) in result {
@@ -104,9 +122,11 @@ class MineService {
             pids = []
         }
         
-        var followers = [UserLite]()
+        var followers = [Int]()
         for (_, item) in json["followers"] {
-            followers.append(MainService.getUserLiteFromJSON(json: item))
+            if let i = item.int {
+                followers.append(i)
+            }
         }
         
         return FavoriteItem(
@@ -124,5 +144,13 @@ class MineService {
         let url = urls.favorite_poetry.rawValue
         
         return Request.post(url, params: ["pid": pid, "addIds": addIds, "removeIds": removeIds]).then{ result -> Void in}
+    }
+    
+    static func followFavorite(uid: Int, id: Int, follow: Bool) -> Promise<FavoriteItem> {
+        let url = urls.follow_favorite.rawValue
+        
+        return Request.post(url, params: ["uid": uid, "id": id, "follow": follow]).then{ result -> FavoriteItem in
+            return getFavoriteItemFromJSON(json: result)
+        }
     }
 }

@@ -12,6 +12,7 @@ class FavoriteDetailViewController: BaseViewController {
 
     var favorite: FavoriteItem!
     var editButton: UIBarButtonItem!
+    var followButton: FollowButton!
     var unfollowButton: UIBarButtonItem!
     var tableView: WikiPoetryTableView!
     var tableHeaderView: UIView!
@@ -37,11 +38,24 @@ class FavoriteDetailViewController: BaseViewController {
         initNavigationBar()
         
         let image = UIImage.ionicon(with: .iosCreateOutline, textColor: .black, size: CGSize(width: 28, height: 28))
-        editButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(handleEdit))
-        editButton.tintColor = Theme.textColor.darkGray
         
-        if let user = AuthServive.user, user.id == favorite.author.id {
-            navigationBar.topItem?.rightBarButtonItem = editButton
+        if let user = AuthServive.user {
+            if user.id == favorite.author.id {
+                editButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(handleEdit))
+                editButton.tintColor = Theme.textColor.darkGray
+                navigationBar.topItem?.rightBarButtonItem = editButton
+            } else {
+                followButton = FollowButton()
+                view.addSubview(followButton)
+                followButton.snp.makeConstraints { (make) in
+                    make.centerY.equalTo(navigationBar.snp.bottom).offset(-22)
+                    make.trailing.equalToSuperview().inset(16)
+                    make.width.equalTo(followButton.frame.width)
+                    make.height.equalTo(followButton.frame.height)
+                }
+                followButton.followed = favorite.followers.contains(user.id)
+                followButton.addTarget(self, action: #selector(follow), for: .touchUpInside)
+            }
         }
         
         tableView = WikiPoetryTableView()
@@ -56,8 +70,13 @@ class FavoriteDetailViewController: BaseViewController {
         tableView.didSelected = handleDidSelected
         tableView.controller = self
         tableView.previewDelegate = self
-        tableView.editable = true
         tableView.didRemove = handlePoetryRemove
+        
+        if let user = AuthServive.user, user.id == favorite.author.id {
+            tableView.editable = true
+        } else {
+            tableView.editable = false
+        }
         
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 160))
         tableHeaderView.backgroundColor = Theme.color.white
@@ -205,6 +224,24 @@ class FavoriteDetailViewController: BaseViewController {
         controller.dataSource = favorite
         controller.didSave = handleEditSuccess
         present(controller, animated: true, completion: nil)
+    }
+    
+    @objc
+    func follow() {
+        guard let user = AuthServive.user else {
+            return
+        }
+        followButton.loading = true
+        MineService.followFavorite(uid: user.id, id: favorite.id, follow: !followButton.followed).then { result -> Void in
+            self.favorite = result
+            self.followButton.followed = !self.followButton.followed
+            self.followButton.loading = false
+            if let d = self.didChange {
+                d(result, !self.followButton.followed)
+            }
+            }.always {
+                
+        }
     }
     
     func handleEditSuccess(_ data: FavoriteItem, _ isRemove: Bool) {

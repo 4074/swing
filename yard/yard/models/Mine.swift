@@ -15,7 +15,7 @@ struct FavoriteItem {
     var name: String
     var description: String
     var privacy: Bool
-    var followers: [UserLite]
+    var followers: [Int]
 }
 
 struct UserLite {

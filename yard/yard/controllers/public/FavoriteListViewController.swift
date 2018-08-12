@@ -24,11 +24,26 @@ class FavoriteListViewController: BaseViewController {
     var mineFavorite: [FavoriteItem] = []
     var focusFavorite: [FavoriteItem] = []
     
+    var hasDidDisappear: Bool = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
         initView()
-        loadData()
+        loadData(index: 0)
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if hasDidDisappear {
+            loadData(index: 0, force: true)
+            loadData(index: 1, force: true)
+        }
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        hasDidDisappear = true
     }
 
     func initView() {
@@ -79,27 +94,28 @@ class FavoriteListViewController: BaseViewController {
         view.bringSubview(toFront: tabControl)
     }
     
-    func loadData() {
+    func loadData(index: Int, force: Bool = false) {
         guard let user = AuthServive.user else {
             return
         }
-        if dataStatus[tabControl.selectedIndex] {
+        if !force && dataStatus[index] {
             return
         }
         
-        if tabControl.selectedIndex == 0 {
+        if index == 0 {
             
             _ = MineService.loadPoetryFavoriteList(uid: user.id).then{ result -> Void in
                 self.mineFavorite = result
                 self.mineTableView.data = result
-                self.dataStatus[self.tabControl.selectedIndex] = true
+                self.dataStatus[index] = true
             }
             
         } else {
             
             _ = MineService.loadFollowFavoriteList(uid: user.id).then{ result -> Void in
-                self.mineTableView.data = result
-                self.dataStatus[self.tabControl.selectedIndex] = true
+                self.focusFavorite = result
+                self.focusTableView.data = result
+                self.dataStatus[index] = true
             }
             
         }
@@ -107,34 +123,20 @@ class FavoriteListViewController: BaseViewController {
     
     @objc
     func create() {
-        let controller = FavoriteEditorViewController()
-        controller.didSave = handleDidChange
-        present(controller, animated: true, completion: nil)
-    }
-    
-    func handleDidChange(_ data: FavoriteItem, _ isRemove: Bool) {
-        if isRemove {
-            if let index = mineFavorite.firstIndex(where: { (item) -> Bool in
-                return item.id == data.id
-            }) {
-                mineFavorite.remove(at: index)
-            }
+        if tabControl.selectedIndex == 0 {
+            let controller = FavoriteEditorViewController()
+            present(controller, animated: true, completion: nil)
         } else {
-            if let index = mineFavorite.firstIndex(where: { (item) -> Bool in
-                return item.id == data.id
-            }) {
-                mineFavorite[index] = data
-            } else {
-                mineFavorite.insert(data, at: 0)
-            }
+            
+            let controller = FavoriteFollowViewController()
+            let nc = UINavigationController(rootViewController: controller)
+            nc.isNavigationBarHidden = true
+            present(nc, animated: true, completion: nil)
         }
-        
-        mineTableView.data = mineFavorite
     }
     
     func handleDidSelected(_ favorite: FavoriteItem) {
         let controller = FavoriteDetailViewController()
-        controller.didChange = handleDidChange
         controller.favorite = favorite
         navigationController?.pushViewController(controller, animated: true)
     }
@@ -144,6 +146,6 @@ class FavoriteListViewController: BaseViewController {
         let index = tabControl.selectedIndex
         mineTableView.isHidden = index != 0
         focusTableView.isHidden = index != 1
-        loadData()
+        loadData(index: index)
     }
 }

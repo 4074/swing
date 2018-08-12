@@ -75,6 +75,8 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
     var avatarImageView: UIImageView!
     var authorLabel: UILabel!
     
+    var countOffsetY: CGFloat = -12
+    
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         
@@ -142,7 +144,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
         countUnitLabel = UILabel()
         contentView.addSubview(countUnitLabel)
         countUnitLabel.snp.makeConstraints { (make) in
-            make.centerY.equalToSuperview().offset(-12)
+            make.centerY.equalToSuperview().offset(countOffsetY)
             make.trailing.equalToSuperview().inset(16)
         }
         countUnitLabel.font = Theme.font.text.withSize(12)
@@ -161,7 +163,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
         followerLabel = UILabel()
         contentView.addSubview(followerLabel)
         followerLabel.snp.makeConstraints { (make) in
-            make.centerY.equalToSuperview().offset(12)
+            make.top.equalTo(countUnitLabel).offset(24)
             make.trailing.equalToSuperview().inset(16)
         }
         followerLabel.font = Theme.font.text.withSize(12)

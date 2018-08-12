@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import LCActionSheet
 
 class WikiPoetryTableView: UITableView {
     
@@ -24,6 +25,8 @@ class WikiPoetryTableView: UITableView {
     var controller: UIViewController?
     var previewDelegate: UIViewControllerPreviewingDelegate?
     var editable: Bool = false
+    
+    var actionSheet: LCActionSheet?
     
     override init(frame: CGRect, style: UITableViewStyle) {
         super.init(frame: frame, style: style)
@@ -86,6 +89,7 @@ extension WikiPoetryTableView: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
         let cell = tableView.cellForRow(at: indexPath) as! WikiPoetryTableViewCell
         let item = data[indexPath.section].data[indexPath.row]
         
@@ -110,13 +114,27 @@ extension WikiPoetryTableView: UITableViewDataSource, UITableViewDelegate {
         }
         
         let removeAction = UITableViewRowAction(style: .normal, title: "删除") { (action, indexPath) in
-            if let d = self.didRemove {
-                d(self.data[indexPath.section].data[indexPath.row])
-            }
+            self.handleRemove(data: self.data[indexPath.section].data[indexPath.row])
         }
         removeAction.backgroundColor = Theme.color.red
         
         return [removeAction]
+    }
+    
+    func handleRemove(data: WikiPoetrySummaryItem) {
+        if actionSheet == nil {
+            actionSheet = Shaper.createActionSheet(title: "确定要删除【\(data.title)】吗？", buttons: ["删除"], didSelected: {index in
+                
+                if index == 1 {
+                    if let d = self.didRemove {
+                        d(data)
+                    }
+                }
+                
+            }, color: Theme.color.red)
+        }
+        
+        actionSheet!.show()
     }
 }
 

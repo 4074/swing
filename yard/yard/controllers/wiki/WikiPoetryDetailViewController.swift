@@ -261,9 +261,16 @@ class WikiPoetryDetailViewController: BaseViewController {
         case "favorite":
             displayFavorite()
             break
+        case "share":
+            share()
+            break
         default:
             break
         }
+    }
+    
+    func share() {
+        Share.shareToWeiXin()
     }
     
     @objc

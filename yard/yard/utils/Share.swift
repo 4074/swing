@@ -9,21 +9,93 @@
 import Foundation
 import OpenShare
 
+enum ShareTarget {
+    case Weixin
+    case WeixinTimeline
+    case QQ
+    case QQZone
+    case Weibo
+    case Download
+    case More
+}
+
 class Share {
-    static var WXAppID = "wx8fe4d27caabf2c86"
+    static let WXAppID = "wx8fe4d27caabf2c86"
+    static let WeiboAppID = "3179435101"
+    static let QQAppID = "101491799"
     
     static func setup() {
         print(OpenShare.isWeixinInstalled())
         OpenShare.connectWeixin(withAppId: WXAppID, miniAppId: "")
+        OpenShare.connectWeibo(withAppKey: WeiboAppID)
+        OpenShare.connectQQ(withAppId: QQAppID)
     }
     
-    static func shareToWeiXin() {
+    static func share(target: ShareTarget, title: String = "分享", image: UIImage? = nil, desc: String = "来自诗词大师的分享", completion: @escaping (_ completed: Bool) -> Void) {
         let message = OSMessage()
-        message.title = "shareToWeiXin"
-        OpenShare.share(toWeixinTimeline: message, success: { (m) in
-            print(m)
-        }) { (m, e) in
-            print(e)
+        if let image = image {
+            message.image = image
+        } else {
+            message.title = title
         }
+        
+        switch target {
+        case .Weixin:
+            OpenShare.share(toWeixinSession: message, success: { (m) in
+                print(m)
+                completion(true)
+            }) { (m, e) in
+                print(e)
+                completion(false)
+            }
+        case .WeixinTimeline:
+            OpenShare.share(toWeixinTimeline: message, success: { (m) in
+                print(m)
+                completion(true)
+            }) { (m, e) in
+                print(e)
+                completion(false)
+            }
+        case .Weibo:
+            if let image = image {
+                message.title = ""
+            }
+            OpenShare.share(toWeibo: message, success: { (m) in
+                print(m)
+                completion(true)
+            }) { (m, e) in
+                print(e)
+                completion(false)
+            }
+        case .QQ:
+            if let image = image {
+                message.title = title
+                message.thumbnail = image
+                message.desc = desc
+            }
+            OpenShare.share(toQQFriends: message, success: { (m) in
+                print(m)
+                completion(true)
+            }) { (m, e) in
+                print(e)
+                completion(false)
+            }
+        case .QQZone:
+            if let image = image {
+                message.title = title
+                message.thumbnail = image
+                message.desc = desc
+            }
+            OpenShare.share(toQQZone: message, success: { (m) in
+                print(m)
+                completion(true)
+            }) { (m, e) in
+                print(e)
+                completion(false)
+            }
+        default:
+            break
+        }
+        
     }
 }

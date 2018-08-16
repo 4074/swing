@@ -32,6 +32,7 @@ class WikiPoetryDetailViewController: BaseViewController {
     
     var likeListView: WikiLikeListView!
     var commentListView: WikiCommentListView!
+    var shareButtonView: ShareButtonView?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -270,7 +271,71 @@ class WikiPoetryDetailViewController: BaseViewController {
     }
     
     func share() {
-        Share.shareToWeiXin()
+        if shareButtonView == nil {
+            shareButtonView = ShareButtonView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height))
+            view.addSubview(shareButtonView!)
+            shareButtonView!.snp.makeConstraints { (make) in
+                make.leading.equalToSuperview()
+                make.trailing.equalToSuperview()
+                make.top.equalToSuperview()
+                make.bottom.equalToSuperview()
+            }
+            shareButtonView!.didSelected = shareDidSelected
+        }
+        
+        shareButtonView!.show()
+    }
+    
+    func getShareImage() -> UIImage? {
+        let bounds = poetryContentView.bounds
+        UIGraphicsBeginImageContextWithOptions(bounds.size, true, UIScreen.main.scale)
+        poetryContentView.drawHierarchy(in: bounds, afterScreenUpdates: false)
+        let image = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        return image
+    }
+    
+    func shareDidSelected(_ data: ShareButtonDataItem) {
+        let image = getShareImage()
+        if data.target == .More {
+            shareMore(image: image!)
+        } else if data.target == .Download {
+            UIImageWriteToSavedPhotosAlbum(image!, self, #selector(imageDidSave(_:didFinishSavingWithError:contextInfo:)), nil)
+        }
+        Share.share(target: data.target, title: poetry.title, image: image, desc: poetry.description) { completed -> Void in
+            if completed {
+                self.displayToast(message: "分享成功")
+                self.shareButtonView!.hide()
+            } else {
+                self.displayToast(message: "分享失败")
+            }
+        }
+    }
+    
+    @objc func imageDidSave(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
+        if let error = error {
+            print(error)
+            displayToast(message: "保存失败")
+        } else {
+            displayToast(message: "保存成功")
+            shareButtonView!.hide()
+        }
+    }
+    
+    func shareMore(image: UIImage) {
+        let activityView = UIActivityViewController(activityItems: [image], applicationActivities: [])
+        activityView.completionWithItemsHandler = { (type: UIActivity.ActivityType?, completed: Bool, returnedItems: [Any]?, error: Error?) -> Void in
+            if completed {
+                if let error = error {
+                    print(error)
+                    self.displayToast(message: "分享失败")
+                } else {
+                    self.displayToast(message: "分享成功")
+                }
+                self.shareButtonView!.hide()
+            }
+        }
+        present(activityView, animated: true, completion: nil)
     }
     
     @objc

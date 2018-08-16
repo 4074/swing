@@ -76,7 +76,7 @@ class WikiPoetryActionView: UIView {
             "收入诗单"
         ))
         items.append((
-            UIImage.ionicon(with: Ionicons.iosShareOutline, textColor: color, size: size),
+            UIImage.ionicon(with: Ionicons.iosOpenOutline, textColor: color, size: size),
             "分享"
         ))
         

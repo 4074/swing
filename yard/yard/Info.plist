@@ -28,9 +28,21 @@
 				<string>wx8fe4d27caabf2c86</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>name.4074.poetry</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>poetry</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>LSApplicationCategoryType</key>
+	<string></string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -38,6 +50,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>上传头像及保存分享图片</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>fz_song_fan.ttf</string>

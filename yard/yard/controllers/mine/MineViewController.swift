@@ -30,7 +30,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     let cellTitles = [
         ["消息中心", "我的动态"],
-        ["关注", "诗单", "我的编辑", "阅读历史"],
+        ["关注", "诗单", "我的编辑", "最近阅读"],
     ]
     
     override func viewDidLoad() {
@@ -283,6 +283,9 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
         switch type {
         case "favorite":
             let controller = FavoriteListViewController()
+            navigationController?.pushViewController(controller, animated: true)
+        case "history":
+            let controller = ReadHistoryViewController()
             navigationController?.pushViewController(controller, animated: true)
         default:
             break

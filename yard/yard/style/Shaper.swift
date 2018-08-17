@@ -182,6 +182,24 @@ class Shaper {
         return sheet
     }
     
+    static func renderShadow(view: UIView) {
+        let shadowView = UIView()
+        view.addSubview(shadowView)
+        shadowView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview().offset(-0.6)
+            make.height.equalTo(10)
+        }
+        shadowView.backgroundColor = Theme.color.lightGrayBorder
+        shadowView.layer.shadowColor = Theme.color.lightGrayBorder.cgColor
+        shadowView.layer.shadowRadius = 8
+        shadowView.layer.shadowOpacity = 1
+        shadowView.layer.shadowOffset = CGSize(width: 0, height: 2)
+        
+        view.sendSubview(toBack: shadowView)
+    }
+    
     static func setPickupBackground(view: UIView) {
         view.backgroundColor = Theme.color.white
 //        let backgroundImageView = UIImageView()

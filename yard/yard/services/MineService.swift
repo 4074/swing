@@ -19,6 +19,8 @@ fileprivate enum urls: String {
     case favorite_poetry = "poetry/favorite_poetry"
     case favorite_poetry_list = "poetry/favorite_poetry_list"
     case favorite_follow_list = "poetry/favorite_follow_list"
+    
+    case read_history_list = "mine/read_history_list"
 }
 
 class MineService {
@@ -151,6 +153,45 @@ class MineService {
         
         return Request.post(url, params: ["uid": uid, "id": id, "follow": follow]).then{ result -> FavoriteItem in
             return getFavoriteItemFromJSON(json: result)
+        }
+    }
+    
+    static func loadReadHistory(uid: Int) -> Promise<[ReadHistoryItem]> {
+        let url = urls.read_history_list.rawValue
+        
+        return Request.post(url, params: ["uid": uid]).then{ result -> [ReadHistoryItem] in
+            var list = [ReadHistoryItem]()
+            
+            for (_, item) in result {
+                if let type = ReadHistoryItemType(rawValue: item["type"].stringValue) {
+                    var content: Any = ""
+                    switch type {
+                    case .poetry:
+                        content = WikiPoetrySummaryItem(
+                            id: item["content"]["_id"].stringValue,
+                            title: item["content"]["title"].stringValue,
+                            description: item["content"]["description"].stringValue,
+                            author: item["content"]["author"].stringValue,
+                            dynasty: item["content"]["dynasty"].stringValue
+                        )
+                    default:
+                        break
+                    }
+                    
+                    let data = ReadHistoryItem(
+                        uid: item["uid"].intValue,
+                        title: item["title"].stringValue,
+                        description: item["description"].stringValue,
+                        type: type,
+                        date: item["date"].intValue,
+                        content: content
+                    )
+                    
+                    list.append(data)
+                }
+            }
+            
+            return list
         }
     }
 }

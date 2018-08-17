@@ -23,3 +23,17 @@ struct UserLite {
     var username: String
     var avatar: String
 }
+
+struct ReadHistoryItem {
+    let uid: Int
+    let title: String
+    let description: String
+    let type: ReadHistoryItemType
+    let date: Int
+    var content: Any
+}
+
+enum ReadHistoryItemType: String {
+    case poetry = "poetry"
+    case user = "user"
+}

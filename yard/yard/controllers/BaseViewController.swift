@@ -11,6 +11,7 @@ import UIKit
 class BaseViewController: UIViewController {
 
     var navigationBar: UINavigationBar!
+    var navigationMockView: UIView!
     var backButton: UIBarButtonItem?
     
     override func viewDidLoad() {
@@ -23,6 +24,15 @@ class BaseViewController: UIViewController {
         if withBack {
             backButton = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
         }
+    }
+    
+    func addNavigationBarShadow() {
+        navigationMockView = UIView()
+        view.addSubview(navigationMockView)
+        navigationMockView.snp.makeConstraints { (make) in
+            make.edges.equalTo(navigationBar)
+        }
+        Shaper.renderShadow(view: navigationMockView)
     }
     
     @objc func goBack() {

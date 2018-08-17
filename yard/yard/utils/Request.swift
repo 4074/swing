@@ -13,7 +13,7 @@ import SwiftyJSON
 
 class Request {
     static let host: String = {
-        return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://10.0.0.2:4080/api/"][Config.env]
+        return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://169.254.107.123:4080/api/"][Config.env]
     }()
     
     static let appkey = "bnNslGIs4NyMHx3e"
@@ -45,6 +45,7 @@ class Request {
         if let user = AuthServive.user {
             params["userid"] = user.id
         }
+        params["date"] = Utils.getTimestamp()
         
         print("Request: \(url)")
         print(params["data"] ?? [])

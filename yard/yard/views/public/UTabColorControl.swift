@@ -108,26 +108,10 @@ class UTabColorControl: UIControl {
     }
     
     func renderShadow() {
-//        renderLine()
         contentView.backgroundColor = Theme.color.white
-        let shadowView = UIView()
-        self.addSubview(shadowView)
-        shadowView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview().offset(-0.6)
-            make.height.equalTo(10)
-        }
-        shadowView.backgroundColor = Theme.color.lightGrayBorder
-        shadowView.layer.shadowColor = Theme.color.lightGrayBorder.cgColor
-        shadowView.layer.shadowRadius = 8
-        shadowView.layer.shadowOpacity = 1
-        shadowView.layer.shadowOffset = CGSize(width: 0, height: 2)
-        
-        self.sendSubview(toBack: shadowView)
+        Shaper.renderShadow(view: self)
     }
 
-    
     func renderActive() {
         for (index, label) in itemLabels.enumerated() {
             label.textColor = index == selectedIndex ? colors.active : colors.normal

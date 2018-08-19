@@ -13,7 +13,7 @@ import SwiftyJSON
 
 class Request {
     static let host: String = {
-        return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://169.254.107.123:4080/api/"][Config.env]
+        return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://10.0.0.2:4080/api/"][Config.env]
     }()
     
     static let appkey = "bnNslGIs4NyMHx3e"
@@ -37,15 +37,21 @@ class Request {
         return post(url, params: params, method: .get)
     }
     
-    static func post(_ url: String, params: [String: Any] = [:], method: HTTPMethod = .post) -> Promise<JSON> {
-        let url = host + url
-        var params: [String: Any] = ["data": params]
+    static func createParams(source: [String: Any]) -> [String: Any] {
+        var params: [String: Any] = ["data": source]
         params["appkey"] = appkey
         
         if let user = AuthServive.user {
             params["userid"] = user.id
         }
         params["date"] = Utils.getTimestamp()
+        
+        return params
+    }
+    
+    static func post(_ url: String, params: [String: Any] = [:], method: HTTPMethod = .post) -> Promise<JSON> {
+        let url = host + url
+        let params = createParams(source: params)
         
         print("Request: \(url)")
         print(params["data"] ?? [])
@@ -80,16 +86,30 @@ class Request {
     
     static func upload(_ url: String, params: [String: Any] = [:], urls: [URL] = []) -> Promise<JSON> {
         let url = host + url
+        let params = createParams(source: params)
         
         return Promise{ fulfill, reject in
             Alamofire.upload(
                 multipartFormData: { (multipartFormData) in
                     
-                    for (key, value) in params {
-                        if let string = value as? String {
-                            multipartFormData.append(string.data(using: String.Encoding.utf8)!, withName: key)
+                    
+                        for (key, value) in params {
+                            if let string = value as? String {
+                                
+                                multipartFormData.append(string.data(using: String.Encoding.utf8)!, withName: key)
+                            } else if let int = value as? Int {
+                                multipartFormData.append(String(int).data(using: String.Encoding.utf8)!, withName: key)
+                            } else if key == "data" {
+                                do {
+                                    let d = try JSONSerialization.data(withJSONObject: value, options: JSONSerialization.WritingOptions())
+                                    multipartFormData.append(d, withName: key)
+                                } catch {
+                                    print(error)
+                                }
+                                
+                            }
                         }
-                    }
+                    
                     
                     var index = 0
                     for url in urls {

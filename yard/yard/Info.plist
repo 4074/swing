@@ -55,8 +55,12 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>上传图片发表动态</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>上传头像及保存分享图片</string>
+	<string>保存分享图片</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>上传图片发表动态</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>fz_song_fan.ttf</string>

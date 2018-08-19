@@ -1,9 +1,57 @@
 PODS:
   - Alamofire (4.7.3)
   - Bugrpt (1.2.3)
+  - CLImageEditor (0.2.0):
+    - CLImageEditor/Core (= 0.2.0)
+  - CLImageEditor/Core (0.2.0)
   - CryptoSwift (0.10.0)
   - DeviceKit (1.7.0)
+  - DKCamera (1.5.3)
+  - DKImagePickerController (4.0.0-beta2):
+    - DKImagePickerController/Camera (= 4.0.0-beta2)
+    - DKImagePickerController/Core (= 4.0.0-beta2)
+    - DKImagePickerController/ImageDataManager (= 4.0.0-beta2)
+    - DKImagePickerController/InlineCamera (= 4.0.0-beta2)
+    - DKImagePickerController/PhotoEditor (= 4.0.0-beta2)
+    - DKImagePickerController/PhotoGallery (= 4.0.0-beta2)
+    - DKImagePickerController/Resource (= 4.0.0-beta2)
+  - DKImagePickerController/Camera (4.0.0-beta2):
+    - DKCamera
+    - DKImagePickerController/Core
+  - DKImagePickerController/Core (4.0.0-beta2):
+    - DKImagePickerController/ImageDataManager
+    - DKImagePickerController/Resource
+  - DKImagePickerController/ImageDataManager (4.0.0-beta2)
+  - DKImagePickerController/InlineCamera (4.0.0-beta2):
+    - DKCamera
+    - DKImagePickerController/Core
+  - DKImagePickerController/PhotoEditor (4.0.0-beta2):
+    - CLImageEditor (= 0.2.0)
+    - DKImagePickerController/Core
+  - DKImagePickerController/PhotoGallery (4.0.0-beta2):
+    - DKImagePickerController/Core
+    - DKPhotoGallery
+  - DKImagePickerController/Resource (4.0.0-beta2)
+  - DKPhotoGallery (0.0.7):
+    - DKPhotoGallery/Core (= 0.0.7)
+    - DKPhotoGallery/Model (= 0.0.7)
+    - DKPhotoGallery/Preview (= 0.0.7)
+    - DKPhotoGallery/Resource (= 0.0.7)
+    - SDWebImage/GIF
+  - DKPhotoGallery/Core (0.0.7):
+    - DKPhotoGallery/Model
+    - DKPhotoGallery/Preview
+    - SDWebImage/GIF
+  - DKPhotoGallery/Model (0.0.7):
+    - SDWebImage/GIF
+  - DKPhotoGallery/Preview (0.0.7):
+    - DKPhotoGallery/Model
+    - DKPhotoGallery/Resource
+    - SDWebImage/GIF
+  - DKPhotoGallery/Resource (0.0.7):
+    - SDWebImage/GIF
   - ExtensionKit (0.1.1)
+  - FLAnimatedImage (1.0.12)
   - HanekeSwift (1.1)
   - IoniconsKit (1.1.0)
   - LCActionSheet (3.5.0):
@@ -23,6 +71,10 @@ PODS:
     - PromiseKit/CorePromise
   - PullToRefresher (3.0.2)
   - ReachabilitySwift (4.1.0)
+  - SDWebImage/Core (4.4.2)
+  - SDWebImage/GIF (4.4.2):
+    - FLAnimatedImage (~> 1.0)
+    - SDWebImage/Core
   - SnapKit (4.0.0)
   - STRegex (1.1.0)
   - SwiftDate (5.0.4)
@@ -37,6 +89,7 @@ DEPENDENCIES:
   - Bugrpt
   - CryptoSwift
   - DeviceKit
+  - DKImagePickerController (from `https://github.com/zhangao0086/DKImagePickerController`)
   - ExtensionKit (from `https://github.com/4074/ExtensionKit`)
   - HanekeSwift (from `https://github.com/Haneke/HanekeSwift.git`)
   - IoniconsKit (from `https://github.com/4074/IoniconsKit.git`)
@@ -58,13 +111,18 @@ SPEC REPOS:
   https://github.com/cocoapods/specs.git:
     - Alamofire
     - Bugrpt
+    - CLImageEditor
     - CryptoSwift
     - DeviceKit
+    - DKCamera
+    - DKPhotoGallery
+    - FLAnimatedImage
     - LCActionSheet
     - Masonry
     - PromiseKit
     - PullToRefresher
     - ReachabilitySwift
+    - SDWebImage
     - SnapKit
     - STRegex
     - SwiftDate
@@ -74,6 +132,8 @@ SPEC REPOS:
     - Toast-Swift
 
 EXTERNAL SOURCES:
+  DKImagePickerController:
+    :git: https://github.com/zhangao0086/DKImagePickerController
   ExtensionKit:
     :git: https://github.com/4074/ExtensionKit
   HanekeSwift:
@@ -86,6 +146,9 @@ EXTERNAL SOURCES:
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
 
 CHECKOUT OPTIONS:
+  DKImagePickerController:
+    :commit: ed70d62127e5434bb7a596dbe13ef91fb8071930
+    :git: https://github.com/zhangao0086/DKImagePickerController
   ExtensionKit:
     :commit: a49198fa99a77051ce9f9f367bb280f5bf728619
     :git: https://github.com/4074/ExtensionKit
@@ -105,9 +168,14 @@ CHECKOUT OPTIONS:
 SPEC CHECKSUMS:
   Alamofire: c7287b6e5d7da964a70935e5db17046b7fde6568
   Bugrpt: 50ebb86ae1eac566d95ee3984635221f5eb2e900
+  CLImageEditor: ec5ae50b3a54c9818c0bdb243b20665a1c6718e3
   CryptoSwift: 6c778d69282bed3b4e975ff97a79d074f20bb011
   DeviceKit: 6a5bdeb103c03757bb94aef1ccb01e08bc8ef4ee
+  DKCamera: 6077537273ffac6288071fbbbbf57d57c62e6803
+  DKImagePickerController: 43789fb00974b13f26263cc1ee0de5c2e6c6390d
+  DKPhotoGallery: 7f07b6d8a47733fdd76856113c474456b92fc769
   ExtensionKit: b8e89558c1ef71a855fb03426a13df8988cda4a1
+  FLAnimatedImage: 4a0b56255d9b05f18b6dd7ee06871be5d3b89e31
   HanekeSwift: cb662a1f22b10ff3ff1d7b5030ae451da5d93831
   IoniconsKit: 11e04bb11af3d052bcdd34a837e0421affe6f3bd
   LCActionSheet: b30611ab20290fc830976b7ae90ea2dd4142fb1c
@@ -116,6 +184,7 @@ SPEC CHECKSUMS:
   PromiseKit: 743e497a5f505a470d3bbbf4ce0663c1268af0a4
   PullToRefresher: 25a367871a70b1da0b28e8e7cecceb4ef04f5f56
   ReachabilitySwift: 6849231cd4e06559f3b9ef4a97a0a0f96d41e09f
+  SDWebImage: 624d6e296c69b244bcede364c72ae0430ac14681
   SnapKit: a42d492c16e80209130a3379f73596c3454b7694
   STRegex: eb1f4c2fe9e2f0265b8df8634774cd8cd8914018
   SwiftDate: d9827f0e7edfeb8be52882beb67e75c773b634c3
@@ -125,6 +194,6 @@ SPEC CHECKSUMS:
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 10ca49e85dc7ba495418eb218a61be7f539bf27c
+PODFILE CHECKSUM: dcbf2745085076662c1c5b6de824de0397750668
 
 COCOAPODS: 1.5.2

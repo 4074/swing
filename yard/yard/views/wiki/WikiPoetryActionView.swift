@@ -14,7 +14,7 @@ class WikiPoetryActionView: UIView {
     var controller: UIViewController?
     var actionView: ActionView?
     var didSelected: ((_ key: String) -> Void)?
-    var keys: [String] = ["comment", "like", "favorite", "share"]
+    var keys: [String] = ["share", "favorite", "like", "comment"]
     let size = CGSize(width: 20, height: 20)
     let color = Theme.textColor.darkGray
     var like: Bool = false {
@@ -34,7 +34,7 @@ class WikiPoetryActionView: UIView {
     var commentCount: Int = 0 {
         didSet {
             if let actionView = actionView {
-                actionView.itemViews[0].label.text = "评论 " + String(commentCount)
+                actionView.itemViews[0].label.text = "想法 " + String(commentCount)
             }
         }
     }
@@ -62,23 +62,27 @@ class WikiPoetryActionView: UIView {
         Shaper.addTopShadowView(view: self)
         
         var items: [(image: UIImage, title: String)] = []
+        
         items.append((
-            UIImage.ionicon(with: Ionicons.iosTextOutline, textColor: color, size: size),
-            "评论 " + String(commentCount)
-        ))
-        items.append((
-            getLikeImage(),
-            "喜欢 " + String(likeCount)
+            UIImage.ionicon(with: Ionicons.iosOpenOutline, textColor: color, size: size),
+            "分享"
         ))
         
         items.append((
              UIImage.ionicon(with: Ionicons.iosFolderOpenOutline, textColor: color, size: size),
             "收入诗单"
         ))
+        
         items.append((
-            UIImage.ionicon(with: Ionicons.iosOpenOutline, textColor: color, size: size),
-            "分享"
+            getLikeImage(),
+            "喜欢 " + String(likeCount)
         ))
+        
+        items.append((
+            UIImage.ionicon(with: Ionicons.iosTextOutline, textColor: color, size: size),
+            "想法 " + String(commentCount)
+        ))
+        
         
         actionView = ActionView(frame: self.bounds, items: items)
         self.addSubview(actionView!)

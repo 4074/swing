@@ -8,10 +8,11 @@
 
 import UIKit
 
-class DiscoverViewController: UIViewController, UIGestureRecognizerDelegate {
+class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     
-    var navigationBar: UINavigationBar!
+    var addButton: UIBarButtonItem!
     var tableView: UITableView!
+    var collectionView: DiscoverApplicationCollectionView!
     var dataSource = [DiscoverApplication]()
 
     override func viewDidLoad() {
@@ -29,8 +30,11 @@ class DiscoverViewController: UIViewController, UIGestureRecognizerDelegate {
     }
     
     func initView() {
-        
-        navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "发现")
+        initNavigationBar(title: "发现", withBack: false)
+        let image = UIImage.ionicon(with: .iosAdd, textColor: .black, size: CGSize(width: 36, height: 36))
+        addButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(create))
+        addButton.tintColor = Theme.textColor.darkGray
+        navigationBar.topItem?.rightBarButtonItem = addButton
         
         dataSource = [
             DiscoverApplication(key: "head", name: "藏头诗"),
@@ -49,12 +53,32 @@ class DiscoverViewController: UIViewController, UIGestureRecognizerDelegate {
         }
         tableView.tableFooterView = UIView()
         tableView.separatorStyle = .none
-        tableView.register(DiscoverTableViewApplicationCell.self, forCellReuseIdentifier: "Cell")
         tableView.dataSource = self
         tableView.delegate = self
+        
+        let tableHeaderView = UIView()
+        collectionView = DiscoverApplicationCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 60))
+        tableHeaderView.addSubview(collectionView)
+        collectionView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview().inset(16)
+            make.trailing.equalToSuperview().inset(16)
+            make.top.equalToSuperview().inset(16)
+            make.height.equalTo(collectionView.frame.height)
+        }
+        collectionView.data = dataSource
+        collectionView.didSelected = goNext
+        
+        tableHeaderView.frame = CGRect(x: 0, y: 12, width: view.frame.width, height: collectionView.frame.height + 32)
+        tableHeaderView.backgroundColor = Theme.color.white
+        
+        let tableHeaderWrap = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: tableHeaderView.frame.height + 24))
+        tableHeaderWrap.addSubview(tableHeaderView)
+        
+        tableView.tableHeaderView = tableHeaderWrap
+        
     }
     
-    func goNext(app: DiscoverApplication) {
+    func goNext(_ app: DiscoverApplication) {
         switch app.key {
         case "head":
             let controller = DiscoverHeadPoetryViewController()
@@ -67,28 +91,28 @@ class DiscoverViewController: UIViewController, UIGestureRecognizerDelegate {
             return
         }
     }
+    
+    @objc
+    func create() {
+        let controller = EditorViewController()
+        present(controller, animated: true, completion: nil)
+    }
 }
 
 extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return dataSource.count
+        return 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! DiscoverTableViewApplicationCell
-        let app = dataSource[indexPath.row]
-        
-        cell.dataSource = app
+        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath)
         
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let app = dataSource[indexPath.row]
         
-        tableView.deselectRow(at: indexPath, animated: true)
-        goNext(app: app)
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -101,104 +125,6 @@ extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         return 12
-    }
-}
-
-class DiscoverTableViewApplicationCell: UITableViewCell {
-    
-    var wrapView: UIView!
-    var iconLabel: UILabel!
-    var titleLabel: UILabel!
-//    var arrowLabel: UILabel!
-    
-    var dataSource: DiscoverApplication! {
-        didSet {
-            renderView(dataSource)
-        }
-    }
-    
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
-        super.init(style: style, reuseIdentifier: reuseIdentifier)
-        initView()
-    }
-    
-    required init?(coder aDecoder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-    
-    func initView() {
-        Shaper.setCellSelectedView(self)
-        
-//        contentView.backgroundColor = Theme.color.grayBackground
-        
-        wrapView = UIView()
-        contentView.addSubview(wrapView)
-        wrapView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()//.inset(6)
-            make.trailing.equalToSuperview()//.inset(6)
-            make.top.equalToSuperview()//.inset(12)
-            make.bottom.equalToSuperview()
-        }
-//        wrapView.layer.backgroundColor = Theme.color.white.cgColor
-//        wrapView.layer.shadowColor = Theme.color.darkBorder.cgColor
-//        wrapView.layer.shadowRadius = 8
-//        wrapView.layer.shadowOpacity = 0.4
-//        wrapView.layer.roundCornersWithShadow(radius: 2)
-        
-        iconLabel = UILabel()
-        wrapView.addSubview(iconLabel)
-        iconLabel.snp.makeConstraints { make in
-            make.leading.equalToSuperview().inset(16)
-            make.centerY.equalToSuperview()
-            make.width.equalTo(32)
-            make.height.equalTo(32)
-        }
-        iconLabel.font = UIFont.ionicon(of: 20)
-        iconLabel.textColor = Theme.textColor.white
-        iconLabel.textAlignment = .center
-        iconLabel.layer.cornerRadius = 16
-        iconLabel.layer.masksToBounds = true
-        
-        titleLabel = UILabel()
-        wrapView.addSubview(titleLabel)
-        titleLabel.snp.makeConstraints { make in
-            make.centerY.equalTo(iconLabel)
-            make.leading.equalTo(iconLabel.snp.trailing).offset(4)
-        }
-        titleLabel.setFont(Theme.font.text.withSize(16))
-        titleLabel.setTextColor(Theme.textColor.black)
-        
-//        arrowLabel = UILabel()
-//        contentView.addSubview(arrowLabel)
-//        arrowLabel.snp.makeConstraints { (make) in
-//            make.centerY.equalToSuperview()
-//            make.trailing.equalToSuperview().inset(16)
-//        }
-//        arrowLabel.font = UIFont.ionicon(of: 22)
-//        arrowLabel.textColor = Theme.textColor.gray
-//        arrowLabel.textAlignment = .right
-//        arrowLabel.text = String.ionicon(with: .iosArrowRight)
-    }
-    
-    func renderView(_ app: DiscoverApplication) {
-        titleLabel.text = app.name
-        
-        switch app.key {
-        case "head":
-            iconLabel.layer.backgroundColor = Theme.color.yixinList.green.light.cgColor
-            iconLabel.text = String.ionicon(with: .iosList)
-            iconLabel.textColor = Theme.color.yixinList.green.dark
-        case "pickup":
-            iconLabel.layer.backgroundColor = Theme.color.yixinList.red.light.cgColor
-            iconLabel.text = String.ionicon(with: .iosBookmarks)
-            iconLabel.textColor = Theme.color.yixinList.red.dark
-        case "exam":
-            iconLabel.layer.backgroundColor = Theme.color.yixinList.blue.light.cgColor
-            iconLabel.text = String.ionicon(with: .iosCompass)
-            iconLabel.textColor = Theme.color.yixinList.blue.dark
-        default:
-            break
-        }
     }
 }
 

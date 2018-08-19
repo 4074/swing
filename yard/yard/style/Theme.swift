@@ -34,6 +34,13 @@ class Theme {
         static let orange = UIColor.fromHexString("fd8344")
         static let yellow = UIColor.fromHexString("ffbb2c")
         
+        struct weibo {
+            static let orange = UIColor.fromHexString("fdb01b")
+            static let green = UIColor.fromHexString("66c907")
+            static let blue = UIColor.fromHexString("3c9edf")
+            static let red = UIColor.fromHexString("f16464")
+        }
+        
         struct yixinEditor {
             static let blue: (light: UIColor, dark: UIColor) = (
                 UIColor.fromHexString("1ba0ec"),

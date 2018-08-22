@@ -13,13 +13,15 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     var addButton: UIBarButtonItem!
     var tableView: UITableView!
     var collectionView: DiscoverApplicationCollectionView!
-    var dataSource = [DiscoverApplication]()
-
+    var apps = [DiscoverApplication]()
+    var posts = [PostItem]()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.interactivePopGestureRecognizer?.delegate = self
         
         initView()
+        loadPost()
     }
     
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
@@ -36,7 +38,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         addButton.tintColor = Theme.textColor.darkGray
         navigationBar.topItem?.rightBarButtonItem = addButton
         
-        dataSource = [
+        apps = [
             DiscoverApplication(key: "head", name: "藏头诗"),
             DiscoverApplication(key: "pickup", name: "诗词消消看"),
             DiscoverApplication(key: "exam", name: "诗词大会")
@@ -52,7 +54,6 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.bottom.equalToSuperview()
         }
         tableView.tableFooterView = UIView()
-        tableView.separatorStyle = .none
         tableView.dataSource = self
         tableView.delegate = self
         
@@ -65,7 +66,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.top.equalToSuperview().inset(16)
             make.height.equalTo(collectionView.frame.height)
         }
-        collectionView.data = dataSource
+        collectionView.data = apps
         collectionView.didSelected = goNext
         
         tableHeaderView.frame = CGRect(x: 0, y: 12, width: view.frame.width, height: collectionView.frame.height + 32)
@@ -75,7 +76,18 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         tableHeaderWrap.addSubview(tableHeaderView)
         
         tableView.tableHeaderView = tableHeaderWrap
+        tableView.separatorStyle = .none
+        tableView.register(DiscoverPostTableViewCell.self, forCellReuseIdentifier: "Cell")
+        tableView.dataSource = self
+        tableView.delegate = self
         
+    }
+    
+    func loadPost() {
+        PostService.loadList().then{ result -> Void in
+            self.posts = result
+            self.tableView.reloadData()
+        }
     }
     
     func goNext(_ app: DiscoverApplication) {
@@ -102,33 +114,23 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
 extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 0
+        return posts.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath)
+        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! DiscoverPostTableViewCell
+        let item = posts[indexPath.row]
         
+        cell.render(data: item)
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        
+        tableView.deselectRow(at: indexPath, animated: true)
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 72
-    }
-    
-    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        return UIView()
-    }
-    
-    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        return 12
+        return DiscoverPostTableViewCell.computeHeight(data: posts[indexPath.row])
     }
 }
-
-
-
-
 

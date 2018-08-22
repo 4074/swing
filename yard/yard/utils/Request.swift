@@ -13,13 +13,13 @@ import SwiftyJSON
 
 class Request {
     static let host: String = {
-        return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://10.0.0.2:4080/api/"][Config.env]
+        return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://127.0.0.1:4080/api/"][Config.env]
     }()
     
     static let appkey = "bnNslGIs4NyMHx3e"
     
     fileprivate static let stp: [String: ServerTrustPolicy] = [
-        "10.0.0.2": .disableEvaluation,
+        "10.249.45.164": .disableEvaluation,
         "yard.4074.name": .disableEvaluation
     ]
     

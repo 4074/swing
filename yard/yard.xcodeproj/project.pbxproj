@@ -11,6 +11,7 @@
 		FB066263211B0A2B0043F136 /* MineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066262211B0A2B0043F136 /* MineService.swift */; };
 		FB066265211BE13B0043F136 /* FavoriteListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066264211BE13B0043F136 /* FavoriteListViewController.swift */; };
 		FB066267211C14DF0043F136 /* FavoriteListTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066266211C14DF0043F136 /* FavoriteListTableView.swift */; };
+		FB15DA5B212AF76E00DD1101 /* DiscoverPostTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB15DA5A212AF76E00DD1101 /* DiscoverPostTableViewCell.swift */; };
 		FB1BDFA3211AB438008A063E /* FavoriteSelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA2211AB438008A063E /* FavoriteSelectViewController.swift */; };
 		FB1BDFA5211ABD45008A063E /* FavoriteEditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA4211ABD45008A063E /* FavoriteEditorViewController.swift */; };
 		FB1BDFA7211ABDD4008A063E /* Mine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA6211ABDD4008A063E /* Mine.swift */; };
@@ -106,6 +107,7 @@
 		FB066262211B0A2B0043F136 /* MineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineService.swift; sourceTree = "<group>"; };
 		FB066264211BE13B0043F136 /* FavoriteListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListViewController.swift; sourceTree = "<group>"; };
 		FB066266211C14DF0043F136 /* FavoriteListTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListTableView.swift; sourceTree = "<group>"; };
+		FB15DA5A212AF76E00DD1101 /* DiscoverPostTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverPostTableViewCell.swift; sourceTree = "<group>"; };
 		FB1BDFA2211AB438008A063E /* FavoriteSelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteSelectViewController.swift; sourceTree = "<group>"; };
 		FB1BDFA4211ABD45008A063E /* FavoriteEditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteEditorViewController.swift; sourceTree = "<group>"; };
 		FB1BDFA6211ABDD4008A063E /* Mine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mine.swift; sourceTree = "<group>"; };
@@ -470,6 +472,7 @@
 				FB4C88A520831BE800617407 /* DiscoverPickupListCollectionView.swift */,
 				FB6393B3207F870D00511361 /* DiscoverPickupWordCollectionView.swift */,
 				FB6393B52080604500511361 /* DiscoverPickupAnswerCollectionView.swift */,
+				FB15DA5A212AF76E00DD1101 /* DiscoverPostTableViewCell.swift */,
 			);
 			path = discover;
 			sourceTree = "<group>";
@@ -692,6 +695,7 @@
 				FBC75A54212304CA0088AA49 /* ShareButtonView.swift in Sources */,
 				FBD30A9C21154E2E00083838 /* WikiLikeListView.swift in Sources */,
 				FB458A3220492D6B001B769E /* Consts.swift in Sources */,
+				FB15DA5B212AF76E00DD1101 /* DiscoverPostTableViewCell.swift in Sources */,
 				FBEA0FED2085E7AB002E4F6A /* MineTableViewCells.swift in Sources */,
 				FB458A3020492D6B001B769E /* DeviceInfo.swift in Sources */,
 				FBF161462089C0E100F7F611 /* Store.swift in Sources */,

@@ -31,6 +31,11 @@ struct PickupMatch {
     let got: Bool
 }
 
-
+struct PostItem {
+    let author: UserLite
+    let content: String
+    let images: [String]
+    let date: Int
+}
 
 

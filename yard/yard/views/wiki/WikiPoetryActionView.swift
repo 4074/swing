@@ -20,21 +20,21 @@ class WikiPoetryActionView: UIView {
     var like: Bool = false {
         didSet {
             if let actionView = actionView {
-                actionView.itemViews[1].image.image = getLikeImage()
+                actionView.itemViews[2].image.image = getLikeImage()
             }
         }
     }
     var likeCount: Int = 0 {
         didSet {
             if let actionView = actionView {
-                actionView.itemViews[1].label.text = "喜欢 " + String(likeCount)
+                actionView.itemViews[2].label.text = "喜欢 " + String(likeCount)
             }
         }
     }
     var commentCount: Int = 0 {
         didSet {
             if let actionView = actionView {
-                actionView.itemViews[0].label.text = "想法 " + String(commentCount)
+                actionView.itemViews[3].label.text = "想法 " + String(commentCount)
             }
         }
     }

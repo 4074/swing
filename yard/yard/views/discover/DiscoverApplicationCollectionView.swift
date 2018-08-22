@@ -91,7 +91,7 @@ class DiscoverApplicationCollectionViewCell: UICollectionViewCell {
             make.centerX.equalToSuperview()
             make.top.equalTo(iconLabel.snp.bottom).offset(8)
         }
-        titleLabel.font = Theme.font.text.withSize(12)
+        titleLabel.font = Theme.font.text.withSize(13)
         titleLabel.textColor = Theme.textColor.black
     }
     

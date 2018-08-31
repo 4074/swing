@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import Toast_Swift
 
 class BaseViewController: UIViewController {
 
@@ -37,6 +38,20 @@ class BaseViewController: UIViewController {
     
     @objc func goBack() {
         navigationController?.popViewController(animated: true)
+    }
+    
+    func displayToast(message: String) {
+        var style = ToastStyle()
+        style.backgroundColor = Theme.color.toastBackground
+        self.view.makeToast(
+            message,
+            duration: 2,
+            point: CGPoint(x: self.view.frame.width / 2, y: self.view.frame.height / 2 - 120),
+            title: nil,
+            image: nil,
+            style: style,
+            completion: nil
+        )
     }
 
 }

@@ -19,9 +19,13 @@ fileprivate enum urls: String {
 class PostService {
     
     @discardableResult
-    static func createPost(uid: Int, content: String, images: [URL] = []) -> Promise<JSON> {
+    static func createPost(uid: Int, content: String, images: [URL] = [], poetry: WikiPoetryContent?) -> Promise<JSON> {
         let url = urls.create.rawValue
-        return Request.upload(url, params: ["uid": uid, "content": content, "date": Utils.getTimestamp()], urls: images)
+        var params: [String: Any] = ["uid": uid, "content": content, "date": Utils.getTimestamp()]
+        if let p = poetry {
+            params["pid"] = p.id
+        }
+        return Request.upload(url, params: params, urls: images)
     }
     
     static func loadList() -> Promise<[PostItem]> {
@@ -36,11 +40,14 @@ class PostService {
                     images.append(i.stringValue)
                 }
                 
+                let poetry = WikiService.getPoetryContentFromJSON(json: item["poetry"])
+                
                 list.append(
                     PostItem(
                         author: MainService.getUserLiteFromJSON(json: item["author"]),
                         content: item["content"].stringValue,
                         images: images,
+                        poetry: poetry.id.isEmpty ? nil : poetry,
                         date: item["date"].intValue
                     )
                 )

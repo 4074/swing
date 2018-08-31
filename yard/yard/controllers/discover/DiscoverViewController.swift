@@ -104,6 +104,16 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
     }
     
+    func poetryDidSelected(data: WikiPoetryContent?) {
+        if let index = posts.firstIndex(where: { (item) -> Bool in
+            return item.poetry?.id == data?.id
+        }) {
+            if let cell = tableView.cellForRow(at: IndexPath(row: index, section: 0)) {
+                cell.setHighlighted(false, animated: true)
+            }
+        }
+    }
+    
     @objc
     func create() {
         let controller = EditorViewController()
@@ -122,11 +132,20 @@ extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
         let item = posts[indexPath.row]
         
         cell.render(data: item)
+        
+        cell.pictureView.controller = self
+        cell.poetryView.controller = self
+        cell.poetryView.didSelected = poetryDidSelected
+        
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        let item = posts[indexPath.row]
+        let controller = DiscoverPostViewController()
+        controller.post = item
+        navigationController?.pushViewController(controller, animated: true)
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {

@@ -25,6 +25,7 @@ class WikiPoetryTableView: UITableView {
     var controller: UIViewController?
     var previewDelegate: UIViewControllerPreviewingDelegate?
     var editable: Bool = false
+    var headerVisibleForce: Bool = false
     
     var actionSheet: LCActionSheet?
     
@@ -75,11 +76,11 @@ extension WikiPoetryTableView: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        return data.count > 1 ? 28 : 0
+        return data.count > 1 || headerVisibleForce ? 28 : 0
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        if data.count > 1 {
+        if data.count > 1 || headerVisibleForce {
             let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: "Header") as! WikiAuthorTableViewHeader
             header.titleLabel.text = data[section].title
             return header

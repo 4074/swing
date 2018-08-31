@@ -156,10 +156,10 @@ class MineService {
         }
     }
     
-    static func loadReadHistory(uid: Int) -> Promise<[ReadHistoryItem]> {
+    static func loadReadHistory(uid: Int, type: String = "", limit: Int = 100) -> Promise<[ReadHistoryItem]> {
         let url = urls.read_history_list.rawValue
         
-        return Request.post(url, params: ["uid": uid]).then{ result -> [ReadHistoryItem] in
+        return Request.post(url, params: ["uid": uid, "type": type, "limit": limit]).then{ result -> [ReadHistoryItem] in
             var list = [ReadHistoryItem]()
             
             for (_, item) in result {

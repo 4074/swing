@@ -16,6 +16,7 @@ class WikiService {
         "group": "wiki/group",
         "poetry": "wiki/poetry",
         "poetry_detail": "wiki/poetry_detail",
+        "poetry_content": "wiki/poetry_content",
         "poetry_by_collection": "wiki/poetry_by_collection",
         "search": "wiki/search",
         
@@ -144,27 +145,7 @@ class WikiService {
                 paragraghs.append(p.stringValue)
             }
             
-            var genre: WikiPoetryContentGenre = .诗
-            if content["genre"].stringValue == "词" {
-                genre = .词
-            } else if content["genre"].stringValue == "文" {
-                genre = .文
-            }
-            
-            let poetryContent = WikiPoetryContent(
-                id: content["_id"].stringValue,
-                title: content["title"].stringValue,
-                author: content["author"].stringValue,
-                dynasty: content["dynasty"].stringValue,
-                genre: genre,
-                description: content["desc"].stringValue,
-                paragraghs: Utils.getStringFromJSON(source: content["paragraphs"]),
-                translate: Utils.getStringFromJSON(source: content["translate"]),
-                annotate: Utils.getStringFromJSON(source: content["annotate"]),
-                appreciation: Utils.getStringFromJSON(source: content["appreciation"]),
-                background: Utils.getStringFromJSON(source: content["background"]),
-                tags: Utils.getStringFromJSON(source: content["tags"])
-            )
+            let poetryContent = getPoetryContentFromJSON(json: content)
 
             let action = response["action"]
             let poetryAction = WikiPoetryAction(
@@ -192,6 +173,43 @@ class WikiService {
             let result = WikiPoetry(content: poetryContent, action: poetryAction, info: poetryInfo)
             return result
         }
+    }
+    
+    static func loadPoetryContent(_ poetry: WikiPoetrySummaryItem) -> Promise<WikiPoetryContent> {
+        return Request.post(urls["poetry_content"]!, params: ["id": poetry.id]).then{ response -> WikiPoetryContent in
+            let content = response["content"]
+            var paragraghs = [String]()
+            
+            for (_, p) in response["content"]["paragraphs"] {
+                paragraghs.append(p.stringValue)
+            }
+            
+            return getPoetryContentFromJSON(json: content)
+        }
+    }
+    
+    static func getPoetryContentFromJSON(json: JSON) -> WikiPoetryContent {
+        var genre: WikiPoetryContentGenre = .诗
+        if json["genre"].stringValue == "词" {
+            genre = .词
+        } else if json["genre"].stringValue == "文" {
+            genre = .文
+        }
+        
+        return WikiPoetryContent(
+            id: json["_id"].stringValue,
+            title: json["title"].stringValue,
+            author: json["author"].stringValue,
+            dynasty: json["dynasty"].stringValue,
+            genre: genre,
+            description: json["desc"].stringValue,
+            paragraghs: Utils.getStringFromJSON(source: json["paragraphs"]),
+            translate: Utils.getStringFromJSON(source: json["translate"]),
+            annotate: Utils.getStringFromJSON(source: json["annotate"]),
+            appreciation: Utils.getStringFromJSON(source: json["appreciation"]),
+            background: Utils.getStringFromJSON(source: json["background"]),
+            tags: Utils.getStringFromJSON(source: json["tags"])
+        )
     }
     
     static func search(keyword: String) -> Promise<(authors: [WikiAuthorGroupItem], poetrys: [WikiPoetrySummaryItem])> {

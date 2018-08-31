@@ -35,6 +35,7 @@ struct PostItem {
     let author: UserLite
     let content: String
     let images: [String]
+    let poetry: WikiPoetryContent?
     let date: Int
 }
 

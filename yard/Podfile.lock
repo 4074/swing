@@ -54,6 +54,13 @@ PODS:
   - FLAnimatedImage (1.0.12)
   - HanekeSwift (1.1)
   - IoniconsKit (1.1.0)
+  - JXPhotoBrowser (1.4.0):
+    - JXPhotoBrowser/Kingfisher (= 1.4.0)
+  - JXPhotoBrowser/Core (1.4.0)
+  - JXPhotoBrowser/Kingfisher (1.4.0):
+    - JXPhotoBrowser/Core
+    - Kingfisher
+  - Kingfisher (4.8.1)
   - LCActionSheet (3.5.0):
     - Masonry (~> 1.1.0)
   - Masonry (1.1.0)
@@ -93,6 +100,7 @@ DEPENDENCIES:
   - ExtensionKit (from `https://github.com/4074/ExtensionKit`)
   - HanekeSwift (from `https://github.com/Haneke/HanekeSwift.git`)
   - IoniconsKit (from `https://github.com/4074/IoniconsKit.git`)
+  - JXPhotoBrowser
   - LCActionSheet
   - OpenShare (from `https://github.com/100apps/openshare`)
   - PromiseKit (~> 4.5.0)
@@ -117,6 +125,8 @@ SPEC REPOS:
     - DKCamera
     - DKPhotoGallery
     - FLAnimatedImage
+    - JXPhotoBrowser
+    - Kingfisher
     - LCActionSheet
     - Masonry
     - PromiseKit
@@ -150,7 +160,7 @@ CHECKOUT OPTIONS:
     :commit: ed70d62127e5434bb7a596dbe13ef91fb8071930
     :git: https://github.com/zhangao0086/DKImagePickerController
   ExtensionKit:
-    :commit: a49198fa99a77051ce9f9f367bb280f5bf728619
+    :commit: 1d3febf9d5443d3c3d56dcb6ef77dcf91fcfec16
     :git: https://github.com/4074/ExtensionKit
   HanekeSwift:
     :commit: a6dfc25c343d2fcdeefd8cbf251a3d7b755adc3a
@@ -178,6 +188,8 @@ SPEC CHECKSUMS:
   FLAnimatedImage: 4a0b56255d9b05f18b6dd7ee06871be5d3b89e31
   HanekeSwift: cb662a1f22b10ff3ff1d7b5030ae451da5d93831
   IoniconsKit: 11e04bb11af3d052bcdd34a837e0421affe6f3bd
+  JXPhotoBrowser: b014aef984f69b4d52e846c5bc682cad4ff4d156
+  Kingfisher: 868c1149679a7ab6869be118faa9b5aed154aaf0
   LCActionSheet: b30611ab20290fc830976b7ae90ea2dd4142fb1c
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   OpenShare: b852b286bcd8e67504205393b481bc5c379bdbbf
@@ -194,6 +206,6 @@ SPEC CHECKSUMS:
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: dcbf2745085076662c1c5b6de824de0397750668
+PODFILE CHECKSUM: 5bba626a2cc80f71139e71b766ce96541b199e52
 
 COCOAPODS: 1.5.2

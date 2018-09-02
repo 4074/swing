@@ -149,7 +149,7 @@ extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return DiscoverPostTableViewCell.computeHeight(data: posts[indexPath.row])
+        return DiscoverPostTableViewCell.computeHeight(width: view.frame.width, data: posts[indexPath.row])
     }
 }
 

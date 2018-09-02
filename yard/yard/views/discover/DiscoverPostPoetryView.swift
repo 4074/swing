@@ -9,12 +9,12 @@
 import UIKit
 
 class DiscoverPostPoetryView: UIView {
+    static let minHeight: CGFloat = 60
+    static let maxTextHeight: CGFloat = 80
     
     var titleLabel: UILabel!
     var contentLabel: UILabel!
     var lineView: UIView!
-    var minHeight: CGFloat = 60
-    var maxTextHeight: CGFloat = 79
     var dataSource: WikiPoetryContent?
     var didSelected: ((WikiPoetryContent?) -> Void)?
     var controller: UIViewController?
@@ -100,43 +100,45 @@ class DiscoverPostPoetryView: UIView {
             make.leading.equalTo(titleLabel)
             make.trailing.equalTo(titleLabel)
             make.top.equalTo(titleLabel.snp.bottom).offset(4)
+            make.height.equalTo(0)
         }
-        contentLabel.font = Theme.font.text.withSize(14)
-        contentLabel.textColor = Theme.textColor.black
         contentLabel.numberOfLines = 4
         contentLabel.lineBreakMode = .byTruncatingTail
     }
     
+    static func getContentTextAttributes() -> [NSAttributedStringKey : Any] {
+        let style = NSMutableParagraphStyle()
+        style.paragraphSpacing = 2
+        style.lineSpacing = 2
+        style.alignment = .left
+        
+        let textAttributes: [NSAttributedStringKey : Any] = [
+            NSAttributedStringKey.paragraphStyle: style,
+            NSAttributedStringKey.font: Theme.font.text.withSize(14),
+            NSAttributedStringKey.foregroundColor: Theme.textColor.black
+        ]
+        
+        return textAttributes
+    }
+    
     func render(data: WikiPoetryContent?) {
         dataSource = data
+        let height = DiscoverPostPoetryView.computeHeight(width: frame.width, data: data)
         if let p = data {
             titleLabel.text = p.title
-            
-            let style = NSMutableParagraphStyle()
-            style.paragraphSpacing = 2
-            style.lineSpacing = 2
-            style.alignment = .left
-            
-            let textAttributes: [NSAttributedStringKey : Any] = [
-                NSAttributedStringKey.paragraphStyle: style,
-                NSAttributedStringKey.font: contentLabel.font!,
-                NSAttributedStringKey.foregroundColor: contentLabel.textColor!
-            ]
-            let text = p.paragraghs.joined(separator: "\n")
-            var textHeight = text.height(width: contentLabel.frame.width, attributes: textAttributes)
-            textHeight = min(textHeight, maxTextHeight)
-            contentLabel.snp.makeConstraints { (make) in
-                make.height.equalTo(textHeight)
+            contentLabel.snp.updateConstraints { (make) in
+                make.height.equalTo(height.content)
             }
-            contentLabel.attributedText = NSAttributedString(string: text, attributes: textAttributes)
+            let text = p.paragraghs.joined(separator: "\n")
+            contentLabel.attributedText = NSAttributedString(string: text, attributes: DiscoverPostPoetryView.getContentTextAttributes())
             contentLabel.lineBreakMode = .byTruncatingTail
-            
-            setHeight(height: textHeight + 12 + 16 + 20)
+
         } else {
-            setHeight(height: minHeight)
             titleLabel.text = ""
             contentLabel.text = ""
         }
+        
+        setHeight(height: height.view)
     }
     
     func setHeight(height: CGFloat) {
@@ -145,5 +147,18 @@ class DiscoverPostPoetryView: UIView {
     
     func setLineColor() {
         lineView.backgroundColor = Theme.color.tint
+    }
+    
+    static func computeHeight(width: CGFloat, data: WikiPoetryContent?) -> (view: CGFloat, content: CGFloat) {
+        var height = minHeight
+        var textHeight = maxTextHeight
+        if let p = data {
+            let text = p.paragraghs.joined(separator: "\n")
+            textHeight = text.height(width: width - 32, attributes: DiscoverPostPoetryView.getContentTextAttributes())
+            textHeight = min(textHeight, maxTextHeight)
+            
+            height = textHeight + 16 + 20 + 12
+        }
+        return (height, textHeight)
     }
 }

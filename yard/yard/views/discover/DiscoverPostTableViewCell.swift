@@ -14,13 +14,13 @@ class DiscoverPostTableViewCell: UITableViewCell {
     var nameLabel: UILabel!
     var wrapView: UIView!
     var dateLabel: UILabel!
-    var textView: UITextView!
+    var contentLabel: UILabel!
     var pictureView: PictureView!
     var poetryView: DiscoverPostPoetryView!
     var actionView: DiscoverPostActionView!
     var lineView: UIView!
     
-    var spacing: CGFloat = 16
+    static let spacing: CGFloat = 16
     var lineHeight: CGFloat = 12
     let width: CGFloat = DeviceInfo.resolution.width
     
@@ -35,6 +35,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
     
     func initView() {
         Shaper.setCellSelectedView(self)
+        let spacing = DiscoverPostTableViewCell.spacing
         
         lineView = UIView()
         contentView.addSubview(lineView)
@@ -84,32 +85,28 @@ class DiscoverPostTableViewCell: UITableViewCell {
         dateLabel.font = Theme.font.text.withSize(12)
         dateLabel.textColor = Theme.textColor.gray
         
-        textView = UITextView()
-        wrapView.addSubview(textView)
-        textView.snp.makeConstraints { (make) in
+        contentLabel = UILabel()
+        wrapView.addSubview(contentLabel)
+        contentLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(avatarImageView.snp.bottom).offset(4)
             make.height.equalTo(20)
         }
-        textView.font = Theme.font.text.withSize(16)
-        textView.textColor = Theme.textColor.black
-        textView.textContainerInset = .zero
-        textView.contentInset = .zero
-        textView.textContainer.lineFragmentPadding = 0
-        textView.isScrollEnabled = false
-        textView.isEditable = false
+        contentLabel.font = Theme.font.text.withSize(16)
+        contentLabel.textColor = Theme.textColor.black
+        contentLabel.numberOfLines = 0
         
         pictureView = PictureView(width: width - (8 + 28) - spacing * 2, data: [])
         wrapView.addSubview(pictureView)
         pictureView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
-            make.top.equalTo(textView.snp.bottom).offset(8)
+            make.top.equalTo(contentLabel.snp.bottom).offset(8)
             make.width.equalTo(pictureView.frame.width)
             make.height.equalTo(pictureView.frame.height)
         }
         
-        poetryView = DiscoverPostPoetryView()
+        poetryView = DiscoverPostPoetryView(frame: CGRect(x: 0, y: 0, width: width - (8 + 28) - spacing * 2, height: DiscoverPostPoetryView.minHeight))
         wrapView.addSubview(poetryView)
         poetryView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -132,7 +129,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
         Shaper.setImage(imageView: avatarImageView, url: data.author.avatar)
         nameLabel.text = data.author.username
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date)
-        textView.text = data.content
+        contentLabel.text = data.content
         pictureView.render(data: data.images)
         pictureView.snp.updateConstraints { (make) in
             make.width.equalTo(pictureView.frame.width)
@@ -156,7 +153,18 @@ class DiscoverPostTableViewCell: UITableViewCell {
         poetryView.setLineColor()
     }
     
-    static func computeHeight(data: PostItem) -> CGFloat {
-        return (data.images.count == 1 ? 338 : 228) + 144
+    static func computeHeight(width: CGFloat, data: PostItem) -> CGFloat {
+        let wrapWidth = width - (8 + 28) - spacing * 2
+        var height = spacing + 28 + 4
+        height += data.content.height(width: wrapWidth, attributes: [NSAttributedStringKey.font : Theme.font.text.withSize(16)])
+        height += 8
+        height += PictureView.computeSize(width: wrapWidth, data: data.images).view.height
+        height += 12
+        height += DiscoverPostPoetryView.computeHeight(width: wrapWidth, data: data.poetry).view
+        height += 12
+        height += 8
+        height += 32 + 4
+        
+        return height // (data.images.count == 1 ? 338 : 228) + 144
     }
 }

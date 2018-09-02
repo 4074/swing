@@ -10,14 +10,12 @@ import UIKit
 import JXPhotoBrowser
 
 class PictureView: UIView {
+    static let spacing: CGFloat = 4
+    
     var collectionView: UICollectionView!
-    var spacing: CGFloat = 8
     var itemSize: CGSize = CGSize(width: 60, height: 60)
-    var cols: Int = 3
-    var rows: Int = 0
     var data: [String] = []
     var width: CGFloat = 0
-    var browser: PhotoBrowser!
     var imageViews: [UIImageView] = []
     
     var controller: UIViewController?
@@ -27,8 +25,8 @@ class PictureView: UIView {
         self.width = width
         
         let layout = UICollectionViewFlowLayout()
-        layout.minimumInteritemSpacing = spacing
-        layout.minimumLineSpacing = spacing
+        layout.minimumInteritemSpacing = PictureView.spacing
+        layout.minimumLineSpacing = PictureView.spacing
         layout.itemSize = itemSize
         collectionView = UICollectionView(frame: frame, collectionViewLayout: layout)
         collectionView.backgroundColor = .clear
@@ -40,11 +38,24 @@ class PictureView: UIView {
         collectionView.register(PictureCollectionViewCell.self, forCellWithReuseIdentifier: "Cell")
         collectionView.dataSource = self
         collectionView.delegate = self
+        
     }
     
     func render(data: [String]) {
         self.data = data
+        
+        let sizes = PictureView.computeSize(width: width, data: data)
+        frame = CGRect(origin: frame.origin, size: sizes.view)
+        itemSize = sizes.item
+        
+        collectionView.reloadData()
+    }
+    
+    static func computeSize(width: CGFloat, data: [String]) -> (view: CGSize, item: CGSize) {
         var itemWidth = (width - 2 * spacing) / 3
+        var cols: Int = min(data.count, 3)
+        var rows: Int = 0
+        
         if data.count == 1 {
             itemWidth = (itemWidth + spacing) * 2
         }
@@ -56,14 +67,13 @@ class PictureView: UIView {
             rows = Int(ceil(Double(data.count) / Double(cols)))
         }
         
-        frame = CGRect(x: frame.minX, y: frame.minY, width: CGFloat(cols - 1) * spacing + CGFloat(cols) * itemWidth, height: CGFloat(rows - 1) * spacing + CGFloat(rows) * itemWidth)
-        itemSize = CGSize(width: itemWidth, height: itemWidth)
+        let viewSize = CGSize(width: CGFloat(cols - 1) * spacing + CGFloat(cols) * itemWidth, height: CGFloat(rows - 1) * spacing + CGFloat(rows) * itemWidth)
         
-        collectionView.reloadData()
+        return (viewSize, CGSize(width: itemWidth, height: itemWidth))
     }
     
     func displayImages(index: Int) {
-        browser = PhotoBrowser()
+        let browser = PhotoBrowser()
         browser.animationType = .scale
         browser.photoBrowserDelegate = self
         browser.plugins.append(DefaultPageControlPlugin())

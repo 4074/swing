@@ -482,7 +482,7 @@ extension WikiPoetryDetailViewController {
         }
     }
     
-    func updateComment(comment: WikiPoetryComment) {
+    func updateComment(comment: Comment) {
         dataSource.info.comments.append(
             comment
         )

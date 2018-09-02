@@ -59,6 +59,7 @@
 		FB6393B4207F870D00511361 /* DiscoverPickupWordCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6393B3207F870D00511361 /* DiscoverPickupWordCollectionView.swift */; };
 		FB6393B62080604500511361 /* DiscoverPickupAnswerCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6393B52080604500511361 /* DiscoverPickupAnswerCollectionView.swift */; };
 		FB6393B82080619E00511361 /* MiBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6393B72080619E00511361 /* MiBackgroundView.swift */; };
+		FB63B7D3213BFF64004CFFF4 /* RefreshAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB63B7D2213BFF64004CFFF4 /* RefreshAnimator.swift */; };
 		FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */; };
 		FB7FDFE220690C8600DFB6A0 /* Discover.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE120690C8600DFB6A0 /* Discover.swift */; };
 		FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE320690E9D00DFB6A0 /* FlatSelector.swift */; };
@@ -162,6 +163,7 @@
 		FB6393B3207F870D00511361 /* DiscoverPickupWordCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverPickupWordCollectionView.swift; sourceTree = "<group>"; };
 		FB6393B52080604500511361 /* DiscoverPickupAnswerCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverPickupAnswerCollectionView.swift; sourceTree = "<group>"; };
 		FB6393B72080619E00511361 /* MiBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiBackgroundView.swift; sourceTree = "<group>"; };
+		FB63B7D2213BFF64004CFFF4 /* RefreshAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshAnimator.swift; sourceTree = "<group>"; };
 		FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverHeadPoetryViewController.swift; sourceTree = "<group>"; };
 		FB7FDFE120690C8600DFB6A0 /* Discover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Discover.swift; sourceTree = "<group>"; };
 		FB7FDFE320690E9D00DFB6A0 /* FlatSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlatSelector.swift; sourceTree = "<group>"; };
@@ -455,6 +457,7 @@
 				FB8E7F9921204FE000D7CCCB /* TableLoadingFooterView.swift */,
 				FB8E7F9B21206D4900D7CCCB /* FollowButton.swift */,
 				FBC75A53212304CA0088AA49 /* ShareButtonView.swift */,
+				FB63B7D2213BFF64004CFFF4 /* RefreshAnimator.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -616,6 +619,7 @@
 				"${BUILT_PRODUCTS_DIR}/PromiseKit/PromiseKit.framework",
 				"${BUILT_PRODUCTS_DIR}/PullToRefresher/PullToRefresh.framework",
 				"${BUILT_PRODUCTS_DIR}/ReachabilitySwift/Reachability.framework",
+				"${BUILT_PRODUCTS_DIR}/Refresher/Refresher.framework",
 				"${BUILT_PRODUCTS_DIR}/SDWebImage/SDWebImage.framework",
 				"${BUILT_PRODUCTS_DIR}/STRegex/Regex.framework",
 				"${BUILT_PRODUCTS_DIR}/SnapKit/SnapKit.framework",
@@ -647,6 +651,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/PromiseKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/PullToRefresh.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Reachability.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Refresher.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SDWebImage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Regex.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SnapKit.framework",
@@ -708,6 +713,7 @@
 				FB458A602049314A001B769E /* Setting.swift in Sources */,
 				FBA30E602057788000FA53E8 /* UTabControl.swift in Sources */,
 				FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */,
+				FB63B7D3213BFF64004CFFF4 /* RefreshAnimator.swift in Sources */,
 				FBA04170210DC25700F5DB3B /* HomeService.swift in Sources */,
 				FBBAFEED2138243600E7362E /* DiscoverPostViewController.swift in Sources */,
 				FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */,

@@ -25,6 +25,7 @@ def pods
     pod 'LCActionSheet'
     pod 'DKImagePickerController', :git => 'https://github.com/zhangao0086/DKImagePickerController'
     pod 'JXPhotoBrowser'
+    pod 'Refresher'
 end
 
 target ‘yard’ do

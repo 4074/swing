@@ -12,7 +12,7 @@ class WikiCommentListView: UIView {
 
     var lineView: UIView!
     var tableView: TouchThroughTableView!
-    var dataSource: [WikiPoetryComment] = [] {
+    var dataSource: [Comment] = [] {
         didSet {
             lineView.isHidden = dataSource.isEmpty
             tableView.reloadData()
@@ -169,7 +169,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
         textView.isEditable = false
     }
     
-    func renderView(dataSource: WikiPoetryComment) {
+    func renderView(dataSource: Comment) {
         nameLabel.text = dataSource.name
         Shaper.setImage(imageView: avatarView, url: dataSource.avatar)
         dateLabel.text = Utils.getDateTextSinceNow(time: dataSource.time)
@@ -177,7 +177,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
         textView.attributedText = NSAttributedString(string: dataSource.content, attributes: WikiCommentTableViewCell.attributes)
     }
     
-    static func getHeight(width: CGFloat, dataSource: WikiPoetryComment) -> CGFloat {
+    static func getHeight(width: CGFloat, dataSource: Comment) -> CGFloat {
         let textWidth = width - 48 - 32
         return 18 + 16 + 10 + dataSource.content.height(width: textWidth, attributes: attributes) + 18
     }

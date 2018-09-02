@@ -64,10 +64,10 @@ class PictureView: UIView {
             cols = 2
             rows = 2
         } else {
-            rows = Int(ceil(Double(data.count) / Double(cols)))
+            rows = cols == 0 ? 0 : Int(ceil(Double(data.count) / Double(cols)))
         }
         
-        let viewSize = CGSize(width: CGFloat(cols - 1) * spacing + CGFloat(cols) * itemWidth, height: CGFloat(rows - 1) * spacing + CGFloat(rows) * itemWidth)
+        let viewSize = CGSize(width: max(CGFloat(cols - 1) * spacing + CGFloat(cols) * itemWidth, 0), height: max(CGFloat(rows - 1) * spacing + CGFloat(rows) * itemWidth, 0))
         
         return (viewSize, CGSize(width: itemWidth, height: itemWidth))
     }

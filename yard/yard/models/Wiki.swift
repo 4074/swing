@@ -8,6 +8,7 @@
 
 import Foundation
 import CoreData
+import SwiftyJSON
 
 struct WikiMeta {
     let group: [(key: String, title: String)]
@@ -84,16 +85,27 @@ struct WikiPoetryAction {
 
 struct WikiPoetryInfo {
     var likes: [WikiPoetryLike]
-    var comments: [WikiPoetryComment]
+    var comments: [Comment]
 }
 
-struct WikiPoetryComment {
+struct Comment {
     let uid: Int
     let name: String
     let avatar: String
     let content: String
     let date: String
     let time: Int
+    
+    static func parse(json: JSON) -> Comment {
+        return Comment(
+            uid: json["uid"].intValue,
+            name: json["name"].stringValue,
+            avatar: json["avatar"].stringValue,
+            content: json["content"].stringValue,
+            date: json["date"].stringValue,
+            time: json["time"].intValue
+        )
+    }
 }
 
 struct WikiPoetryLike {

@@ -133,7 +133,7 @@ class MineService {
         
         return FavoriteItem(
             id: json["id"].intValue,
-            author: MainService.getUserLiteFromJSON(json: json["author"]),
+            author: UserLite.parse(json: json["author"]),
             pids: pids,
             name: json["name"].stringValue,
             description: json["description"].stringValue,

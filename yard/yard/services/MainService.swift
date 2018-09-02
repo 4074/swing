@@ -28,8 +28,4 @@ class MainService {
 
         return result
     }
-    
-    static func getUserLiteFromJSON(json: JSON) -> UserLite {
-        return UserLite(id: json["id"].intValue, username: json["username"].stringValue, avatar: json["avatar"].stringValue)
-    }
 }

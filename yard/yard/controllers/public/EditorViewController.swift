@@ -32,6 +32,8 @@ class EditorViewController: BaseViewController {
     
     var spacing: CGFloat = 24
     
+    var didCreate: ((PostItem) -> Void)?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
@@ -162,16 +164,15 @@ class EditorViewController: BaseViewController {
             return
         }
         view.toggleSpinView(spinView, visible: true)
-        _ = PostService.createPost(uid: user.id, content: content, images: images, poetry: poetry).then{ response -> Void in
+        _ = PostService.createPost(uid: user.id, content: content, images: images, poetry: poetry).then{ result -> Void in
             self.view.toggleSpinView(self.spinView, visible: false)
-            if response["status"].boolValue {
-                self.dismiss(animated: true, completion: nil)
-            } else {
-                self.displayToast(message: "保存失败")
+            self.dismiss(animated: true, completion: nil)
+            if let d = self.didCreate {
+                d(result)
             }
-            }.catch{ error in
-                self.view.toggleSpinView(self.spinView, visible: false)
-                self.displayToast(message: "保存失败")
+        }.catch{ error in
+            self.view.toggleSpinView(self.spinView, visible: false)
+            self.displayToast(message: "保存失败")
         }
     }
     

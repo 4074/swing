@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import SwiftyJSON
 
 struct FavoriteItem {
     var id: Int
@@ -22,6 +23,14 @@ struct UserLite {
     var id: Int
     var username: String
     var avatar: String
+    
+    static func parse(json: JSON) -> UserLite {
+        return UserLite(
+            id: json["id"].intValue,
+            username: json["username"].stringValue,
+            avatar: json["avatar"].stringValue
+        )
+    }
 }
 
 struct ReadHistoryItem {

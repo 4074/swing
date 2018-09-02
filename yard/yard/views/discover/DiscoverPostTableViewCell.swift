@@ -23,6 +23,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
     static let spacing: CGFloat = 16
     var lineHeight: CGFloat = 12
     let width: CGFloat = DeviceInfo.resolution.width
+    var dataSource: PostItem!
     
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -126,6 +127,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
     }
     
     func render(data: PostItem) {
+        dataSource = data
         Shaper.setImage(imageView: avatarImageView, url: data.author.avatar)
         nameLabel.text = data.author.username
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date)
@@ -138,6 +140,14 @@ class DiscoverPostTableViewCell: UITableViewCell {
         poetryView.render(data: data.poetry)
         poetryView.snp.updateConstraints { (make) in
             make.height.equalTo(poetryView.frame.height)
+        }
+        
+        actionView.post = data
+        actionView.likeCount = data.likes.count
+        if let user = AuthServive.user {
+            actionView.like = data.likes.contains { (item) -> Bool in
+                return item.id == user.id
+            }
         }
     }
     

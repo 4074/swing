@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import Refresher
 
 class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     
@@ -81,12 +82,18 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         tableView.dataSource = self
         tableView.delegate = self
         
+        tableView.addPullToRefreshWithAction({
+            self.loadPost()
+        }, withAnimator: RefreshAnimator(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 60)))
     }
     
     func loadPost() {
         PostService.loadList().then{ result -> Void in
             self.posts = result
+            self.tableView.stopPullToRefresh()
             self.tableView.reloadData()
+        }.catch{ error in
+            self.tableView.stopPullToRefresh()
         }
     }
     
@@ -104,6 +111,12 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
     }
     
+    func goPostView(post: PostItem, isComment: Bool = false) {
+        let controller = DiscoverPostViewController()
+        controller.post = post
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
     func poetryDidSelected(data: WikiPoetryContent?) {
         if let index = posts.firstIndex(where: { (item) -> Bool in
             return item.poetry?.id == data?.id
@@ -114,10 +127,59 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
     }
     
+    func actionDidSelected(_ key: String, _ actionView: DiscoverPostActionView) {
+        print(key)
+        switch key {
+        case "like":
+            likePost(actionView)
+            break
+        case "comment":
+            goPostView(post: actionView.post, isComment: true)
+            break
+        case "share":
+            //            share()
+            break
+        default:
+            break
+        }
+    }
+    
+    func likePost(_ actionView: DiscoverPostActionView) {
+        guard let user = AuthServive.user else {
+            LoginViewController.present()
+            return
+        }
+        UIImpactFeedbackGenerator().impactOccurred()
+        actionView.like = !actionView.like
+        actionView.likeCount += actionView.like ? 1 : -1
+        
+        if let index = posts.firstIndex(where: { (item) -> Bool in
+            return item.id == actionView.post.id
+        }) {
+            if actionView.like {
+                posts[index].likes.append(UserLite(id: user.id, username: user.username, avatar: user.avatar))
+            } else {
+                if let i = posts[index].likes.firstIndex(where: { (u) -> Bool in
+                    u.id == user.id
+                }) {
+                    posts[index].likes.remove(at: i)
+                }
+            }
+        }
+        
+        _ = PostService.likePost(uid: user.id, id: actionView.post.id, like: actionView.like)
+    }
+    
     @objc
     func create() {
         let controller = EditorViewController()
+        controller.didCreate = handleDidCreate
         present(controller, animated: true, completion: nil)
+    }
+    
+    func handleDidCreate(_ post: PostItem) {
+        posts.insert(post, at: 0)
+        tableView.reloadData()
     }
 }
 
@@ -137,15 +199,15 @@ extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
         cell.poetryView.controller = self
         cell.poetryView.didSelected = poetryDidSelected
         
+        cell.actionView.didSelected = actionDidSelected
+        
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         let item = posts[indexPath.row]
-        let controller = DiscoverPostViewController()
-        controller.post = item
-        navigationController?.pushViewController(controller, animated: true)
+        goPostView(post: item)
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {

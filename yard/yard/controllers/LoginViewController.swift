@@ -25,6 +25,15 @@ class LoginViewController: UIViewController {
     
     var loading = false
     
+    static func present() {
+        if var topController = UIApplication.shared.keyWindow?.rootViewController {
+            while let presentedViewController = topController.presentedViewController {
+                topController = presentedViewController
+            }
+            topController.present(LoginViewController(), animated: true, completion: nil)
+        }
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
@@ -75,7 +84,7 @@ class LoginViewController: UIViewController {
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.shadowImage = UIImage()
         
-        let backButton = Shaper.addBackButton(navigationBar)
+        let backButton = Shaper.addCloseButton(navigationBar)
         backButton.action = #selector(self.goBack)
         
         logoImage = UIImageView()

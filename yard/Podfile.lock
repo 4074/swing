@@ -78,6 +78,7 @@ PODS:
     - PromiseKit/CorePromise
   - PullToRefresher (3.0.2)
   - ReachabilitySwift (4.1.0)
+  - Refresher (0.7.0)
   - SDWebImage/Core (4.4.2)
   - SDWebImage/GIF (4.4.2):
     - FLAnimatedImage (~> 1.0)
@@ -106,6 +107,7 @@ DEPENDENCIES:
   - PromiseKit (~> 4.5.0)
   - PullToRefresher
   - ReachabilitySwift
+  - Refresher
   - SnapKit
   - STRegex
   - SwiftDate
@@ -132,6 +134,7 @@ SPEC REPOS:
     - PromiseKit
     - PullToRefresher
     - ReachabilitySwift
+    - Refresher
     - SDWebImage
     - SnapKit
     - STRegex
@@ -196,6 +199,7 @@ SPEC CHECKSUMS:
   PromiseKit: 743e497a5f505a470d3bbbf4ce0663c1268af0a4
   PullToRefresher: 25a367871a70b1da0b28e8e7cecceb4ef04f5f56
   ReachabilitySwift: 6849231cd4e06559f3b9ef4a97a0a0f96d41e09f
+  Refresher: a72fdd35f0e1854d787eb5eb6853dd3f6d81c1e5
   SDWebImage: 624d6e296c69b244bcede364c72ae0430ac14681
   SnapKit: a42d492c16e80209130a3379f73596c3454b7694
   STRegex: eb1f4c2fe9e2f0265b8df8634774cd8cd8914018
@@ -206,6 +210,6 @@ SPEC CHECKSUMS:
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 5bba626a2cc80f71139e71b766ce96541b199e52
+PODFILE CHECKSUM: e2cf229e3e9b75a45254594b071f90aaaceeeaa1
 
 COCOAPODS: 1.5.2

@@ -32,11 +32,14 @@ struct PickupMatch {
 }
 
 struct PostItem {
+    let id: Int
     let author: UserLite
     let content: String
     let images: [String]
     let poetry: WikiPoetryContent?
     let date: Int
+    var likes: [UserLite]
+    var comments: [Comment]
 }
 
 

@@ -10,14 +10,39 @@ import UIKit
 
 class DiscoverPostActionView: UIView {
     
+    var post: PostItem!
     var iconSize = CGSize(width: 20, height: 20)
     var buttonSize = CGSize(width: 60, height: 32)
+    let keys: [String] = ["share", "like", "comment"]
     var buttons: [UIButton] = []
     var views: [UIView] = []
+    
+    var like: Bool = false {
+        didSet {
+            if like {
+                likeButton.setTitleColor(Theme.textColor.red, for: .normal)
+                likeButton.setImage(UIImage.ionicon(with: .iosHeart, textColor: Theme.textColor.red, size: iconSize), for: .normal)
+            } else {
+                likeButton.setTitleColor(Theme.textColor.darkGray, for: .normal)
+                likeButton.setImage(UIImage.ionicon(with: .iosHeartOutline, textColor: Theme.textColor.darkGray, size: iconSize), for: .normal)
+            }
+        }
+    }
+    var likeCount: Int = 0 {
+        didSet {
+            if likeCount > 0 {
+                likeButton.setTitle(" \(likeCount)", for: .normal)
+            } else {
+                likeButton.setTitle("", for: .normal)
+            }
+        }
+    }
     
     var shareButton: UIButton!
     var likeButton: UIButton!
     var commentButton: UIButton!
+    
+    var didSelected: ((String, DiscoverPostActionView) -> Void)?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -38,6 +63,7 @@ class DiscoverPostActionView: UIView {
             make.height.equalTo(buttonSize.height)
         }
         styleButton(button: shareButton)
+        shareButton.tag = 0
         shareButton.setImage(UIImage.ionicon(with: .iosOpenOutline, textColor: Theme.textColor.darkGray, size: iconSize), for: .normal)
         
         likeButton = UIButton()
@@ -49,9 +75,9 @@ class DiscoverPostActionView: UIView {
             make.height.equalTo(buttonSize.height)
         }
         styleButton(button: likeButton)
-        likeButton.setTitleColor(Theme.textColor.red, for: .normal)
-        likeButton.setImage(UIImage.ionicon(with: .iosHeart, textColor: Theme.textColor.red, size: iconSize), for: .normal)
-        likeButton.setTitle(" 999+", for: .normal)
+        likeButton.tag = 1
+        likeButton.setTitleColor(Theme.textColor.darkGray, for: .normal)
+        likeButton.setImage(UIImage.ionicon(with: .iosHeartOutline, textColor: Theme.textColor.darkGray, size: iconSize), for: .normal)
         
         commentButton = UIButton()
         self.addSubview(commentButton)
@@ -62,6 +88,7 @@ class DiscoverPostActionView: UIView {
             make.height.equalTo(buttonSize.height)
         }
         styleButton(button: commentButton)
+        commentButton.tag = 2
         commentButton.setImage(UIImage.ionicon(with: .iosTextOutline, textColor: Theme.textColor.darkGray, size: iconSize), for: .normal)
         commentButton.setTitle(" 48", for: .normal)
     }
@@ -69,5 +96,13 @@ class DiscoverPostActionView: UIView {
     func styleButton(button: UIButton) {
         button.setTitleColor(Theme.textColor.gray, for: .normal)
         button.titleLabel?.font = Theme.font.text.withSize(12)
+        button.addTarget(self, action: #selector(handleButton(_:)), for: .touchUpInside)
+    }
+    
+    @objc
+    func handleButton(_ sender: UIButton) {
+        if let d = didSelected, sender.tag < keys.count {
+            d(keys[sender.tag], self)
+        }
     }
 }

@@ -253,18 +253,18 @@ class WikiService {
         }
     }
     
-    static func commentPoetry(uid: Int, pid: String, content: String) -> Promise<WikiPoetryComment> {
+    static func commentPoetry(uid: Int, pid: String, content: String) -> Promise<Comment> {
         let time = Utils.getTimestamp()
-        return Request.post(urls["comment"]!, params: ["uid": uid, "pid": pid, "content": content, "time": time]).then{ response -> WikiPoetryComment in
+        return Request.post(urls["comment"]!, params: ["uid": uid, "pid": pid, "content": content, "time": time]).then{ response -> Comment in
             let comment = response["comment"]
-            return getCommentFromJSON(json: comment)
+            return Comment.parse(json: comment)
         }
     }
     
-    static func getCommentFromJSON(json: JSON) -> WikiPoetryComment {
-        return WikiPoetryComment(
+    static func getCommentFromJSON(json: JSON) -> Comment {
+        return Comment(
             uid: json["uid"].intValue,
-            name: json["name"].stringValue,
+            name: json["username"].stringValue,
             avatar: json["avatar"].stringValue,
             content: json["content"].stringValue,
             date: json["date"].stringValue,
@@ -275,7 +275,7 @@ class WikiService {
     static func getLikeFromJSON(json: JSON) -> WikiPoetryLike {
         return WikiPoetryLike(
             uid: json["uid"].intValue,
-            name: json["name"].stringValue,
+            name: json["username"].stringValue,
             avatar: json["avatar"].stringValue,
             time: json["time"].intValue
         )

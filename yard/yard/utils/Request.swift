@@ -92,23 +92,22 @@ class Request {
             Alamofire.upload(
                 multipartFormData: { (multipartFormData) in
                     
-                    
-                        for (key, value) in params {
-                            if let string = value as? String {
-                                
-                                multipartFormData.append(string.data(using: String.Encoding.utf8)!, withName: key)
-                            } else if let int = value as? Int {
-                                multipartFormData.append(String(int).data(using: String.Encoding.utf8)!, withName: key)
-                            } else if key == "data" {
-                                do {
-                                    let d = try JSONSerialization.data(withJSONObject: value, options: JSONSerialization.WritingOptions())
-                                    multipartFormData.append(d, withName: key)
-                                } catch {
-                                    print(error)
-                                }
-                                
+                    for (key, value) in params {
+                        if let string = value as? String {
+                            
+                            multipartFormData.append(string.data(using: String.Encoding.utf8)!, withName: key)
+                        } else if let int = value as? Int {
+                            multipartFormData.append(String(int).data(using: String.Encoding.utf8)!, withName: key)
+                        } else if key == "data" {
+                            do {
+                                let d = try JSONSerialization.data(withJSONObject: value, options: JSONSerialization.WritingOptions())
+                                multipartFormData.append(d, withName: key)
+                            } catch {
+                                print(error)
                             }
+                            
                         }
+                    }
                     
                     
                     var index = 0
@@ -133,8 +132,17 @@ class Request {
                                 
                                 return
                             }
-                            if let json = response.result.value {
-                                fulfill(JSON(json))
+                            if let source = response.result.value {
+                                let json = JSON(source)
+                                if json["status"].boolValue {
+                                    fulfill(json["data"])
+                                } else {
+                                    let error = NSError(domain: url, code: 601, userInfo: [
+                                        NSLocalizedDescriptionKey: json["message"].stringValue
+                                        ])
+                                    reject(error)
+                                    return
+                                }
                             }
                         }
                     case .failure(let encodingError):

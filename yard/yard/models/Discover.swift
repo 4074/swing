@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import SwiftyJSON
 
 struct DiscoverApplication {
     let key: String
@@ -35,11 +36,51 @@ struct PostItem {
     let id: Int
     let author: UserLite
     let content: String
+    let thumbnails: [String]
     let images: [String]
     let poetry: WikiPoetryContent?
     let date: Int
     var likes: [UserLite]
     var comments: [Comment]
+    var local: Bool
+    
+    static func parse(json: JSON) -> PostItem {
+        var thumbnails = [String]()
+        var images = [String]()
+        
+        for (_, i) in json["thumbnails"] {
+            thumbnails.append(i.stringValue)
+        }
+        
+        for (_, i) in json["images"] {
+            images.append(i.stringValue)
+        }
+        
+        let poetry = WikiService.getPoetryContentFromJSON(json: json["poetry"])
+        
+        var likes = [UserLite]()
+        for (_, l) in json["likes"] {
+            likes.append(UserLite.parse(json: l))
+        }
+        
+        var comments = [Comment]()
+        for (_, l) in json["comments"] {
+            comments.append(Comment.parse(json: l))
+        }
+        
+        return PostItem(
+            id: json["id"].intValue,
+            author: UserLite.parse(json: json["author"]),
+            content: json["content"].stringValue,
+            thumbnails: thumbnails,
+            images: images,
+            poetry: poetry.id.isEmpty ? nil : poetry,
+            date: json["date"].intValue,
+            likes: likes,
+            comments: comments,
+            local: json["local"].boolValue
+        )
+    }
 }
 
 

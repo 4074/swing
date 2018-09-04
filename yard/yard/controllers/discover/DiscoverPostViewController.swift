@@ -162,7 +162,8 @@ class DiscoverPostViewController: BaseViewController {
         nameLabel.text = post.author.username
         dateLabel.text = Utils.getDateTextSinceNow(time: post.date)
         textView.text = post.content
-        pictureView.render(data: post.images)
+        
+        pictureView.render(data: post.images, thumbnail: post.images.count == 1 ? post.images : post.thumbnails)
         pictureView.snp.updateConstraints { (make) in
             make.width.equalTo(pictureView.frame.width)
             make.height.equalTo(pictureView.frame.height)

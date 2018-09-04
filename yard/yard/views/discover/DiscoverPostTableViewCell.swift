@@ -91,8 +91,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
         contentLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.top.equalTo(avatarImageView.snp.bottom).offset(4)
-            make.height.equalTo(20)
+            make.top.equalTo(avatarImageView.snp.bottom)
         }
         contentLabel.font = Theme.font.text.withSize(16)
         contentLabel.textColor = Theme.textColor.black
@@ -131,15 +130,17 @@ class DiscoverPostTableViewCell: UITableViewCell {
         Shaper.setImage(imageView: avatarImageView, url: data.author.avatar)
         nameLabel.text = data.author.username
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date)
-        contentLabel.text = data.content
-        pictureView.render(data: data.images)
+        
+        contentLabel.attributedText = NSAttributedString(string: data.content, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
+        
+        pictureView.render(data: data.images, thumbnail: data.images.count == 1 ? data.images : data.thumbnails)
         pictureView.snp.updateConstraints { (make) in
             make.width.equalTo(pictureView.frame.width)
             make.height.equalTo(pictureView.frame.height)
         }
         poetryView.render(data: data.poetry)
         poetryView.snp.updateConstraints { (make) in
-            make.height.equalTo(poetryView.frame.height)
+            make.height.equalTo(data.poetry == nil ? 0 : poetryView.frame.height)
         }
         
         actionView.post = data
@@ -163,15 +164,43 @@ class DiscoverPostTableViewCell: UITableViewCell {
         poetryView.setLineColor()
     }
     
+    static func getContentTextAttributes() -> [NSAttributedStringKey: Any] {
+        let style = NSMutableParagraphStyle()
+//        style.lineSpacing = 4
+        style.lineHeightMultiple = 1.2
+        
+        return [
+            NSAttributedStringKey.font: Theme.font.text.withSize(16),
+            NSAttributedStringKey.paragraphStyle: style
+        ]
+    }
+    
     static func computeHeight(width: CGFloat, data: PostItem) -> CGFloat {
         let wrapWidth = width - (8 + 28) - spacing * 2
-        var height = spacing + 28 + 4
-        height += data.content.height(width: wrapWidth, attributes: [NSAttributedStringKey.font : Theme.font.text.withSize(16)])
-        height += 8
-        height += PictureView.computeSize(width: wrapWidth, data: data.images).view.height
-        height += 12
-        height += DiscoverPostPoetryView.computeHeight(width: wrapWidth, data: data.poetry).view
-        height += 12
+        var height = spacing + 28 + 0
+        
+        if !data.content.isEmpty {
+            let contentHeight = data.content.height(
+                width: wrapWidth,
+                attributes: getContentTextAttributes()
+            )
+            
+            height += contentHeight
+            height += 8
+        } else {
+            height += 12
+        }
+        
+        if !data.images.isEmpty {
+            height += PictureView.computeSize(width: wrapWidth, data: data.images).view.height
+            height += 12
+        }
+        
+        if data.poetry != nil {
+            height += DiscoverPostPoetryView.computeHeight(width: wrapWidth, data: data.poetry, minHeight: 0).view
+            height += 12
+        }
+        
         height += 8
         height += 32 + 4
         

@@ -10,6 +10,28 @@ import UIKit
 import Photos
 import DKImagePickerController
 import ExtensionKit
+import Kingfisher
+
+extension UIImage {
+    public func resize1(to: CGSize, type: Int = 0) -> UIImage {
+        let origin = self.size
+        
+        let widthRatio = to.width / origin.width
+        let heightRatio = to.height / origin.height
+        let ratio = type == 0 ? min(widthRatio, heightRatio) : max(widthRatio, heightRatio)
+        let size = CGSize(width: origin.width * ratio, height: origin.height * ratio)
+        
+        let rect = CGRect(x: 0, y: 0, width: size.width, height: size.height)
+        
+        UIGraphicsBeginImageContextWithOptions(size, false, 1)
+        self.draw(in: rect)
+        
+        let image = UIGraphicsGetImageFromCurrentImageContext()!
+        UIGraphicsEndImageContext()
+        
+        return image
+    }
+}
 
 class EditorViewController: BaseViewController {
     
@@ -26,7 +48,8 @@ class EditorViewController: BaseViewController {
     var poetryView: DiscoverPostPoetryView!
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
-    var images = [DKAsset]()
+    var images: [UIImage] = []
+    var imageAssets = [DKAsset]()
     var imageUrls = [URL]()
     var poetry: WikiPoetryContent?
     
@@ -77,7 +100,6 @@ class EditorViewController: BaseViewController {
             make.bottom.equalToSuperview()
             make.height.equalTo(32)
         }
-//        barView.backgroundColor = Theme.color.grayBackground
         
         collectionView = Shaper.createDefaultCollectionView(view.frame.width - 48, count: 3, cellSpacing: 4)
         collectionViewLayout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout
@@ -163,16 +185,67 @@ class EditorViewController: BaseViewController {
         guard let user = AuthServive.user else {
             return
         }
+        
         view.toggleSpinView(spinView, visible: true)
         _ = PostService.createPost(uid: user.id, content: content, images: images, poetry: poetry).then{ result -> Void in
             self.view.toggleSpinView(self.spinView, visible: false)
             self.dismiss(animated: true, completion: nil)
             if let d = self.didCreate {
                 d(result)
+                self.uploadImage(id: result.id, urls: self.imageUrls)
             }
         }.catch{ error in
             self.view.toggleSpinView(self.spinView, visible: false)
             self.displayToast(message: "保存失败")
+        }
+    }
+    
+    func uploadImage(id: Int, urls: [URL]) {
+        DispatchQueue(label: "name.4074.poetry.editor.image.upload").async {
+            var images = [RequestUploadFileItem]()
+            for url in urls {
+                do {
+                    let d = try Data(contentsOf: url)
+                    if let image = UIImage(data: d) {
+                        var imageToSave = image
+                        // resize image if too large
+                        if image.size.width > 1080 || image.size.height > 1080 {
+                            imageToSave = image.resize1(to: CGSize(width: 1080, height: 1080), type: 0)
+                        }
+                        // compress image
+                        let size = imageToSave.asData()!.count
+//                        if size > 2048000 {
+//                            if let data = imageToSave.compressTo(size: 1) {
+//                                images.append(
+//                                    RequestUploadFileItem(
+//                                        fileName: url.lastPathComponent,
+//                                        type: "image/jpeg",
+//                                        data: data
+//                                    )
+//                                )
+//                            }
+//                        } else {
+                        let s: CGFloat = size > 2024000 ? (size > 4048000 ? 0.6 : 0.7) : 0.8
+                        if let data = UIImageJPEGRepresentation(imageToSave, s) {
+                                images.append(
+                                    RequestUploadFileItem(
+                                        fileName: url.lastPathComponent,
+                                        type: "image/jpeg",
+                                        data: data
+                                    )
+                                )
+                            }
+//                        }
+                    }
+                } catch {
+                    print(error)
+                }
+            }
+            
+            // upload
+            DispatchQueue.main.async {
+                _ = PostService.uploadImage(id: id, images: images)
+            }
         }
     }
     
@@ -182,12 +255,12 @@ class EditorViewController: BaseViewController {
         imagePicker.exporter = DKImageAssetExporter(configuration: config)
         imagePicker.didSelectAssets = {(assets: [DKAsset]) in
             self.imageUrls = []
-            self.images = assets
+            self.imageAssets = assets
             
             imagePicker.exporter?.exportAssetsAsynchronously(assets: assets, completion: { (result) in
                 for a in assets {
                     if let url = a.localTemporaryPath {
-                        self.imageUrls.append(url)
+                        self.imageUrls.append(URL(string: url.absoluteString)!)
                     }
                 }
                 self.collectionView.reloadData()
@@ -206,23 +279,14 @@ extension EditorViewController: UITextViewDelegate {
 
 extension EditorViewController: UICollectionViewDataSource, UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return images.count + 1
+        return imageUrls.count + 1
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        if indexPath.row < images.count {
+        if indexPath.row < imageAssets.count {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Cell", for: indexPath) as! EditorCollectionViewImageCell
-            let layout = collectionView.collectionViewLayout as! UICollectionViewFlowLayout
-            let asset = images[indexPath.row]
-            
-            asset.fetchImage(with: layout.itemSize.toPixel(), completeBlock: { image, info in
-                if let image = image {
-                    cell.imageView.image = image.resize(to: self.collectionViewLayout.itemSize, type: 1)
-                } else {
-                    cell.imageView.image = image
-                }
-                
-            })
+            cell.imageView.frame = CGRect(origin: .zero, size: self.collectionViewLayout.itemSize)
+            cell.imageView.hnk_setImageFromURL(imageUrls[indexPath.row])
             return cell
         } else {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Empty", for: indexPath) as! EditorCollectionViewEmptyCell
@@ -232,7 +296,7 @@ extension EditorViewController: UICollectionViewDataSource, UICollectionViewDele
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        if indexPath.row == images.count {
+        if indexPath.row == imageAssets.count {
             self.presentImagePicker()
         }
     }
@@ -252,10 +316,9 @@ class EditorCollectionViewImageCell: UICollectionViewCell {
     }
     
     func initView() {
-        
-        //        contentView.layer.addBorder(Theme.color.darkBorder)
-        
         imageView = UIImageView()
+        imageView.contentMode = .scaleAspectFill
+        imageView.layer.masksToBounds = true
         contentView.addSubview(imageView)
         imageView.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()

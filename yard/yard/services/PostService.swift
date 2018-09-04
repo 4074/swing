@@ -13,6 +13,7 @@ import Alamofire
 
 fileprivate enum urls: String {
     case create = "post/create"
+    case upload = "post/upload"
     case list = "post/list"
     case like = "post/like"
     case comment = "post/comment"
@@ -20,44 +21,33 @@ fileprivate enum urls: String {
 
 class PostService {
     
-    @discardableResult
     static func createPost(uid: Int, content: String, images: [URL] = [], poetry: WikiPoetryContent?) -> Promise<PostItem> {
         let url = urls.create.rawValue
-        var params: [String: Any] = ["uid": uid, "content": content, "date": Utils.getTimestamp()]
+        let imageString = images.map { u -> String in
+            return u.absoluteString
+        }
+        var params: [String: Any] = [
+            "uid": uid,
+            "content": content,
+            "thumbnails": imageString,
+            "images": imageString,
+            "date": Utils.getTimestamp()
+        ]
         if let p = poetry {
             params["pid"] = p.id
         }
-        return Request.upload(url, params: params, urls: images).then{ result -> PostItem in
-            var images = [String]()
-            let item = result["post"]
-            
-            for (_, i) in item["images"] {
-                images.append(i.stringValue)
-            }
-            
-            let poetry = WikiService.getPoetryContentFromJSON(json: item["poetry"])
-            
-            var likes = [UserLite]()
-            for (_, l) in item["likes"] {
-                likes.append(UserLite.parse(json: l))
-            }
-            
-            var comments = [Comment]()
-            for (_, l) in item["comments"] {
-                comments.append(Comment.parse(json: l))
-            }
-            
-            return PostItem(
-                id: item["id"].intValue,
-                author: UserLite.parse(json: item["author"]),
-                content: item["content"].stringValue,
-                images: images,
-                poetry: poetry.id.isEmpty ? nil : poetry,
-                date: item["date"].intValue,
-                likes: likes,
-                comments: comments
-            )
-            
+        
+        return Request.post(url, params: params).then{ result -> PostItem in
+            return PostItem.parse(json: result["post"])
+        }
+    }
+    
+    static func uploadImage(id: Int, images: [RequestUploadFileItem] = []) -> Promise<PostItem> {
+        let url = urls.upload.rawValue
+        let params: [String: Any] = ["id": id]
+
+        return Request.upload(url, params: params, files: images).then{ result -> PostItem in
+            return PostItem.parse(json: result["post"])
         }
     }
     
@@ -67,35 +57,8 @@ class PostService {
             var list = [PostItem]()
             
             for (_, item) in result["list"] {
-                var images = [String]()
-                
-                for (_, i) in item["images"] {
-                    images.append(i.stringValue)
-                }
-                
-                let poetry = WikiService.getPoetryContentFromJSON(json: item["poetry"])
-                
-                var likes = [UserLite]()
-                for (_, l) in item["likes"] {
-                    likes.append(UserLite.parse(json: l))
-                }
-                
-                var comments = [Comment]()
-                for (_, l) in item["comments"] {
-                    comments.append(Comment.parse(json: l))
-                }
-                
                 list.append(
-                    PostItem(
-                        id: item["id"].intValue,
-                        author: UserLite.parse(json: item["author"]),
-                        content: item["content"].stringValue,
-                        images: images,
-                        poetry: poetry.id.isEmpty ? nil : poetry,
-                        date: item["date"].intValue,
-                        likes: likes,
-                        comments: comments
-                    )
+                    PostItem.parse(json: item)
                 )
             }
             return list

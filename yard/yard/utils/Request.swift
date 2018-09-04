@@ -11,9 +11,15 @@ import Alamofire
 import PromiseKit
 import SwiftyJSON
 
+struct RequestUploadFileItem {
+    let fileName: String
+    let type: String
+    let data: Data
+}
+
 class Request {
     static let host: String = {
-        return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://10.0.0.2:4080/api/"][Config.env]
+        return ["https://yard.4074.name/api/", "https://yard.4074.name/api/", "http://10.249.45.174:4080/api/"][Config.env]
     }()
     
     static let appkey = "bnNslGIs4NyMHx3e"
@@ -84,7 +90,7 @@ class Request {
         }
     }
     
-    static func upload(_ url: String, params: [String: Any] = [:], urls: [URL] = []) -> Promise<JSON> {
+    static func upload(_ url: String, params: [String: Any] = [:], files: [RequestUploadFileItem] = []) -> Promise<JSON> {
         let url = host + url
         let params = createParams(source: params)
         
@@ -111,8 +117,8 @@ class Request {
                     
                     
                     var index = 0
-                    for url in urls {
-                        multipartFormData.append(url, withName: "file-" + String(index))
+                    for file in files {
+                        multipartFormData.append(file.data, withName: "file-" + String(index), fileName: file.fileName, mimeType: file.type)
                         index += 1
                     }
                 },

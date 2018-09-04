@@ -14,6 +14,7 @@ class PictureView: UIView {
     
     var collectionView: UICollectionView!
     var itemSize: CGSize = CGSize(width: 60, height: 60)
+    var thumbnail: [String] = []
     var data: [String] = []
     var width: CGFloat = 0
     var imageViews: [UIImageView] = []
@@ -41,8 +42,9 @@ class PictureView: UIView {
         
     }
     
-    func render(data: [String]) {
+    func render(data: [String], thumbnail: [String]) {
         self.data = data
+        self.thumbnail = thumbnail
         
         let sizes = PictureView.computeSize(width: width, data: data)
         frame = CGRect(origin: frame.origin, size: sizes.view)
@@ -123,12 +125,12 @@ extension PictureView: UICollectionViewDataSource, UICollectionViewDelegate, UIC
     }
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return data.count
+        return thumbnail.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Cell", for: indexPath) as! PictureCollectionViewCell
-        let item = data[indexPath.row]
+        let item = thumbnail[indexPath.row]
         
         imageViews.append(cell.imageView)
         

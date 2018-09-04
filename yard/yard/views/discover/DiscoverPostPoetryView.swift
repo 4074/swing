@@ -149,10 +149,11 @@ class DiscoverPostPoetryView: UIView {
         lineView.backgroundColor = Theme.color.tint
     }
     
-    static func computeHeight(width: CGFloat, data: WikiPoetryContent?) -> (view: CGFloat, content: CGFloat) {
+    static func computeHeight(width: CGFloat, data: WikiPoetryContent?, minHeight: CGFloat = minHeight) -> (view: CGFloat, content: CGFloat) {
         var height = minHeight
-        var textHeight = maxTextHeight
+        var textHeight: CGFloat = 0
         if let p = data {
+            textHeight = maxTextHeight
             let text = p.paragraghs.joined(separator: "\n")
             textHeight = text.height(width: width - 32, attributes: DiscoverPostPoetryView.getContentTextAttributes())
             textHeight = min(textHeight, maxTextHeight)

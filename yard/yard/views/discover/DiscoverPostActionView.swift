@@ -10,7 +10,11 @@ import UIKit
 
 class DiscoverPostActionView: UIView {
     
-    var post: PostItem!
+    var post: PostItem! {
+        didSet {
+            commentCount = post.comments.count
+        }
+    }
     var iconSize = CGSize(width: 20, height: 20)
     var buttonSize = CGSize(width: 60, height: 32)
     let keys: [String] = ["share", "like", "comment"]
@@ -34,6 +38,16 @@ class DiscoverPostActionView: UIView {
                 likeButton.setTitle(" \(likeCount)", for: .normal)
             } else {
                 likeButton.setTitle("", for: .normal)
+            }
+        }
+    }
+    
+    var commentCount: Int = 0 {
+        didSet {
+            if commentCount > 0 {
+                commentButton.setTitle(" \(commentCount)", for: .normal)
+            } else {
+                commentButton.setTitle("", for: .normal)
             }
         }
     }
@@ -90,7 +104,6 @@ class DiscoverPostActionView: UIView {
         styleButton(button: commentButton)
         commentButton.tag = 2
         commentButton.setImage(UIImage.ionicon(with: .iosTextOutline, textColor: Theme.textColor.darkGray, size: iconSize), for: .normal)
-        commentButton.setTitle(" 48", for: .normal)
     }
     
     func styleButton(button: UIButton) {

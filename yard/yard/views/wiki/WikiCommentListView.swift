@@ -170,8 +170,8 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
     }
     
     func renderView(dataSource: Comment) {
-        nameLabel.text = dataSource.name
-        Shaper.setImage(imageView: avatarView, url: dataSource.avatar)
+        nameLabel.text = dataSource.author.username
+        Shaper.setImage(imageView: avatarView, url: dataSource.author.avatar)
         dateLabel.text = Utils.getDateTextSinceNow(time: dataSource.time)
         
         textView.attributedText = NSAttributedString(string: dataSource.content, attributes: WikiCommentTableViewCell.attributes)

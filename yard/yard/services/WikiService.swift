@@ -161,12 +161,12 @@ class WikiService {
             )
             for (_, item) in info["comments"] {
                 poetryInfo.comments.append(
-                    getCommentFromJSON(json: item)
+                    Comment.parse(json: item)
                 )
             }
             for (_, item) in info["likes"] {
                 poetryInfo.likes.append(
-                    getLikeFromJSON(json: item)
+                    UserLite.parse(json: item)
                 )
             }
             
@@ -259,26 +259,6 @@ class WikiService {
             let comment = response["comment"]
             return Comment.parse(json: comment)
         }
-    }
-    
-    static func getCommentFromJSON(json: JSON) -> Comment {
-        return Comment(
-            uid: json["uid"].intValue,
-            name: json["username"].stringValue,
-            avatar: json["avatar"].stringValue,
-            content: json["content"].stringValue,
-            date: json["date"].stringValue,
-            time: json["time"].intValue
-        )
-    }
-    
-    static func getLikeFromJSON(json: JSON) -> WikiPoetryLike {
-        return WikiPoetryLike(
-            uid: json["uid"].intValue,
-            name: json["username"].stringValue,
-            avatar: json["avatar"].stringValue,
-            time: json["time"].intValue
-        )
     }
     
     static func getIconColorForCollection(collection: WikiCollectionItem) -> ((light: UIColor, dark: UIColor)?) {

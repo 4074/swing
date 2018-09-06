@@ -84,35 +84,24 @@ struct WikiPoetryAction {
 }
 
 struct WikiPoetryInfo {
-    var likes: [WikiPoetryLike]
+    var likes: [UserLite]
     var comments: [Comment]
 }
 
 struct Comment {
-    let uid: Int
-    let name: String
-    let avatar: String
+    let author: UserLite
     let content: String
     let date: String
     let time: Int
     
     static func parse(json: JSON) -> Comment {
         return Comment(
-            uid: json["uid"].intValue,
-            name: json["name"].stringValue,
-            avatar: json["avatar"].stringValue,
+            author: UserLite.parse(json: json["author"]),
             content: json["content"].stringValue,
             date: json["date"].stringValue,
             time: json["time"].intValue
         )
     }
-}
-
-struct WikiPoetryLike {
-    let uid: Int
-    let name: String
-    let avatar: String
-    let time: Int
 }
 
 struct WikiAuthorGroup {

@@ -17,6 +17,7 @@ fileprivate enum urls: String {
     case list = "post/list"
     case like = "post/like"
     case comment = "post/comment"
+    case comments = "post/comments"
 }
 
 class PostService {
@@ -76,6 +77,18 @@ class PostService {
         return Request.post(urls.comment.rawValue, params: ["uid": uid, "id": id, "content": content, "time": time]).then{ response -> Comment in
             let comment = response["comment"]
             return Comment.parse(json: comment)
+        }
+    }
+    
+    static func loadComments(id: Int, offset: Int) -> Promise<[Comment]> {
+        return Request.post(urls.comments.rawValue, params: ["id": id, "offset": offset]).then{ response -> [Comment] in
+            var comments = [Comment]()
+            
+            for (_, item) in response["comments"] {
+                comments.append(Comment.parse(json: item))
+            }
+            
+            return comments
         }
     }
 }

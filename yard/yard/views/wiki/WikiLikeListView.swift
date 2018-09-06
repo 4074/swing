@@ -17,10 +17,11 @@ class WikiLikeListView: UIView {
     
     var imageWidth: CGFloat = 24
     var imageSpacing: CGFloat = 4
-    var dataSource: [WikiPoetryLike] = []
+    var dataSource: [UserLite] = []
+    var height: CGFloat = 60
 
-    init(width: CGFloat, likes: [WikiPoetryLike]) {
-        super.init(frame: CGRect(x: 0, y: 0, width: width, height: 60))
+    init(width: CGFloat, likes: [UserLite]) {
+        super.init(frame: CGRect(x: 0, y: 0, width: width, height: height))
         dataSource = likes
         initView()
     }
@@ -71,7 +72,7 @@ class WikiLikeListView: UIView {
         isHidden = dataSource.count == 0
     }
     
-    func renderView(likes: [WikiPoetryLike]) {
+    func renderView(likes: [UserLite]) {
         dataSource = likes
         
         for v in imageViews {
@@ -96,7 +97,7 @@ class WikiLikeListView: UIView {
         return CGFloat(dataSource.count) * (imageWidth + imageSpacing)
     }
     
-    func AddImageView(like: WikiPoetryLike) {
+    func AddImageView(like: UserLite) {
         if frame.width - 14 - 60 - (CGFloat(imageViews.count + 1) * imageWidth + imageSpacing) < 0 {
             return
         }

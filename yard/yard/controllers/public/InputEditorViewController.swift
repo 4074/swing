@@ -14,11 +14,13 @@ class InputEditorViewController: BaseViewController {
     var keyboardHeight: CGFloat = 0
     
     var shouldListenKeyboard: Bool = false
+    var hasListen: Bool = false
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        if shouldListenKeyboard {
+        if shouldListenKeyboard && hasListen {
+            hasListen = true
             listenKeyboard()
         }
     }
@@ -27,6 +29,7 @@ class InputEditorViewController: BaseViewController {
         super.viewDidDisappear(animated)
         
         if shouldListenKeyboard {
+            hasListen = false
             NotificationCenter.default.removeObserver(self, name: NSNotification.Name.UIKeyboardWillShow, object: nil)
             NotificationCenter.default.removeObserver(self, name: NSNotification.Name.UIKeyboardWillHide, object: nil)
         }
@@ -56,6 +59,8 @@ class InputEditorViewController: BaseViewController {
         inputEditor.heightDidChange = inputHeightDidChange
         inputEditor.didSend = inputDidSend
         view.addSubview(inputEditor)
+        
+        listenKeyboard()
     }
     
     func listenKeyboard() {

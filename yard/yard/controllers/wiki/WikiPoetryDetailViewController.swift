@@ -303,16 +303,15 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         if let user = AuthServive.user {
             if dataSource.action.like {
                 dataSource.info.likes.append(
-                    WikiPoetryLike(
-                        uid: user.id,
-                        name: user.username,
-                        avatar: user.avatar,
-                        time: Utils.getTimestamp()
+                    UserLite(
+                        id: user.id,
+                        username: user.username,
+                        avatar: user.avatar
                     )
                 )
             } else {
                 if let index = dataSource.info.likes.firstIndex(where: { (item) -> Bool in
-                    return item.uid == user.id
+                    return item.id == user.id
                 }) {
                     dataSource.info.likes.remove(at: index)
                 }
@@ -392,12 +391,6 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     
     @objc override func keyboardWillHide(notification: NSNotification) {
         inputEditor.frame.origin.y = view.frame.height - actionView.frame.height - inputEditor.frame.height
-    }
-    
-    override func inputHeightDidChange(_ height: CGFloat, _ line: Int) {
-        UIView.animate(withDuration: 0.2) {
-            self.inputEditor.frame = CGRect(x: 0, y: self.view.frame.height - self.keyboardHeight - height, width: self.inputEditor.frame.width, height: height)
-        }
     }
     
     override func inputDidSend(_ text: String) {

@@ -14,7 +14,7 @@ class DiscoverPostViewController: BaseViewController {
     var avatarImageView: UIImageView!
     var nameLabel: UILabel!
     var dateLabel: UILabel!
-    var textView: UITextView!
+    var contentLabel: UILabel!
     
     var pictureView: PictureView!
     var poetryView: DiscoverPostPoetryView!
@@ -22,6 +22,8 @@ class DiscoverPostViewController: BaseViewController {
     var likeListView: WikiLikeListView!
     var commentListView: WikiCommentListView!
     var shareButtonView: ShareButtonView?
+    
+    var inputEditor: InputEditor!
     
     var tableView: UITableView!
     var tableHeaderView: UIView!
@@ -80,39 +82,48 @@ class DiscoverPostViewController: BaseViewController {
         dateLabel.font = Theme.font.text.withSize(12)
         dateLabel.textColor = Theme.textColor.gray
         
-        textView = UITextView()
-        tableHeaderView.addSubview(textView)
-        textView.snp.makeConstraints { (make) in
+        contentLabel = UILabel()
+        tableHeaderView.addSubview(contentLabel)
+        contentLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
             make.trailing.equalToSuperview().inset(spacing)
-            make.top.equalTo(avatarImageView.snp.bottom).offset(16)
-            make.height.equalTo(20)
+            make.top.equalTo(avatarImageView.snp.bottom).offset(post.content.isEmpty ? 0 : 12)
+            if post.content.isEmpty {
+                make.height.equalTo(0)
+            }
         }
-        textView.font = Theme.font.text.withSize(16)
-        textView.textColor = Theme.textColor.black
-        textView.textContainerInset = .zero
-        textView.contentInset = .zero
-        textView.textContainer.lineFragmentPadding = 0
-        textView.isScrollEnabled = false
-        textView.isEditable = false
+        contentLabel.font = Theme.font.text.withSize(16)
+        contentLabel.textColor = Theme.textColor.black
         
         pictureView = PictureView(width: view.frame.width - spacing * 2, data: [])
         tableHeaderView.addSubview(pictureView)
         pictureView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
-            make.top.equalTo(textView.snp.bottom).offset(16)
-            make.width.equalTo(pictureView.frame.width)
-            make.height.equalTo(pictureView.frame.height)
+            if !post.images.isEmpty {
+                make.top.equalTo(contentLabel.snp.bottom).offset(12)
+                make.width.equalTo(pictureView.frame.width)
+                make.height.equalTo(pictureView.frame.height)
+            } else {
+                make.top.equalTo(contentLabel.snp.bottom)
+                make.width.equalTo(0)
+                make.height.equalTo(0)
+            }
         }
         pictureView.controller = self
         
-        poetryView = DiscoverPostPoetryView()
+        poetryView = DiscoverPostPoetryView(frame: CGRect(x: 0, y: 0, width: view.frame.width - spacing * 2, height: 0))
+        poetryView.render(data: post.poetry)
         tableHeaderView.addSubview(poetryView)
         poetryView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
             make.trailing.equalToSuperview().inset(spacing)
-            make.top.equalTo(pictureView.snp.bottom).offset(16)
-            make.height.equalTo(90)
+            if post.poetry != nil {
+                make.top.equalTo(pictureView.snp.bottom).offset(12)
+                make.height.equalTo(poetryView.frame.height)
+            } else {
+                make.top.equalTo(pictureView.snp.bottom)
+                make.height.equalTo(0)
+            }
         }
         poetryView.controller = self
         
@@ -161,16 +172,14 @@ class DiscoverPostViewController: BaseViewController {
         Shaper.setImage(imageView: avatarImageView, url: post.author.avatar)
         nameLabel.text = post.author.username
         dateLabel.text = Utils.getDateTextSinceNow(time: post.date)
-        textView.text = post.content
+        contentLabel.attributedText = NSAttributedString(string: post.content, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
         
-        pictureView.render(data: post.images, thumbnail: post.images.count == 1 ? post.images : post.thumbnails)
-        pictureView.snp.updateConstraints { (make) in
-            make.width.equalTo(pictureView.frame.width)
-            make.height.equalTo(pictureView.frame.height)
-        }
-        poetryView.render(data: post.poetry)
-        poetryView.snp.updateConstraints { (make) in
-            make.height.equalTo(poetryView.frame.height)
+        if !post.images.isEmpty {
+            pictureView.render(data: post.images, thumbnail: post.images.count == 1 ? post.images : post.thumbnails)
+            pictureView.snp.updateConstraints { (make) in
+                make.width.equalTo(pictureView.frame.width)
+                make.height.equalTo(pictureView.frame.height)
+            }
         }
     }
     

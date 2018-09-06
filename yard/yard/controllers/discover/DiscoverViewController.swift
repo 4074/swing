@@ -57,6 +57,8 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         tableView.tableFooterView = UIView()
         tableView.dataSource = self
         tableView.delegate = self
+        tableView.rowHeight = UITableViewAutomaticDimension
+        tableView.estimatedRowHeight = 200
         
         let tableHeaderView = UIView()
         collectionView = DiscoverApplicationCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 60))
@@ -210,8 +212,10 @@ extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
         goPostView(post: item)
     }
     
-    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return DiscoverPostTableViewCell.computeHeight(width: view.frame.width, data: posts[indexPath.row])
-    }
+//    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+//        let cell = tableView.cellForRow(at: indexPath) as! DiscoverPostTableViewCell
+//        print(cell.dataSource)
+//        return DiscoverPostTableViewCell.computeHeight(width: view.frame.width, data: posts[indexPath.row])
+//    }
 }
 

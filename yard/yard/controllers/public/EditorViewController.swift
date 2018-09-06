@@ -10,28 +10,7 @@ import UIKit
 import Photos
 import DKImagePickerController
 import ExtensionKit
-import Kingfisher
-
-extension UIImage {
-    public func resize1(to: CGSize, type: Int = 0) -> UIImage {
-        let origin = self.size
-        
-        let widthRatio = to.width / origin.width
-        let heightRatio = to.height / origin.height
-        let ratio = type == 0 ? min(widthRatio, heightRatio) : max(widthRatio, heightRatio)
-        let size = CGSize(width: origin.width * ratio, height: origin.height * ratio)
-        
-        let rect = CGRect(x: 0, y: 0, width: size.width, height: size.height)
-        
-        UIGraphicsBeginImageContextWithOptions(size, false, 1)
-        self.draw(in: rect)
-        
-        let image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
-        
-        return image
-    }
-}
+import JXPhotoBrowser
 
 class EditorViewController: BaseViewController {
     
@@ -48,9 +27,8 @@ class EditorViewController: BaseViewController {
     var poetryView: DiscoverPostPoetryView!
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
-    var images: [UIImage] = []
-    var imageAssets = [DKAsset]()
     var imageUrls = [URL]()
+    var imageMaximum: Int = 9
     var poetry: WikiPoetryContent?
     
     var spacing: CGFloat = 24
@@ -210,7 +188,7 @@ class EditorViewController: BaseViewController {
                         var imageToSave = image
                         // resize image if too large
                         if image.size.width > 1080 || image.size.height > 1080 {
-                            imageToSave = image.resize1(to: CGSize(width: 1080, height: 1080), type: 0)
+                            imageToSave = image.resize(to: CGSize(width: 1080, height: 1080))
                         }
                         // compress image
                         let size = imageToSave.asData()!.count
@@ -252,15 +230,16 @@ class EditorViewController: BaseViewController {
     func presentImagePicker() {
         let imagePicker = DKImagePickerController()
         let config = DKImageAssetExporterConfiguration()
+        imagePicker.maxSelectableCount = imageMaximum - imageUrls.count
         imagePicker.exporter = DKImageAssetExporter(configuration: config)
         imagePicker.didSelectAssets = {(assets: [DKAsset]) in
-            self.imageUrls = []
-            self.imageAssets = assets
-            
             imagePicker.exporter?.exportAssetsAsynchronously(assets: assets, completion: { (result) in
                 for a in assets {
                     if let url = a.localTemporaryPath {
                         self.imageUrls.append(URL(string: url.absoluteString)!)
+                        if self.imageUrls.count >= self.imageMaximum {
+                            break
+                        }
                     }
                 }
                 self.collectionView.reloadData()
@@ -272,6 +251,51 @@ class EditorViewController: BaseViewController {
         }
         self.present(imagePicker, animated: true, completion: nil)
     }
+    
+    func presentImageBrowser(index: Int) {
+        let browser = PhotoBrowser()
+        let removePlugin = PhotoBrowserRemovePlugin()
+        weak var weakBrowser = browser
+        removePlugin.didSelected = { index in
+            self.imageUrls.remove(at: index)
+            self.collectionView.reloadData()
+            weakBrowser?.deleteItem(at: index)
+        }
+        browser.animationType = .scale
+        browser.photoBrowserDelegate = self
+        browser.plugins.append(NumberPageControlPlugin())
+        browser.plugins.append(removePlugin)
+        browser.originPageIndex = index
+        browser.show(from: self)
+    }
+}
+
+extension EditorViewController: PhotoBrowserDelegate {
+    
+    func numberOfPhotos(in photoBrowser: PhotoBrowser) -> Int {
+        return imageUrls.count
+    }
+    
+    func photoBrowser(_ photoBrowser: PhotoBrowser, highQualityUrlForIndex index: Int) -> URL? {
+        return imageUrls[index]
+    }
+    
+    func photoBrowser(_ photoBrowser: PhotoBrowser, rawUrlForIndex index: Int) -> URL? {
+        return nil
+    }
+    
+    func photoBrowser(_ photoBrowser: PhotoBrowser, localImageForIndex index: Int) -> UIImage? {
+        return nil
+    }
+    
+    func photoBrowser(_ photoBrowser: PhotoBrowser, thumbnailImageForIndex index: Int) -> UIImage? {
+        let cell = collectionView?.cellForItem(at: IndexPath(item: index, section: 0)) as? EditorCollectionViewImageCell
+        return cell?.imageView.image
+    }
+    
+    func photoBrowser(_ photoBrowser: PhotoBrowser, thumbnailViewForIndex index: Int) -> UIView? {
+        return collectionView?.cellForItem(at: IndexPath(item: index, section: 0))
+    }
 }
 
 extension EditorViewController: UITextViewDelegate {
@@ -279,13 +303,14 @@ extension EditorViewController: UITextViewDelegate {
 
 extension EditorViewController: UICollectionViewDataSource, UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return imageUrls.count + 1
+        return imageUrls.count + (imageUrls.count >= imageMaximum ? 0 : 1)
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        if indexPath.row < imageAssets.count {
+        if indexPath.row < imageUrls.count {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Cell", for: indexPath) as! EditorCollectionViewImageCell
             cell.imageView.frame = CGRect(origin: .zero, size: self.collectionViewLayout.itemSize)
+            cell.imageView.image = nil
             cell.imageView.hnk_setImageFromURL(imageUrls[indexPath.row])
             return cell
         } else {
@@ -296,8 +321,10 @@ extension EditorViewController: UICollectionViewDataSource, UICollectionViewDele
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        if indexPath.row == imageAssets.count {
-            self.presentImagePicker()
+        if indexPath.row == imageUrls.count {
+            presentImagePicker()
+        } else {
+            presentImageBrowser(index: indexPath.row)
         }
     }
 }

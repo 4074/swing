@@ -120,6 +120,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
         actionView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
+            make.top.equalTo(poetryView.snp.bottom).offset(8)
             make.bottom.equalToSuperview().inset(4)
             make.height.equalTo(32)
         }
@@ -132,16 +133,38 @@ class DiscoverPostTableViewCell: UITableViewCell {
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date)
         
         contentLabel.attributedText = NSAttributedString(string: data.content, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
+        if !data.images.isEmpty {
+            pictureView.isHidden = false
+            pictureView.render(data: data.images, thumbnail: data.images.count == 1 ? data.images : data.thumbnails)
+            pictureView.snp.updateConstraints { (make) in
+                make.top.equalTo(contentLabel.snp.bottom).offset(8)
+                make.width.equalTo(pictureView.frame.width)
+                make.height.equalTo(pictureView.frame.height)
+            }
+        } else {
+            pictureView.isHidden = false
+            pictureView.snp.updateConstraints { (make) in
+                make.top.equalTo(contentLabel.snp.bottom).offset(0)
+                make.width.equalTo(0)
+                make.height.equalTo(0)
+            }
+        }
         
-        pictureView.render(data: data.images, thumbnail: data.images.count == 1 ? data.images : data.thumbnails)
-        pictureView.snp.updateConstraints { (make) in
-            make.width.equalTo(pictureView.frame.width)
-            make.height.equalTo(pictureView.frame.height)
+        if let p = data.poetry {
+            poetryView.isHidden = false
+            poetryView.render(data: p)
+            poetryView.snp.updateConstraints { (make) in
+                make.height.equalTo(poetryView.frame.height)
+                make.top.equalTo(pictureView.snp.bottom).offset(data.images.isEmpty ? 8 : 12)
+            }
+        } else {
+            poetryView.isHidden = true
+            poetryView.snp.updateConstraints { (make) in
+                make.height.equalTo(0)
+                make.top.equalTo(pictureView.snp.bottom).offset(0)
+            }
         }
-        poetryView.render(data: data.poetry)
-        poetryView.snp.updateConstraints { (make) in
-            make.height.equalTo(data.poetry == nil ? 0 : poetryView.frame.height)
-        }
+        
         
         actionView.post = data
         actionView.likeCount = data.likes.count

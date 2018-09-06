@@ -8,7 +8,7 @@
 
 import UIKit
 
-class WikiPoetryDetailViewController: BaseViewController {
+class WikiPoetryDetailViewController: InputEditorViewController {
 
     var moreButton: UIBarButtonItem!
     var scrollView: UIScrollView!
@@ -16,7 +16,11 @@ class WikiPoetryDetailViewController: BaseViewController {
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var poetry: WikiPoetrySummaryItem!
     var dataSource: WikiPoetry!
-    var dataDidLoad: Bool = false
+    var dataDidLoad: Bool = false {
+        didSet {
+            shouldListenKeyboard = dataDidLoad
+        }
+    }
     
     var poetryContentView: WikiPoetryContentView!
     var descriptionTab: UTabColorControl!
@@ -25,9 +29,6 @@ class WikiPoetryDetailViewController: BaseViewController {
     var descriptionTextViews = [UITextView]()
     
     var actionView: WikiPoetryActionView!
-    var inputEditor: InputEditor!
-    var inputEditorMaskView: UIView!
-    var keyboardHeight: CGFloat = 0
     
     var likeListView: WikiLikeListView!
     var commentListView: WikiCommentListView!
@@ -40,27 +41,6 @@ class WikiPoetryDetailViewController: BaseViewController {
         loadData()
     }
     
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        
-        if dataDidLoad {
-            listen()
-        }
-    }
-    
-    override func viewDidDisappear(_ animated: Bool) {
-        super.viewDidDisappear(animated)
-        
-        if dataDidLoad {
-            NotificationCenter.default.removeObserver(self)
-        }
-    }
-    
-    func listen() {
-        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow), name: NSNotification.Name.UIKeyboardWillShow, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: NSNotification.Name.UIKeyboardWillHide, object: nil)
-    }
-
     func initView() {
         initNavigationBar()
         
@@ -125,30 +105,7 @@ class WikiPoetryDetailViewController: BaseViewController {
         actionView.controller = self
         actionView.didSelected = handleAction
         
-        inputEditorMaskView = UIView()
-        view.addSubview(inputEditorMaskView)
-        inputEditorMaskView.snp.makeConstraints { (make) in
-            make.edges.equalToSuperview()
-        }
-        let tap = UITapGestureRecognizer(target: self, action: #selector(handleMaskView))
-        inputEditorMaskView.addGestureRecognizer(tap)
-        inputEditorMaskView.isHidden = true
-        
-        inputEditor = InputEditor(frame: CGRect(x: 0, y: view.frame.height - actionView.frame.height - 46, width: view.frame.width, height: 46))
-        let inputEditorMask = UIView()
-        inputEditor.addSubview(inputEditorMask)
-        inputEditorMask.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.top.equalTo(inputEditor.snp.bottom)
-            make.height.equalTo(20)
-        }
-        inputEditorMask.backgroundColor = .white
-        inputEditor.isHidden = true
-        inputEditor.heightDidChange = inputHeightDidChange
-        inputEditor.didSend = inputDidSend
-        view.addSubview(inputEditor)
-        listen()
+        initEditor(y: view.frame.height - actionView.frame.height)
         
         renderContentView()
         
@@ -337,18 +294,6 @@ class WikiPoetryDetailViewController: BaseViewController {
         present(activityView, animated: true, completion: nil)
     }
     
-    @objc
-    func handleMaskView() {
-        inputEditorMaskView.isHidden = true
-        inputEditor.textView.resignFirstResponder()
-    }
-    
-    func displayEditor() {
-        inputEditorMaskView.isHidden = false
-        inputEditor.isHidden = false
-        inputEditor.textView.becomeFirstResponder()
-    }
-    
     func likePoetry() {
         UIImpactFeedbackGenerator().impactOccurred()
         actionView.like = !actionView.like
@@ -444,27 +389,18 @@ class WikiPoetryDetailViewController: BaseViewController {
         
         return tabs
     }
-}
-
-extension WikiPoetryDetailViewController {
-    @objc func keyboardWillShow(notification: NSNotification) {
-        if inputEditor.isHidden == false, let keyboardSize = (notification.userInfo?[UIKeyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
-            keyboardHeight = keyboardSize.height
-            inputEditor.frame.origin.y = view.frame.height - keyboardSize.height - inputEditor.frame.height
-        }
-    }
     
-    @objc func keyboardWillHide(notification: NSNotification) {
+    @objc override func keyboardWillHide(notification: NSNotification) {
         inputEditor.frame.origin.y = view.frame.height - actionView.frame.height - inputEditor.frame.height
     }
     
-    func inputHeightDidChange(_ height: CGFloat, _ line: Int) {
+    override func inputHeightDidChange(_ height: CGFloat, _ line: Int) {
         UIView.animate(withDuration: 0.2) {
             self.inputEditor.frame = CGRect(x: 0, y: self.view.frame.height - self.keyboardHeight - height, width: self.inputEditor.frame.width, height: height)
         }
     }
     
-    func inputDidSend(_ text: String) {
+    override func inputDidSend(_ text: String) {
         if let user = AuthServive.user {
             WikiService.commentPoetry(
                 uid: user.id,

@@ -23,7 +23,7 @@ def pods
     pod 'HanekeSwift', :git => 'https://github.com/Haneke/HanekeSwift.git'
     pod 'SwiftIcons', '~> 2.2.0'
     pod 'LCActionSheet'
-    pod 'DKImagePickerController', :git => 'https://github.com/zhangao0086/DKImagePickerController'
+    pod 'DKImagePickerController', :subspecs => ['PhotoGallery', 'Camera', 'PhotoEditor'], :git => 'https://github.com/zhangao0086/DKImagePickerController'
     pod 'JXPhotoBrowser'
     pod 'Refresher'
 end

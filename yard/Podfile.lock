@@ -7,14 +7,6 @@ PODS:
   - CryptoSwift (0.10.0)
   - DeviceKit (1.7.0)
   - DKCamera (1.5.3)
-  - DKImagePickerController (4.0.0-beta2):
-    - DKImagePickerController/Camera (= 4.0.0-beta2)
-    - DKImagePickerController/Core (= 4.0.0-beta2)
-    - DKImagePickerController/ImageDataManager (= 4.0.0-beta2)
-    - DKImagePickerController/InlineCamera (= 4.0.0-beta2)
-    - DKImagePickerController/PhotoEditor (= 4.0.0-beta2)
-    - DKImagePickerController/PhotoGallery (= 4.0.0-beta2)
-    - DKImagePickerController/Resource (= 4.0.0-beta2)
   - DKImagePickerController/Camera (4.0.0-beta2):
     - DKCamera
     - DKImagePickerController/Core
@@ -22,9 +14,6 @@ PODS:
     - DKImagePickerController/ImageDataManager
     - DKImagePickerController/Resource
   - DKImagePickerController/ImageDataManager (4.0.0-beta2)
-  - DKImagePickerController/InlineCamera (4.0.0-beta2):
-    - DKCamera
-    - DKImagePickerController/Core
   - DKImagePickerController/PhotoEditor (4.0.0-beta2):
     - CLImageEditor (= 0.2.0)
     - DKImagePickerController/Core
@@ -97,7 +86,9 @@ DEPENDENCIES:
   - Bugrpt
   - CryptoSwift
   - DeviceKit
-  - DKImagePickerController (from `https://github.com/zhangao0086/DKImagePickerController`)
+  - DKImagePickerController/Camera (from `https://github.com/zhangao0086/DKImagePickerController`)
+  - DKImagePickerController/PhotoEditor (from `https://github.com/zhangao0086/DKImagePickerController`)
+  - DKImagePickerController/PhotoGallery (from `https://github.com/zhangao0086/DKImagePickerController`)
   - ExtensionKit (from `https://github.com/4074/ExtensionKit`)
   - HanekeSwift (from `https://github.com/Haneke/HanekeSwift.git`)
   - IoniconsKit (from `https://github.com/4074/IoniconsKit.git`)
@@ -163,7 +154,7 @@ CHECKOUT OPTIONS:
     :commit: ed70d62127e5434bb7a596dbe13ef91fb8071930
     :git: https://github.com/zhangao0086/DKImagePickerController
   ExtensionKit:
-    :commit: 1d3febf9d5443d3c3d56dcb6ef77dcf91fcfec16
+    :commit: 74ea489210d0687c19f8fe342608b46ddfe6bbf8
     :git: https://github.com/4074/ExtensionKit
   HanekeSwift:
     :commit: a6dfc25c343d2fcdeefd8cbf251a3d7b755adc3a
@@ -210,6 +201,6 @@ SPEC CHECKSUMS:
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: e2cf229e3e9b75a45254594b071f90aaaceeeaa1
+PODFILE CHECKSUM: 92d92ecc3b92e3a622229852f100c69a22c47694
 
 COCOAPODS: 1.5.2

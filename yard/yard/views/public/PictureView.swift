@@ -20,10 +20,12 @@ class PictureView: UIView {
     var imageViews: [UIImageView] = []
     
     var controller: UIViewController?
+    var insets: UIEdgeInsets = .zero
     
-    init(width: CGFloat, data: [String]) {
+    init(width: CGFloat, data: [String], insets: UIEdgeInsets = .zero) {
         super.init(frame: CGRect(x: 0, y: 0, width: width, height: 100))
         self.width = width
+        self.insets = insets
         
         let layout = UICollectionViewFlowLayout()
         layout.minimumInteritemSpacing = PictureView.spacing
@@ -34,7 +36,7 @@ class PictureView: UIView {
         collectionView.isScrollEnabled = false
         self.addSubview(collectionView)
         collectionView.snp.makeConstraints { (make) in
-            make.edges.equalToSuperview()
+            make.edges.equalToSuperview().inset(insets)
         }
         collectionView.register(PictureCollectionViewCell.self, forCellWithReuseIdentifier: "Cell")
         collectionView.dataSource = self
@@ -163,6 +165,7 @@ class PictureCollectionViewCell: UICollectionViewCell {
     
     func render(size: CGSize, url: String) {
         imageView.frame = CGRect(origin: .zero, size: size)
+        imageView.image = nil
         Shaper.setImage(imageView: imageView, url: url)
     }
 }

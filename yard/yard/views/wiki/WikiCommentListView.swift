@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import ActiveLabel
 
 class WikiCommentListView: UIView {
 
@@ -94,14 +95,34 @@ extension WikiCommentListView: UITableViewDataSource, UITableViewDelegate {
     }
 }
 
+class UnselectableTextView: UITextView {
+    override func becomeFirstResponder() -> Bool {
+        return false
+    }
+}
+
+extension ActiveLabel {
+    
+    override open func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        super.hitTest(point, with: event)
+        return nil
+    }
+    
+}
+
 class WikiCommentTableViewCell: TableViewSeparatorCell {
     
     var avatarView: UIImageView!
     var nameLabel: UILabel!
-    var textView: UITextView!
+    var contentLabel: UILabel!
     var dateLabel: UILabel!
     
+    var replyView: UIView!
+    var replyLabels: [ActiveLabel] = []
+    var moreButton: UIButton!
+    
     var avatarWidth: CGFloat = 36
+    static let replyLabelMaximum: Int = 6
     static var attributes: [NSAttributedStringKey: Any] {
         let style = NSMutableParagraphStyle()
         style.lineSpacing = 6
@@ -121,6 +142,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
     }
     
     func initView() {
+        Shaper.setCellSelectedView(self)
         avatarView = UIImageView(frame: CGRect(x: 0, y: 0, width: avatarWidth, height: avatarWidth))
         contentView.addSubview(avatarView)
         avatarView.snp.makeConstraints { (make) in
@@ -152,21 +174,47 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
         dateLabel.textColor = Theme.textColor.gray
         dateLabel.textAlignment = .right
         
-        textView = UITextView()
-        contentView.addSubview(textView)
-        textView.snp.makeConstraints { (make) in
+        contentLabel = UILabel()
+        contentView.addSubview(contentLabel)
+        contentLabel.snp.makeConstraints { (make) in
             make.leading.equalTo(nameLabel)
             make.top.equalTo(nameLabel.snp.bottom).offset(10)
             make.trailing.equalToSuperview().inset(16)
-            make.bottom.equalToSuperview().inset(18)
         }
-        textView.font = Theme.font.text.withSize(14)
-        textView.textColor = Theme.textColor.black
-        textView.textContainerInset = .zero
-        textView.contentInset = .zero
-        textView.textContainer.lineFragmentPadding = 0
-        textView.isScrollEnabled = false
-        textView.isEditable = false
+        contentLabel.font = Theme.font.text.withSize(14)
+        contentLabel.textColor = Theme.textColor.black
+        contentLabel.numberOfLines = 0
+        
+        replyView = UIView()
+        contentView.addSubview(replyView)
+        replyView.snp.makeConstraints { (make) in
+            make.leading.equalTo(contentLabel)
+            make.trailing.equalTo(contentLabel)
+            make.top.equalTo(contentLabel.snp.bottom).offset(8)
+            make.bottom.equalToSuperview().inset(12)
+        }
+        replyView.backgroundColor = Theme.color.grayBackground.withAlphaComponent(0.5)
+        replyView.setCornerRadius(4)
+        
+        for _ in 0..<WikiCommentTableViewCell.replyLabelMaximum {
+            let textView = ActiveLabel()
+            replyView.addSubview(textView)
+            textView.snp.makeConstraints { (make) in
+                make.leading.equalToSuperview().inset(12)
+                make.trailing.equalToSuperview().inset(8)
+                if let last = replyLabels.last {
+                    make.top.equalTo(last.snp.bottom).offset(8)
+                } else {
+                    make.top.equalToSuperview().inset(12)
+                }
+            }
+            textView.font = Theme.font.text.withSize(14)
+            textView.textColor = Theme.textColor.darkGray
+            textView.numberOfLines = 0
+            textView.lineSpacing = 6
+            textView.isUserInteractionEnabled = true
+            replyLabels.append(textView)
+        }
     }
     
     func renderView(dataSource: Comment) {
@@ -174,11 +222,52 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
         Shaper.setImage(imageView: avatarView, url: dataSource.author.avatar)
         dateLabel.text = Utils.getDateTextSinceNow(time: dataSource.time)
         
-        textView.attributedText = NSAttributedString(string: dataSource.content, attributes: WikiCommentTableViewCell.attributes)
+        contentLabel.attributedText = NSAttributedString(string: dataSource.content, attributes: WikiCommentTableViewCell.attributes)
+        
+        for (index, reply) in dataSource.reply.enumerated() {
+            if index < replyLabels.count {
+                let label = replyLabels[index]
+                let text = "\(reply.author.username) 回复 \(reply.reply.username) \(reply.content)"
+                
+                let authorType = ActiveType.custom(pattern: "\(reply.author.username)")
+                let replyType = ActiveType.custom(pattern: "\(reply.reply.username)")
+                label.enabledTypes = [.mention, .hashtag, .url, authorType]
+                label.customColor[authorType] = Theme.textColor.green
+                label.customSelectedColor[authorType] = Theme.textColor.green.withAlphaComponent(0.8)
+                label.customColor[replyType] = Theme.textColor.green
+                label.customSelectedColor[replyType] = Theme.textColor.green.withAlphaComponent(0.8)
+                
+                label.text = text
+                
+                label.handleCustomTap(for: authorType) { element in
+                    print("Custom type tapped: \(element)")
+                }
+//                label.handleCustomTap(for: replyType) { element in
+//                    print("Custom type tapped: \(element)")
+//                }
+            }
+        }
     }
     
     static func getHeight(width: CGFloat, dataSource: Comment) -> CGFloat {
         let textWidth = width - 48 - 32
-        return 18 + 16 + 10 + dataSource.content.height(width: textWidth, attributes: attributes) + 18
+        let contentHeight = 18 + 16 + 10 + dataSource.content.height(width: textWidth, attributes: attributes) + 10
+        
+        var replyHeight: CGFloat = 0
+        for (index, reply) in dataSource.reply.enumerated() {
+            if index < replyLabelMaximum {
+                if index == 0 {
+                    replyHeight += 12
+                } else {
+                    replyHeight += 8
+                }
+                replyHeight += reply.content.height(width: textWidth - 20, attributes: attributes)
+            }
+        }
+        if replyHeight > 0 {
+            replyHeight += 24
+        }
+        
+        return contentHeight + replyHeight
     }
 }

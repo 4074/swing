@@ -116,6 +116,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     func goPostView(post: PostItem, isComment: Bool = false) {
         let controller = DiscoverPostViewController()
         controller.post = post
+        controller.fromComment = isComment
         navigationController?.pushViewController(controller, animated: true)
     }
     

@@ -19,6 +19,11 @@ class WikiPoetryContentView: UIView {
         super.init(frame: frame)
     }
     
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesBegan(touches, with: event)
+        textView.selectedTextRange = nil
+    }
+    
     init(poetry: WikiPoetryContent) {
         super.init(frame: .zero)
         dataSource = poetry

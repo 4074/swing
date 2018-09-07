@@ -72,23 +72,30 @@ class PostService {
         }
     }
     
-    static func commentPost(uid: Int, id: Int, content: String) -> Promise<Comment> {
+    static func commentPost(uid: Int, id: Int, content: String, cid: Int = 0, reply: Int = 0) -> Promise<Comment> {
         let time = Utils.getTimestamp()
-        return Request.post(urls.comment.rawValue, params: ["uid": uid, "id": id, "content": content, "time": time]).then{ response -> Comment in
+        return Request.post(urls.comment.rawValue, params: [
+            "uid": uid,
+            "id": id,
+            "content": content,
+            "time": time,
+            "cid": cid,
+            "reply": reply
+        ]).then{ response -> Comment in
             let comment = response["comment"]
             return Comment.parse(json: comment)
         }
     }
     
-    static func loadComments(id: Int, offset: Int) -> Promise<[Comment]> {
-        return Request.post(urls.comments.rawValue, params: ["id": id, "offset": offset]).then{ response -> [Comment] in
+    static func loadComments(id: Int, lastId: Int) -> Promise<(comments: [Comment], lastId: Int, hasMore: Bool)> {
+        return Request.post(urls.comments.rawValue, params: ["id": id, "lastId": lastId]).then{ response -> (comments: [Comment], lastId: Int, hasMore: Bool) in
             var comments = [Comment]()
             
             for (_, item) in response["comments"] {
                 comments.append(Comment.parse(json: item))
             }
             
-            return comments
+            return (comments, response["lastId"].intValue, response["hasMore"].boolValue)
         }
     }
 }

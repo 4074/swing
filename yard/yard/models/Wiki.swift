@@ -89,16 +89,40 @@ struct WikiPoetryInfo {
 }
 
 struct Comment {
+    let id: Int
     let author: UserLite
     let content: String
-    let date: String
     let time: Int
+    let reply: [CommentReply]
     
     static func parse(json: JSON) -> Comment {
+        var reply = [CommentReply]()
+        
+        for (_, item) in json["reply"] {
+            reply.append(CommentReply.parse(json: item))
+        }
+        
         return Comment(
+            id: json["id"].intValue,
             author: UserLite.parse(json: json["author"]),
             content: json["content"].stringValue,
-            date: json["date"].stringValue,
+            time: json["time"].intValue,
+            reply: reply
+        )
+    }
+}
+
+struct CommentReply {
+    let author: UserLite
+    let reply: UserLite
+    let content: String
+    let time: Int
+    
+    static func parse(json: JSON) -> CommentReply {
+        return CommentReply(
+            author: UserLite.parse(json: json["author"]),
+            reply: UserLite.parse(json: json["reply"]),
+            content: json["content"].stringValue,
             time: json["time"].intValue
         )
     }

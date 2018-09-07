@@ -19,6 +19,7 @@ class InputEditor: UIView {
     
     var didSend: ((_ text: String) -> Void)?
     var maxTextCount: Int = 140
+    var placeholderLabel: UILabel?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -43,12 +44,13 @@ class InputEditor: UIView {
         }
         textView.setFont(16)
         textView.setTextColor(Theme.textColor.black)
-        textView.addPlaceholder("这一刻的想法")
         textView.isEditable = true
         textView.delegate = self
         textView.returnKeyType = .send
         textView.textContainer.lineFragmentPadding = 0
         textView.isScrollEnabled = false
+        
+        setPlaceholder()
         
         let style = NSMutableParagraphStyle()
         style.lineSpacing = lineSpacing
@@ -56,6 +58,14 @@ class InputEditor: UIView {
             NSAttributedStringKey.paragraphStyle.rawValue: style,
             NSAttributedStringKey.font.rawValue: textView.font!
         ]
+    }
+    
+    func setPlaceholder(text: String = "这一刻的想法") {
+        if let l = placeholderLabel {
+            l.text = text
+        } else {
+            placeholderLabel = textView.addPlaceholder(text)
+        }        
     }
 }
 

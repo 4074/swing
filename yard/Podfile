@@ -26,6 +26,7 @@ def pods
     pod 'DKImagePickerController', :subspecs => ['PhotoGallery', 'Camera', 'PhotoEditor'], :git => 'https://github.com/zhangao0086/DKImagePickerController'
     pod 'JXPhotoBrowser'
     pod 'Refresher'
+    pod 'ActiveLabel'
 end
 
 target ‘yard’ do

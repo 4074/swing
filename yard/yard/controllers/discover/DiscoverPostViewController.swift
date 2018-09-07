@@ -16,10 +16,12 @@ class DiscoverPostViewController: InputEditorViewController {
             lineView.isHidden = comments.isEmpty
         }
     }
+    var selectedComment: Comment?
     var avatarImageView: UIImageView!
     var nameLabel: UILabel!
     var dateLabel: UILabel!
     var contentLabel: UILabel!
+    var fromComment: Bool = false
     
     var pictureView: PictureView!
     var poetryView: DiscoverPostPoetryView!
@@ -30,9 +32,14 @@ class DiscoverPostViewController: InputEditorViewController {
     
     var tableView: TouchThroughTableView!
     var tableHeaderView: UIView!
+    var tableFooterView: TableLoadingFooterView!
     var tableHeaderHeight: CGFloat = 0
     
     let spacing: CGFloat = 16
+    
+    var lastId: Int = 0
+    var hasMore: Bool = false
+    var moreThanOnePage: Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -52,7 +59,6 @@ class DiscoverPostViewController: InputEditorViewController {
             make.top.equalTo(navigationBar.snp.bottom)
             make.bottom.equalToSuperview().inset(Consts.height.tabBar)
         }
-        tableView.tableFooterView = UIView()
         tableView.register(WikiCommentTableViewCell.self, forCellReuseIdentifier: "Cell")
         tableView.dataSource = self
         tableView.delegate = self
@@ -61,6 +67,9 @@ class DiscoverPostViewController: InputEditorViewController {
         
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 200))
         tableView.tableHeaderView = tableHeaderView
+        
+        tableFooterView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 44))
+        tableView.tableFooterView = tableFooterView
         
         avatarImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 36, height: 36))
         tableHeaderView.addSubview(avatarImageView)
@@ -108,6 +117,7 @@ class DiscoverPostViewController: InputEditorViewController {
         }
         contentLabel.font = Theme.font.text.withSize(16)
         contentLabel.textColor = Theme.textColor.black
+        contentLabel.numberOfLines = 0
         if !post.content.isEmpty {
             contentLabel.attributedText = NSAttributedString(string: post.content, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
             tableHeaderHeight += 12 + post.content.height(width: view.frame.width - spacing * 2, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
@@ -254,6 +264,7 @@ class DiscoverPostViewController: InputEditorViewController {
             likePost(actionView)
             break
         case "comment":
+            inputEditor.setPlaceholder()
             displayEditor()
             break
         case "share":
@@ -300,6 +311,7 @@ class DiscoverPostViewController: InputEditorViewController {
     }
     
     @objc override func keyboardWillHide(notification: NSNotification) {
+        selectedComment = nil
         inputEditor.frame.origin.y = view.frame.height - actionView.frame.height - inputEditor.frame.height
     }
     
@@ -308,7 +320,9 @@ class DiscoverPostViewController: InputEditorViewController {
             PostService.commentPost(
                 uid: user.id,
                 id: post.id,
-                content: text
+                content: text,
+                cid: selectedComment?.id ?? 0,
+                reply: selectedComment?.author.id ?? 0
                 ).then{ comment -> Void in
                     self.inputEditor.textView.text = ""
                     self.displayToast(message: "发送成功")
@@ -322,21 +336,40 @@ class DiscoverPostViewController: InputEditorViewController {
     }
     
     func updateComment(comment: Comment) {
-        comments.append(
-            comment
-        )
-        actionView.commentCount = comments.count
+        if let index = comments.firstIndex(where: { (item) -> Bool in
+            return item.id == comment.id
+        }) {
+            comments[index] = comment
+        } else {
+            comments.insert(comment, at: 0)
+            post.comments.append(comment)
+            actionView.commentCount = post.comments.count
+        }
         tableView.reloadData()
     }
     
-    func loadComments() {
-        PostService.loadComments(id: post.id, offset: comments.count).then{ result -> Void in
-            self.comments += result
+    func loadComments(offset: Int = 0) {
+        if offset == 0 {
+            moreThanOnePage = false
+            tableFooterView.setStatus(.loading)
+        }
+        PostService.loadComments(id: post.id, lastId: lastId).then{ result -> Void in
+            self.lastId = result.lastId
+            self.hasMore = result.hasMore
+            if offset != 0 {
+                self.comments += result.comments
+            } else {
+                self.moreThanOnePage = result.hasMore
+                self.comments = result.comments
+            }
             self.tableView.reloadData()
+        }.always {
+            if offset == 0 {
+                self.tableFooterView.setStatus(.hidden)
+            }
         }
     }
 }
-
 
 extension DiscoverPostViewController: UITableViewDataSource, UITableViewDelegate {
     
@@ -361,7 +394,22 @@ extension DiscoverPostViewController: UITableViewDataSource, UITableViewDelegate
         return height
     }
     
-    func tableView(_ tableView: UITableView, shouldHighlightRowAt indexPath: IndexPath) -> Bool {
-        return false
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        let comment = comments[indexPath.row]
+        selectedComment = comment
+        inputEditor.setPlaceholder(text: "回复\(comment.author.username)")
+        displayEditor()
+    }
+    
+    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        if moreThanOnePage && indexPath.row == comments.count - 1 {
+            if !hasMore {
+                tableFooterView.setStatus(.noMore)
+            } else {
+                tableFooterView.setStatus(.loading)
+                loadComments(offset: comments.count)
+            }
+        }
     }
 }

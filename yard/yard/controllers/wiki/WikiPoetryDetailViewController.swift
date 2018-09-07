@@ -40,7 +40,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         initView()
         loadData()
     }
-    
+
     func initView() {
         initNavigationBar()
         
@@ -151,7 +151,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         descriptionView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.top.equalTo(poetryContentView.snp.bottom).offset(12)
+            make.top.equalTo(poetryContentView.snp.bottom).offset(0)
             make.height.equalTo(400)
         }
         descriptionView.backgroundColor = Theme.color.white
@@ -345,11 +345,10 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         var height = poetryContentView.frame.height
         var descriptionHeight: CGFloat = 0
         if descriptionTextViews.count > 0 {
-            descriptionHeight = descriptionTextViews[descriptionTab.selectedIndex].frame.height + 32 + 12 + 32
+            descriptionHeight = descriptionTextViews[descriptionTab.selectedIndex].frame.height + 32 + 8
         }
         
         height += descriptionHeight
-        height += 12
         
         height += 16
         height += likeListView.frame.height
@@ -435,8 +434,10 @@ extension WikiPoetryDetailViewController: UIScrollViewDelegate {
             navigationBar.topItem?.title = title
         }
         
-        let opacity: Float = y > 80 ? 0 : 1
-        poetryContentView.titleLabel.layer.opacity = opacity
+        if dataDidLoad {
+            let opacity: Float = y > 80 ? 0 : 1
+            poetryContentView.titleLabel.layer.opacity = opacity
+        }
         
         if dataDidLoad && inputEditor.textView.isFirstResponder {
             inputEditor.textView.resignFirstResponder()

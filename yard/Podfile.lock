@@ -1,4 +1,5 @@
 PODS:
+  - ActiveLabel (0.9.0)
   - Alamofire (4.7.3)
   - Bugrpt (1.2.3)
   - CLImageEditor (0.2.0):
@@ -82,6 +83,7 @@ PODS:
   - ZLSwipeableViewSwift (0.0.8)
 
 DEPENDENCIES:
+  - ActiveLabel
   - Alamofire
   - Bugrpt
   - CryptoSwift
@@ -110,6 +112,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   https://github.com/cocoapods/specs.git:
+    - ActiveLabel
     - Alamofire
     - Bugrpt
     - CLImageEditor
@@ -170,6 +173,7 @@ CHECKOUT OPTIONS:
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
 
 SPEC CHECKSUMS:
+  ActiveLabel: c4fdd14a288483e98b5a3dff0ab214699aeee74a
   Alamofire: c7287b6e5d7da964a70935e5db17046b7fde6568
   Bugrpt: 50ebb86ae1eac566d95ee3984635221f5eb2e900
   CLImageEditor: ec5ae50b3a54c9818c0bdb243b20665a1c6718e3
@@ -201,6 +205,6 @@ SPEC CHECKSUMS:
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 92d92ecc3b92e3a622229852f100c69a22c47694
+PODFILE CHECKSUM: d2b308c09a1ee0d6a3c129f2abec06a1e909f291
 
 COCOAPODS: 1.5.2

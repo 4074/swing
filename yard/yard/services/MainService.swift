@@ -28,4 +28,10 @@ class MainService {
 
         return result
     }
+    
+    static func pushUserViewController(navigation: UINavigationController, user: UserLite) {
+        let controller = UserViewController()
+        controller.id = user.id
+        navigation.pushViewController(controller, animated: true)
+    }
 }

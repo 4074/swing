@@ -84,6 +84,10 @@
 		FBA30E66205A494500FA53E8 /* WikiAuthorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */; };
 		FBAC6682211C5E91001EFE89 /* FavoriteDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */; };
 		FBAC6684211D2D1D001EFE89 /* AvatarNameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */; };
+		FBB2037C2143E22100112B7B /* UserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037B2143E22100112B7B /* UserViewController.swift */; };
+		FBB2037E2143E29800112B7B /* ReplyLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037D2143E29800112B7B /* ReplyLabel.swift */; };
+		FBB203802143E2F000112B7B /* WikiCommentTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037F2143E2F000112B7B /* WikiCommentTableViewCell.swift */; };
+		FBB20382214423A700112B7B /* CommentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB20381214423A700112B7B /* CommentViewController.swift */; };
 		FBBAFEED2138243600E7362E /* DiscoverPostViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBAFEEC2138243600E7362E /* DiscoverPostViewController.swift */; };
 		FBBAFEEF2138E75900E7362E /* PictureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBAFEEE2138E75900E7362E /* PictureView.swift */; };
 		FBBAFEF12138E7D400E7362E /* DiscoverPostPoetryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBAFEF02138E7D400E7362E /* DiscoverPostPoetryView.swift */; };
@@ -191,6 +195,10 @@
 		FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiAuthorViewController.swift; sourceTree = "<group>"; };
 		FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteDetailViewController.swift; sourceTree = "<group>"; };
 		FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarNameView.swift; sourceTree = "<group>"; };
+		FBB2037B2143E22100112B7B /* UserViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserViewController.swift; sourceTree = "<group>"; };
+		FBB2037D2143E29800112B7B /* ReplyLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplyLabel.swift; sourceTree = "<group>"; };
+		FBB2037F2143E2F000112B7B /* WikiCommentTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCommentTableViewCell.swift; sourceTree = "<group>"; };
+		FBB20381214423A700112B7B /* CommentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentViewController.swift; sourceTree = "<group>"; };
 		FBBAFEEC2138243600E7362E /* DiscoverPostViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverPostViewController.swift; sourceTree = "<group>"; };
 		FBBAFEEE2138E75900E7362E /* PictureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureView.swift; sourceTree = "<group>"; };
 		FBBAFEF02138E7D400E7362E /* DiscoverPostPoetryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverPostPoetryView.swift; sourceTree = "<group>"; };
@@ -256,6 +264,8 @@
 				FB9A4288212913E300BF0DEA /* EditorViewController.swift */,
 				FB301E7B212E9C0A00A53898 /* PoetrySelectViewController.swift */,
 				FB46CAD821414DCD00042B89 /* InputEditorViewController.swift */,
+				FBB2037B2143E22100112B7B /* UserViewController.swift */,
+				FBB20381214423A700112B7B /* CommentViewController.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -467,6 +477,7 @@
 				FB8E7F9B21206D4900D7CCCB /* FollowButton.swift */,
 				FBC75A53212304CA0088AA49 /* ShareButtonView.swift */,
 				FB63B7D2213BFF64004CFFF4 /* RefreshAnimator.swift */,
+				FBB2037D2143E29800112B7B /* ReplyLabel.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -486,6 +497,7 @@
 				FBD30A972112DFAF00083838 /* WikiPoetryActionView.swift */,
 				FBD30A9B21154E2E00083838 /* WikiLikeListView.swift */,
 				FBD30A9D2115F04000083838 /* WikiCommentListView.swift */,
+				FBB2037F2143E2F000112B7B /* WikiCommentTableViewCell.swift */,
 			);
 			path = wiki;
 			sourceTree = "<group>";
@@ -692,8 +704,10 @@
 				FB458A6720493299001B769E /* DefaultNavigationBar.swift in Sources */,
 				FB458A3520492D6B001B769E /* Request.swift in Sources */,
 				FBBDF8E721109B86000CFF3D /* SettingViewController.swift in Sources */,
+				FBB203802143E2F000112B7B /* WikiCommentTableViewCell.swift in Sources */,
 				FB1BDFA7211ABDD4008A063E /* Mine.swift in Sources */,
 				FBAC6682211C5E91001EFE89 /* FavoriteDetailViewController.swift in Sources */,
+				FBB2037C2143E22100112B7B /* UserViewController.swift in Sources */,
 				FB066263211B0A2B0043F136 /* MineService.swift in Sources */,
 				FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */,
 				FB8E7F98211F0CD600D7CCCB /* FavoriteFollowViewController.swift in Sources */,
@@ -743,6 +757,7 @@
 				FB458A5A204930D3001B769E /* DiscoverViewController.swift in Sources */,
 				FB7FDFE220690C8600DFB6A0 /* Discover.swift in Sources */,
 				FB9D5E6C206A45B0000D813C /* DiscoverApplicationCollectionView.swift in Sources */,
+				FBB20382214423A700112B7B /* CommentViewController.swift in Sources */,
 				FBF195552062877600BA49D4 /* WikiPoetryDetailViewController.swift in Sources */,
 				FB2FB4A9204900B300764D80 /* AppDelegate.swift in Sources */,
 				FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */,
@@ -759,6 +774,7 @@
 				FB458A5E204930E3001B769E /* MineViewController.swift in Sources */,
 				FB35641B20776E6E005FEB0D /* WikiPoetryDescriptionView.swift in Sources */,
 				FB301E7C212E9C0A00A53898 /* PoetrySelectViewController.swift in Sources */,
+				FBB2037E2143E29800112B7B /* ReplyLabel.swift in Sources */,
 				FB56E1E6207CDDF600B1D7D2 /* WikiPoetryViewController.swift in Sources */,
 				FB458A3120492D6B001B769E /* Utils.swift in Sources */,
 				FB458A4320492E6E001B769E /* Theme.swift in Sources */,

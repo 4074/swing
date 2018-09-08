@@ -183,6 +183,7 @@ class Theme {
         static let navigation = UIColor.darkGray
         
         static let black = UIColor.fromHexString("242424")
+        static let dark = UIColor.fromHexString("484848")
         static let white = UIColor.white
         static let extraLightGray = UIColor.fromHexString("d8d8d8")
         static let lightGray = UIColor.fromHexString("cccccc")

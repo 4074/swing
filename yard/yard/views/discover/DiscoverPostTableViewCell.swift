@@ -10,8 +10,8 @@ import UIKit
 
 class DiscoverPostTableViewCell: UITableViewCell {
     
-    var avatarImageView: UIImageView!
-    var nameLabel: UILabel!
+    var avatarView: AvatarView!
+    var nameButton: NameButton!
     var wrapView: UIView!
     var dateLabel: UILabel!
     var contentLabel: UILabel!
@@ -48,40 +48,37 @@ class DiscoverPostTableViewCell: UITableViewCell {
         }
         lineView.backgroundColor = Theme.color.grayBackground
         
-        avatarImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 28, height: 28))
-        contentView.addSubview(avatarImageView)
-        avatarImageView.snp.makeConstraints { (make) in
+        avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 28, height: 28))
+        contentView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
             make.top.equalToSuperview().inset(spacing)
-            make.width.equalTo(avatarImageView.frame.width)
-            make.height.equalTo(avatarImageView.frame.height)
+            make.width.equalTo(avatarView.frame.width)
+            make.height.equalTo(avatarView.frame.height)
         }
-        avatarImageView.layer.cornerRadius = avatarImageView.frame.width / 2
-        avatarImageView.layer.masksToBounds = true
         
         wrapView = UIView()
         contentView.addSubview(wrapView)
         wrapView.snp.makeConstraints { (make) in
-            make.leading.equalTo(avatarImageView.snp.trailing).offset(8)
+            make.leading.equalTo(avatarView.snp.trailing).offset(8)
             make.trailing.equalToSuperview().inset(spacing)
             make.top.equalToSuperview().inset(spacing)
             make.bottom.equalTo(lineView.snp.top)
         }
         
-        nameLabel = UILabel()
-        wrapView.addSubview(nameLabel)
-        nameLabel.snp.makeConstraints { (make) in
+        nameButton = NameButton()
+        wrapView.addSubview(nameButton)
+        nameButton.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
-            make.centerY.equalTo(avatarImageView)
+            make.centerY.equalTo(avatarView)
+            make.height.equalTo(18)
         }
-        nameLabel.font = Theme.font.text.withSize(14)
-        nameLabel.textColor = Theme.textColor.darkGray
         
         dateLabel = UILabel()
         wrapView.addSubview(dateLabel)
         dateLabel.snp.makeConstraints { (make) in
             make.trailing.equalToSuperview()
-            make.centerY.equalTo(nameLabel)
+            make.centerY.equalTo(nameButton)
         }
         dateLabel.font = Theme.font.text.withSize(12)
         dateLabel.textColor = Theme.textColor.gray
@@ -91,7 +88,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
         contentLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.top.equalTo(avatarImageView.snp.bottom)
+            make.top.equalTo(avatarView.snp.bottom)
         }
         contentLabel.font = Theme.font.text.withSize(16)
         contentLabel.textColor = Theme.textColor.black
@@ -126,10 +123,13 @@ class DiscoverPostTableViewCell: UITableViewCell {
         }
     }
     
-    func render(data: PostItem) {
+    func render(data: PostItem, controller: UIViewController) {
         dataSource = data
-        Shaper.setImage(imageView: avatarImageView, url: data.author.avatar)
-        nameLabel.text = data.author.username
+        
+        nameButton.controller = controller
+        nameButton.render(data: dataSource.author)
+        avatarView.controller = controller
+        avatarView.render(data: dataSource.author)
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date)
         
         contentLabel.attributedText = NSAttributedString(string: data.content, attributes: DiscoverPostTableViewCell.getContentTextAttributes())

@@ -17,8 +17,10 @@ class DiscoverPostViewController: InputEditorViewController {
         }
     }
     var selectedComment: Comment?
-    var avatarImageView: UIImageView!
-    var nameLabel: UILabel!
+    var replyUser: UserLite?
+    
+    var avatarView: AvatarView!
+    var nameButton: NameButton!
     var dateLabel: UILabel!
     var contentLabel: UILabel!
     var fromComment: Bool = false
@@ -71,35 +73,33 @@ class DiscoverPostViewController: InputEditorViewController {
         tableFooterView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 44))
         tableView.tableFooterView = tableFooterView
         
-        avatarImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 36, height: 36))
-        tableHeaderView.addSubview(avatarImageView)
-        avatarImageView.snp.makeConstraints { (make) in
+        avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 36, height: 36))
+        tableHeaderView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
             make.top.equalToSuperview().inset(spacing)
-            make.width.equalTo(avatarImageView.frame.width)
-            make.height.equalTo(avatarImageView.frame.height)
+            make.width.equalTo(avatarView.frame.width)
+            make.height.equalTo(avatarView.frame.height)
         }
-        avatarImageView.layer.cornerRadius = avatarImageView.frame.width / 2
-        avatarImageView.layer.masksToBounds = true
-        Shaper.setImage(imageView: avatarImageView, url: post.author.avatar)
+        avatarView.controller = self
+        avatarView.render(data: post.author)
         
-        tableHeaderHeight += spacing + avatarImageView.frame.height
+        tableHeaderHeight += spacing + avatarView.frame.height
         
-        nameLabel = UILabel()
-        tableHeaderView.addSubview(nameLabel)
-        nameLabel.snp.makeConstraints { (make) in
-            make.leading.equalTo(avatarImageView.snp.trailing).offset(12)
-            make.centerY.equalTo(avatarImageView)
+        nameButton = NameButton()
+        tableHeaderView.addSubview(nameButton)
+        nameButton.snp.makeConstraints { (make) in
+            make.leading.equalTo(avatarView.snp.trailing).offset(12)
+            make.centerY.equalTo(avatarView)
         }
-        nameLabel.font = Theme.font.text.withSize(14)
-        nameLabel.textColor = Theme.textColor.darkGray
-        nameLabel.text = post.author.username
+        nameButton.controller = self
+        nameButton.render(data: post.author)
         
         dateLabel = UILabel()
         tableHeaderView.addSubview(dateLabel)
         dateLabel.snp.makeConstraints { (make) in
             make.trailing.equalToSuperview().inset(spacing)
-            make.centerY.equalTo(nameLabel)
+            make.centerY.equalTo(nameButton)
         }
         dateLabel.font = Theme.font.text.withSize(12)
         dateLabel.textColor = Theme.textColor.gray
@@ -110,7 +110,7 @@ class DiscoverPostViewController: InputEditorViewController {
         contentLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
             make.trailing.equalToSuperview().inset(spacing)
-            make.top.equalTo(avatarImageView.snp.bottom).offset(post.content.isEmpty ? 0 : 12)
+            make.top.equalTo(avatarView.snp.bottom).offset(post.content.isEmpty ? 0 : 12)
             if post.content.isEmpty {
                 make.height.equalTo(0)
             }
@@ -275,6 +275,24 @@ class DiscoverPostViewController: InputEditorViewController {
         }
     }
     
+    func replyDidSelected(_ comment: Comment, _ reply: CommentReply, _ type: ReplyLabelSelectType) {
+        if type == .other {
+            selectedComment = comment
+            replyUser = comment.author
+            inputEditor.setPlaceholder(text: "回复\(comment.author.username)")
+            displayEditor()
+        } else if type == .author || type == .reply {
+            let user = type == .author ? reply.author : reply.reply
+            goUserController(id: user.id)
+        }
+    }
+    
+    func goUserController(id: Int) {
+        let controller = UserViewController()
+        controller.id = id
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
     func likePost(_ actionView: DiscoverPostActionView) {
         guard let user = AuthServive.user else {
             LoginViewController.present()
@@ -312,6 +330,7 @@ class DiscoverPostViewController: InputEditorViewController {
     
     @objc override func keyboardWillHide(notification: NSNotification) {
         selectedComment = nil
+        replyUser = nil
         inputEditor.frame.origin.y = view.frame.height - actionView.frame.height - inputEditor.frame.height
     }
     
@@ -322,7 +341,7 @@ class DiscoverPostViewController: InputEditorViewController {
                 id: post.id,
                 content: text,
                 cid: selectedComment?.id ?? 0,
-                reply: selectedComment?.author.id ?? 0
+                reply: replyUser?.id ?? 0
                 ).then{ comment -> Void in
                     self.inputEditor.textView.text = ""
                     self.displayToast(message: "发送成功")
@@ -382,7 +401,8 @@ extension DiscoverPostViewController: UITableViewDataSource, UITableViewDelegate
         let comment = comments[indexPath.row]
         
         cell.hasBottomSeparator = indexPath.row == comments.count - 1 ? false : true
-        cell.renderView(dataSource: comment)
+        cell.didReplySelect = replyDidSelected
+        cell.renderView(dataSource: comment, controller: self)
         
         return cell
     }
@@ -398,6 +418,7 @@ extension DiscoverPostViewController: UITableViewDataSource, UITableViewDelegate
         tableView.deselectRow(at: indexPath, animated: true)
         let comment = comments[indexPath.row]
         selectedComment = comment
+        replyUser = comment.author
         inputEditor.setPlaceholder(text: "回复\(comment.author.username)")
         displayEditor()
     }

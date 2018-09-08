@@ -196,7 +196,7 @@ extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
         let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! DiscoverPostTableViewCell
         let item = posts[indexPath.row]
         
-        cell.render(data: item)
+        cell.render(data: item, controller: self)
         
         cell.pictureView.controller = self
         cell.poetryView.controller = self

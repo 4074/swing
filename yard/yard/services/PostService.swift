@@ -72,11 +72,11 @@ class PostService {
         }
     }
     
-    static func commentPost(uid: Int, id: Int, content: String, cid: Int = 0, reply: Int = 0) -> Promise<Comment> {
+    static func commentPost(uid: Int, rid: String, content: String, cid: Int = 0, reply: Int = 0) -> Promise<Comment> {
         let time = Utils.getTimestamp()
         return Request.post(urls.comment.rawValue, params: [
             "uid": uid,
-            "id": id,
+            "rid": rid,
             "content": content,
             "time": time,
             "cid": cid,

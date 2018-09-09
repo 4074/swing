@@ -20,6 +20,7 @@ class InputEditor: UIView {
     var didSend: ((_ text: String) -> Void)?
     var maxTextCount: Int = 140
     var placeholderLabel: UILabel?
+    var autoHidden: Bool = true
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -37,10 +38,10 @@ class InputEditor: UIView {
         textView = UITextView()
         self.addSubview(textView)
         textView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview().inset(12)
-            make.trailing.equalToSuperview().inset(12)
-            make.top.equalToSuperview().inset(4)
-            make.bottom.equalToSuperview().inset(4)
+            make.leading.equalToSuperview().inset(8)
+            make.trailing.equalToSuperview().inset(8)
+            make.top.equalToSuperview().inset(8)
+            make.bottom.equalToSuperview().inset(8)
         }
         textView.setFont(16)
         textView.setTextColor(Theme.textColor.black)
@@ -48,7 +49,9 @@ class InputEditor: UIView {
         textView.delegate = self
         textView.returnKeyType = .send
         textView.textContainer.lineFragmentPadding = 0
+        textView.textContainerInset = UIEdgeInsets(top: 4, left: 4, bottom: 4, right: 4)
         textView.isScrollEnabled = false
+        textView.setCornerRadius(4)
         
         setPlaceholder()
         
@@ -71,7 +74,9 @@ class InputEditor: UIView {
 
 extension InputEditor: UITextViewDelegate {
     func textViewDidEndEditing(_ textView: UITextView) {
-        self.isHidden = true
+        if autoHidden {
+            isHidden = true
+        }
     }
     
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
@@ -98,16 +103,18 @@ extension InputEditor: UITextViewDelegate {
             NSAttributedStringKey.font: textView.font!
         ]
         
-        var height = text.height(width: self.frame.width - 24, attributes: attributes)
+        var height = text.height(width: self.frame.width - 16 - textView.textContainerInset.left - textView.textContainerInset.right, attributes: attributes)
         if text.isEmpty {
             height += lineSpacing
         }
         
-        if height != self.height {
-            self.height = height
+        let inputHeight = height + textView.textContainerInset.top + textView.textContainerInset.bottom
+        
+        if inputHeight != self.height {
+            self.height = inputHeight
             if let d = heightDidChange {
                 let line = Int(ceil(height / CGFloat(22)))
-                d(height + 24, line)
+                d(inputHeight + 16, line)
             }
         }
     }

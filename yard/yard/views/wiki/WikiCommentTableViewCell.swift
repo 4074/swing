@@ -13,11 +13,11 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
     var dataSource: Comment!
     var avatarView: AvatarView!
     var nameButton: NameButton!
-    var contentLabel: UILabel!
+    var contentLabel: TouchEventLabel!
     var dateLabel: UILabel!
     
     var replyView: UIView!
-    var replyLabels: [ReplyLabel] = []
+    var replyLabels: [CommentReplyLabel] = []
     var moreButton: UIButton!
     
     var avatarWidth: CGFloat = 36
@@ -31,8 +31,8 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
         ]
     }
     
-    var didAuthorSelect: ((Comment, UserLite) -> Void)?
-    var didReplySelect: ((Comment, CommentReply, ReplyLabelSelectType) -> Void)?
+    var didContentSelect: ((Comment) -> Void)?
+    var didReplySelect: ((Comment, CommentReply, CommentReplyLabelSelectType) -> Void)?
     var controller: UIViewController?
     
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
@@ -73,7 +73,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
         dateLabel.textColor = Theme.textColor.gray
         dateLabel.textAlignment = .right
         
-        contentLabel = UILabel()
+        contentLabel = TouchEventLabel()
         contentView.addSubview(contentLabel)
         contentLabel.snp.makeConstraints { (make) in
             make.leading.equalTo(nameButton)
@@ -83,6 +83,11 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
         contentLabel.font = Theme.font.text.withSize(14)
         contentLabel.textColor = Theme.textColor.black
         contentLabel.numberOfLines = 0
+        contentLabel.didSelect = {
+            if let d = self.didContentSelect {
+                d(self.dataSource)
+            }
+        }
         
         replyView = UIView()
         contentView.addSubview(replyView)
@@ -92,11 +97,11 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
             make.top.equalTo(contentLabel.snp.bottom).offset(8)
             make.height.equalTo(0)
         }
-        replyView.backgroundColor = Theme.color.grayBackground.withAlphaComponent(0.5)
+        replyView.backgroundColor = Theme.color.lightGrayBackground
         replyView.setCornerRadius(4)
         
         for _ in 0..<WikiCommentTableViewCell.replyLabelMaximum {
-            let textView = ReplyLabel()
+            let textView = CommentReplyLabel()
             replyView.addSubview(textView)
             textView.snp.makeConstraints { (make) in
                 make.leading.equalToSuperview().inset(12)
@@ -127,7 +132,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
     @objc
     func handleMore() {
         let controller = CommentViewController()
-        controller.id = dataSource.id
+        controller.comment = dataSource
         self.controller?.navigationController?.pushViewController(controller, animated: true)
     }
     
@@ -171,10 +176,13 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
     
     static func getHeight(width: CGFloat, dataSource: Comment) -> CGFloat {
         let textWidth = width - 16 - 36 - 12 - 16
-        let contentHeight = 18 + 16 + 10 + dataSource.content.height(width: textWidth, attributes: attributes) + 16
+        let textHeight = dataSource.content.height(width: textWidth, attributes: attributes)
+//        textHeight = textHeight == 23 ? 17 : textHeight
+        let contentHeight = 18 + 16 + 10 + textHeight + 16
+        var replyHeight = getReplyHeight(width: textWidth - 20, comment: dataSource)
+        replyHeight = replyHeight > 0 ? (replyHeight + 8) : 0
         
-        
-        return contentHeight + getReplyHeight(width: textWidth - 20, comment: dataSource)
+        return contentHeight + replyHeight
     }
     
     static func getReplyHeight(width: CGFloat, comment: Comment) -> CGFloat {
@@ -187,7 +195,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
                 } else {
                     replyHeight += 8
                 }
-                let text = "\(reply.author.username) 回复 \(reply.reply.username) \(reply.content)"
+                let text = reply.getText()
                 var h = text.height(width: width, attributes: attributes)
                 h = h == 23 ? 17 : h
                 replyHeight += h

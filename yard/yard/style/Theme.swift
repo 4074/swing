@@ -22,6 +22,7 @@ class Theme {
         
         static let lightGrayBorder = UIColor.groupTableViewBackground
         static let grayBackground = UIColor.fromHexString("f0F2f0")
+        static let lightGrayBackground = UIColor.fromHexString("f0F2f0").withAlphaComponent(0.5)
         static let grayBackgroundCellSelected = UIColor.black.withAlphaComponent(0.04)
         
         static let whiteBackgroundAlpha = UIColor.white.withAlphaComponent(0.96)

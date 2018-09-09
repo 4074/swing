@@ -90,10 +90,11 @@ struct WikiPoetryInfo {
 
 struct Comment {
     let id: Int
+    let rid: String
     let author: UserLite
     let content: String
     let time: Int
-    let reply: [CommentReply]
+    var reply: [CommentReply]
     
     static func parse(json: JSON) -> Comment {
         var reply = [CommentReply]()
@@ -104,6 +105,7 @@ struct Comment {
         
         return Comment(
             id: json["id"].intValue,
+            rid: json["rid"].stringValue,
             author: UserLite.parse(json: json["author"]),
             content: json["content"].stringValue,
             time: json["time"].intValue,
@@ -114,17 +116,26 @@ struct Comment {
 
 struct CommentReply {
     let author: UserLite
-    let reply: UserLite
+    let reply: UserLite?
     let content: String
     let time: Int
     
     static func parse(json: JSON) -> CommentReply {
+        let reply = UserLite.parse(json: json["reply"])
         return CommentReply(
             author: UserLite.parse(json: json["author"]),
-            reply: UserLite.parse(json: json["reply"]),
+            reply: reply.id > 0 ? reply : nil,
             content: json["content"].stringValue,
             time: json["time"].intValue
         )
+    }
+    
+    func getText() -> String {
+        if let r = reply {
+            return "\(author.username) 回复 \(r.username) \(content)"
+        } else {
+            return "\(author.username) \(content)"
+        }
     }
 }
 

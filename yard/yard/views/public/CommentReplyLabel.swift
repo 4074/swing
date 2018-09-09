@@ -1,5 +1,5 @@
 //
-//  ReplyLabel.swift
+//  CommentReplyLabel.swift
 //  yard
 //
 //  Created by wen on 2018/9/8.
@@ -9,17 +9,17 @@
 import UIKit
 import ActiveLabel
 
-enum ReplyLabelSelectType {
+enum CommentReplyLabelSelectType {
     case author
     case reply
     case other
 }
 
-class ReplyLabel: UIView {
+class CommentReplyLabel: UIView {
     
     var label: ActiveLabel!
     var dataSource: CommentReply!
-    var didSelect: ((CommentReply, ReplyLabelSelectType) -> Void)?
+    var didSelect: ((CommentReply, CommentReplyLabelSelectType) -> Void)?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -82,7 +82,7 @@ class ReplyLabel: UIView {
         return true
     }
     
-    func handle(type: ReplyLabelSelectType) {
+    func handle(type: CommentReplyLabelSelectType) {
         if let d = didSelect {
             d(dataSource, type)
         }
@@ -91,24 +91,31 @@ class ReplyLabel: UIView {
     func render(data: CommentReply) {
         dataSource = data
         
-        let text = "\(dataSource.author.username) 回复 \(dataSource.reply.username) \(dataSource.content)"
-        
+        let text = dataSource.getText()
+        var enabledType = [ActiveType]()
         let authorType = ActiveType.custom(pattern: "\(dataSource.author.username)")
-        let replyType = ActiveType.custom(pattern: "\(dataSource.reply.username)")
-        label.enabledTypes = [.mention, .hashtag, .url, authorType]
         label.customColor[authorType] = Theme.textColor.green
         label.customSelectedColor[authorType] = Theme.textColor.green.withAlphaComponent(0.8)
-        label.customColor[replyType] = Theme.textColor.green
-        label.customSelectedColor[replyType] = Theme.textColor.green.withAlphaComponent(0.8)
+        enabledType.append(authorType)
         
+        if let r = dataSource.reply {
+            let replyType = ActiveType.custom(pattern: "\(r.username)")
+            label.customColor[replyType] = Theme.textColor.green
+            label.customSelectedColor[replyType] = Theme.textColor.green.withAlphaComponent(0.8)
+            enabledType.append(replyType)
+            
+            label.handleCustomTap(for: replyType) { _ in
+                self.handle(type: .reply)
+            }
+        }
+        
+        label.enabledTypes = enabledType
         label.text = text
         
         label.handleCustomTap(for: authorType) { _ in
             self.handle(type: .author)
         }
-        label.handleCustomTap(for: replyType) { _ in
-            self.handle(type: .reply)
-        }
+        
     }
     
 }

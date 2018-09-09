@@ -10,11 +10,14 @@ import UIKit
 
 class InputEditorViewController: BaseViewController {
     var inputEditor: InputEditor!
+    var inputEditorButton: UIButton?
     var inputEditorMaskView: UIView!
     var keyboardHeight: CGFloat = 0
     
     var shouldListenKeyboard: Bool = false
     var hasListen: Bool = false
+    var originY: CGFloat = 0
+    var originHeight: CGFloat = 0
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -35,7 +38,10 @@ class InputEditorViewController: BaseViewController {
         }
     }
     
-    func initEditor(y: CGFloat) {
+    func initEditor(y: CGFloat, height: CGFloat = 46, visible: Bool = false) {
+        originY = y - height
+        originHeight = height
+        
         inputEditorMaskView = UIView()
         view.addSubview(inputEditorMaskView)
         inputEditorMaskView.snp.makeConstraints { (make) in
@@ -45,7 +51,7 @@ class InputEditorViewController: BaseViewController {
         inputEditorMaskView.addGestureRecognizer(tap)
         inputEditorMaskView.isHidden = true
         
-        inputEditor = InputEditor(frame: CGRect(x: 0, y: y - 46, width: view.frame.width, height: 46))
+        inputEditor = InputEditor(frame: CGRect(x: 0, y: originY, width: view.frame.width, height: originHeight))
         let inputEditorMask = UIView()
         inputEditor.addSubview(inputEditorMask)
         inputEditorMask.snp.makeConstraints { (make) in
@@ -55,12 +61,27 @@ class InputEditorViewController: BaseViewController {
             make.height.equalTo(20)
         }
         inputEditorMask.backgroundColor = .white
-        inputEditor.isHidden = true
+        inputEditor.isHidden = !visible
         inputEditor.heightDidChange = inputHeightDidChange
         inputEditor.didSend = inputDidSend
+        inputEditor.autoHidden = !visible
         view.addSubview(inputEditor)
         
+        if visible {
+            inputEditorButton = UIButton()
+            view.addSubview(inputEditorButton!)
+            inputEditorButton?.snp.makeConstraints { (make) in
+                make.edges.equalTo(inputEditor)
+            }
+            inputEditorButton?.addTarget(self, action: #selector(handleButton), for: .touchUpInside)
+        }
+        
         listenKeyboard()
+    }
+    
+    @objc
+    func handleButton() {
+        displayEditor()
     }
     
     func listenKeyboard() {
@@ -70,7 +91,7 @@ class InputEditorViewController: BaseViewController {
     
     @objc
     func keyboardWillShow(notification: NSNotification) {
-        if inputEditor.isHidden == false, let keyboardSize = (notification.userInfo?[UIKeyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
+        if let keyboardSize = (notification.userInfo?[UIKeyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
             keyboardHeight = keyboardSize.height
             inputEditor.frame.origin.y = view.frame.height - keyboardSize.height - inputEditor.frame.height
         }
@@ -78,16 +99,22 @@ class InputEditorViewController: BaseViewController {
     
     @objc
     func keyboardWillHide(notification: NSNotification) {
-        
+        if let keyboardSize = (notification.userInfo?[UIKeyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
+            keyboardHeight = keyboardSize.height
+            inputEditor.frame.origin.y = originY
+        }
+        inputWillHide()
     }
     
     @objc
     func handleMaskView() {
+        inputEditorButton?.isHidden = false
         inputEditorMaskView.isHidden = true
         inputEditor.textView.resignFirstResponder()
     }
     
     func displayEditor() {
+        inputEditorButton?.isHidden = true
         inputEditorMaskView.isHidden = false
         inputEditor.isHidden = false
         inputEditor.textView.becomeFirstResponder()
@@ -97,6 +124,10 @@ class InputEditorViewController: BaseViewController {
         UIView.animate(withDuration: 0.2) {
             self.inputEditor.frame = CGRect(x: 0, y: self.view.frame.height - self.keyboardHeight - height, width: self.inputEditor.frame.width, height: height)
         }
+    }
+    
+    func inputWillHide() {
+        
     }
     
     func inputDidSend(_ text: String) {

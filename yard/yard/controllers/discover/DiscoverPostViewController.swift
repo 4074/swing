@@ -275,16 +275,26 @@ class DiscoverPostViewController: InputEditorViewController {
         }
     }
     
-    func replyDidSelected(_ comment: Comment, _ reply: CommentReply, _ type: ReplyLabelSelectType) {
+    func replyDidSelected(_ comment: Comment, _ reply: CommentReply, _ type: CommentReplyLabelSelectType) {
         if type == .other {
             selectedComment = comment
             replyUser = comment.author
             inputEditor.setPlaceholder(text: "回复\(comment.author.username)")
             displayEditor()
-        } else if type == .author || type == .reply {
-            let user = type == .author ? reply.author : reply.reply
-            goUserController(id: user.id)
+        } else if type == .author {
+            goUserController(id: reply.author.id)
+        } else if type == .reply {
+            if let r = reply.reply {
+                goUserController(id: r.id)
+            }
         }
+    }
+    
+    func contentDidSelected(_ comment: Comment) {
+        selectedComment = comment
+        replyUser = nil
+        inputEditor.setPlaceholder(text: "回复")
+        displayEditor()
     }
     
     func goUserController(id: Int) {
@@ -338,7 +348,7 @@ class DiscoverPostViewController: InputEditorViewController {
         if let user = AuthServive.user {
             PostService.commentPost(
                 uid: user.id,
-                id: post.id,
+                rid: String(post.id),
                 content: text,
                 cid: selectedComment?.id ?? 0,
                 reply: replyUser?.id ?? 0
@@ -401,6 +411,7 @@ extension DiscoverPostViewController: UITableViewDataSource, UITableViewDelegate
         let comment = comments[indexPath.row]
         
         cell.hasBottomSeparator = indexPath.row == comments.count - 1 ? false : true
+        cell.didContentSelect = contentDidSelected
         cell.didReplySelect = replyDidSelected
         cell.renderView(dataSource: comment, controller: self)
         
@@ -417,10 +428,10 @@ extension DiscoverPostViewController: UITableViewDataSource, UITableViewDelegate
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         let comment = comments[indexPath.row]
-        selectedComment = comment
-        replyUser = comment.author
-        inputEditor.setPlaceholder(text: "回复\(comment.author.username)")
-        displayEditor()
+        
+        let controller = CommentViewController()
+        controller.comment = comment
+        navigationController?.pushViewController(controller, animated: true)
     }
     
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {

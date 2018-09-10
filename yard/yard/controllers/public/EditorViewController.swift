@@ -24,7 +24,7 @@ class EditorViewController: BaseViewController {
     var collectionView: TouchThroughCollectionView!
     var collectionViewLayout: UICollectionViewFlowLayout!
     
-    var poetryView: DiscoverPostPoetryView!
+    var poetryView: PostPoetryView!
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     var imageUrls = [URL]()
@@ -95,7 +95,7 @@ class EditorViewController: BaseViewController {
         collectionView.dataSource = self
         collectionView.delegate = self
         
-        poetryView = DiscoverPostPoetryView()
+        poetryView = PostPoetryView()
         view.addSubview(poetryView)
         poetryView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)

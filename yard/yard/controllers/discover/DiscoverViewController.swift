@@ -12,10 +12,14 @@ import Refresher
 class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     var addButton: UIBarButtonItem!
-    var tableView: UITableView!
+    var tableView: PostTableView!
     var collectionView: DiscoverApplicationCollectionView!
     var apps = [DiscoverApplication]()
-    var posts = [PostItem]()
+    var posts = [PostItem]() {
+        didSet {
+            tableView.posts = posts
+        }
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -45,8 +49,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
             DiscoverApplication(key: "exam", name: "诗词大会")
         ]
         
-        tableView = UITableView()
-        tableView.backgroundColor = Theme.color.grayBackground
+        tableView = PostTableView()
         view.addSubview(tableView)
         tableView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -54,11 +57,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.top.equalTo(navigationBar.snp.bottom)
             make.bottom.equalToSuperview()
         }
-        tableView.tableFooterView = UIView()
-        tableView.dataSource = self
-        tableView.delegate = self
-        tableView.rowHeight = UITableViewAutomaticDimension
-        tableView.estimatedRowHeight = 200
+        tableView.controller = self
         
         let tableHeaderView = UIView()
         collectionView = DiscoverApplicationCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 60))
@@ -79,10 +78,6 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         tableHeaderWrap.addSubview(tableHeaderView)
         
         tableView.tableHeaderView = tableHeaderWrap
-        tableView.separatorStyle = .none
-        tableView.register(DiscoverPostTableViewCell.self, forCellReuseIdentifier: "Cell")
-        tableView.dataSource = self
-        tableView.delegate = self
         
         tableView.addPullToRefreshWithAction({
             self.loadPost()
@@ -91,9 +86,8 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func loadPost() {
         PostService.loadList().then{ result -> Void in
-            self.posts = result
             self.tableView.stopPullToRefresh()
-            self.tableView.reloadData()
+            self.posts = result
         }.catch{ error in
             self.tableView.stopPullToRefresh()
         }
@@ -113,66 +107,6 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
     }
     
-    func goPostView(post: PostItem, isComment: Bool = false) {
-        let controller = DiscoverPostViewController()
-        controller.post = post
-        controller.fromComment = isComment
-        navigationController?.pushViewController(controller, animated: true)
-    }
-    
-    func poetryDidSelected(data: WikiPoetryContent?) {
-        if let index = posts.firstIndex(where: { (item) -> Bool in
-            return item.poetry?.id == data?.id
-        }) {
-            if let cell = tableView.cellForRow(at: IndexPath(row: index, section: 0)) {
-                cell.setHighlighted(false, animated: true)
-            }
-        }
-    }
-    
-    func actionDidSelected(_ key: String, _ actionView: DiscoverPostActionView) {
-        print(key)
-        switch key {
-        case "like":
-            likePost(actionView)
-            break
-        case "comment":
-            goPostView(post: actionView.post, isComment: true)
-            break
-        case "share":
-            //            share()
-            break
-        default:
-            break
-        }
-    }
-    
-    func likePost(_ actionView: DiscoverPostActionView) {
-        guard let user = AuthServive.user else {
-            LoginViewController.present()
-            return
-        }
-        UIImpactFeedbackGenerator().impactOccurred()
-        actionView.like = !actionView.like
-        actionView.likeCount += actionView.like ? 1 : -1
-        
-        if let index = posts.firstIndex(where: { (item) -> Bool in
-            return item.id == actionView.post.id
-        }) {
-            if actionView.like {
-                posts[index].likes.append(UserLite(id: user.id, username: user.username, avatar: user.avatar))
-            } else {
-                if let i = posts[index].likes.firstIndex(where: { (u) -> Bool in
-                    u.id == user.id
-                }) {
-                    posts[index].likes.remove(at: i)
-                }
-            }
-        }
-        
-        _ = PostService.likePost(uid: user.id, id: actionView.post.id, like: actionView.like)
-    }
-    
     @objc
     func create() {
         let controller = EditorViewController()
@@ -185,38 +119,3 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         tableView.reloadData()
     }
 }
-
-extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
-    
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return posts.count
-    }
-    
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! DiscoverPostTableViewCell
-        let item = posts[indexPath.row]
-        
-        cell.render(data: item, controller: self)
-        
-        cell.pictureView.controller = self
-        cell.poetryView.controller = self
-        cell.poetryView.didSelected = poetryDidSelected
-        
-        cell.actionView.didSelected = actionDidSelected
-        
-        return cell
-    }
-    
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        let item = posts[indexPath.row]
-        goPostView(post: item)
-    }
-    
-//    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-//        let cell = tableView.cellForRow(at: indexPath) as! DiscoverPostTableViewCell
-//        print(cell.dataSource)
-//        return DiscoverPostTableViewCell.computeHeight(width: view.frame.width, data: posts[indexPath.row])
-//    }
-}
-

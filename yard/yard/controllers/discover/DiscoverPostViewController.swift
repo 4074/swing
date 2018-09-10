@@ -26,8 +26,8 @@ class DiscoverPostViewController: InputEditorViewController {
     var fromComment: Bool = false
     
     var pictureView: PictureView!
-    var poetryView: DiscoverPostPoetryView!
-    var actionView: DiscoverPostActionView!
+    var poetryView: PostPoetryView!
+    var actionView: PostActionView!
     var likeListView: WikiLikeListView!
     var lineView: UIView!
     var shareButtonView: ShareButtonView?
@@ -119,8 +119,8 @@ class DiscoverPostViewController: InputEditorViewController {
         contentLabel.textColor = Theme.textColor.black
         contentLabel.numberOfLines = 0
         if !post.content.isEmpty {
-            contentLabel.attributedText = NSAttributedString(string: post.content, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
-            tableHeaderHeight += 12 + post.content.height(width: view.frame.width - spacing * 2, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
+            contentLabel.attributedText = NSAttributedString(string: post.content, attributes: PostTableViewCell.getContentTextAttributes())
+            tableHeaderHeight += 12 + post.content.height(width: view.frame.width - spacing * 2, attributes: PostTableViewCell.getContentTextAttributes())
         }
         
         pictureView = PictureView(width: view.frame.width - spacing * 2, data: [])
@@ -144,7 +144,7 @@ class DiscoverPostViewController: InputEditorViewController {
             tableHeaderHeight += 12 + pictureView.frame.height
         }
         
-        poetryView = DiscoverPostPoetryView(frame: CGRect(x: 0, y: 0, width: view.frame.width - spacing * 2, height: 0))
+        poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: view.frame.width - spacing * 2, height: 0))
         poetryView.render(data: post.poetry)
         tableHeaderView.addSubview(poetryView)
         poetryView.snp.makeConstraints { (make) in
@@ -201,7 +201,7 @@ class DiscoverPostViewController: InputEditorViewController {
         }
         Shaper.addTopShadowView(view: actionViewWrap)
         
-        actionView = DiscoverPostActionView()
+        actionView = PostActionView()
         actionViewWrap.addSubview(actionView)
         actionView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(24)
@@ -257,7 +257,7 @@ class DiscoverPostViewController: InputEditorViewController {
         }
     }
     
-    func actionDidSelected(_ key: String, _ actionView: DiscoverPostActionView) {
+    func actionDidSelected(_ key: String, _ actionView: PostActionView) {
         print(key)
         switch key {
         case "like":
@@ -303,7 +303,7 @@ class DiscoverPostViewController: InputEditorViewController {
         navigationController?.pushViewController(controller, animated: true)
     }
     
-    func likePost(_ actionView: DiscoverPostActionView) {
+    func likePost(_ actionView: PostActionView) {
         guard let user = AuthServive.user else {
             LoginViewController.present()
             return

@@ -1,5 +1,5 @@
 //
-//  DiscoverPostActionView.swift
+//  PostActionView.swift
 //  yard
 //
 //  Created by wen on 2018/8/31.
@@ -8,7 +8,7 @@
 
 import UIKit
 
-class DiscoverPostActionView: UIView {
+class PostActionView: UIView {
     
     var post: PostItem! {
         didSet {
@@ -56,7 +56,7 @@ class DiscoverPostActionView: UIView {
     var likeButton: UIButton!
     var commentButton: UIButton!
     
-    var didSelected: ((String, DiscoverPostActionView) -> Void)?
+    var didSelected: ((String, PostActionView) -> Void)?
     
     override init(frame: CGRect) {
         super.init(frame: frame)

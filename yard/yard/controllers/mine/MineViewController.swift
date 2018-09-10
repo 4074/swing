@@ -19,9 +19,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     var tableHeaderView: UIView!
     var avatarImageView: UIImageView!
     var nameLabel: UILabel!
-    
-    var levelLabels: (title: UILabel, value: UILabel)!
-    var wealthLabels: (title: UILabel, value: UILabel)!
+    var indicatorView: IndicatorView!
     
     let cellTypes = [
         ["message", "opinion"],
@@ -144,39 +142,15 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
         lineView.backgroundColor = Theme.color.grayBackground
         
-        let stackView = UIStackView()
-        tableHeaderView.addSubview(stackView)
-        stackView.snp.makeConstraints { (make) in
+        indicatorView = IndicatorView()
+        tableHeaderView.addSubview(indicatorView)
+        indicatorView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalTo(lineView.snp.top).offset(-16)
-            make.height.equalTo(36)
+            make.height.equalTo(indicatorView.frame.height)
         }
-        
-        let stackLineView = UIView()
-        stackView.addSubview(stackLineView)
-        stackLineView.snp.makeConstraints { (make) in
-            make.center.equalToSuperview()
-            make.width.equalTo(1)
-            make.height.equalTo(16)
-        }
-        stackLineView.backgroundColor = Theme.textColor.extraLightGray
-        
-        let levelView = UIView()
-        stackView.addArrangedSubview(levelView)
-        levelLabels = addInfoLabels(superView: levelView)
-        levelLabels.title.text = "经验等级"
-        levelLabels.value.text = "30级"
-        
-        let wealthView = UIView()
-        stackView.addArrangedSubview(wealthView)
-        wealthLabels = addInfoLabels(superView: wealthView)
-        wealthLabels.title.text = "诗气值"
-        wealthLabels.value.text = "2,800"
-        
-        stackView.axis = .horizontal
-        stackView.alignment = .fill
-        stackView.distribution = .fillEqually
+        indicatorView.render(data: [("经验等级", "38级"), ("喜欢", "274个")])
     }
     
     func renderTableHeaderView() {
@@ -186,28 +160,6 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
                 avatarImageView.hnk_setImageFromURL(url)
             }
         }
-    }
-    
-    func addInfoLabels(superView: UIView) -> (title: UILabel, value: UILabel) {
-        let valueLabel = UILabel()
-        superView.addSubview(valueLabel)
-        valueLabel.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview()
-            make.top.equalToSuperview()
-        }
-        valueLabel.setFont(Theme.font.text.withSize(14))
-        valueLabel.setTextColor(Theme.textColor.black)
-        
-        let titleLabel = UILabel()
-        superView.addSubview(titleLabel)
-        titleLabel.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview()
-            make.bottom.equalToSuperview()
-        }
-        titleLabel.setFont(Theme.font.text.withSize(12))
-        titleLabel.setTextColor(Theme.textColor.gray)
-        
-        return (titleLabel, valueLabel)
     }
     
     @objc

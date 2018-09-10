@@ -1,5 +1,5 @@
 //
-//  DiscoverPostTableViewCell.swift
+//  PostTableViewCell.swift
 //  yard
 //
 //  Created by wen on 2018/8/20.
@@ -8,7 +8,7 @@
 
 import UIKit
 
-class DiscoverPostTableViewCell: UITableViewCell {
+class PostTableViewCell: UITableViewCell {
     
     var avatarView: AvatarView!
     var nameButton: NameButton!
@@ -16,8 +16,8 @@ class DiscoverPostTableViewCell: UITableViewCell {
     var dateLabel: UILabel!
     var contentLabel: UILabel!
     var pictureView: PictureView!
-    var poetryView: DiscoverPostPoetryView!
-    var actionView: DiscoverPostActionView!
+    var poetryView: PostPoetryView!
+    var actionView: PostActionView!
     var lineView: UIView!
     
     static let spacing: CGFloat = 16
@@ -36,7 +36,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
     
     func initView() {
         Shaper.setCellSelectedView(self)
-        let spacing = DiscoverPostTableViewCell.spacing
+        let spacing = PostTableViewCell.spacing
         
         lineView = UIView()
         contentView.addSubview(lineView)
@@ -103,7 +103,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
             make.height.equalTo(pictureView.frame.height)
         }
         
-        poetryView = DiscoverPostPoetryView(frame: CGRect(x: 0, y: 0, width: width - (8 + 28) - spacing * 2, height: DiscoverPostPoetryView.minHeight))
+        poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: width - (8 + 28) - spacing * 2, height: PostPoetryView.minHeight))
         wrapView.addSubview(poetryView)
         poetryView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -112,7 +112,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
             make.height.equalTo(90)
         }
         
-        actionView = DiscoverPostActionView()
+        actionView = PostActionView()
         wrapView.addSubview(actionView)
         actionView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -123,7 +123,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
         }
     }
     
-    func render(data: PostItem, controller: UIViewController) {
+    func render(data: PostItem, controller: UIViewController?) {
         dataSource = data
         
         nameButton.controller = controller
@@ -132,7 +132,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
         avatarView.render(data: dataSource.author)
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date)
         
-        contentLabel.attributedText = NSAttributedString(string: data.content, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
+        contentLabel.attributedText = NSAttributedString(string: data.content, attributes: PostTableViewCell.getContentTextAttributes())
         if !data.images.isEmpty {
             pictureView.isHidden = false
             pictureView.render(data: data.images, thumbnail: data.images.count == 1 ? data.images : data.thumbnails)
@@ -220,7 +220,7 @@ class DiscoverPostTableViewCell: UITableViewCell {
         }
         
         if data.poetry != nil {
-            height += DiscoverPostPoetryView.computeHeight(width: wrapWidth, data: data.poetry, minHeight: 0).view
+            height += PostPoetryView.computeHeight(width: wrapWidth, data: data.poetry, minHeight: 0).view
             height += 12
         }
         

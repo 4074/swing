@@ -101,8 +101,8 @@ class CommentViewController: InputEditorViewController {
         contentLabel.textColor = Theme.textColor.black
         contentLabel.numberOfLines = 0
         if !comment.content.isEmpty {
-            contentLabel.attributedText = NSAttributedString(string: comment.content, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
-            tableHeaderHeight += 12 + comment.content.height(width: view.frame.width - spacing * 2, attributes: DiscoverPostTableViewCell.getContentTextAttributes())
+            contentLabel.attributedText = NSAttributedString(string: comment.content, attributes: PostTableViewCell.getContentTextAttributes())
+            tableHeaderHeight += 12 + comment.content.height(width: view.frame.width - spacing * 2, attributes: PostTableViewCell.getContentTextAttributes())
         }
         
         lineView = UIView()

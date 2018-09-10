@@ -1,5 +1,5 @@
 //
-//  DiscoverPostPoetryView.swift
+//  PostPoetryView.swift
 //  yard
 //
 //  Created by wen on 2018/8/31.
@@ -8,7 +8,7 @@
 
 import UIKit
 
-class DiscoverPostPoetryView: UIView {
+class PostPoetryView: UIView {
     static let minHeight: CGFloat = 60
     static let maxTextHeight: CGFloat = 80
     
@@ -123,14 +123,14 @@ class DiscoverPostPoetryView: UIView {
     
     func render(data: WikiPoetryContent?) {
         dataSource = data
-        let height = DiscoverPostPoetryView.computeHeight(width: frame.width, data: data)
+        let height = PostPoetryView.computeHeight(width: frame.width, data: data)
         if let p = data {
             titleLabel.text = p.title
             contentLabel.snp.updateConstraints { (make) in
                 make.height.equalTo(height.content)
             }
             let text = p.paragraghs.joined(separator: "\n")
-            contentLabel.attributedText = NSAttributedString(string: text, attributes: DiscoverPostPoetryView.getContentTextAttributes())
+            contentLabel.attributedText = NSAttributedString(string: text, attributes: PostPoetryView.getContentTextAttributes())
             contentLabel.lineBreakMode = .byTruncatingTail
 
         } else {
@@ -155,7 +155,7 @@ class DiscoverPostPoetryView: UIView {
         if let p = data {
             textHeight = maxTextHeight
             let text = p.paragraghs.joined(separator: "\n")
-            textHeight = text.height(width: width - 32, attributes: DiscoverPostPoetryView.getContentTextAttributes())
+            textHeight = text.height(width: width - 32, attributes: PostPoetryView.getContentTextAttributes())
             textHeight = min(textHeight, maxTextHeight)
             
             height = textHeight + 16 + 20 + 12

@@ -15,7 +15,9 @@ class PostTableView: UITableView {
             reloadData()
         }
     }
+    
     var controller: UIViewController?
+    var didScroll: ((UIScrollView) -> Void)?
     
     override init(frame: CGRect, style: UITableViewStyle) {
         super.init(frame: frame, style: style)
@@ -124,5 +126,9 @@ extension PostTableView: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         goPostViewController(posts[indexPath.row])
+    }
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        didScroll?(scrollView)
     }
 }

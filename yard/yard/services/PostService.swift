@@ -52,9 +52,13 @@ class PostService {
         }
     }
     
-    static func loadList() -> Promise<[PostItem]> {
+    static func loadList(uid: Int? = nil) -> Promise<[PostItem]> {
         let url = urls.list.rawValue
-        return Request.post(url).then{ result -> [PostItem] in
+        var params = [String: Any]()
+        if let u = uid {
+            params["uid"] = u
+        }
+        return Request.post(url, params: params).then{ result -> [PostItem] in
             var list = [PostItem]()
             
             for (_, item) in result["list"] {

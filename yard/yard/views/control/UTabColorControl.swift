@@ -92,7 +92,7 @@ class UTabColorControl: UIControl {
         }
     }
     
-    func renderLine() {
+    func renderLine(color: UIColor = Theme.color.lightGrayBorder) {
         if lineView == nil {
             let line = UIView()
             self.addSubview(line)
@@ -102,7 +102,7 @@ class UTabColorControl: UIControl {
                 make.bottom.equalToSuperview()
                 make.height.equalTo(0.4)
             }
-            line.backgroundColor = Theme.color.lightGrayBorder
+            line.backgroundColor = color
             lineView = line
         }
     }

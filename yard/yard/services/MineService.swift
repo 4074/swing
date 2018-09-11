@@ -21,6 +21,7 @@ fileprivate enum urls: String {
     case favorite_follow_list = "poetry/favorite_follow_list"
     
     case read_history_list = "mine/read_history_list"
+    case userIndicator = "mine/user-indicator"
 }
 
 class MineService {
@@ -33,7 +34,7 @@ class MineService {
             
             for (_, item) in result {
                 list.append(
-                    getFavoriteItemFromJSON(json: item)
+                    FavoriteItem.parse(json: item)
                 )
             }
             
@@ -49,7 +50,7 @@ class MineService {
             
             for (_, item) in result {
                 list.append(
-                    getFavoriteItemFromJSON(json: item)
+                    FavoriteItem.parse(json: item)
                 )
             }
             
@@ -65,7 +66,7 @@ class MineService {
             
             for (_, item) in result {
                 list.append(
-                    getFavoriteItemFromJSON(json: item)
+                    FavoriteItem.parse(json: item)
                 )
             }
             
@@ -106,7 +107,7 @@ class MineService {
             "description": source.description,
             "privacy": source.privacy
         ]).then{ result -> FavoriteItem in
-            return getFavoriteItemFromJSON(json: result)
+            return FavoriteItem.parse(json: result)
         }
     }
     
@@ -114,32 +115,6 @@ class MineService {
         let url = urls.remove_favorite.rawValue
         
         return Request.post(url, params: ["id": source.id]).then{ result -> Void in}
-    }
-    
-    static func getFavoriteItemFromJSON(json: JSON) -> FavoriteItem {
-        var pids = [String]()
-        do {
-            try pids = JSONDecoder().decode([String].self, from: json["pids"].rawData())
-        } catch {
-            pids = []
-        }
-        
-        var followers = [Int]()
-        for (_, item) in json["followers"] {
-            if let i = item.int {
-                followers.append(i)
-            }
-        }
-        
-        return FavoriteItem(
-            id: json["id"].intValue,
-            author: UserLite.parse(json: json["author"]),
-            pids: pids,
-            name: json["name"].stringValue,
-            description: json["description"].stringValue,
-            privacy: json["privacy"].boolValue,
-            followers: followers
-        )
     }
     
     static func setFavoritePoetry(pid: String, addIds: [Int], removeIds: [Int]) -> Promise<Void> {
@@ -152,7 +127,7 @@ class MineService {
         let url = urls.follow_favorite.rawValue
         
         return Request.post(url, params: ["uid": uid, "id": id, "follow": follow]).then{ result -> FavoriteItem in
-            return getFavoriteItemFromJSON(json: result)
+            return FavoriteItem.parse(json: result)
         }
     }
     
@@ -163,35 +138,16 @@ class MineService {
             var list = [ReadHistoryItem]()
             
             for (_, item) in result {
-                if let type = ReadHistoryItemType(rawValue: item["type"].stringValue) {
-                    var content: Any = ""
-                    switch type {
-                    case .poetry:
-                        content = WikiPoetrySummaryItem(
-                            id: item["content"]["_id"].stringValue,
-                            title: item["content"]["title"].stringValue,
-                            description: item["content"]["description"].stringValue,
-                            author: item["content"]["author"].stringValue,
-                            dynasty: item["content"]["dynasty"].stringValue
-                        )
-                    default:
-                        break
-                    }
-                    
-                    let data = ReadHistoryItem(
-                        uid: item["uid"].intValue,
-                        title: item["title"].stringValue,
-                        description: item["description"].stringValue,
-                        type: type,
-                        date: item["date"].intValue,
-                        content: content
-                    )
-                    
-                    list.append(data)
-                }
+                list.append(ReadHistoryItem.parse(json: item))
             }
             
             return list
+        }
+    }
+    
+    static func loadUserIndicator(id: Int) -> Promise<UserIndicator> {
+        return Request.post(urls.userIndicator.rawValue, params: ["id": id]).then{ result -> UserIndicator in
+            return UserIndicator.parse(json: result)
         }
     }
 }

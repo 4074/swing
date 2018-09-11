@@ -282,10 +282,10 @@ class DiscoverPostViewController: InputEditorViewController {
             inputEditor.setPlaceholder(text: "回复\(comment.author.username)")
             displayEditor()
         } else if type == .author {
-            goUserController(id: reply.author.id)
+            MainService.pushUserViewController(navigation: navigationController, user: reply.author)
         } else if type == .reply {
             if let r = reply.reply {
-                goUserController(id: r.id)
+                MainService.pushUserViewController(navigation: navigationController, user: r)
             }
         }
     }
@@ -295,12 +295,6 @@ class DiscoverPostViewController: InputEditorViewController {
         replyUser = nil
         inputEditor.setPlaceholder(text: "回复")
         displayEditor()
-    }
-    
-    func goUserController(id: Int) {
-        let controller = UserViewController()
-        controller.id = id
-        navigationController?.pushViewController(controller, animated: true)
     }
     
     func likePost(_ actionView: PostActionView) {

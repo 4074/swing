@@ -28,8 +28,8 @@ class NameButton: UIButton {
     
     @objc
     func handle() {
-        if let user = dataSource, let navigation = controller?.navigationController, enableToUserView {
-            MainService.pushUserViewController(navigation: navigation, user: user)
+        if let user = dataSource, enableToUserView {
+            MainService.pushUserViewController(navigation: controller?.navigationController, user: user)
         }
     }
     

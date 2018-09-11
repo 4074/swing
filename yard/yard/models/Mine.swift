@@ -17,6 +17,32 @@ struct FavoriteItem {
     var description: String
     var privacy: Bool
     var followers: [Int]
+    
+    static func parse(json: JSON) -> FavoriteItem {
+        var pids = [String]()
+        do {
+            try pids = JSONDecoder().decode([String].self, from: json["pids"].rawData())
+        } catch {
+            pids = []
+        }
+        
+        var followers = [Int]()
+        for (_, item) in json["followers"] {
+            if let i = item.int {
+                followers.append(i)
+            }
+        }
+        
+        return FavoriteItem(
+            id: json["id"].intValue,
+            author: UserLite.parse(json: json["author"]),
+            pids: pids,
+            name: json["name"].stringValue,
+            description: json["description"].stringValue,
+            privacy: json["privacy"].boolValue,
+            followers: followers
+        )
+    }
 }
 
 struct UserLite {
@@ -33,6 +59,40 @@ struct UserLite {
     }
 }
 
+struct UserIndicator {
+    var user: UserLite
+    var level: Int
+    var like: Int
+    
+    var history: [ReadHistoryItem]
+    var favorite: [FavoriteItem]
+    
+    static func parse(json: JSON) -> UserIndicator {
+        var history = [ReadHistoryItem]()
+        for (_, item) in json["history"] {
+            history.append(ReadHistoryItem.parse(json: item))
+        }
+        
+        var favorite = [FavoriteItem]()
+        for (_, item) in json["favorite"] {
+            favorite.append(FavoriteItem.parse(json: item))
+        }
+        
+        return UserIndicator(
+            user: UserLite(
+                id: json["user"]["id"].intValue,
+                username: json["user"]["username"].stringValue,
+                avatar: json["user"]["avatar"].stringValue
+            ),
+            level: json["level"].intValue,
+            like: json["like"].intValue,
+            
+            history: history,
+            favorite: favorite
+        )
+    }
+}
+
 struct ReadHistoryItem {
     let uid: Int
     let title: String
@@ -40,9 +100,38 @@ struct ReadHistoryItem {
     let type: ReadHistoryItemType
     let date: Int
     var content: Any
+    
+    static func parse(json: JSON) -> ReadHistoryItem {
+        let type = ReadHistoryItemType(rawValue: json["type"].stringValue) ?? .none
+        
+        var content: Any = ""
+        switch type {
+        case .poetry:
+            content = WikiPoetrySummaryItem(
+                id: json["content"]["_id"].stringValue,
+                title: json["content"]["title"].stringValue,
+                description: json["content"]["description"].stringValue,
+                author: json["content"]["author"].stringValue,
+                dynasty: json["content"]["dynasty"].stringValue
+            )
+        default:
+            break
+        }
+        
+        return ReadHistoryItem(
+            uid: json["uid"].intValue,
+            title: json["title"].stringValue,
+            description: json["description"].stringValue,
+            type: type,
+            date: json["date"].intValue,
+            content: content
+        )
+    }
+    
 }
 
 enum ReadHistoryItemType: String {
     case poetry = "poetry"
     case user = "user"
+    case none = "none"
 }

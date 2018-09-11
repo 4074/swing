@@ -13,6 +13,8 @@ class IndicatorView: UIView {
     var stackView: UIStackView!
     var labels: [(title: UILabel, value: UILabel)] = []
     var dataSource: [(title: String, value: String)] = []
+    var textColors: (title: UIColor, value: UIColor) = (Theme.textColor.gray, Theme.textColor.black)
+    var fonts: (title: UIFont, value: UIFont) = (Theme.font.text.withSize(12), Theme.font.text.withSize(14))
     
     override init(frame: CGRect) {
         super.init(frame: CGRect(x: 0, y: 0, width: 200, height: 36))
@@ -67,8 +69,8 @@ class IndicatorView: UIView {
             make.centerX.equalToSuperview()
             make.top.equalToSuperview()
         }
-        valueLabel.setFont(Theme.font.text.withSize(14))
-        valueLabel.setTextColor(Theme.textColor.black)
+        valueLabel.setFont(fonts.value)
+        valueLabel.setTextColor(textColors.value)
         
         let titleLabel = UILabel()
         superView.addSubview(titleLabel)
@@ -76,8 +78,8 @@ class IndicatorView: UIView {
             make.centerX.equalToSuperview()
             make.bottom.equalToSuperview()
         }
-        titleLabel.setFont(Theme.font.text.withSize(12))
-        titleLabel.setTextColor(Theme.textColor.gray)
+        titleLabel.setFont(fonts.title)
+        titleLabel.setTextColor(textColors.title)
         
         return (titleLabel, valueLabel)
     }

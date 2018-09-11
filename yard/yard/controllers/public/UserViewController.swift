@@ -10,16 +10,218 @@ import UIKit
 
 class UserViewController: BaseViewController {
 
-    var id: Int?
+    var user: UserLite!
+    var dataSource: UserIndicator!
+    var posts: [PostItem] = [] {
+        didSet {
+            tableView.posts = posts
+        }
+    }
+    
+    var tableView: PostTableView!
+    var tableHeaderView: UIView!
+    
+    var userView: UIView!
+    var userBackgroundView: UIImageView!
+    var userBlackView: UIView!
+    
+    var summaryView: UIView!
+    var tabControl: UTabColorControl!
+    var poetryTableView: WikiPoetryTableView!
+    var favoriteTableView: FavoriteListTableView!
+    
+    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
+    
+    var avatarView: UIImageView!
+    var nameLabel: UILabel!
+    var indicatorView: IndicatorView!
+    var offsetYFit: CGFloat = Consts.height.navigationBar - 44
     
     override func viewDidLoad() {
         super.viewDidLoad()
 
         initView()
+        loadData()
+        loadPost()
     }
     
     func initView() {
         initNavigationBar()
+        navigationBar.tintColor = .clear
+        navigationBar.barTintColor = .clear
+        backButton?.tintColor = Theme.color.white
+        navigationBar.isTranslucent = true
+        navigationBar.setBackgroundImage(UIImage(), for: .default)
+        navigationBar.shadowImage = UIImage()
+//        navigationBar.isOpaque = true
+        
+        tableView = PostTableView()
+        view.addSubview(tableView)
+        tableView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+        }
+        tableView.didScroll = handleDidScroll
+        tableView.controller = self
+        
+        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 468))
+        tableView.tableHeaderView = tableHeaderView
+        
+        userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 264))
+        tableHeaderView.addSubview(userView)
+        userView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalToSuperview()
+            make.height.equalTo(userView.frame.height)
+        }
+        
+        userBackgroundView = UIImageView(frame: CGRect(x: 0, y: -offsetYFit, width: view.frame.width, height: 308))
+        userView.addSubview(userBackgroundView)
+        userBackgroundView.image = UIImage(named: "g")
+        userBackgroundView.contentMode = .scaleAspectFill
+        userBackgroundView.layer.masksToBounds = true
+        
+        userBlackView = UIView(frame: userBackgroundView.frame)
+        userView.addSubview(userBlackView)
+        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.3)
+        
+        avatarView = UIImageView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
+        userView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalToSuperview().inset(44)
+            make.width.equalTo(80)
+            make.height.equalTo(80)
+        }
+        avatarView.setCornerRadius(40)
+        avatarView.backgroundColor = Theme.color.grayBackground
+        Shaper.setImage(imageView: avatarView, url: user.avatar)
+        
+        nameLabel = UILabel()
+        userView.addSubview(nameLabel)
+        nameLabel.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalTo(avatarView.snp.bottom).offset(16)
+        }
+        nameLabel.setFont(Theme.font.text.withSize(16))
+        nameLabel.setTextColor(Theme.textColor.white)
+        nameLabel.text = user.username
+        
+        indicatorView = IndicatorView()
+        userView.addSubview(indicatorView)
+        indicatorView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview().inset(16)
+            make.height.equalTo(indicatorView.frame.height)
+        }
+        indicatorView.textColors = (Theme.textColor.white, Theme.textColor.white)
+        indicatorView.fonts = (Theme.font.text.withSize(12), Theme.font.text.withSize(16))
+        
+        summaryView = UIView(frame: CGRect(x: 0, y: userView.frame.height + 12, width: view.frame.width, height: 180))
+        tableHeaderView.addSubview(summaryView)
+        summaryView.backgroundColor = Theme.color.white
+        
+        tabControl = UTabColorControl()
+        tabControl.spacing = 0
+        tabControl.itemWidth = view.frame.width / 2
+        tabControl.items = ["最近阅读", "他的诗单"]
+        summaryView.addSubview(tabControl)
+        tabControl.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalToSuperview()
+            make.height.equalTo(36)
+        }
+        tabControl.renderLine(color: Theme.color.darkBorder)
+        tabControl.setFont(Theme.font.text.withSize(14))
+        tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange), for: .valueChanged)
+        
+        poetryTableView = WikiPoetryTableView()
+        summaryView.addSubview(poetryTableView)
+        poetryTableView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(tabControl.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
+        poetryTableView.isScrollEnabled = false
+        
+        favoriteTableView = FavoriteListTableView()
+        summaryView.addSubview(favoriteTableView)
+        favoriteTableView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(tabControl.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
+        favoriteTableView.isScrollEnabled = false
+        favoriteTableView.isHidden = true
+        
+        spinView = Shaper.createSpinView(view: view)
+        view.addSubview(spinView.component)
+        spinView.component.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.top.equalTo(tableView)
+        }
+        
+        view.bringSubview(toFront: navigationBar)
+    }
+    
+    @objc
+    func handleSummarySegmentedChange() {
+        poetryTableView.isHidden = tabControl.selectedIndex != 0
+        favoriteTableView.isHidden = tabControl.selectedIndex != 1
     }
 
+    func loadData() {
+        view.toggleSpinView(spinView, visible: true)
+        MineService.loadUserIndicator(id: user.id).then{ result -> Void in
+            self.dataSource = result
+            self.renderView()
+        }.always {
+            self.view.toggleSpinView(self.spinView, visible: false)
+        }
+    }
+    
+    func loadPost() {
+        PostService.loadList(uid: user.id).then{ result -> Void in
+            self.posts = result
+        }.always {
+            
+        }
+    }
+
+    func renderView() {
+        indicatorView.render(data: [("经验等级", "38"), ("收到的喜欢", "274"), ("关注他", "56")])
+        
+        var poetry = [WikiPoetrySummaryItem]()
+        for item in dataSource.history {
+            if let p = item.content as? WikiPoetrySummaryItem {
+                poetry.append(p)
+                if poetry.count == 2 {
+                    break
+                }
+            }
+        }
+        poetryTableView.data = [WikiCollectionPoetryGroup(
+            title: "",
+            data: poetry
+        )]
+        
+        favoriteTableView.data = dataSource.favorite
+    }
+    
+    func handleDidScroll(_ scrollView: UIScrollView) {
+        let y = scrollView.contentOffset.y
+        if y <= -offsetYFit {
+            userBackgroundView.frame = CGRect(x: 0, y: y, width: view.frame.width, height: userView.frame.height - y)
+            userBlackView.frame = userBackgroundView.frame
+        }
+    }
 }

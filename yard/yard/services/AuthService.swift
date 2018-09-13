@@ -26,19 +26,7 @@ class AuthServive {
             "password": password
         ]
         return Request.post(url, params: params).then { response -> User in
-            print(response)
-            let user = User(
-                id: response["id"].intValue,
-                username: response["username"].stringValue,
-                avatar: response["avatar"].stringValue,
-                email: response["email"].stringValue,
-                mobile: response["mobile"].intValue,
-                role: response["role"].intValue,
-                level: response["level"].intValue,
-                token: response["token"].stringValue
-            )
-            
-            return user
+            return User.parse(json: response)
         }
     }
     

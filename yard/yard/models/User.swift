@@ -7,11 +7,14 @@
 //
 
 import Foundation
+import SwiftyJSON
 
 class User: NSObject, NSCoding {
     var id: Int
     var username: String
+    var signature: String
     var avatar: String
+    var cover: String
     var email: String
     var mobile: Int
     var role: Int
@@ -29,6 +32,29 @@ class User: NSObject, NSCoding {
         return NSKeyedArchiver.archiveRootObject(self, toFile: User.url.path)
     }
     
+    func toLite() -> UserLite {
+        return UserLite(
+            id: id,
+            username: username,
+            avatar: avatar
+        )
+    }
+    
+    static func parse(json: JSON) -> User {
+        return User(
+            id: json["id"].intValue,
+            username: json["username"].stringValue,
+            signature: json["signature"].stringValue,
+            avatar: json["avatar"].stringValue,
+            cover: json["cover"].stringValue,
+            email: json["email"].stringValue,
+            mobile: json["mobile"].intValue,
+            role: json["role"].intValue,
+            level: json["level"].intValue,
+            token: json["token"].stringValue
+        )
+    }
+    
     static func remove() {
         try? FileManager.default.removeItem(at: url)
     }
@@ -37,10 +63,12 @@ class User: NSObject, NSCoding {
         return NSKeyedUnarchiver.unarchiveObject(withFile: User.url.path) as? User
     }
     
-    init(id: Int, username: String, avatar: String, email: String, mobile: Int, role: Int, level: Int, token: String) {
+    init(id: Int, username: String, signature: String, avatar: String, cover: String, email: String, mobile: Int, role: Int, level: Int, token: String) {
         self.id = id
         self.username = username
+        self.signature = signature
         self.avatar = avatar
+        self.cover = cover
         self.email = email
         self.mobile = mobile
         self.role = role
@@ -53,20 +81,24 @@ class User: NSObject, NSCoding {
     required convenience init(coder decoder: NSCoder) {
         let id = decoder.decodeInteger(forKey: "id")
         let username = decoder.decodeObject(forKey: "username") as! String
-        let avatar = (decoder.decodeObject(forKey: "avatar") as? String) ?? ""
-        let email = decoder.decodeObject(forKey: "email") as! String
+        let signature = decoder.decodeObject(forKey: "signature") as? String ?? ""
+        let avatar = decoder.decodeObject(forKey: "avatar") as? String ?? ""
+        let cover = decoder.decodeObject(forKey: "cover") as? String ?? ""
+        let email = decoder.decodeObject(forKey: "email") as? String ?? ""
         let mobile = decoder.decodeInteger(forKey: "mobile")
         let role = decoder.decodeInteger(forKey: "role")
         let level = decoder.decodeInteger(forKey: "level")
         let token = (decoder.decodeObject(forKey: "token") as? String) ?? ""
         
-        self.init(id: id, username: username, avatar: avatar, email: email, mobile: mobile, role: role, level: level, token: token)
+        self.init(id: id, username: username, signature: signature, avatar: avatar, cover: cover, email: email, mobile: mobile, role: role, level: level, token: token)
     }
     
     func encode(with coder: NSCoder) {
         coder.encode(id, forKey: "id")
         coder.encode(username, forKey: "username")
+        coder.encode(signature, forKey: "signature")
         coder.encode(avatar, forKey: "avatar")
+        coder.encode(cover, forKey: "signature")
         coder.encode(email, forKey: "email")
         coder.encode(mobile, forKey: "mobile")
         coder.encode(role, forKey: "role")

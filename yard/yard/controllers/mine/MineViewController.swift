@@ -17,18 +17,27 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     var settingButton: UIBarButtonItem!
     
     var tableHeaderView: UIView!
-    var avatarImageView: UIImageView!
+    var avatarView: AvatarView!
     var nameLabel: UILabel!
-    var indicatorView: IndicatorView!
+    var descriptionLabel: UILabel!
+    var arrowLabel: UILabel!
+    
+    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
+    
+    var dataSource: UserSummary? {
+        didSet {
+            renderTableHeaderView()
+            tableView.reloadData()
+        }
+    }
+    var loading: Bool = false
     
     let cellTypes = [
-        ["message", "opinion"],
-        ["follow", "favorite", "modify", "history"]
+        ["message", "follow", "favorite"], ["modify", "history"]
     ]
     
     let cellTitles = [
-        ["消息中心", "我的动态"],
-        ["关注", "诗单", "我的编辑", "最近阅读"],
+        ["消息", "关注", "诗单"], ["我的编辑", "最近阅读"],
     ]
     
     override func viewDidLoad() {
@@ -36,11 +45,13 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         navigationController?.interactivePopGestureRecognizer?.delegate = self
         
         initView()
+        loadData()
     }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         listen()
+        loadData()
     }
     
     override func viewDidDisappear(_ animated: Bool) {
@@ -70,12 +81,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     func initView() {
         initNavigationBar(title: "", withBack: false)
         view.clipsToBounds = false
-        
-//        let messageImage = UIImage.ionicon(with: .email, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
-//        messageButton = UIBarButtonItem(image: messageImage, style: .plain, target: self, action: #selector(self.handleSetting))
-//        messageButton.tintColor = Theme.textColor.darkGray
-//        navigationBar.topItem?.leftBarButtonItem = messageButton
-//        UIImage.ionicon(with: .iosSettings, textColor: UIColor.orange, size: CGSize(width: 27, height: 27))
+
         let settingImage = UIImage.init(icon: .ionicons(.iosSettings), size: CGSize(width: 34, height: 34))
         settingButton = UIBarButtonItem(image: settingImage, style: .plain, target: self, action: #selector(self.handleSetting))
         settingButton.tintColor = Theme.textColor.darkGray
@@ -101,36 +107,61 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         
         initTableHeaderView()
         
-        renderTableHeaderView()
+        spinView = Shaper.createSpinView(view: view)
+        view.addSubview(spinView.component)
+        spinView.component.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.top.equalTo(tableView).offset(188)
+        }
         
         view.bringSubview(toFront: navigationBar)
     }
     
     func initTableHeaderView() {
-        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 220))
+        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 188))
         tableHeaderView.backgroundColor = Theme.color.white
         tableView.tableHeaderView = tableHeaderView
         
-        avatarImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
-        tableHeaderView.addSubview(avatarImageView)
-        avatarImageView.snp.makeConstraints { (make) in
+        avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
+        tableHeaderView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
             make.top.equalToSuperview().inset(16)
             make.width.equalTo(80)
             make.height.equalTo(80)
         }
-        avatarImageView.setCornerRadius(40)
-        avatarImageView.backgroundColor = Theme.color.grayBackground
+        avatarView.imageView.backgroundColor = Theme.color.grayBackground
+        avatarView.enableToUserView = false
+        
+        arrowLabel = UILabel()
+        tableHeaderView.addSubview(arrowLabel)
+        arrowLabel.snp.makeConstraints { (make) in
+            make.centerY.equalTo(avatarView)
+            make.trailing.equalToSuperview().inset(24)
+        }
+        arrowLabel.font = UIFont.ionicon(of: 14)
+        arrowLabel.textColor = Theme.textColor.lightGray
+        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 14)
         
         nameLabel = UILabel()
         tableHeaderView.addSubview(nameLabel)
         nameLabel.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
-            make.top.equalTo(avatarImageView.snp.bottom).offset(16)
+            make.top.equalTo(avatarView.snp.bottom).offset(16)
         }
         nameLabel.setFont(Theme.font.text.withSize(16))
         nameLabel.setTextColor(Theme.textColor.black)
-        nameLabel.text = "未登录"
+        
+        descriptionLabel = UILabel()
+        tableHeaderView.addSubview(descriptionLabel)
+        descriptionLabel.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalTo(nameLabel.snp.bottom).offset(8)
+        }
+        descriptionLabel.setFont(Theme.font.text.withSize(12))
+        descriptionLabel.setTextColor(Theme.textColor.dark)
         
         let lineView = UIView()
         tableHeaderView.addSubview(lineView)
@@ -142,24 +173,49 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
         lineView.backgroundColor = Theme.color.grayBackground
         
-        indicatorView = IndicatorView()
-        tableHeaderView.addSubview(indicatorView)
-        indicatorView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalTo(lineView.snp.top).offset(-16)
-            make.height.equalTo(indicatorView.frame.height)
+        let tap = UITapGestureRecognizer(target: self, action: #selector(handleHeaderView))
+        tableHeaderView.addGestureRecognizer(tap)
+        
+        if let user = AuthServive.user {
+            nameLabel.text = user.username
+            descriptionLabel.text = user.signature
+            
+            avatarView.render(data: user.toLite())
+            avatarView.didSelect = { _ in
+                let controller = MineEditViewController()
+                controller.user = user
+                self.navigationController?.pushViewController(controller, animated: true)
+            }
         }
-        indicatorView.render(data: [("经验等级", "38级"), ("喜欢", "274个")])
+    }
+    
+    func loadData() {
+        if let user = AuthServive.user {
+            if loading { return }
+            loading = true
+            if dataSource == nil {
+                view.toggleSpinView(spinView, visible: true)
+            }
+            MineService.loadUserSummary(id: user.id).then{ result -> Void in
+                self.dataSource = result
+                }.always {
+                self.loading = false
+                self.view.toggleSpinView(self.spinView, visible: false)
+            }
+        } else {
+            // TODO: Default User Summary
+            nameLabel.text = "未登录"
+        }
+    }
+    
+    @objc
+    func handleHeaderView() {
+        if let user = AuthServive.user {
+            MainService.pushUserViewController(navigation: navigationController, user: user.toLite())
+        }
     }
     
     func renderTableHeaderView() {
-        if let user = AuthServive.user {
-            nameLabel.text = user.username
-            if let url = URL(string: user.avatar) {
-                avatarImageView.hnk_setImageFromURL(url)
-            }
-        }
     }
     
     @objc
@@ -187,7 +243,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
         
         switch type {
         case "message":
-            cell.iconLabel.text = String.ionicon(with: .iosNotifications)
+            cell.iconLabel.text = String.ionicon(with: .iosFiling)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.red.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.red.dark
             cell.hasTopSeparator = false
@@ -197,21 +253,75 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.green.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.green.dark
         case "follow":
-            cell.iconLabel.text = String.ionicon(with: .iosMail)
+            cell.iconLabel.text = String.ionicon(with: .mdEye)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.cyan.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.cyan.dark
+            
+            cell.centerLabel.isHidden = true
+            cell.upLabel.isHidden = false
+            cell.downLabel.isHidden = false
+            
+            if let summary = dataSource {
+                let from = summary.follow.from
+                let to = summary.follow.to
+                let upText = NSMutableAttributedString(string: "\(from) 人关注我", attributes: [:])
+                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 0, length: String(from).count))
+                cell.upLabel.attributedText = upText
+                cell.downLabel.text = "已关注\(to)人"
+            }
+            
         case "favorite":
             cell.iconLabel.text = String.ionicon(with: .iosFolderOpen)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.yellow.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.yellow.dark
+            
+            cell.centerLabel.isHidden = true
+            cell.upLabel.isHidden = false
+            cell.downLabel.isHidden = false
+            
+            if let summary = dataSource {
+                let list = summary.favorite.list
+                let poetry = summary.favorite.poetry
+                let upText = NSMutableAttributedString(string: "创建 \(list) 个诗单", attributes: [:])
+                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 3, length: String(list).count))
+                cell.upLabel.attributedText = upText
+                cell.downLabel.text = "收录\(poetry)首诗词"
+            }
+            
         case "modify":
             cell.iconLabel.text = String.ionicon(with: .iosBrush)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.blue.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.blue.dark
+            
+            cell.centerLabel.isHidden = true
+            cell.upLabel.isHidden = false
+            cell.downLabel.isHidden = false
+            
+            if let summary = dataSource {
+                let success = summary.modify.success
+                let total = summary.modify.total
+                let upText = NSMutableAttributedString(string: "\(success) 次被采纳", attributes: [:])
+                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 0, length: String(success).count))
+                cell.upLabel.attributedText = upText
+                cell.downLabel.text = "共提交\(total)次编辑"
+            }
+            
         case "history":
-            cell.iconLabel.text = String.ionicon(with: .iosCloudyNight)
+            cell.iconLabel.text = String.ionicon(with: .iosBook)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.purple.light.cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.purple.dark
+            
+            cell.centerLabel.isHidden = false
+            cell.upLabel.isHidden = true
+            cell.downLabel.isHidden = true
+            
+            if let summary = dataSource {
+                let history = summary.history
+                let upText = NSMutableAttributedString(string: "本周 \(history) 首诗词", attributes: [:])
+                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 3, length: String(history).count))
+                cell.centerLabel.attributedText = upText
+            }
+            
         default:
             break
         }
@@ -220,7 +330,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 52
+        return 72
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {

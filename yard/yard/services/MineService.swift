@@ -22,6 +22,7 @@ fileprivate enum urls: String {
     
     case read_history_list = "mine/read_history_list"
     case userIndicator = "mine/user-indicator"
+    case userSummary = "mine/user-summary"
 }
 
 class MineService {
@@ -148,6 +149,12 @@ class MineService {
     static func loadUserIndicator(id: Int) -> Promise<UserIndicator> {
         return Request.post(urls.userIndicator.rawValue, params: ["id": id]).then{ result -> UserIndicator in
             return UserIndicator.parse(json: result)
+        }
+    }
+    
+    static func loadUserSummary(id: Int) -> Promise<UserSummary> {
+        return Request.post(urls.userSummary.rawValue, params: ["id": id]).then{ result -> UserSummary in
+            return UserSummary.parse(json: result)
         }
     }
 }

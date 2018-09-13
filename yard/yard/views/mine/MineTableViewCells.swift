@@ -52,6 +52,9 @@ class MineTableViewIconCell: TableViewSeparatorCell {
     
     var iconLabel: UILabel!
     var titleLabel: UILabel!
+    var centerLabel: UILabel!
+    var upLabel: UILabel!
+    var downLabel: UILabel!
     
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -63,8 +66,7 @@ class MineTableViewIconCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        self.selectedBackgroundView = UIView()
-        self.selectedBackgroundView?.backgroundColor = Theme.color.grayBackgroundCellSelected
+        Shaper.setCellSelectedView(self)
         
 //        iconLabel = UILabel()
 //        contentView.addSubview(iconLabel)
@@ -98,5 +100,32 @@ class MineTableViewIconCell: TableViewSeparatorCell {
         }
         titleLabel.setFont(14)
         titleLabel.setTextColor(Theme.textColor.black)
+        
+        centerLabel = UILabel()
+        contentView.addSubview(centerLabel)
+        centerLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.trailing.equalToSuperview().inset(16)
+        }
+        centerLabel.font = Theme.font.text.withSize(12)
+        centerLabel.textColor = Theme.textColor.dark
+        
+        upLabel = UILabel()
+        contentView.addSubview(upLabel)
+        upLabel.snp.makeConstraints { (make) in
+            make.bottom.equalTo(contentView.snp.centerY).offset(-2)
+            make.trailing.equalToSuperview().inset(16)
+        }
+        upLabel.font = Theme.font.text.withSize(12)
+        upLabel.textColor = Theme.textColor.dark
+        
+        downLabel = UILabel()
+        contentView.addSubview(downLabel)
+        downLabel.snp.makeConstraints { (make) in
+            make.top.equalTo(contentView.snp.centerY).offset(2)
+            make.trailing.equalToSuperview().inset(16)
+        }
+        downLabel.font = Theme.font.text.withSize(12)
+        downLabel.textColor = Theme.textColor.gray
     }
 }

@@ -121,7 +121,7 @@ class UserViewController: BaseViewController {
         indicatorView.textColors = (Theme.textColor.white, Theme.textColor.white)
         indicatorView.fonts = (Theme.font.text.withSize(12), Theme.font.text.withSize(16))
         
-        summaryView = UIView(frame: CGRect(x: 0, y: userView.frame.height + 12, width: view.frame.width, height: 180))
+        summaryView = UIView(frame: CGRect(x: 0, y: userView.frame.height + 12, width: view.frame.width, height: 324))
         tableHeaderView.addSubview(summaryView)
         summaryView.backgroundColor = Theme.color.white
         
@@ -161,13 +161,15 @@ class UserViewController: BaseViewController {
         favoriteTableView.isScrollEnabled = false
         favoriteTableView.isHidden = true
         
+        tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height + summaryView.frame.height + 24)
+        
         spinView = Shaper.createSpinView(view: view)
         view.addSubview(spinView.component)
         spinView.component.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
-            make.top.equalTo(tableView)
+            make.top.equalTo(tableView).offset(userView.frame.height + 12 + offsetYFit)
         }
         
         view.bringSubview(toFront: navigationBar)
@@ -198,13 +200,13 @@ class UserViewController: BaseViewController {
     }
 
     func renderView() {
-        indicatorView.render(data: [("经验等级", "38"), ("收到的喜欢", "274"), ("关注他", "56")])
+        indicatorView.render(data: [("提交编辑", "0"), ("收到的喜欢", "274"), ("关注他", "56")])
         
         var poetry = [WikiPoetrySummaryItem]()
         for item in dataSource.history {
             if let p = item.content as? WikiPoetrySummaryItem {
                 poetry.append(p)
-                if poetry.count == 2 {
+                if poetry.count == 4 {
                     break
                 }
             }

@@ -59,6 +59,26 @@ struct UserLite {
     }
 }
 
+struct UserSummary {
+    var user: User
+    var message: Int
+    var follow: (from: Int, to: Int)
+    var favorite: (list: Int, poetry: Int)
+    var modify: (success: Int, total: Int)
+    var history: Int
+    
+    static func parse(json: JSON) -> UserSummary {
+        return UserSummary(
+            user: User.parse(json: json["user"]),
+            message: json["message"].intValue,
+            follow: (json["follow"]["from"].intValue, json["follow"]["to"].intValue),
+            favorite: (json["favorite"]["list"].intValue, json["favorite"]["poetry"].intValue),
+            modify: (json["modify"]["success"].intValue, json["modify"]["total"].intValue),
+            history: json["history"].intValue
+        )
+    }
+}
+
 struct UserIndicator {
     var user: UserLite
     var level: Int

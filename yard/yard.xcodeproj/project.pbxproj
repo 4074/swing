@@ -67,6 +67,7 @@
 		FB6B2B8F214610280029EC4C /* AvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6B2B8E214610280029EC4C /* AvatarView.swift */; };
 		FB6B2B91214610480029EC4C /* NameButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6B2B90214610480029EC4C /* NameButton.swift */; };
 		FB6B2B932146168A0029EC4C /* IndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6B2B922146168A0029EC4C /* IndicatorView.swift */; };
+		FB790F19214A5E1D006872B4 /* MineEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB790F18214A5E1D006872B4 /* MineEditViewController.swift */; };
 		FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */; };
 		FB7FDFE220690C8600DFB6A0 /* Discover.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE120690C8600DFB6A0 /* Discover.swift */; };
 		FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE320690E9D00DFB6A0 /* FlatSelector.swift */; };
@@ -184,6 +185,7 @@
 		FB6B2B8E214610280029EC4C /* AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarView.swift; sourceTree = "<group>"; };
 		FB6B2B90214610480029EC4C /* NameButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NameButton.swift; sourceTree = "<group>"; };
 		FB6B2B922146168A0029EC4C /* IndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorView.swift; sourceTree = "<group>"; };
+		FB790F18214A5E1D006872B4 /* MineEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineEditViewController.swift; sourceTree = "<group>"; };
 		FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverHeadPoetryViewController.swift; sourceTree = "<group>"; };
 		FB7FDFE120690C8600DFB6A0 /* Discover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Discover.swift; sourceTree = "<group>"; };
 		FB7FDFE320690E9D00DFB6A0 /* FlatSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlatSelector.swift; sourceTree = "<group>"; };
@@ -433,6 +435,7 @@
 			isa = PBXGroup;
 			children = (
 				FB458A5D204930E3001B769E /* MineViewController.swift */,
+				FB790F18214A5E1D006872B4 /* MineEditViewController.swift */,
 				FBBDF8E621109B86000CFF3D /* SettingViewController.swift */,
 				FBBEEBAD2126AFF3008A9D0B /* ReadHistoryViewController.swift */,
 			);
@@ -826,6 +829,7 @@
 				FBBAFEF32138E7F600E7362E /* PostActionView.swift in Sources */,
 				FBEEE567208A12D900F1A0BF /* HistoryTableView.swift in Sources */,
 				FBBAFEF12138E7D400E7362E /* PostPoetryView.swift in Sources */,
+				FB790F19214A5E1D006872B4 /* MineEditViewController.swift in Sources */,
 				FB458A5E204930E3001B769E /* MineViewController.swift in Sources */,
 				FB35641B20776E6E005FEB0D /* WikiPoetryDescriptionView.swift in Sources */,
 				FB301E7C212E9C0A00A53898 /* PoetrySelectViewController.swift in Sources */,

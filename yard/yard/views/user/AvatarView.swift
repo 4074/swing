@@ -16,6 +16,8 @@ class AvatarView: UIView {
     var dataSource: UserLite?
     var controller: UIViewController?
     
+    var didSelect: ((UserLite) -> Void)?
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         
@@ -45,8 +47,11 @@ class AvatarView: UIView {
     
     @objc
     func handle() {
-        if let user = dataSource, enableToUserView {
-            MainService.pushUserViewController(navigation: controller?.navigationController, user: user)
+        if let user = dataSource {
+            if enableToUserView {
+                MainService.pushUserViewController(navigation: controller?.navigationController, user: user)
+            }
+            didSelect?(user)
         }
     }
     

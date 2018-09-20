@@ -7,23 +7,42 @@
 //
 
 import UIKit
+import UPicker
+import UDatePicker
+import SwiftDate
+import PromiseKit
 
 class MineEditViewController: BaseViewController {
 
+    var doneButton: UIBarButtonItem!
     var tableView: TouchThroughTableView!
     var tableHeaderView: UIView!
     
     var userView: UIView!
     var userBackgroundView: UIImageView!
+    var userBlackView: UIView!
+    var backgroundButton: UIButton!
     
     var avatarView: UIImageView!
+    var avatarWrapView: UIView!
+    var avatarInnerView: UIView!
+    var avatarButton: UIButton!
+    var datePicker: UDatePicker?
     
     var user: User!
+    var fields: [[(key: String, title: String, tips: String, textField: UITextField?)]] = [
+        [("username", "昵称", "4-14个字符，30天内限修改一次", nil),
+        ("signature", "签名", "", nil)],
+        [("sex", "性别", "", nil),
+        ("birthday", "生日", "为你保密，只展示80后、85后、90后等", nil),
+        ("location", "所在地", "", nil)]
+    ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
 
         initView()
+        MineService.loadProvince()
     }
     
     func initView() {
@@ -39,11 +58,16 @@ class MineEditViewController: BaseViewController {
             make.bottom.equalToSuperview()
         }
         
-        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 200))
+        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 172))
         tableView.tableHeaderView = tableHeaderView
         tableView.tableFooterView = UIView()
+        tableView.register(MineEditTableViewCell.self, forCellReuseIdentifier: "Cell")
+        tableView.backgroundColor = Theme.color.grayBackground
+        tableView.dataSource = self
+        tableView.delegate = self
+//        tableView.allowsSelection = false
         
-        userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 264))
+        userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 172))
         tableHeaderView.addSubview(userView)
         userView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -58,17 +82,307 @@ class MineEditViewController: BaseViewController {
         userBackgroundView.contentMode = .scaleAspectFill
         userBackgroundView.layer.masksToBounds = true
         
-        avatarView = UIImageView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
-        userView.addSubview(avatarView)
-        avatarView.snp.makeConstraints { (make) in
+        userBlackView = UIView(frame: userBackgroundView.frame)
+        userView.addSubview(userBlackView)
+        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.3)
+        
+        avatarWrapView = UIView()
+        userView.addSubview(avatarWrapView)
+        avatarWrapView.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
-            make.top.equalToSuperview().inset(44)
-            make.width.equalTo(80)
-            make.height.equalTo(80)
+            make.top.equalToSuperview().inset(50)
+            make.width.equalTo(72)
+            make.height.equalTo(72)
         }
-        avatarView.setCornerRadius(40)
+        avatarWrapView.setCornerRadius(36)
+        avatarWrapView.backgroundColor = Theme.color.white
+        
+        avatarInnerView = UIView()
+        avatarWrapView.addSubview(avatarInnerView)
+        avatarInnerView.snp.makeConstraints { (make) in
+            make.center.equalToSuperview()
+            make.width.equalTo(70)
+            make.height.equalTo(70)
+        }
+        avatarInnerView.setCornerRadius(35)
+        
+        avatarView = UIImageView(frame: CGRect(x: 0, y: 0, width: 70, height: 70))
+        avatarInnerView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
+            make.center.equalToSuperview()
+            make.width.equalTo(avatarView.frame.width)
+            make.height.equalTo(avatarView.frame.width)
+        }
         avatarView.backgroundColor = Theme.color.grayBackground
         Shaper.setImage(imageView: avatarView, url: user.avatar)
+        
+        avatarButton = UIButton()
+        avatarInnerView.addSubview(avatarButton)
+        avatarButton.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(avatarInnerView.snp.centerY).offset(6)
+            make.bottom.equalToSuperview()
+        }
+        avatarButton.backgroundColor = Theme.color.black.withAlphaComponent(0.4)
+        avatarButton.titleLabel?.font = Theme.font.text.withSize(14)
+        avatarButton.setTitle("更换", for: .normal)
+        avatarButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.9), for: .normal)
+        avatarButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.4), for: .highlighted)
+        
+        backgroundButton = UIButton()
+        userView.addSubview(backgroundButton)
+        backgroundButton.snp.makeConstraints { (make) in
+            make.trailing.equalToSuperview().inset(16)
+            make.bottom.equalToSuperview().inset(16)
+            make.width.equalTo(100)
+            make.height.equalTo(30)
+        }
+        backgroundButton.backgroundColor = Theme.color.black.withAlphaComponent(0.4)
+        backgroundButton.titleLabel?.font = Theme.font.text.withSize(14)
+        backgroundButton.setTitle(" 更换封面", for: .normal)
+        backgroundButton.setImage(UIImage.ionicon(with: .iosCameraOutline, textColor: Theme.textColor.white.withAlphaComponent(0.9), size: CGSize(width: 24, height: 24)), for: .normal)
+        backgroundButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.9), for: .normal)
+        backgroundButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.4), for: .highlighted)
+        backgroundButton.setCornerRadius(4)
     }
 
+    func showDatePicker() {
+        if datePicker == nil {
+            datePicker = UDatePicker(frame: view.frame, willDisappear: { date in
+                if let d = date {
+                    self.user.birthday = d.toString(.custom("yyyy-MM-dd"))
+                    self.tableView.reloadData()
+                }
+            })
+            datePicker?.picker.datePicker.maximumDate = Date()
+            datePicker?.picker.datePicker.locale = Locale(identifier: "zh_CN")
+            datePicker?.picker.doneButton.setTitle("完成", for: UIControlState())
+            datePicker?.picker.doneButton.setTitleColor(Theme.textColor.green, for: UIControlState())
+        }
+        
+        datePicker?.picker.date = Date(user.birthday.isEmpty ? "1995-01-01" : user.birthday, format: "yyyy-MM-dd") ?? Date()
+        datePicker?.present(self)
+    }
+    
+    func editSex() {
+        let controller = SelectViewController()
+        controller.title = "修改性别"
+        controller.dataSource = [(title: "", data: ["男", "女"])]
+        controller.selected = user.sex
+        controller.didSelect = {sex in
+            self.user.sex = sex
+            self.tableView.reloadData()
+            _ = self.saveUser(key: "sex", value: sex)
+        }
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
+    func editUsername() {
+        let controller = MineEditUsernameViewController()
+        controller.title = "修改昵称"
+        controller.user = user
+        controller.didUserChange = { result in
+            self.user = result
+            self.tableView.reloadData()
+            AuthServive.user = result
+            _ = AuthServive.user?.save()
+        }
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
+    func editSignature() {
+        let controller = TextEditViewController()
+        controller.title = "修改签名"
+        controller.text = user.signature
+        controller.placeholder = "请填写签名"
+        controller.didChange = { signature -> Promise<Any> in
+            return Promise{ (fulfill, reject) in
+                if signature.isEmpty {
+                    reject(NSError(domain: "", code: 1001, userInfo: [
+                        NSLocalizedDescriptionKey: "签名不能为空"
+                    ]))
+                }
+                self.user.signature = signature
+                self.tableView.reloadData()
+                self.saveUser(key: "signature", value: signature).then{_ -> Void in
+                    fulfill("")
+                }.catch{error in
+                    reject(error)
+                }
+            }
+        }
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
+    func editBirthday() {
+        let controller = DateEditViewController()
+        controller.title = "修改生日"
+        controller.didChange = { date -> Promise<Any> in
+            let birthday = date.toString(.custom("yyyy-MM-dd"))
+            return Promise{ (fulfill, reject) in
+                self.user.birthday = birthday
+                self.tableView.reloadData()
+                self.saveUser(key: "birthday", value: birthday).then{_ -> Void in
+                    fulfill("")
+                    }.catch{error in
+                        reject(error)
+                }
+            }
+        }
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
+    func saveUser(key: String, value: String) -> Promise<Void> {
+        return MineService.saveUserInfo(id: user.id, key: key, value: value).then{ result -> Void in
+            AuthServive.user = result
+            _ = AuthServive.user?.save()
+        }.catch{ error in
+            self.displayToast(message: "保存失败")
+        }
+    }
+}
+
+extension MineEditViewController: UITableViewDataSource, UITableViewDelegate {
+    
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return fields.count
+    }
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return fields[section].count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! MineEditTableViewCell
+        let item = fields[indexPath.section][indexPath.row]
+
+        cell.titleLabel.text = item.title
+        cell.tipsLabel.text = item.tips
+        
+        cell.hasBottomSeparator = indexPath.row != fields[indexPath.section].count - 1
+        
+        fields[indexPath.section][indexPath.row].textField = cell.textField
+        cell.textField.isEnabled = false
+        
+        switch item.key {
+        case "username":
+            cell.textField.text = user.username
+        case "signature":
+            cell.textField.placeholder = "请输入签名"
+            cell.textField.text = user.signature
+        case "sex":
+            cell.textField.placeholder = "请选择"
+            cell.textField.text = user.sex
+        case "birthday":
+            cell.textField.placeholder = "请选择"
+            cell.textField.text = user.birthday
+        case "location":
+            cell.textField.placeholder = "请选择"
+        default:
+            break
+        }
+        
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return 12
+    }
+    
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        return UIView()
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return fields[indexPath.section][indexPath.row].tips.isEmpty ? 44 : 64
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        let item = fields[indexPath.section][indexPath.row]
+        
+        switch item.key {
+        case "username":
+            editUsername()
+        case "signature":
+            editSignature()
+        case "sex":
+            editSex()
+        case "birthday":
+            editBirthday()
+//            showDatePicker()
+        case "location":
+            break
+        default:
+            break
+        }
+    }
+    
+    func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
+        for group in fields {
+            for item in group {
+                if let t = item.textField, t.isFirstResponder {
+                    t.resignFirstResponder()
+                }
+            }
+        }
+    }
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let y = scrollView.contentOffset.y
+        if y <= 0 {
+            userBackgroundView.frame = CGRect(x: 0, y: y, width: view.frame.width, height: userView.frame.height - y)
+            userBlackView.frame = userBackgroundView.frame
+        }
+    }
+}
+
+class MineEditTableViewCell: TableViewSeparatorCell {
+    var titleLabel: UILabel!
+    var textField: UITextField!
+    var tipsLabel: UILabel!
+    
+    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        Shaper.setCellSelectedView(self)
+        titleLabel = UILabel()
+        contentView.addSubview(titleLabel)
+        titleLabel.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview().inset(12)
+            make.top.equalToSuperview().inset(12)
+            make.width.equalTo(60)
+            make.height.equalTo(20)
+        }
+        titleLabel.font = Theme.font.text.withSize(14)
+        titleLabel.textColor = Theme.textColor.black
+        
+        textField = UITextField()
+        contentView.addSubview(textField)
+        textField.snp.makeConstraints { (make) in
+            make.centerY.equalTo(titleLabel)
+            make.leading.equalTo(titleLabel.snp.trailing).offset(8)
+            make.trailing.equalToSuperview().inset(16)
+            make.height.equalTo(20)
+        }
+        textField.font = Theme.font.text.withSize(14)
+        textField.textColor = Theme.textColor.black
+        
+        tipsLabel = UILabel()
+        contentView.addSubview(tipsLabel)
+        tipsLabel.snp.makeConstraints { (make) in
+            make.top.equalTo(textField.snp.bottom).offset(8)
+            make.leading.equalTo(textField)
+        }
+        tipsLabel.font = Theme.font.text.withSize(12)
+        tipsLabel.textColor = Theme.textColor.gray
+    }
 }

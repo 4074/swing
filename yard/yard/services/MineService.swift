@@ -23,6 +23,11 @@ fileprivate enum urls: String {
     case read_history_list = "mine/read_history_list"
     case userIndicator = "mine/user-indicator"
     case userSummary = "mine/user-summary"
+    
+    case saveUserInfo = "auth/save-user-info"
+    case usernameEditable = "auth/username-editable"
+    
+    case locations = "mine/province"
 }
 
 class MineService {
@@ -155,6 +160,31 @@ class MineService {
     static func loadUserSummary(id: Int) -> Promise<UserSummary> {
         return Request.post(urls.userSummary.rawValue, params: ["id": id]).then{ result -> UserSummary in
             return UserSummary.parse(json: result)
+        }
+    }
+    
+    static func saveUserInfo(id: Int, key: String, value: String) -> Promise<User> {
+        return Request.post(urls.saveUserInfo.rawValue, params: ["id": id, "key": key, "value": value]).then{ result -> User in
+            return User.parse(json: result["user"])
+        }
+    }
+    
+    static func loadUsernameEditable(id: Int) -> Promise<(editable: Bool, message: String)> {
+        return Request.post(urls.usernameEditable.rawValue, params: ["id": id]).then{ result -> (editable: Bool, message: String) in
+            return (
+                result["editable"].boolValue,
+                result["message"].stringValue
+            )
+        }
+    }
+    
+    static func loadProvince() -> Promise<[LocationGroup]> {
+        return Request.post(urls.locations.rawValue).then{ result -> [LocationGroup] in
+            var list = [LocationGroup]()
+            for (_, item) in result["province"] {
+                list.append(LocationGroup.parse(json: item))
+            }
+            return list
         }
     }
 }

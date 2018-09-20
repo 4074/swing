@@ -51,6 +51,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         listen()
+        renderHeader()
         loadData()
     }
     
@@ -176,6 +177,10 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleHeaderView))
         tableHeaderView.addGestureRecognizer(tap)
         
+        renderHeader()
+    }
+    
+    func renderHeader() {
         if let user = AuthServive.user {
             nameLabel.text = user.username
             descriptionLabel.text = user.signature
@@ -183,7 +188,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             avatarView.render(data: user.toLite())
             avatarView.didSelect = { _ in
                 let controller = MineEditViewController()
-                controller.user = user
+                controller.user = user.clone()
                 self.navigationController?.pushViewController(controller, animated: true)
             }
         }

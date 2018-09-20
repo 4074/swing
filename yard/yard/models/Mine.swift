@@ -155,3 +155,34 @@ enum ReadHistoryItemType: String {
     case user = "user"
     case none = "none"
 }
+
+struct LocationGroup {
+    let letter: String
+    let data: [LocationItem]
+    
+    static func parse(json: JSON) -> LocationGroup {
+        var data = [LocationItem]()
+        for (_, item) in json["data"] {
+            data.append(LocationItem.parse(json: item))
+        }
+        return LocationGroup(
+            letter: json["letter"].stringValue,
+            data: data
+        )
+    }
+}
+struct LocationItem {
+    let name: String
+    let children: [LocationGroup]
+    
+    static func parse(json: JSON) -> LocationItem {
+        var children = [LocationGroup]()
+        for (_, item) in json["children"] {
+            children.append(LocationGroup.parse(json: item))
+        }
+        return LocationItem(
+            name: json["short"].stringValue,
+            children: children
+        )
+    }
+}

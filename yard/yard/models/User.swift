@@ -20,6 +20,10 @@ class User: NSObject, NSCoding {
     var role: Int
     var level: Int
     
+    var sex: String
+    var birthday: String
+    var location: String
+    
     var token: String
     
     // MARK: Archiving Paths
@@ -40,6 +44,10 @@ class User: NSObject, NSCoding {
         )
     }
     
+    func clone() -> User {
+        return User(id: id, username: username, signature: signature, avatar: avatar, cover: cover, email: email, mobile: mobile, role: role, level: level, sex: sex, birthday: birthday, location: location, token: token)
+    }
+    
     static func parse(json: JSON) -> User {
         return User(
             id: json["id"].intValue,
@@ -51,6 +59,9 @@ class User: NSObject, NSCoding {
             mobile: json["mobile"].intValue,
             role: json["role"].intValue,
             level: json["level"].intValue,
+            sex: json["sex"].stringValue,
+            birthday: json["birthday"].stringValue,
+            location: json["location"].stringValue,
             token: json["token"].stringValue
         )
     }
@@ -63,7 +74,7 @@ class User: NSObject, NSCoding {
         return NSKeyedUnarchiver.unarchiveObject(withFile: User.url.path) as? User
     }
     
-    init(id: Int, username: String, signature: String, avatar: String, cover: String, email: String, mobile: Int, role: Int, level: Int, token: String) {
+    init(id: Int, username: String, signature: String, avatar: String, cover: String, email: String, mobile: Int, role: Int, level: Int, sex: String, birthday: String, location: String, token: String) {
         self.id = id
         self.username = username
         self.signature = signature
@@ -73,6 +84,9 @@ class User: NSObject, NSCoding {
         self.mobile = mobile
         self.role = role
         self.level = level
+        self.sex = sex
+        self.birthday = birthday
+        self.location = location
         self.token = token
         
         super.init()
@@ -88,9 +102,12 @@ class User: NSObject, NSCoding {
         let mobile = decoder.decodeInteger(forKey: "mobile")
         let role = decoder.decodeInteger(forKey: "role")
         let level = decoder.decodeInteger(forKey: "level")
+        let sex = (decoder.decodeObject(forKey: "sex") as? String) ?? ""
+        let birthday = (decoder.decodeObject(forKey: "birthday") as? String) ?? ""
+        let location = (decoder.decodeObject(forKey: "location") as? String) ?? ""
         let token = (decoder.decodeObject(forKey: "token") as? String) ?? ""
         
-        self.init(id: id, username: username, signature: signature, avatar: avatar, cover: cover, email: email, mobile: mobile, role: role, level: level, token: token)
+        self.init(id: id, username: username, signature: signature, avatar: avatar, cover: cover, email: email, mobile: mobile, role: role, level: level, sex: sex, birthday: birthday, location: location, token: token)
     }
     
     func encode(with coder: NSCoder) {
@@ -98,11 +115,14 @@ class User: NSObject, NSCoding {
         coder.encode(username, forKey: "username")
         coder.encode(signature, forKey: "signature")
         coder.encode(avatar, forKey: "avatar")
-        coder.encode(cover, forKey: "signature")
+        coder.encode(cover, forKey: "cover")
         coder.encode(email, forKey: "email")
         coder.encode(mobile, forKey: "mobile")
         coder.encode(role, forKey: "role")
         coder.encode(level, forKey: "level")
+        coder.encode(sex, forKey: "sex")
+        coder.encode(birthday, forKey: "birthday")
+        coder.encode(location, forKey: "location")
         coder.encode(token, forKey: "token")
     }
 }

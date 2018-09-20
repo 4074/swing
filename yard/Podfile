@@ -27,6 +27,8 @@ def pods
     pod 'JXPhotoBrowser'
     pod 'Refresher'
     pod 'ActiveLabel'
+    pod 'UPicker', :git => 'https://github.com/4074/UPicker.git'
+    pod 'UDatePicker', :git => 'https://github.com/4074/UDatePicker.git'
 end
 
 target ‘yard’ do

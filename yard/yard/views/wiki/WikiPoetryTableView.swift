@@ -42,7 +42,7 @@ class WikiPoetryTableView: UITableView {
 //        self.backgroundColor = Theme.color.grayBackground
         self.tableFooterView = UIView()
         self.register(WikiPoetryTableViewCell.self, forCellReuseIdentifier: "Cell")
-        self.register(WikiAuthorTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")
+        self.register(TitleTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")
         self.dataSource = self
         self.delegate = self
     }
@@ -81,7 +81,7 @@ extension WikiPoetryTableView: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if data.count > 1 || headerVisibleForce {
-            let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: "Header") as! WikiAuthorTableViewHeader
+            let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: "Header") as! TitleTableViewHeader
             header.titleLabel.text = data[section].title
             return header
         } else {

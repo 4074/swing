@@ -125,4 +125,12 @@ class User: NSObject, NSCoding {
         coder.encode(location, forKey: "location")
         coder.encode(token, forKey: "token")
     }
+    
+    func getTags() -> [String] {
+        var tags = [String]()
+        tags.append(sex)
+        tags.append(Utils.getDecade(birthday: birthday))
+        tags.append(location)
+        return tags
+    }
 }

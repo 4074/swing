@@ -43,6 +43,8 @@ PODS:
   - ExtensionKit (0.1.1)
   - FLAnimatedImage (1.0.12)
   - HanekeSwift (1.1)
+  - HXPhotoPicker (2.2.1):
+    - SDWebImage (~> 4.4.1)
   - IoniconsKit (1.1.0)
   - JXPhotoBrowser (1.4.0):
     - JXPhotoBrowser/Kingfisher (= 1.4.0)
@@ -69,6 +71,8 @@ PODS:
   - PullToRefresher (3.0.2)
   - ReachabilitySwift (4.1.0)
   - Refresher (0.7.0)
+  - SDWebImage (4.4.2):
+    - SDWebImage/Core (= 4.4.2)
   - SDWebImage/Core (4.4.2)
   - SDWebImage/GIF (4.4.2):
     - FLAnimatedImage (~> 1.0)
@@ -80,8 +84,6 @@ PODS:
   - SwiftyJSON (4.1.0)
   - TextFieldEffects (1.4.0)
   - Toast-Swift (3.0.1)
-  - UDatePicker (1.1.0)
-  - UPicker (1.1.0)
   - ZLSwipeableViewSwift (0.0.8)
 
 DEPENDENCIES:
@@ -95,6 +97,7 @@ DEPENDENCIES:
   - DKImagePickerController/PhotoGallery (from `https://github.com/zhangao0086/DKImagePickerController`)
   - ExtensionKit (from `https://github.com/4074/ExtensionKit`)
   - HanekeSwift (from `https://github.com/Haneke/HanekeSwift.git`)
+  - HXPhotoPicker
   - IoniconsKit (from `https://github.com/4074/IoniconsKit.git`)
   - JXPhotoBrowser
   - LCActionSheet
@@ -110,8 +113,6 @@ DEPENDENCIES:
   - SwiftyJSON
   - TextFieldEffects
   - Toast-Swift
-  - UDatePicker (from `https://github.com/4074/UDatePicker.git`)
-  - UPicker (from `https://github.com/4074/UPicker.git`)
   - ZLSwipeableViewSwift (from `https://github.com/zhxnlai/ZLSwipeableViewSwift`)
 
 SPEC REPOS:
@@ -125,6 +126,7 @@ SPEC REPOS:
     - DKCamera
     - DKPhotoGallery
     - FLAnimatedImage
+    - HXPhotoPicker
     - JXPhotoBrowser
     - Kingfisher
     - LCActionSheet
@@ -153,10 +155,6 @@ EXTERNAL SOURCES:
     :git: https://github.com/4074/IoniconsKit.git
   OpenShare:
     :git: https://github.com/100apps/openshare
-  UDatePicker:
-    :git: https://github.com/4074/UDatePicker.git
-  UPicker:
-    :git: https://github.com/4074/UPicker.git
   ZLSwipeableViewSwift:
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
 
@@ -176,12 +174,6 @@ CHECKOUT OPTIONS:
   OpenShare:
     :commit: 5f124c33c715dcc40ac6ccb5d3758c2119627cba
     :git: https://github.com/100apps/openshare
-  UDatePicker:
-    :commit: 784852c3978156669166c64462869a246f795ec1
-    :git: https://github.com/4074/UDatePicker.git
-  UPicker:
-    :commit: 2549b4b3d069ad7d26c6af56ad9831bab37a94ce
-    :git: https://github.com/4074/UPicker.git
   ZLSwipeableViewSwift:
     :commit: d3fed8fc65d1388ba2e37e8ec4af05028f0473c8
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
@@ -199,6 +191,7 @@ SPEC CHECKSUMS:
   ExtensionKit: b8e89558c1ef71a855fb03426a13df8988cda4a1
   FLAnimatedImage: 4a0b56255d9b05f18b6dd7ee06871be5d3b89e31
   HanekeSwift: cb662a1f22b10ff3ff1d7b5030ae451da5d93831
+  HXPhotoPicker: 2db199617edcc6cae476fe5ccde241ab5089906e
   IoniconsKit: 11e04bb11af3d052bcdd34a837e0421affe6f3bd
   JXPhotoBrowser: b014aef984f69b4d52e846c5bc682cad4ff4d156
   Kingfisher: 868c1149679a7ab6869be118faa9b5aed154aaf0
@@ -217,10 +210,8 @@ SPEC CHECKSUMS:
   SwiftyJSON: c29297daf073d2aa016295d5809cdd68045c39b3
   TextFieldEffects: 4ee41b5216e674d55fb6ac25107bf1af7629176f
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
-  UDatePicker: 10d5a88d5440d8420c15ee3a8fbadbbc1fe2f381
-  UPicker: 38612949b6d1ec81fd88f6d11dd4c40493774d91
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 295f576b32520a3cc6b153cb4bd91bfa423b40ca
+PODFILE CHECKSUM: 755b4b509f432bc3e5d20afa417d4f4cea78c41f
 
 COCOAPODS: 1.5.2

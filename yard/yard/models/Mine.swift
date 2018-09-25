@@ -80,7 +80,7 @@ struct UserSummary {
 }
 
 struct UserIndicator {
-    var user: UserLite
+    var user: User
     var level: Int
     var like: Int
     
@@ -99,11 +99,7 @@ struct UserIndicator {
         }
         
         return UserIndicator(
-            user: UserLite(
-                id: json["user"]["id"].intValue,
-                username: json["user"]["username"].stringValue,
-                avatar: json["user"]["avatar"].stringValue
-            ),
+            user: User.parse(json: json["user"]),
             level: json["level"].intValue,
             like: json["like"].intValue,
             

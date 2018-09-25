@@ -31,7 +31,7 @@ class WikiAuthorTableView: UITableView {
         backgroundColor = Theme.color.grayBackground
         self.tableFooterView = UIView()
         self.register(WikiAuthorTableViewCell.self, forCellReuseIdentifier: "Cell")
-        self.register(WikiAuthorTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")
+        self.register(TitleTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")
         self.dataSource = self
         self.delegate = self
     }
@@ -57,7 +57,7 @@ extension WikiAuthorTableView: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: "Header") as! WikiAuthorTableViewHeader
+        let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: "Header") as! TitleTableViewHeader
         header.titleLabel.text = data[section].letter.uppercased()
         return header
     }
@@ -135,29 +135,3 @@ class WikiAuthorTableViewCell: UITableViewCell {
         summaryLabel.setTextColor(Theme.textColor.gray)
     }
 }
-
-class WikiAuthorTableViewHeader: UITableViewHeaderFooterView {
-    
-    var titleLabel: UILabel!
-    
-    override init(reuseIdentifier: String?) {
-        super.init(reuseIdentifier: reuseIdentifier)
-        contentView.backgroundColor = UIColor.groupTableViewBackground
-        titleLabel = UILabel()
-        contentView.addSubview(titleLabel)
-        titleLabel.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview().inset(16)
-            make.centerY.equalToSuperview()
-        }
-        titleLabel.setFont(Theme.font.text.withSize(12))
-        titleLabel.setTextColor(Theme.textColor.darkGray)
-    }
-    
-    required init?(coder aDecoder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-    
-}
-
-
-

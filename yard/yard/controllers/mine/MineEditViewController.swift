@@ -7,10 +7,9 @@
 //
 
 import UIKit
-import UPicker
-import UDatePicker
 import SwiftDate
 import PromiseKit
+import HXPhotoPicker
 
 class MineEditViewController: BaseViewController {
 
@@ -27,7 +26,6 @@ class MineEditViewController: BaseViewController {
     var avatarWrapView: UIView!
     var avatarInnerView: UIView!
     var avatarButton: UIButton!
-    var datePicker: UDatePicker?
     
     var user: User!
     var fields: [[(key: String, title: String, tips: String, textField: UITextField?)]] = [
@@ -42,7 +40,6 @@ class MineEditViewController: BaseViewController {
         super.viewDidLoad()
 
         initView()
-        MineService.loadProvince()
     }
     
     func initView() {
@@ -129,6 +126,7 @@ class MineEditViewController: BaseViewController {
         avatarButton.setTitle("更换", for: .normal)
         avatarButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.9), for: .normal)
         avatarButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.4), for: .highlighted)
+        avatarButton.addTarget(self, action: #selector(editAvatar), for: .touchUpInside)
         
         backgroundButton = UIButton()
         userView.addSubview(backgroundButton)
@@ -146,23 +144,14 @@ class MineEditViewController: BaseViewController {
         backgroundButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.4), for: .highlighted)
         backgroundButton.setCornerRadius(4)
     }
-
-    func showDatePicker() {
-        if datePicker == nil {
-            datePicker = UDatePicker(frame: view.frame, willDisappear: { date in
-                if let d = date {
-                    self.user.birthday = d.toString(.custom("yyyy-MM-dd"))
-                    self.tableView.reloadData()
-                }
-            })
-            datePicker?.picker.datePicker.maximumDate = Date()
-            datePicker?.picker.datePicker.locale = Locale(identifier: "zh_CN")
-            datePicker?.picker.doneButton.setTitle("完成", for: UIControlState())
-            datePicker?.picker.doneButton.setTitleColor(Theme.textColor.green, for: UIControlState())
-        }
-        
-        datePicker?.picker.date = Date(user.birthday.isEmpty ? "1995-01-01" : user.birthday, format: "yyyy-MM-dd") ?? Date()
-        datePicker?.present(self)
+    
+    @objc
+    func editAvatar() {
+        let manager = HXPhotoManager(type: .photo)
+        let config = HXPhotoConfiguration()
+        config.photoMaxNum = 1
+        manager?.configuration = config
+        self.hx_presentAlbumListViewController(with: manager, delegate: nil)
     }
     
     func editSex() {
@@ -233,6 +222,23 @@ class MineEditViewController: BaseViewController {
         navigationController?.pushViewController(controller, animated: true)
     }
     
+    func editLocation() {
+        let controller = MineEditLocationViewController()
+        controller.titles = ["选择国家", "选择省/自治区/直辖市", "选择市区县"]
+        controller.didSelect = { r in
+            var location = ""
+            for item in r {
+                if item.name == "中国" { continue }
+                location += (!location.isEmpty ? " - " : "") + item.name
+            }
+            self.user.location = location
+            self.tableView.reloadData()
+            _ = self.saveUser(key: "location", value: location)
+            self.navigationController?.popToViewController(self, animated: true)
+        }
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
     func saveUser(key: String, value: String) -> Promise<Void> {
         return MineService.saveUserInfo(id: user.id, key: key, value: value).then{ result -> Void in
             AuthServive.user = result
@@ -279,6 +285,7 @@ extension MineEditViewController: UITableViewDataSource, UITableViewDelegate {
             cell.textField.text = user.birthday
         case "location":
             cell.textField.placeholder = "请选择"
+            cell.textField.text = user.location
         default:
             break
         }
@@ -311,9 +318,8 @@ extension MineEditViewController: UITableViewDataSource, UITableViewDelegate {
             editSex()
         case "birthday":
             editBirthday()
-//            showDatePicker()
         case "location":
-            break
+            editLocation()
         default:
             break
         }

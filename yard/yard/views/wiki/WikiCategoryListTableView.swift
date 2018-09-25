@@ -28,7 +28,7 @@ class WikiCategoryListTableView: UITableView {
     func initView() {
         self.tableFooterView = UIView()
         self.register(WikiCategoryListTableViewCell.self, forCellReuseIdentifier: "Cell")
-        self.register(WikiAuthorTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")
+        self.register(TitleTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")
         self.dataSource = self
         self.delegate = self
     }
@@ -62,7 +62,7 @@ extension WikiCategoryListTableView: UITableViewDataSource, UITableViewDelegate 
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: "Header") as! WikiAuthorTableViewHeader
+        let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: "Header") as! TitleTableViewHeader
         header.titleLabel.text = data[section].type
         return header
     }

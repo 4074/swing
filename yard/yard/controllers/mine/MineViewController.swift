@@ -13,14 +13,15 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
 
     var tableView: UITableView!
     
-    var messageButton: UIBarButtonItem!
+    var editButton: UIBarButtonItem!
     var settingButton: UIBarButtonItem!
     
     var tableHeaderView: UIView!
     var avatarView: AvatarView!
     var nameLabel: UILabel!
-    var descriptionLabel: UILabel!
+    var signatureLabel: UILabel!
     var arrowLabel: UILabel!
+    var tagsView: TagsView!
     
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
@@ -82,7 +83,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     func initView() {
         initNavigationBar(title: "", withBack: false)
         view.clipsToBounds = false
-
+        
         let settingImage = UIImage.init(icon: .ionicons(.iosSettings), size: CGSize(width: 34, height: 34))
         settingButton = UIBarButtonItem(image: settingImage, style: .plain, target: self, action: #selector(self.handleSetting))
         settingButton.tintColor = Theme.textColor.darkGray
@@ -121,7 +122,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func initTableHeaderView() {
-        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 188))
+        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 208))
         tableHeaderView.backgroundColor = Theme.color.white
         tableView.tableHeaderView = tableHeaderView
         
@@ -155,14 +156,25 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         nameLabel.setFont(Theme.font.text.withSize(16))
         nameLabel.setTextColor(Theme.textColor.black)
         
-        descriptionLabel = UILabel()
-        tableHeaderView.addSubview(descriptionLabel)
-        descriptionLabel.snp.makeConstraints { (make) in
+        signatureLabel = UILabel()
+        tableHeaderView.addSubview(signatureLabel)
+        signatureLabel.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
             make.top.equalTo(nameLabel.snp.bottom).offset(8)
         }
-        descriptionLabel.setFont(Theme.font.text.withSize(12))
-        descriptionLabel.setTextColor(Theme.textColor.dark)
+        signatureLabel.setFont(Theme.font.text.withSize(12))
+        signatureLabel.setTextColor(Theme.textColor.darkGray)
+        
+        tagsView = TagsView()
+        tableHeaderView.addSubview(tagsView)
+        tagsView.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalTo(signatureLabel.snp.bottom).offset(8)
+            make.width.equalTo(0)
+            make.height.equalTo(0)
+        }
+        tagsView.textColor = Theme.textColor.gray
+        tagsView.labelBackgroundColor = Theme.color.grayBackground
         
         let lineView = UIView()
         tableHeaderView.addSubview(lineView)
@@ -183,19 +195,24 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     func renderHeader() {
         if let user = AuthServive.user {
             nameLabel.text = user.username
-            descriptionLabel.text = user.signature
+            signatureLabel.text = user.signature
+            tagsView.render(data: user.getTags())
+            tagsView.snp.updateConstraints { (make) in
+                make.width.equalTo(tagsView.frame.width)
+                make.height.equalTo(tagsView.frame.height)
+            }
             
             avatarView.render(data: user.toLite())
-            avatarView.didSelect = { _ in
-                let controller = MineEditViewController()
-                controller.user = user.clone()
-                self.navigationController?.pushViewController(controller, animated: true)
-            }
         }
     }
     
     func loadData() {
         if let user = AuthServive.user {
+            let editImage = UIImage.init(icon: .ionicons(.iosComposeOutline), size: CGSize(width: 34, height: 34))
+            editButton = UIBarButtonItem(image: editImage, style: .plain, target: self, action: #selector(self.handleEdit))
+            editButton.tintColor = Theme.textColor.darkGray
+            navigationBar.topItem?.leftBarButtonItem = editButton
+            
             if loading { return }
             loading = true
             if dataSource == nil {
@@ -227,6 +244,15 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     func handleSetting() {
         let controler = SettingViewController()
         navigationController?.pushViewController(controler, animated: true)
+    }
+    
+    @objc
+    func handleEdit() {
+        if let user = AuthServive.user {
+            let controller = MineEditViewController()
+            controller.user = user.clone()
+            navigationController?.pushViewController(controller, animated: true)
+        }
     }
 }
 

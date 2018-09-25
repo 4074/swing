@@ -109,6 +109,16 @@ class Utils {
         
         return result
     }
+    
+    static func getDecade(birthday: String) -> String {
+        if birthday.count == 10 {
+            let year = String(birthday[birthday.index(birthday.startIndex, offsetBy: 2)..<birthday.index(birthday.startIndex, offsetBy: 4)])
+            if let int = Int(year) {
+                return String((int/5) * 5) + "后"
+            }
+        }
+        return ""
+    }
 }
 
 class TableViewSeparatorCell: UITableViewCell {
@@ -346,6 +356,7 @@ extension UIImage {
         }
         return data
     }
+    
 }
 
 

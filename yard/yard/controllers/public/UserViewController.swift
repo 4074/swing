@@ -34,6 +34,8 @@ class UserViewController: BaseViewController {
     
     var avatarView: UIImageView!
     var nameLabel: UILabel!
+    var signatureLabel: UILabel!
+    var tagsView: TagsView!
     var indicatorView: IndicatorView!
     var offsetYFit: CGFloat = Consts.height.navigationBar - 44
     
@@ -66,10 +68,10 @@ class UserViewController: BaseViewController {
         tableView.didScroll = handleDidScroll
         tableView.controller = self
         
-        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 468))
+        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 484))
         tableView.tableHeaderView = tableHeaderView
         
-        userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 264))
+        userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 280))
         tableHeaderView.addSubview(userView)
         userView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -109,6 +111,25 @@ class UserViewController: BaseViewController {
         nameLabel.setFont(Theme.font.text.withSize(16))
         nameLabel.setTextColor(Theme.textColor.white)
         nameLabel.text = user.username
+        
+        signatureLabel = UILabel()
+        userView.addSubview(signatureLabel)
+        signatureLabel.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalTo(nameLabel.snp.bottom).offset(8)
+        }
+        signatureLabel.setFont(Theme.font.text.withSize(12))
+        signatureLabel.setTextColor(Theme.textColor.white)
+        
+        tagsView = TagsView()
+        userView.addSubview(tagsView)
+        tagsView.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalTo(signatureLabel.snp.bottom).offset(8)
+            make.width.equalTo(0)
+            make.height.equalTo(0)
+        }
+        tagsView.hasBlur = true
         
         indicatorView = IndicatorView()
         userView.addSubview(indicatorView)
@@ -200,6 +221,12 @@ class UserViewController: BaseViewController {
     }
 
     func renderView() {
+        signatureLabel.text = dataSource.user.signature
+        tagsView.render(data: dataSource.user.getTags())
+        tagsView.snp.updateConstraints { (make) in
+            make.width.equalTo(tagsView.frame.width)
+            make.height.equalTo(tagsView.frame.height)
+        }
         indicatorView.render(data: [("提交编辑", "0"), ("收到的喜欢", "274"), ("关注他", "56")])
         
         var poetry = [WikiPoetrySummaryItem]()

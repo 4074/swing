@@ -54,7 +54,7 @@ extension HistoryTableView: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        let header = WikiAuthorTableViewHeader()
+        let header = TitleTableViewHeader()
         header.titleLabel.text = "搜索历史"
         return header
     }

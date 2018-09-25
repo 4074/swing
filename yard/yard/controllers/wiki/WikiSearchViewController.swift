@@ -75,7 +75,7 @@ class WikiSearchViewController: UIViewController {
         tableView.tableFooterView = UIView()
         tableView.register(WikiAuthorTableViewCell.self, forCellReuseIdentifier: "Author")
         tableView.register(WikiPoetryTableViewCell.self, forCellReuseIdentifier: "Poetry")
-        tableView.register(WikiAuthorTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")
+        tableView.register(TitleTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")
         tableView.dataSource = self
         tableView.delegate = self
         
@@ -237,7 +237,7 @@ extension WikiSearchViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: "Header") as! WikiAuthorTableViewHeader
+        let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: "Header") as! TitleTableViewHeader
         if section == 0 && !dataSource.authors.isEmpty {
             header.titleLabel.text = "作者"
         } else {

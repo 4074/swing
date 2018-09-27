@@ -55,4 +55,18 @@ class AuthServive {
         
         return UserLite(id: user.id, username: user.username, avatar: user.avatar)
     }
+    
+    static func loadUser() {
+        user = User.load()
+        refreshUser()
+    }
+    
+    static func refreshUser() {
+        if let u = user {
+            MineService.loadUser(id: u.id).then{ result -> Void in
+                user = result
+                _ = user?.save()
+            }
+        }
+    }
 }

@@ -15,6 +15,18 @@ struct RequestUploadFileItem {
     let fileName: String
     let type: String
     let data: Data
+    
+    static func fromImage(image: UIImage) -> RequestUploadFileItem {
+        let size = image.asData()?.count ?? 0
+        let s: CGFloat = size > 2024000 ? (size > 4048000 ? 0.6 : 0.7) : 0.8
+        let data = UIImageJPEGRepresentation(image, s) ?? Data()
+
+        return RequestUploadFileItem(
+            fileName: UUID().uuidString,
+            type: "image/jpeg",
+            data: data
+        )
+    }
 }
 
 class Request {

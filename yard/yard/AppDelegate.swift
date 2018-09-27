@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Share.setup()
         SwiftDate.defaultRegion = Region.local
         
-        AuthServive.user = User.load()
+        AuthServive.loadUser()
         MainService.loadSetting()
         
         navigationController = MainService.getRootViewController()

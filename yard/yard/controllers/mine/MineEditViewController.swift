@@ -9,7 +9,6 @@
 import UIKit
 import SwiftDate
 import PromiseKit
-import HXPhotoPicker
 
 class MineEditViewController: BaseViewController {
 
@@ -75,9 +74,9 @@ class MineEditViewController: BaseViewController {
         
         userBackgroundView = UIImageView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: tableHeaderView.frame.height))
         userView.addSubview(userBackgroundView)
-        userBackgroundView.image = UIImage(named: "g")
         userBackgroundView.contentMode = .scaleAspectFill
         userBackgroundView.layer.masksToBounds = true
+        Shaper.setImage(imageView: userBackgroundView, url: user.cover)
         
         userBlackView = UIView(frame: userBackgroundView.frame)
         userView.addSubview(userBlackView)
@@ -143,15 +142,52 @@ class MineEditViewController: BaseViewController {
         backgroundButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.9), for: .normal)
         backgroundButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.4), for: .highlighted)
         backgroundButton.setCornerRadius(4)
+        backgroundButton.addTarget(self, action: #selector(editCover), for: .touchUpInside)
     }
     
     @objc
     func editAvatar() {
-        let manager = HXPhotoManager(type: .photo)
-        let config = HXPhotoConfiguration()
-        config.photoMaxNum = 1
-        manager?.configuration = config
-        self.hx_presentAlbumListViewController(with: manager, delegate: nil)
+//        let manager = HXPhotoManager(type: .photo)
+//        let config = HXPhotoConfiguration()
+//        config.photoMaxNum = 1
+//        manager?.configuration = config
+//        self.hx_presentAlbumListViewController(with: manager, delegate: nil)
+        
+        let controller = ImageSelectViewController()
+        controller.image = avatarView.image
+        controller.imageUrl = user.avatar
+        controller.title = "个人头像"
+        
+        controller.didSave = { (image) -> Promise<String> in
+            return MineService.upload(id: self.user.id, type: "avatar", image: RequestUploadFileItem.fromImage(image: image)).then{ result -> String in
+                self.user.avatar = result
+                Shaper.setImage(imageView: self.avatarView, url: self.user.avatar)
+                AuthServive.user?.avatar = result
+                _ = AuthServive.user?.save()
+                return result
+            }
+        }
+        
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
+    @objc
+    func editCover() {
+        let controller = ImageSelectViewController()
+        controller.image = userBackgroundView.image
+        controller.title = "背景图片"
+        
+        controller.didSave = { (image) -> Promise<String> in
+            return MineService.upload(id: self.user.id, type: "cover", image: RequestUploadFileItem.fromImage(image: image)).then{ result -> String in
+                self.user.cover = result
+                Shaper.setImage(imageView: self.userBackgroundView, url: self.user.cover)
+                AuthServive.user?.cover = result
+                _ = AuthServive.user?.save()
+                return result
+            }
+        }
+        
+        navigationController?.pushViewController(controller, animated: true)
     }
     
     func editSex() {

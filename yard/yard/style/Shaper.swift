@@ -157,12 +157,13 @@ class Shaper {
         return shadowView
     }
     
-    static func setImage(imageView: UIImageView, url: String) {
-        imageView.image = nil
+    static func setImage(imageView: UIImageView, url: String, setNilBefore: Bool = true) {
+        if setNilBefore { imageView.image = nil }
+        
         if let url = URL(string: url) {
             imageView.hnk_setImageFromURL(url)
         } else {
-            
+            imageView.image = nil
         }
     }
     

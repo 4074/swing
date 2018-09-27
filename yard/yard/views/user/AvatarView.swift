@@ -22,7 +22,6 @@ class AvatarView: UIView {
         super.init(frame: frame)
         
         initView()
-        
     }
     
     func initView() {
@@ -56,8 +55,10 @@ class AvatarView: UIView {
     }
     
     func render(data: UserLite) {
+        if dataSource?.avatar != data.avatar {
+            Shaper.setImage(imageView: imageView, url: data.avatar)
+        }
         dataSource = data
-        Shaper.setImage(imageView: imageView, url: data.avatar)
     }
     
     required init?(coder aDecoder: NSCoder) {

@@ -185,35 +185,9 @@ class EditorViewController: BaseViewController {
                 do {
                     let d = try Data(contentsOf: url)
                     if let image = UIImage(data: d) {
-                        var imageToSave = image
-                        // resize image if too large
-                        if image.size.width > 1080 || image.size.height > 1080 {
-                            imageToSave = image.resize(to: CGSize(width: 1080, height: 1080))
-                        }
-                        // compress image
-                        let size = imageToSave.asData()!.count
-//                        if size > 2048000 {
-//                            if let data = imageToSave.compressTo(size: 1) {
-//                                images.append(
-//                                    RequestUploadFileItem(
-//                                        fileName: url.lastPathComponent,
-//                                        type: "image/jpeg",
-//                                        data: data
-//                                    )
-//                                )
-//                            }
-//                        } else {
-                        let s: CGFloat = size > 2024000 ? (size > 4048000 ? 0.6 : 0.7) : 0.8
-                        if let data = UIImageJPEGRepresentation(imageToSave, s) {
-                                images.append(
-                                    RequestUploadFileItem(
-                                        fileName: url.lastPathComponent,
-                                        type: "image/jpeg",
-                                        data: data
-                                    )
-                                )
-                            }
-//                        }
+                        images.append(
+                            RequestUploadFileItem.fromImage(image: image)
+                        )
                     }
                 } catch {
                     print(error)

@@ -136,6 +136,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
         avatarView.imageView.backgroundColor = Theme.color.grayBackground
         avatarView.enableToUserView = false
+        avatarView.button.isEnabled = false
         
         arrowLabel = UILabel()
         tableHeaderView.addSubview(arrowLabel)
@@ -234,6 +235,8 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     func handleHeaderView() {
         if let user = AuthServive.user {
             MainService.pushUserViewController(navigation: navigationController, user: user.toLite())
+        } else {
+            present(LoginViewController(), animated: true, completion: nil)
         }
     }
     

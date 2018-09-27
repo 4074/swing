@@ -21,6 +21,7 @@ fileprivate enum urls: String {
     case favorite_follow_list = "poetry/favorite_follow_list"
     
     case read_history_list = "mine/read_history_list"
+    case user = "mine/user"
     case userIndicator = "mine/user-indicator"
     case userSummary = "mine/user-summary"
     
@@ -28,6 +29,10 @@ fileprivate enum urls: String {
     case usernameEditable = "auth/username-editable"
     
     case locations = "mine/province"
+    
+    case upload = "mine/upload"
+    
+    case followUser = "mine/follow-user"
 }
 
 class MineService {
@@ -151,6 +156,12 @@ class MineService {
         }
     }
     
+    static func loadUser(id: Int) -> Promise<User> {
+        return Request.post(urls.user.rawValue, params: ["id": id]).then{ result -> User in
+            return User.parse(json: result["user"])
+        }
+    }
+    
     static func loadUserIndicator(id: Int) -> Promise<UserIndicator> {
         return Request.post(urls.userIndicator.rawValue, params: ["id": id]).then{ result -> UserIndicator in
             return UserIndicator.parse(json: result)
@@ -186,5 +197,19 @@ class MineService {
             }
             return list
         }
+    }
+    
+    static func upload(id: Int, type: String, image: RequestUploadFileItem) -> Promise<String> {
+        let url = urls.upload.rawValue
+        let params: [String: Any] = ["id": id, "type": type]
+        
+        return Request.upload(url, params: params, files: [image]).then{ result -> String in
+            return result["url"].stringValue
+        }
+    }
+    
+    static func followUser(uid: Int, id: Int, follow: Bool) -> Promise<Void> {
+        let params: [String: Any] = ["uid": uid, "id": id, "follow": follow]
+        return Request.post(urls.followUser.rawValue, params: params).then{_ -> Void in }
     }
 }

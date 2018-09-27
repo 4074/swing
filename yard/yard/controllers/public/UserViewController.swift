@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import IoniconsKit
 
 class UserViewController: BaseViewController {
 
@@ -18,6 +19,7 @@ class UserViewController: BaseViewController {
         }
     }
     
+    var moreButton: UIBarButtonItem!
     var tableView: PostTableView!
     var tableHeaderView: UIView!
     
@@ -36,12 +38,18 @@ class UserViewController: BaseViewController {
     var nameLabel: UILabel!
     var signatureLabel: UILabel!
     var tagsView: TagsView!
+    var chatButton: UIButton!
+    var followButton: UIButton!
     var indicatorView: IndicatorView!
     var offsetYFit: CGFloat = Consts.height.navigationBar - 44
+    
+    var isSelf: Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        isSelf = user.id == AuthServive.user?.id
+        
         initView()
         loadData()
         loadPost()
@@ -55,7 +63,11 @@ class UserViewController: BaseViewController {
         navigationBar.isTranslucent = true
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.shadowImage = UIImage()
-//        navigationBar.isOpaque = true
+        
+        let moreImage = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
+        moreButton = UIBarButtonItem(image: moreImage, style: .plain, target: self, action: #selector(handleMore))
+        moreButton.tintColor = Theme.color.white
+        navigationBar.topItem?.rightBarButtonItem = moreButton
         
         tableView = PostTableView()
         view.addSubview(tableView)
@@ -68,10 +80,10 @@ class UserViewController: BaseViewController {
         tableView.didScroll = handleDidScroll
         tableView.controller = self
         
-        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 484))
+        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 500))
         tableView.tableHeaderView = tableHeaderView
         
-        userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 280))
+        userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 296))
         tableHeaderView.addSubview(userView)
         userView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -82,7 +94,6 @@ class UserViewController: BaseViewController {
         
         userBackgroundView = UIImageView(frame: CGRect(x: 0, y: -offsetYFit, width: view.frame.width, height: 308))
         userView.addSubview(userBackgroundView)
-        userBackgroundView.image = UIImage(named: "g")
         userBackgroundView.contentMode = .scaleAspectFill
         userBackgroundView.layer.masksToBounds = true
         
@@ -93,8 +104,8 @@ class UserViewController: BaseViewController {
         avatarView = UIImageView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
         userView.addSubview(avatarView)
         avatarView.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview()
-            make.top.equalToSuperview().inset(44)
+            make.leading.equalToSuperview().inset(16)
+            make.top.equalToSuperview().inset(60)
             make.width.equalTo(80)
             make.height.equalTo(80)
         }
@@ -105,7 +116,7 @@ class UserViewController: BaseViewController {
         nameLabel = UILabel()
         userView.addSubview(nameLabel)
         nameLabel.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview()
+            make.leading.equalToSuperview().inset(16)
             make.top.equalTo(avatarView.snp.bottom).offset(16)
         }
         nameLabel.setFont(Theme.font.text.withSize(16))
@@ -115,7 +126,7 @@ class UserViewController: BaseViewController {
         signatureLabel = UILabel()
         userView.addSubview(signatureLabel)
         signatureLabel.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview()
+            make.leading.equalToSuperview().inset(16)
             make.top.equalTo(nameLabel.snp.bottom).offset(8)
         }
         signatureLabel.setFont(Theme.font.text.withSize(12))
@@ -124,12 +135,41 @@ class UserViewController: BaseViewController {
         tagsView = TagsView()
         userView.addSubview(tagsView)
         tagsView.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview()
+            make.leading.equalToSuperview().inset(16)
             make.top.equalTo(signatureLabel.snp.bottom).offset(8)
             make.width.equalTo(0)
             make.height.equalTo(0)
         }
         tagsView.hasBlur = true
+        
+        if !isSelf {
+            followButton = UIButton()
+            userView.addSubview(followButton)
+            followButton.snp.makeConstraints { (make) in
+                make.centerY.equalTo(avatarView)
+                make.trailing.equalToSuperview().inset(16)
+                make.width.equalTo(80)
+                make.height.equalTo(32)
+            }
+            followButton.layer.cornerRadius = 16
+            followButton.titleLabel?.font = Theme.font.text.withSize(14)
+            followButton.addTarget(self, action: #selector(handleFollow), for: .touchUpInside)
+            
+            chatButton = UIButton()
+            userView.addSubview(chatButton)
+            chatButton.snp.makeConstraints { (make) in
+                make.centerY.equalTo(followButton)
+                make.trailing.equalTo(followButton.snp.leading).offset(-16)
+                make.width.equalTo(32)
+                make.height.equalTo(32)
+            }
+            chatButton.layer.cornerRadius = 16
+            chatButton.layer.borderWidth = 1
+            chatButton.layer.borderColor = Theme.color.white.withAlphaComponent(0.7).cgColor
+            chatButton.setImage(UIImage.ionicon(with: Ionicons.iosChatbubbles, textColor: Theme.textColor.white.withAlphaComponent(0.85), size: CGSize(width: 20, height: 20)), for: .normal)
+            chatButton.addTarget(self, action: #selector(handleChat), for: .touchUpInside)
+        }
+        
         
         indicatorView = IndicatorView()
         userView.addSubview(indicatorView)
@@ -202,6 +242,11 @@ class UserViewController: BaseViewController {
         favoriteTableView.isHidden = tabControl.selectedIndex != 1
     }
 
+    @objc
+    func handleMore() {
+        
+    }
+    
     func loadData() {
         view.toggleSpinView(spinView, visible: true)
         MineService.loadUserIndicator(id: user.id).then{ result -> Void in
@@ -221,6 +266,7 @@ class UserViewController: BaseViewController {
     }
 
     func renderView() {
+        Shaper.setImage(imageView: userBackgroundView, url: dataSource.user.cover)
         signatureLabel.text = dataSource.user.signature
         tagsView.render(data: dataSource.user.getTags())
         tagsView.snp.updateConstraints { (make) in
@@ -228,6 +274,8 @@ class UserViewController: BaseViewController {
             make.height.equalTo(tagsView.frame.height)
         }
         indicatorView.render(data: [("提交编辑", "0"), ("收到的喜欢", "274"), ("关注他", "56")])
+        
+        renderFollowButton()
         
         var poetry = [WikiPoetrySummaryItem]()
         for item in dataSource.history {
@@ -246,11 +294,46 @@ class UserViewController: BaseViewController {
         favoriteTableView.data = dataSource.favorite
     }
     
+    func renderFollowButton() {
+        if isSelf { return }
+        if !dataSource.followed {
+            followButton.backgroundColor = Theme.color.tint.withAlphaComponent(0.9)
+            followButton.setTitleColor(Theme.textColor.white, for: .normal)
+            followButton.layer.borderWidth = 0
+            followButton.setTitle(" 关注", for: .normal)
+            followButton.setImage(UIImage.ionicon(with: Ionicons.mdAdd, textColor: Theme.textColor.white, size: CGSize(width: 16, height: 16)), for: .normal)
+        } else {
+            followButton.backgroundColor = .clear
+            followButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.85), for: .normal)
+            followButton.layer.borderWidth = chatButton.layer.borderWidth
+            followButton.layer.borderColor = chatButton.layer.borderColor
+            followButton.setImage(nil, for: .normal)
+            followButton.setTitle("已关注", for: .normal)
+        }
+    }
+    
     func handleDidScroll(_ scrollView: UIScrollView) {
         let y = scrollView.contentOffset.y
         if y <= -offsetYFit {
             userBackgroundView.frame = CGRect(x: 0, y: y, width: view.frame.width, height: userView.frame.height - y)
             userBlackView.frame = userBackgroundView.frame
         }
+    }
+    
+    @objc
+    func handleFollow() {
+        if let user = AuthServive.user {
+            MineService.followUser(uid: user.id, id: dataSource.user.id, follow: !dataSource.followed).then{ _ -> Void in
+                self.dataSource.followed = !self.dataSource.followed
+                self.renderFollowButton()
+                }.catch { error in
+                    self.displayToast(message: error.localizedDescription)
+            }
+        }
+    }
+    
+    @objc
+    func handleChat() {
+        
     }
 }

@@ -128,6 +128,7 @@
 		FBFA20AF2154D57300741741 /* TitleTableViewHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20AE2154D57300741741 /* TitleTableViewHeader.swift */; };
 		FBFA20B12154DAC600741741 /* MineEditLocationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B02154DAC600741741 /* MineEditLocationViewController.swift */; };
 		FBFA20B3215A549E00741741 /* TagsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B2215A549E00741741 /* TagsView.swift */; };
+		FBFA20B5215B21C500741741 /* ImageSelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -256,6 +257,7 @@
 		FBFA20AE2154D57300741741 /* TitleTableViewHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleTableViewHeader.swift; sourceTree = "<group>"; };
 		FBFA20B02154DAC600741741 /* MineEditLocationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineEditLocationViewController.swift; sourceTree = "<group>"; };
 		FBFA20B2215A549E00741741 /* TagsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagsView.swift; sourceTree = "<group>"; };
+		FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSelectViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -305,6 +307,7 @@
 				FBFA20A62153A2AF00741741 /* DateEditViewController.swift */,
 				FBFA20A82153BEA200741741 /* CitySelectViewController.swift */,
 				FBFA20AA2154CB1D00741741 /* GroupSelectViewController.swift */,
+				FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -858,6 +861,7 @@
 				FBFA20B12154DAC600741741 /* MineEditLocationViewController.swift in Sources */,
 				FB209E15206F6B590002C476 /* WikiCollectionTableView.swift in Sources */,
 				FBEA0FF1208881F3002E4F6A /* EmptyView.swift in Sources */,
+				FBFA20B5215B21C500741741 /* ImageSelectViewController.swift in Sources */,
 				FB4C88A620831BE800617407 /* DiscoverPickupListCollectionView.swift in Sources */,
 				FB458A6F204CE281001B769E /* Home.swift in Sources */,
 				FB6B2B8F214610280029EC4C /* AvatarView.swift in Sources */,

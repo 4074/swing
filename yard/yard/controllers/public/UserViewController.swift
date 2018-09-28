@@ -273,7 +273,11 @@ class UserViewController: BaseViewController {
             make.width.equalTo(tagsView.frame.width)
             make.height.equalTo(tagsView.frame.height)
         }
-        indicatorView.render(data: [("提交编辑", "0"), ("收到的喜欢", "274"), ("关注他", "56")])
+        indicatorView.render(data: [
+            ("提交编辑", "0"),
+            ("收到的喜欢", String(dataSource.like)),
+            ("关注他", String(dataSource.follow))
+        ])
         
         renderFollowButton()
         

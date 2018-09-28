@@ -59,6 +59,20 @@ struct UserLite {
     }
 }
 
+struct UserForFollow {
+    var user: UserLite
+    var signature: String
+    var followed: Bool
+    
+    static func parse(json: JSON) -> UserForFollow {
+        return UserForFollow(
+            user: UserLite.parse(json: json["user"]),
+            signature: json["signature"].stringValue,
+            followed: json["followed"].boolValue
+        )
+    }
+}
+
 struct UserSummary {
     var user: User
     var message: Int
@@ -83,6 +97,7 @@ struct UserIndicator {
     var user: User
     var level: Int
     var like: Int
+    var follow: Int
     var followed: Bool
     
     var history: [ReadHistoryItem]
@@ -103,6 +118,7 @@ struct UserIndicator {
             user: User.parse(json: json["user"]),
             level: json["level"].intValue,
             like: json["like"].intValue,
+            follow: json["follow"].intValue,
             followed: json["followed"].boolValue,
             
             history: history,

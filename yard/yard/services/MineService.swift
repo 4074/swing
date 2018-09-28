@@ -33,6 +33,7 @@ fileprivate enum urls: String {
     case upload = "mine/upload"
     
     case followUser = "mine/follow-user"
+    case followList = "mine/follow-list"
 }
 
 class MineService {
@@ -211,5 +212,23 @@ class MineService {
     static func followUser(uid: Int, id: Int, follow: Bool) -> Promise<Void> {
         let params: [String: Any] = ["uid": uid, "id": id, "follow": follow]
         return Request.post(urls.followUser.rawValue, params: params).then{_ -> Void in }
+    }
+    
+    static func loadFollowList(uid: Int) -> Promise<(from: [UserForFollow], to: [UserForFollow])> {
+        let url = urls.followList.rawValue
+        let params: [String: Any] = ["uid": uid]
+        return Request.post(url, params: params).then{ result -> (from: [UserForFollow], to: [UserForFollow]) in
+            var from = [UserForFollow]()
+            var to = [UserForFollow]()
+            
+            for (_, item) in result["from"] {
+                from.append(UserForFollow.parse(json: item))
+            }
+            for (_, item) in result["to"] {
+                to.append(UserForFollow.parse(json: item))
+            }
+            
+            return (from, to)
+        }
     }
 }

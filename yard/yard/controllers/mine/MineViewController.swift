@@ -298,10 +298,10 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             if let summary = dataSource {
                 let from = summary.follow.from
                 let to = summary.follow.to
-                let upText = NSMutableAttributedString(string: "\(from) 人关注我", attributes: [:])
-                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 0, length: String(from).count))
+                let upText = NSMutableAttributedString(string: "\(to) 人关注我", attributes: [:])
+                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 0, length: String(to).count))
                 cell.upLabel.attributedText = upText
-                cell.downLabel.text = "已关注\(to)人"
+                cell.downLabel.text = "已关注\(from)人"
             }
             
         case "favorite":
@@ -382,6 +382,9 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             navigationController?.pushViewController(controller, animated: true)
         case "history":
             let controller = ReadHistoryViewController()
+            navigationController?.pushViewController(controller, animated: true)
+        case "follow":
+            let controller = MineFollowViewController()
             navigationController?.pushViewController(controller, animated: true)
         default:
             break

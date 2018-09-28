@@ -129,6 +129,8 @@
 		FBFA20B12154DAC600741741 /* MineEditLocationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B02154DAC600741741 /* MineEditLocationViewController.swift */; };
 		FBFA20B3215A549E00741741 /* TagsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B2215A549E00741741 /* TagsView.swift */; };
 		FBFA20B5215B21C500741741 /* ImageSelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */; };
+		FBFA20B7215E4CC200741741 /* MineFollowViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B6215E4CC200741741 /* MineFollowViewController.swift */; };
+		FBFA20B9215E55A500741741 /* UserFollowListTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B8215E55A500741741 /* UserFollowListTableView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -258,6 +260,8 @@
 		FBFA20B02154DAC600741741 /* MineEditLocationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineEditLocationViewController.swift; sourceTree = "<group>"; };
 		FBFA20B2215A549E00741741 /* TagsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagsView.swift; sourceTree = "<group>"; };
 		FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSelectViewController.swift; sourceTree = "<group>"; };
+		FBFA20B6215E4CC200741741 /* MineFollowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineFollowViewController.swift; sourceTree = "<group>"; };
+		FBFA20B8215E55A500741741 /* UserFollowListTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFollowListTableView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -466,6 +470,7 @@
 				FB790F18214A5E1D006872B4 /* MineEditViewController.swift */,
 				FB6C3598214E968B00D69FBF /* MineEditUsernameViewController.swift */,
 				FBFA20B02154DAC600741741 /* MineEditLocationViewController.swift */,
+				FBFA20B6215E4CC200741741 /* MineFollowViewController.swift */,
 				FBBDF8E621109B86000CFF3D /* SettingViewController.swift */,
 				FBBEEBAD2126AFF3008A9D0B /* ReadHistoryViewController.swift */,
 			);
@@ -587,6 +592,7 @@
 				FB6B2B8E214610280029EC4C /* AvatarView.swift */,
 				FB6B2B90214610480029EC4C /* NameButton.swift */,
 				FB6B2B922146168A0029EC4C /* IndicatorView.swift */,
+				FBFA20B8215E55A500741741 /* UserFollowListTableView.swift */,
 			);
 			path = user;
 			sourceTree = "<group>";
@@ -841,6 +847,7 @@
 				FB6393B2207F847000511361 /* DiscoverPickupMatchViewController.swift in Sources */,
 				FBC75A54212304CA0088AA49 /* ShareButtonView.swift in Sources */,
 				FBD30A9C21154E2E00083838 /* WikiLikeListView.swift in Sources */,
+				FBFA20B7215E4CC200741741 /* MineFollowViewController.swift in Sources */,
 				FBBAFEEF2138E75900E7362E /* PictureView.swift in Sources */,
 				FB458A3220492D6B001B769E /* Consts.swift in Sources */,
 				FB46CAD921414DCD00042B89 /* InputEditorViewController.swift in Sources */,
@@ -897,6 +904,7 @@
 				FB066265211BE13B0043F136 /* FavoriteListViewController.swift in Sources */,
 				FB458A3B20492E2E001B769E /* User.swift in Sources */,
 				FBB203862146096500112B7B /* PostTableView.swift in Sources */,
+				FBFA20B9215E55A500741741 /* UserFollowListTableView.swift in Sources */,
 				FB56E1E8207CEA6200B1D7D2 /* WikiPoetryTableView.swift in Sources */,
 				FB209E1F20766EBF0002C476 /* UTitleView.swift in Sources */,
 				FBF1955720628EA900BA49D4 /* WikiPoetryContentView.swift in Sources */,

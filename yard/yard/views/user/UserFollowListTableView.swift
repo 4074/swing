@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import PromiseKit
 
 class UserFollowListTableView: UITableView {
 
@@ -15,7 +16,8 @@ class UserFollowListTableView: UITableView {
             reloadData()
         }
     }
-    var controller: UIViewController?
+    var controller: BaseViewController?
+    var didFollow: ((UserForFollow, Bool) -> Promise<Void>)?
     
     override init(frame: CGRect, style: UITableViewStyle) {
         super.init(frame: frame, style: style)
@@ -33,6 +35,37 @@ class UserFollowListTableView: UITableView {
         dataSource = self
         delegate = self
     }
+    
+    @objc
+    func handleFollow(sender: FollowButton) {
+        if sender.followed {
+            let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+            alert.view.tintColor = UIView().tintColor
+            
+            alert.addAction(UIAlertAction(title: "取消关注", style: .destructive, handler: { (_) in
+                self.follow(index: sender.tag)
+            }))
+            
+            alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
+            controller?.present(alert, animated: true, completion: nil)
+        } else {
+            self.follow(index: sender.tag)
+        }
+    }
+    
+    func follow(index: Int) {
+        let followResult = !self.data[index].followed
+        self.data[index].followed = followResult
+        self.reloadRows(at: [IndexPath(row: index, section: 0)], with: .none)
+        
+        self.didFollow?(self.data[index], followResult).then{ _ -> Void in
+            
+        }.catch(execute: { (error) in
+            self.data[index].followed = !followResult
+            self.reloadRows(at: [IndexPath(row: index, section: 0)], with: .none)
+            self.controller?.displayToast(message: error.localizedDescription)
+        })
+    }
 }
 
 extension UserFollowListTableView: UITableViewDataSource, UITableViewDelegate {
@@ -47,6 +80,8 @@ extension UserFollowListTableView: UITableViewDataSource, UITableViewDelegate {
         
         cell.hasBottomSeparator = indexPath.row < data.count - 1
         cell.render(data: item)
+        cell.followButton.tag = indexPath.row
+        cell.followButton.addTarget(self, action: #selector(handleFollow(sender:)), for: .touchUpInside)
         return cell
     }
     
@@ -93,6 +128,7 @@ class UserFollowListTableViewCell: TableViewSeparatorCell {
             make.height.equalTo(avatarView.frame.height)
         }
         avatarView.enableToUserView = false
+        avatarView.button.isEnabled = false
         
         followButton = FollowButton()
         contentView.addSubview(followButton)

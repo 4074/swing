@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import PromiseKit
 
 class MineFollowViewController: BaseViewController {
 
@@ -49,6 +50,9 @@ class MineFollowViewController: BaseViewController {
             make.bottom.equalToSuperview()
         }
         tableView.controller = self
+        tableView.didFollow = { (data, bool) -> Promise<Void> in
+            return MineService.followUser(uid: AuthServive.user!.id, id: data.user.id, follow: bool)
+        }
         
         spinView = Shaper.createSpinView(view: view)
         view.addSubview(spinView.component)

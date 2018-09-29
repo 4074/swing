@@ -327,12 +327,31 @@ class UserViewController: BaseViewController {
     @objc
     func handleFollow() {
         if let user = AuthServive.user {
-            MineService.followUser(uid: user.id, id: dataSource.user.id, follow: !dataSource.followed).then{ _ -> Void in
-                self.dataSource.followed = !self.dataSource.followed
-                self.renderFollowButton()
-                }.catch { error in
-                    self.displayToast(message: error.localizedDescription)
+            let followResult = !dataSource.followed
+            if followResult {
+                follow(user: user, follow: followResult)
+            } else {
+                let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+                alert.view.tintColor = UIView().tintColor
+                
+                alert.addAction(UIAlertAction(title: "取消关注", style: .destructive, handler: { (_) in
+                    self.follow(user: user, follow: followResult)
+                }))
+                
+                alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
+                self.present(alert, animated: true, completion: nil)
             }
+        }
+    }
+    
+    func follow(user: User, follow: Bool) {
+        self.dataSource.followed = follow
+        self.renderFollowButton()
+        MineService.followUser(uid: user.id, id: dataSource.user.id, follow: follow).then{ _ -> Void in
+        }.catch { error in
+            self.dataSource.followed = !follow
+            self.renderFollowButton()
+            self.displayToast(message: error.localizedDescription)
         }
     }
     

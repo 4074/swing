@@ -15,12 +15,13 @@ class UserViewController: BaseViewController {
     var dataSource: UserIndicator!
     var posts: [PostItem] = [] {
         didSet {
-            tableView.posts = posts
+            tableView.reloadData()
         }
     }
+    var poetry: [WikiPoetrySummaryItem] = []
     
     var moreButton: UIBarButtonItem!
-    var tableView: PostTableView!
+    var tableView: UITableView!
     var tableHeaderView: UIView!
     
     var userView: UIView!
@@ -44,6 +45,7 @@ class UserViewController: BaseViewController {
     var offsetYFit: CGFloat = Consts.height.navigationBar - 44
     
     var isSelf: Bool = false
+    var modeIndex = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -77,10 +79,14 @@ class UserViewController: BaseViewController {
             make.top.equalToSuperview()
             make.bottom.equalToSuperview()
         }
-        tableView.didScroll = handleDidScroll
-        tableView.controller = self
+        tableView.register(PostTableViewCell.self, forCellReuseIdentifier: "Post")
+        tableView.register(WikiPoetryTableViewCell.self, forCellReuseIdentifier: "Poetry")
+        tableView.dataSource = self
+        tableView.delegate = self
+//        tableView.didScroll = handleDidScroll
+//        tableView.controller = self
         
-        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 500))
+        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 296))
         tableView.tableHeaderView = tableHeaderView
         
         userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 296))
@@ -170,7 +176,6 @@ class UserViewController: BaseViewController {
             chatButton.addTarget(self, action: #selector(handleChat), for: .touchUpInside)
         }
         
-        
         indicatorView = IndicatorView()
         userView.addSubview(indicatorView)
         indicatorView.snp.makeConstraints { (make) in
@@ -182,14 +187,15 @@ class UserViewController: BaseViewController {
         indicatorView.textColors = (Theme.textColor.white, Theme.textColor.white)
         indicatorView.fonts = (Theme.font.text.withSize(12), Theme.font.text.withSize(16))
         
-        summaryView = UIView(frame: CGRect(x: 0, y: userView.frame.height + 12, width: view.frame.width, height: 324))
+        summaryView = UIView(frame: CGRect(x: 0, y: userView.frame.height + 12, width: view.frame.width, height: 36))
         tableHeaderView.addSubview(summaryView)
         summaryView.backgroundColor = Theme.color.white
+        summaryView.clipsToBounds = true
         
         tabControl = UTabColorControl()
         tabControl.spacing = 0
-        tabControl.itemWidth = view.frame.width / 2
-        tabControl.items = ["最近阅读", "他的诗单"]
+        tabControl.itemWidth = view.frame.width / 3
+        tabControl.items = ["他的动态", "最近阅读", "他的诗单"]
         summaryView.addSubview(tabControl)
         tabControl.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -222,7 +228,7 @@ class UserViewController: BaseViewController {
         favoriteTableView.isScrollEnabled = false
         favoriteTableView.isHidden = true
         
-        tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height + summaryView.frame.height + 24)
+        tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height  + 12 + summaryView.frame.height)
         
         spinView = Shaper.createSpinView(view: view)
         view.addSubview(spinView.component)
@@ -238,8 +244,8 @@ class UserViewController: BaseViewController {
     
     @objc
     func handleSummarySegmentedChange() {
-        poetryTableView.isHidden = tabControl.selectedIndex != 0
-        favoriteTableView.isHidden = tabControl.selectedIndex != 1
+        modeIndex = tabControl.selectedIndex
+        tableView.reloadData()
     }
 
     @objc
@@ -276,7 +282,8 @@ class UserViewController: BaseViewController {
         indicatorView.render(data: [
             ("提交编辑", "0"),
             ("收到的喜欢", String(dataSource.like)),
-            ("关注他", String(dataSource.follow))
+            ("他的关注", String(dataSource.follow)),
+            ("关注他的", String(dataSource.follow))
         ])
         
         renderFollowButton()
@@ -285,15 +292,9 @@ class UserViewController: BaseViewController {
         for item in dataSource.history {
             if let p = item.content as? WikiPoetrySummaryItem {
                 poetry.append(p)
-                if poetry.count == 4 {
-                    break
-                }
             }
         }
-        poetryTableView.data = [WikiCollectionPoetryGroup(
-            title: "",
-            data: poetry
-        )]
+        self.poetry = poetry
         
         favoriteTableView.data = dataSource.favorite
     }
@@ -358,5 +359,118 @@ class UserViewController: BaseViewController {
     @objc
     func handleChat() {
         
+    }
+}
+
+extension UserViewController {
+    func goPostViewController(_ post: PostItem, _ isComment: Bool = false) {
+        let controller = DiscoverPostViewController()
+        controller.post = post
+        controller.fromComment = isComment
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
+    func poetryDidSelect(_ data: WikiPoetryContent?) {
+        if let index = posts.firstIndex(where: { (item) -> Bool in
+            return item.poetry?.id == data?.id
+        }) {
+            if let cell = tableView.cellForRow(at: IndexPath(row: index, section: 0)) {
+                cell.setHighlighted(false, animated: true)
+            }
+        }
+    }
+    
+    func actionDidSelect(_ key: String, _ actionView: PostActionView) {
+        print(key)
+        switch key {
+        case "like":
+            likePost(actionView)
+            break
+        case "comment":
+            goPostViewController(actionView.post, true)
+            break
+        case "share":
+            //            share()
+            break
+        default:
+            break
+        }
+    }
+    
+    func likePost(_ actionView: PostActionView) {
+        guard let user = AuthServive.user else {
+            LoginViewController.present()
+            return
+        }
+        UIImpactFeedbackGenerator().impactOccurred()
+        actionView.like = !actionView.like
+        actionView.likeCount += actionView.like ? 1 : -1
+        
+        if let index = posts.firstIndex(where: { (item) -> Bool in
+            return item.id == actionView.post.id
+        }) {
+            if actionView.like {
+                posts[index].likes.append(UserLite(id: user.id, username: user.username, avatar: user.avatar))
+            } else {
+                if let i = posts[index].likes.firstIndex(where: { (u) -> Bool in
+                    u.id == user.id
+                }) {
+                    posts[index].likes.remove(at: i)
+                }
+            }
+        }
+        
+        _ = PostService.likePost(uid: user.id, id: actionView.post.id, like: actionView.like)
+    }
+}
+
+extension UserViewController: UITableViewDataSource, UITableViewDelegate {
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if modeIndex == 0 {
+            return posts.count
+        } else if modeIndex == 1 {
+            return poetry.count
+        } else {
+            return 0
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if modeIndex == 0 {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "Post", for: indexPath) as! PostTableViewCell
+            let item = posts[indexPath.row]
+            
+            cell.render(data: item, controller: self)
+            
+            cell.pictureView.controller = self
+            cell.poetryView.controller = self
+            cell.poetryView.didSelected = poetryDidSelect
+            
+            cell.actionView.didSelected = actionDidSelect
+            
+            return cell
+        } else if modeIndex == 1 {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "Poetry", for: indexPath) as! WikiPoetryTableViewCell
+            let item = poetry[indexPath.row]
+            cell.hasBottomSeparator = indexPath.row < poetry.count - 1
+            cell.dataSource = item
+            return cell
+        } else {
+            return UITableViewCell()
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        if modeIndex == 0 {
+            goPostViewController(posts[indexPath.row])
+        } else if modeIndex == 1 {
+//            let item = poetry[indexPath.row]
+        }
+    }
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        handleDidScroll(scrollView)
     }
 }

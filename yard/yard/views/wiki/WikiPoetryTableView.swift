@@ -164,6 +164,10 @@ class WikiPoetryTableViewCell: TableViewSeparatorCell {
     
     func initView() {
         Shaper.setCellSelectedView(self)
+        contentView.snp.makeConstraints { (make) in
+            make.edges.equalToSuperview()
+            make.height.equalTo(72)
+        }
         authorLabel = UILabel()
         contentView.addSubview(authorLabel)
         authorLabel.snp.makeConstraints { (make) in

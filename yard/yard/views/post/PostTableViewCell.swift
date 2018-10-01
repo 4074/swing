@@ -8,7 +8,7 @@
 
 import UIKit
 
-class PostTableViewCell: UITableViewCell {
+class PostTableViewCell: TableViewSeparatorCell {
     
     var avatarView: AvatarView!
     var nameButton: NameButton!

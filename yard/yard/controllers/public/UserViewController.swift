@@ -19,10 +19,13 @@ class UserViewController: BaseViewController {
         }
     }
     var poetry: [WikiPoetrySummaryItem] = []
+    var favorite: [FavoriteItem] = []
     
     var moreButton: UIBarButtonItem!
     var tableView: UITableView!
     var tableHeaderView: UIView!
+    
+    var userTopView: UserTopView!
     
     var userView: UIView!
     var userBackgroundView: UIImageView!
@@ -30,7 +33,7 @@ class UserViewController: BaseViewController {
     
     var summaryView: UIView!
     var tabControl: UTabColorControl!
-    var poetryTableView: WikiPoetryTableView!
+    var headerTabControl: UTabColorControl!
     var favoriteTableView: FavoriteListTableView!
     
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
@@ -45,7 +48,7 @@ class UserViewController: BaseViewController {
     var offsetYFit: CGFloat = Consts.height.navigationBar - 44
     
     var isSelf: Bool = false
-    var modeIndex = 0
+    var modeIndex: Int = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -66,12 +69,23 @@ class UserViewController: BaseViewController {
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.shadowImage = UIImage()
         
+        userTopView = UserTopView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: Consts.height.navigationBar))
+        view.addSubview(userTopView)
+        userTopView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalToSuperview()
+            make.bottom.equalTo(navigationBar)
+        }
+        userTopView.layer.opacity = 0
+        userTopView.layer.isHidden = true
+        
         let moreImage = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
         moreButton = UIBarButtonItem(image: moreImage, style: .plain, target: self, action: #selector(handleMore))
         moreButton.tintColor = Theme.color.white
         navigationBar.topItem?.rightBarButtonItem = moreButton
         
-        tableView = PostTableView()
+        tableView = UITableView()
         view.addSubview(tableView)
         tableView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -79,10 +93,13 @@ class UserViewController: BaseViewController {
             make.top.equalToSuperview()
             make.bottom.equalToSuperview()
         }
+        tableView.backgroundColor = Theme.color.grayBackground
         tableView.register(PostTableViewCell.self, forCellReuseIdentifier: "Post")
         tableView.register(WikiPoetryTableViewCell.self, forCellReuseIdentifier: "Poetry")
+        tableView.register(FavoriteListTableViewCell.self, forCellReuseIdentifier: "Favorite")
         tableView.dataSource = self
         tableView.delegate = self
+//        tableView.tableFooterView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 1000))
 //        tableView.didScroll = handleDidScroll
 //        tableView.controller = self
         
@@ -187,48 +204,7 @@ class UserViewController: BaseViewController {
         indicatorView.textColors = (Theme.textColor.white, Theme.textColor.white)
         indicatorView.fonts = (Theme.font.text.withSize(12), Theme.font.text.withSize(16))
         
-        summaryView = UIView(frame: CGRect(x: 0, y: userView.frame.height + 12, width: view.frame.width, height: 36))
-        tableHeaderView.addSubview(summaryView)
-        summaryView.backgroundColor = Theme.color.white
-        summaryView.clipsToBounds = true
-        
-        tabControl = UTabColorControl()
-        tabControl.spacing = 0
-        tabControl.itemWidth = view.frame.width / 3
-        tabControl.items = ["他的动态", "最近阅读", "他的诗单"]
-        summaryView.addSubview(tabControl)
-        tabControl.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.top.equalToSuperview()
-            make.height.equalTo(36)
-        }
-        tabControl.renderLine(color: Theme.color.darkBorder)
-        tabControl.setFont(Theme.font.text.withSize(14))
-        tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange), for: .valueChanged)
-        
-        poetryTableView = WikiPoetryTableView()
-        summaryView.addSubview(poetryTableView)
-        poetryTableView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.top.equalTo(tabControl.snp.bottom)
-            make.bottom.equalToSuperview()
-        }
-        poetryTableView.isScrollEnabled = false
-        
-        favoriteTableView = FavoriteListTableView()
-        summaryView.addSubview(favoriteTableView)
-        favoriteTableView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.top.equalTo(tabControl.snp.bottom)
-            make.bottom.equalToSuperview()
-        }
-        favoriteTableView.isScrollEnabled = false
-        favoriteTableView.isHidden = true
-        
-        tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height  + 12 + summaryView.frame.height)
+        tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height + 12)
         
         spinView = Shaper.createSpinView(view: view)
         view.addSubview(spinView.component)
@@ -239,13 +215,41 @@ class UserViewController: BaseViewController {
             make.top.equalTo(tableView).offset(userView.frame.height + 12 + offsetYFit)
         }
         
+        tabControl = UTabColorControl()
+        tabControl.spacing = 0
+        tabControl.itemWidth = view.frame.width / 3
+        tabControl.items = ["他的动态", "最近阅读", "他的诗单"]
+        tabControl.frame = CGRect(x: 0, y: Consts.height.navigationBar, width: view.frame.width, height: 36)
+        view.addSubview(tabControl)
+        tabControl.backgroundColor = Theme.color.white
+        tabControl.isHidden = true
+        
+        tabControl.renderLine(color: Theme.color.darkBorder)
+        tabControl.setFont(Theme.font.text.withSize(14))
+        tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange(sender:)), for: .valueChanged)
+        
+        view.bringSubview(toFront: userTopView)
         view.bringSubview(toFront: navigationBar)
     }
     
+    var scrollY: CGFloat = 0
+
     @objc
-    func handleSummarySegmentedChange() {
-        modeIndex = tabControl.selectedIndex
-        tableView.reloadData()
+    func handleSummarySegmentedChange(sender: UTabControl) {
+        modeIndex = (sender == tabControl ? tabControl : headerTabControl).selectedIndex
+        let y = min(tableHeaderView.frame.height - Consts.height.navigationBar, scrollY)
+        tableView.setContentOffset(CGPoint(x: 0, y: y), animated: false)
+        handleDidScroll(y: y)
+
+        if sender == self.tabControl {
+            self.headerTabControl.selectedIndex = self.modeIndex
+            self.headerTabControl.renderActive()
+        } else {
+            self.tabControl.selectedIndex = self.modeIndex
+            self.tabControl.renderActive()
+        }
+        self.tableView.reloadData()
+
     }
 
     @objc
@@ -288,6 +292,8 @@ class UserViewController: BaseViewController {
         
         renderFollowButton()
         
+        userTopView.render(user: dataSource.user)
+        
         var poetry = [WikiPoetrySummaryItem]()
         for item in dataSource.history {
             if let p = item.content as? WikiPoetrySummaryItem {
@@ -295,8 +301,7 @@ class UserViewController: BaseViewController {
             }
         }
         self.poetry = poetry
-        
-        favoriteTableView.data = dataSource.favorite
+        self.favorite = dataSource.favorite
     }
     
     func renderFollowButton() {
@@ -317,11 +322,39 @@ class UserViewController: BaseViewController {
         }
     }
     
-    func handleDidScroll(_ scrollView: UIScrollView) {
-        let y = scrollView.contentOffset.y
+    func handleDidScroll(y: CGFloat) {
+        
+        scrollY = y
         if y <= -offsetYFit {
             userBackgroundView.frame = CGRect(x: 0, y: y, width: view.frame.width, height: userView.frame.height - y)
             userBlackView.frame = userBackgroundView.frame
+        }
+        
+        if y >= userView.frame.height - Consts.height.navigationBar {
+            if userTopView.isHidden {
+                userTopView.isHidden = false
+                UIView.animate(withDuration: 0.2) {
+                    self.userTopView.layer.opacity = 1
+                }
+            }
+        } else {
+            if !userTopView.isHidden && userTopView.layer.opacity == 1 {
+                UIView.animate(withDuration: 0.2, animations: {
+                    self.userTopView.layer.opacity = 0
+                }) { (bool) in
+                    self.userTopView.isHidden = true
+                }
+            }
+        }
+        
+        if y > tableHeaderView.frame.height - Consts.height.navigationBar {
+            if tabControl.isHidden {
+                tabControl.isHidden = false
+            }
+        } else {
+            if !tabControl.isHidden {
+                tabControl.isHidden = true
+            }
         }
     }
     
@@ -381,7 +414,6 @@ extension UserViewController {
     }
     
     func actionDidSelect(_ key: String, _ actionView: PostActionView) {
-        print(key)
         switch key {
         case "like":
             likePost(actionView)
@@ -432,7 +464,7 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
         } else if modeIndex == 1 {
             return poetry.count
         } else {
-            return 0
+            return favorite.count
         }
     }
     
@@ -446,7 +478,8 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
             cell.pictureView.controller = self
             cell.poetryView.controller = self
             cell.poetryView.didSelected = poetryDidSelect
-            
+            cell.hasTopSeparator = false
+            cell.hasBottomSeparator = false
             cell.actionView.didSelected = actionDidSelect
             
             return cell
@@ -457,7 +490,13 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
             cell.dataSource = item
             return cell
         } else {
-            return UITableViewCell()
+            let cell = tableView.dequeueReusableCell(withIdentifier: "Favorite", for: indexPath) as! FavoriteListTableViewCell
+            let item = favorite[indexPath.row]
+            cell.hasTopSeparator = false
+            cell.hasBottomSeparator = false
+            cell.renderView(data: item)
+            
+            return cell
         }
     }
     
@@ -467,10 +506,36 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
             goPostViewController(posts[indexPath.row])
         } else if modeIndex == 1 {
 //            let item = poetry[indexPath.row]
+        } else {
+            
         }
     }
     
-    func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        handleDidScroll(scrollView)
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let tabControl = UTabColorControl()
+        tabControl.spacing = 0
+        tabControl.itemWidth = view.frame.width / 3
+        tabControl.items = ["他的动态", "最近阅读", "他的诗单"]
+        tabControl.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: 36)
+        tabControl.backgroundColor = Theme.color.white
+        
+        tabControl.renderLine(color: Theme.color.darkBorder)
+        tabControl.setFont(Theme.font.text.withSize(14))
+        tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange(sender:)), for: .valueChanged)
+        tabControl.selectedIndex = modeIndex
+        tabControl.renderActive()
+        
+        headerTabControl = tabControl
+        
+        return tabControl
     }
+    
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return 36
+    }
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        handleDidScroll(y: scrollView.contentOffset.y)
+    }
+    
 }

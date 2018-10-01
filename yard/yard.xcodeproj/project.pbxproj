@@ -131,6 +131,7 @@
 		FBFA20B5215B21C500741741 /* ImageSelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */; };
 		FBFA20B7215E4CC200741741 /* MineFollowViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B6215E4CC200741741 /* MineFollowViewController.swift */; };
 		FBFA20B9215E55A500741741 /* UserFollowListTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B8215E55A500741741 /* UserFollowListTableView.swift */; };
+		FBFA20BB2160EECC00741741 /* UserTopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20BA2160EECC00741741 /* UserTopView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -262,6 +263,7 @@
 		FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSelectViewController.swift; sourceTree = "<group>"; };
 		FBFA20B6215E4CC200741741 /* MineFollowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineFollowViewController.swift; sourceTree = "<group>"; };
 		FBFA20B8215E55A500741741 /* UserFollowListTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFollowListTableView.swift; sourceTree = "<group>"; };
+		FBFA20BA2160EECC00741741 /* UserTopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTopView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -593,6 +595,7 @@
 				FB6B2B90214610480029EC4C /* NameButton.swift */,
 				FB6B2B922146168A0029EC4C /* IndicatorView.swift */,
 				FBFA20B8215E55A500741741 /* UserFollowListTableView.swift */,
+				FBFA20BA2160EECC00741741 /* UserTopView.swift */,
 			);
 			path = user;
 			sourceTree = "<group>";
@@ -807,6 +810,7 @@
 				FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */,
 				FB8E7F98211F0CD600D7CCCB /* FavoriteFollowViewController.swift in Sources */,
 				FBD30A9E2115F04100083838 /* WikiCommentListView.swift in Sources */,
+				FBFA20BB2160EECC00741741 /* UserTopView.swift in Sources */,
 				FB6C3597214E64FF00D69FBF /* SelectViewController.swift in Sources */,
 				FBA0416E210D877500F5DB3B /* HomeCardRecommendView.swift in Sources */,
 				FB458A7B20515F24001B769E /* Wiki.swift in Sources */,

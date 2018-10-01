@@ -91,6 +91,11 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
         selectedBackgroundView = UIView()
         selectedBackgroundView?.backgroundColor = Theme.color.grayBackground
         
+        contentView.snp.makeConstraints { (make) in
+            make.edges.equalToSuperview()
+            make.height.equalTo(124)
+        }
+        
         nameLabel = UILabel()
         contentView.addSubview(nameLabel)
         nameLabel.snp.makeConstraints { (make) in

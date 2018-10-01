@@ -262,6 +262,8 @@ class WikiService {
     }
     
     static func getIconColorForCollection(collection: WikiCollectionItem) -> ((light: UIColor, dark: UIColor)?) {
+//        let weiboColors: [UIColor] = [Theme.color.weibo.blue, Theme.color.weibo.green, Theme.color.weibo.orange, Theme.color.weibo.red]
+//        return (UIColor.clear, weiboColors[Int.random(in: 0..<weiboColors.count)])
         let colors: [String: (light: UIColor, dark: UIColor)] = [
             "小学": Theme.color.yixinList.green,
             "初中": Theme.color.yixinList.red,

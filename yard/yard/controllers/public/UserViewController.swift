@@ -33,7 +33,7 @@ class UserViewController: BaseViewController {
     
     var summaryView: UIView!
     var tabControl: UTabColorControl!
-    var headerTabControl: UTabColorControl!
+    var headerTabControl: UTabColorControl?
     var favoriteTableView: FavoriteListTableView!
     
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
@@ -99,9 +99,7 @@ class UserViewController: BaseViewController {
         tableView.register(FavoriteListTableViewCell.self, forCellReuseIdentifier: "Favorite")
         tableView.dataSource = self
         tableView.delegate = self
-//        tableView.tableFooterView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 1000))
-//        tableView.didScroll = handleDidScroll
-//        tableView.controller = self
+        tableView.tableFooterView = UIView()
         
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 296))
         tableView.tableHeaderView = tableHeaderView
@@ -215,15 +213,16 @@ class UserViewController: BaseViewController {
             make.top.equalTo(tableView).offset(userView.frame.height + 12 + offsetYFit)
         }
         
+        let selfText = AuthServive.getSelfText(id: user.id)
         tabControl = UTabColorControl()
-        tabControl.spacing = 0
-        tabControl.itemWidth = view.frame.width / 3
-        tabControl.items = ["他的动态", "最近阅读", "他的诗单"]
         tabControl.frame = CGRect(x: 0, y: Consts.height.navigationBar, width: view.frame.width, height: 36)
         view.addSubview(tabControl)
         tabControl.backgroundColor = Theme.color.white
         tabControl.isHidden = true
-        
+        tabControl.spacing = 0
+        tabControl.itemWidth = view.frame.width / 3
+        tabControl.font = Theme.font.text.withSize(14)
+        tabControl.items = ["\(selfText)的动态", "最近阅读", "\(selfText)的诗单"]
         tabControl.renderLine(color: Theme.color.darkBorder)
         tabControl.setFont(Theme.font.text.withSize(14))
         tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange(sender:)), for: .valueChanged)
@@ -236,14 +235,14 @@ class UserViewController: BaseViewController {
 
     @objc
     func handleSummarySegmentedChange(sender: UTabControl) {
-        modeIndex = (sender == tabControl ? tabControl : headerTabControl).selectedIndex
+        modeIndex = (sender == tabControl ? tabControl : headerTabControl!).selectedIndex
         let y = min(tableHeaderView.frame.height - Consts.height.navigationBar, scrollY)
         tableView.setContentOffset(CGPoint(x: 0, y: y), animated: false)
         handleDidScroll(y: y)
 
         if sender == self.tabControl {
-            self.headerTabControl.selectedIndex = self.modeIndex
-            self.headerTabControl.renderActive()
+            self.headerTabControl?.selectedIndex = self.modeIndex
+            self.headerTabControl?.renderActive()
         } else {
             self.tabControl.selectedIndex = self.modeIndex
             self.tabControl.renderActive()
@@ -276,6 +275,8 @@ class UserViewController: BaseViewController {
     }
 
     func renderView() {
+        let selfText = AuthServive.getSelfText(u: dataSource.user)
+        
         Shaper.setImage(imageView: userBackgroundView, url: dataSource.user.cover)
         signatureLabel.text = dataSource.user.signature
         tagsView.render(data: dataSource.user.getTags())
@@ -284,15 +285,21 @@ class UserViewController: BaseViewController {
             make.height.equalTo(tagsView.frame.height)
         }
         indicatorView.render(data: [
-            ("提交编辑", "0"),
-            ("收到的喜欢", String(dataSource.like)),
-            ("他的关注", String(dataSource.follow)),
-            ("关注他的", String(dataSource.follow))
+            ("提交编辑", "0", nil),
+            ("收到的喜欢", String(dataSource.like), nil),
+            ("\(selfText)的关注", String(dataSource.follow.from), goFollowList),
+            ("关注\(selfText)的", String(dataSource.follow.to), goFollowList)
         ])
         
+        tabControl.items = ["\(selfText)的动态", "最近阅读", "\(selfText)的诗单"]
+        headerTabControl?.items = ["\(selfText)的动态", "最近阅读", "\(selfText)的诗单"]
+         
         renderFollowButton()
         
         userTopView.render(user: dataSource.user)
+        
+        view.bringSubview(toFront: userTopView)
+        view.bringSubview(toFront: navigationBar)
         
         var poetry = [WikiPoetrySummaryItem]()
         for item in dataSource.history {
@@ -302,6 +309,13 @@ class UserViewController: BaseViewController {
         }
         self.poetry = poetry
         self.favorite = dataSource.favorite
+    }
+    
+    func goFollowList(index: Int) {
+        let controller = MineFollowViewController()
+        controller.user = dataSource.user
+        controller.defaultIndex = index == 2 ? 1 : 0
+        navigationController?.pushViewController(controller, animated: true)
     }
     
     func renderFollowButton() {
@@ -505,22 +519,28 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
         if modeIndex == 0 {
             goPostViewController(posts[indexPath.row])
         } else if modeIndex == 1 {
-//            let item = poetry[indexPath.row]
+            let item = poetry[indexPath.row]
+            let controller = WikiPoetryDetailViewController()
+            controller.poetry = item
+            navigationController?.pushViewController(controller, animated: true)
         } else {
-            
+            let item = favorite[indexPath.row]
+            let controller = FavoriteDetailViewController()
+            controller.favorite = item
+            navigationController?.pushViewController(controller, animated: true)
         }
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         let tabControl = UTabColorControl()
-        tabControl.spacing = 0
-        tabControl.itemWidth = view.frame.width / 3
-        tabControl.items = ["他的动态", "最近阅读", "他的诗单"]
-        tabControl.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: 36)
-        tabControl.backgroundColor = Theme.color.white
+        tabControl.spacing = self.tabControl.spacing
+        tabControl.itemWidth = self.tabControl.itemWidth
+        tabControl.font = self.tabControl.font
+        tabControl.items = self.tabControl.items
+        tabControl.frame = self.tabControl.bounds
+        tabControl.backgroundColor = self.tabControl.backgroundColor
         
         tabControl.renderLine(color: Theme.color.darkBorder)
-        tabControl.setFont(Theme.font.text.withSize(14))
         tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange(sender:)), for: .valueChanged)
         tabControl.selectedIndex = modeIndex
         tabControl.renderActive()

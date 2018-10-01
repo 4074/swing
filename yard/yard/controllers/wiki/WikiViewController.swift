@@ -12,7 +12,8 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
 
     var searchButton: UIBarButtonItem!
     var tabControl: UTabControl!
-    var meta: WikiMeta!
+    var meta: WikiMeta?
+    var metaLoading: Bool = false
     
     var scrollView: UIScrollView!
     var contentView: UIView!
@@ -36,6 +37,13 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         loadMeta()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if metaLoading && meta == nil {
+            loadMeta()
+        }
+    }
+    
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         if(navigationController!.viewControllers.count > 1){
             return true
@@ -44,6 +52,9 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func initView() {
+        guard let meta = self.meta else {
+            return
+        }
         let modes: [String] = meta.group.map { (item) -> String in
             return item.title
         }
@@ -128,14 +139,20 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func loadMeta() {
+        metaLoading = true
         WikiService.loadMeta().then{ result -> Void in
             self.meta = result
             self.initView()
             self.loadData()
+            }.always {
+            self.metaLoading = false
         }
     }
     
     func loadData() {
+        guard let meta = self.meta else {
+            return
+        }
         let key = meta.group[tabControl.selectedIndex].key
         if key == "author" {
             if authorTableView.data.isEmpty {

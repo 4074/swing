@@ -20,6 +20,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
             tableView.posts = posts
         }
     }
+    var postLoading: Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -27,6 +28,13 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         
         initView()
         loadPost()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if !postLoading && posts.isEmpty {
+            loadPost()
+        }
     }
     
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
@@ -85,10 +93,13 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func loadPost() {
+        postLoading = true
         PostService.loadList().then{ result -> Void in
+            self.postLoading = false
             self.tableView.stopPullToRefresh()
             self.posts = result
         }.catch{ error in
+            self.postLoading = false
             self.tableView.stopPullToRefresh()
         }
     }

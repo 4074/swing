@@ -369,7 +369,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        if AuthServive.user == nil {
+        guard let user = AuthServive.user else {
             self.present(LoginViewController(), animated: true, completion: nil)
             return
         }
@@ -385,6 +385,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             navigationController?.pushViewController(controller, animated: true)
         case "follow":
             let controller = MineFollowViewController()
+            controller.user = user
             navigationController?.pushViewController(controller, animated: true)
         default:
             break

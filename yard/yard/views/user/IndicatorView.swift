@@ -12,7 +12,7 @@ class IndicatorView: UIView {
 
     var stackView: UIStackView!
     var labels: [(title: UILabel, value: UILabel)] = []
-    var dataSource: [(title: String, value: String)] = []
+    var dataSource: [(title: String, value: String, didSelect: ((Int) -> Void)?)] = []
     var textColors: (title: UIColor, value: UIColor) = (Theme.textColor.gray, Theme.textColor.black)
     var fonts: (title: UIFont, value: UIFont) = (Theme.font.text.withSize(12), Theme.font.text.withSize(14))
     
@@ -37,7 +37,7 @@ class IndicatorView: UIView {
         stackView.distribution = .fillEqually
     }
     
-    func render(data: [(title: String, value: String)]) {
+    func render(data: [(title: String, value: String, didSelect: ((Int) -> Void)?)]) {
         dataSource = data
         
         for (index, item) in data.enumerated() {
@@ -47,6 +47,10 @@ class IndicatorView: UIView {
             label.title.text = item.title
             label.value.text = item.value
             labels.append(label)
+            
+            let tap = UITapGestureRecognizer(target: self, action: #selector(handleSelect(sender:)))
+            itemView.tag = index
+            itemView.addGestureRecognizer(tap)
             
             if index < data.count - 1 {
                 let line = UIView()
@@ -59,6 +63,13 @@ class IndicatorView: UIView {
                 }
                 line.backgroundColor = Theme.textColor.extraLightGray
             }
+        }
+    }
+    
+    @objc
+    func handleSelect(sender: UIGestureRecognizer) {
+        if let index = sender.view?.tag, index < dataSource.count {
+            dataSource[index].didSelect?(index)
         }
     }
     

@@ -11,11 +11,13 @@ import PromiseKit
 
 class MineFollowViewController: BaseViewController {
 
+    var user: User!
     var dataSource: [[UserForFollow]] = []
     var tabControl: UTabColorControl!
     var tableView: UserFollowListTableView!
     
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
+    var defaultIndex: Int = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -28,10 +30,13 @@ class MineFollowViewController: BaseViewController {
         initNavigationBar()
         addNavigationBarShadow()
         
+        let selfText = AuthServive.getSelfText(u: user)
         tabControl = UTabColorControl()
         tabControl.spacing = 0
         tabControl.itemWidth = 100
-        tabControl.items = ["我关注的", "关注我的"]
+        tabControl.items = ["\(selfText)关注的", "关注\(selfText)的"]
+        tabControl.selectedIndex = defaultIndex
+        tabControl.renderActive()
         tabControl.setFont(Theme.font.text.withSize(16))
         tabControl.addTarget(self, action: #selector(self.handleChange), for: .valueChanged)
         navigationBar.topItem?.titleView = tabControl
@@ -68,9 +73,6 @@ class MineFollowViewController: BaseViewController {
     }
 
     func loadData() {
-        guard let user = AuthServive.user else {
-            return
-        }
         view.toggleSpinView(spinView, visible: true)
         MineService.loadFollowList(uid: user.id).then{ result -> Void in
             self.dataSource = [result.from, result.to]

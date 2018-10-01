@@ -18,6 +18,7 @@ class UTabColorControl: UIControl {
     var itemLabels = [UILabel]()
     var lineView: UIView?
     var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.gray, Theme.color.tint)
+    var font: UIFont = Theme.font.text.withSize(16)
     var selectedIndex: Int = -1
     var inset: CGFloat = 0
     var itemWidth: CGFloat = 0
@@ -70,7 +71,7 @@ class UTabColorControl: UIControl {
                     }
                 })
                 itemLabel.textAlignment = .center
-                itemLabel.font = Theme.font.text.withSize(16)
+                itemLabel.font = font
                 itemLabel.text = s
                 itemLabel.tag = index
                 

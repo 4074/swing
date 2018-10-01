@@ -98,12 +98,13 @@ class WikiCategoryCollectionViewCell: WikiCollectionCollectionViewCell {
             make.height.equalTo(28)
         }
         iconLabel.layer.cornerRadius = 14
-        iconLabel.setFont(Theme.font.text.withSize(16))
+        iconLabel.setFont(Theme.font.poem.withSize(22))
         
         titleLabel.setFont(Theme.font.text.withSize(14))
         titleLabel.snp.updateConstraints { (make) in
             make.top.equalTo(iconLabel.snp.bottom).offset(8)
         }
+        titleLabel.textColor = Theme.textColor.black
     }
     
     override func renderView() {
@@ -118,7 +119,7 @@ class WikiCategoryCollectionViewCell: WikiCollectionCollectionViewCell {
             if iconLabel.backgroundColor == Theme.color.yixinList.purpleDark.dark {
                 iconLabel.backgroundColor = iconLabel.backgroundColor?.withAlphaComponent(0.7)
             }
-            iconLabel.textColor = c.dark.change(ratio: -0.2) // Theme.textColor.white //
+            iconLabel.textColor = Theme.textColor.black // c.dark //.change(ratio: -0.2) // Theme.textColor.white //
         }
     }
 }

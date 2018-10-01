@@ -97,7 +97,7 @@ struct UserIndicator {
     var user: User
     var level: Int
     var like: Int
-    var follow: Int
+    var follow: (from: Int, to: Int)
     var followed: Bool
     
     var history: [ReadHistoryItem]
@@ -118,7 +118,7 @@ struct UserIndicator {
             user: User.parse(json: json["user"]),
             level: json["level"].intValue,
             like: json["like"].intValue,
-            follow: json["follow"].intValue,
+            follow: (from: json["follow"]["from"].intValue, to: json["follow"]["to"].intValue),
             followed: json["followed"].boolValue,
             
             history: history,

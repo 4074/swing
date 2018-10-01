@@ -61,6 +61,20 @@ class AuthServive {
         refreshUser()
     }
     
+    static func getSelfText(u: User) -> String {
+        guard let user = self.user else {
+            return ""
+        }
+        return user.id == u.id ? "我" : (u.sex == "女" ? "她" : "他")
+    }
+    
+    static func getSelfText(id: Int) -> String {
+        guard let user = self.user else {
+            return ""
+        }
+        return user.id == id ? "我" : "他"
+    }
+    
     static func refreshUser() {
         if let u = user {
             MineService.loadUser(id: u.id).then{ result -> Void in

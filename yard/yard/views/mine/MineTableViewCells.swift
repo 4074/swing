@@ -55,6 +55,7 @@ class MineTableViewIconCell: TableViewSeparatorCell {
     var centerLabel: UILabel!
     var upLabel: UILabel!
     var downLabel: UILabel!
+    var badgeLabel: UILabel!
     
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -127,5 +128,18 @@ class MineTableViewIconCell: TableViewSeparatorCell {
         }
         downLabel.font = Theme.font.text.withSize(12)
         downLabel.textColor = Theme.textColor.gray
+        
+        badgeLabel = UILabel()
+        contentView.addSubview(badgeLabel)
+        badgeLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.centerX.equalTo(contentView.snp.trailing).inset(16 + 32)
+            make.height.equalTo(18)
+        }
+        badgeLabel.font = Theme.font.text.withSize(12)
+        badgeLabel.textColor = Theme.textColor.white
+        badgeLabel.layer.backgroundColor = Theme.color.red.cgColor
+        badgeLabel.setCornerRadius(9)
+        badgeLabel.isHidden = true
     }
 }

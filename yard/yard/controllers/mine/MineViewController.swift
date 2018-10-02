@@ -274,6 +274,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
         let title = cellTitles[indexPath.section][indexPath.row]
         let cell = MineTableViewIconCell()
         cell.titleLabel.text = title
+        cell.badgeLabel.isHidden = true
         
         switch type {
         case "message":
@@ -282,6 +283,8 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             cell.iconLabel.textColor = Theme.color.yixinList.red.dark
             cell.hasTopSeparator = false
             cell.hasBottomSeparator = false
+            cell.badgeLabel.isHidden = false
+            cell.badgeLabel.text = "  1  "
         case "opinion":
             cell.iconLabel.text = String.ionicon(with: .iosPaper)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.green.light.cgColor
@@ -377,6 +380,10 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
         let type = cellTypes[indexPath.section][indexPath.row]
         
         switch type {
+        case "message":
+            let controller = MineNotifyViewController()
+            controller.user = user
+            navigationController?.pushViewController(controller, animated: true)
         case "favorite":
             let controller = FavoriteListViewController()
             navigationController?.pushViewController(controller, animated: true)

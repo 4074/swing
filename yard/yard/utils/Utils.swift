@@ -84,7 +84,7 @@ class Utils {
        return Int(ceil(Date().timeIntervalSince1970 * 1000))
     }
     
-    static func getDateTextSinceNow(time: Int) -> String {
+    static func getDateTextSinceNow(time: Int, withTime: Bool = true) -> String {
         let now = DateInRegion(Date())
         let date = DateInRegion(Date(milliseconds: time))
         var result = ""
@@ -98,11 +98,11 @@ class Utils {
         } else if diff < 10800 {
             result = "\(Int(diff/3600))小时前"
         } else if date.year != now.year {
-            result = date.toString(.custom("yy年M月d日 HH:mm"))
+            result = date.toString(.custom(withTime ? "yy年M月d日 HH:mm" : "yy年M月d日"))
         } else if date.month != now.month {
-            result = date.toString(.custom("M月d日 HH:mm"))
+            result = date.toString(.custom(withTime ? "M月d日 HH:mm" : "M月d日"))
         } else if date.day != now.day {
-            result = date.toString(.custom("M月d日 HH:mm"))
+            result = date.toString(.custom(withTime ? "M月d日 HH:mm" : "M月d日"))
         } else {
             result = date.toString(.custom("HH:mm"))
         }

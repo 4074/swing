@@ -28,6 +28,7 @@ def pods
     pod 'Refresher'
     pod 'ActiveLabel'
     pod 'HXPhotoPicker'
+    pod 'Socket.IO-Client-Swift', '~> 13.3.0'
 end
 
 target ‘yard’ do

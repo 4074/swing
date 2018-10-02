@@ -132,6 +132,8 @@
 		FBFA20B7215E4CC200741741 /* MineFollowViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B6215E4CC200741741 /* MineFollowViewController.swift */; };
 		FBFA20B9215E55A500741741 /* UserFollowListTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20B8215E55A500741741 /* UserFollowListTableView.swift */; };
 		FBFA20BB2160EECC00741741 /* UserTopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20BA2160EECC00741741 /* UserTopView.swift */; };
+		FBFA20BD216395D000741741 /* MineNotifyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20BC216395D000741741 /* MineNotifyViewController.swift */; };
+		FBFA20BF21639C3B00741741 /* Notify.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20BE21639C3B00741741 /* Notify.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -264,6 +266,8 @@
 		FBFA20B6215E4CC200741741 /* MineFollowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineFollowViewController.swift; sourceTree = "<group>"; };
 		FBFA20B8215E55A500741741 /* UserFollowListTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFollowListTableView.swift; sourceTree = "<group>"; };
 		FBFA20BA2160EECC00741741 /* UserTopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTopView.swift; sourceTree = "<group>"; };
+		FBFA20BC216395D000741741 /* MineNotifyViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineNotifyViewController.swift; sourceTree = "<group>"; };
+		FBFA20BE21639C3B00741741 /* Notify.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notify.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -395,6 +399,7 @@
 				FB458A7A20515F24001B769E /* Wiki.swift */,
 				FB7FDFE120690C8600DFB6A0 /* Discover.swift */,
 				FB1BDFA6211ABDD4008A063E /* Mine.swift */,
+				FBFA20BE21639C3B00741741 /* Notify.swift */,
 			);
 			path = models;
 			sourceTree = "<group>";
@@ -473,6 +478,7 @@
 				FB6C3598214E968B00D69FBF /* MineEditUsernameViewController.swift */,
 				FBFA20B02154DAC600741741 /* MineEditLocationViewController.swift */,
 				FBFA20B6215E4CC200741741 /* MineFollowViewController.swift */,
+				FBFA20BC216395D000741741 /* MineNotifyViewController.swift */,
 				FBBDF8E621109B86000CFF3D /* SettingViewController.swift */,
 				FBBEEBAD2126AFF3008A9D0B /* ReadHistoryViewController.swift */,
 			);
@@ -741,6 +747,8 @@
 				"${BUILT_PRODUCTS_DIR}/SDWebImage/SDWebImage.framework",
 				"${BUILT_PRODUCTS_DIR}/STRegex/Regex.framework",
 				"${BUILT_PRODUCTS_DIR}/SnapKit/SnapKit.framework",
+				"${BUILT_PRODUCTS_DIR}/Socket.IO-Client-Swift/SocketIO.framework",
+				"${BUILT_PRODUCTS_DIR}/Starscream/Starscream.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftDate/SwiftDate.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftIcons/SwiftIcons.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftyJSON/SwiftyJSON.framework",
@@ -775,6 +783,8 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SDWebImage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Regex.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SnapKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SocketIO.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Starscream.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftDate.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftIcons.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftyJSON.framework",
@@ -856,6 +866,7 @@
 				FB458A3220492D6B001B769E /* Consts.swift in Sources */,
 				FB46CAD921414DCD00042B89 /* InputEditorViewController.swift in Sources */,
 				FB15DA5B212AF76E00DD1101 /* PostTableViewCell.swift in Sources */,
+				FBFA20BF21639C3B00741741 /* Notify.swift in Sources */,
 				FB6B2B932146168A0029EC4C /* IndicatorView.swift in Sources */,
 				FB46CAD72141023300042B89 /* PhotoBrowserRemovePlugin.swift in Sources */,
 				FBEA0FED2085E7AB002E4F6A /* MineTableViewCells.swift in Sources */,
@@ -890,6 +901,7 @@
 				FB301E7C212E9C0A00A53898 /* PoetrySelectViewController.swift in Sources */,
 				FBB2037E2143E29800112B7B /* CommentReplyLabel.swift in Sources */,
 				FB56E1E6207CDDF600B1D7D2 /* WikiPoetryViewController.swift in Sources */,
+				FBFA20BD216395D000741741 /* MineNotifyViewController.swift in Sources */,
 				FB458A3120492D6B001B769E /* Utils.swift in Sources */,
 				FB458A4320492E6E001B769E /* Theme.swift in Sources */,
 				FBBEEBAE2126AFF3008A9D0B /* ReadHistoryViewController.swift in Sources */,

@@ -34,6 +34,8 @@ fileprivate enum urls: String {
     
     case followUser = "mine/follow-user"
     case followList = "mine/follow-list"
+    
+    case notify = "mine/notify"
 }
 
 class MineService {
@@ -229,6 +231,17 @@ class MineService {
             }
             
             return (from, to)
+        }
+    }
+    
+    static func loadNotify(uid: Int) -> Promise<[Notify]> {
+        let url = urls.notify.rawValue
+        return Request.post(url, params: ["uid": uid]).then{ result -> [Notify] in
+            var list = [Notify]()
+            for (_, item) in result["notify"] {
+                list.append(Notify.parse(json: item))
+            }
+            return list
         }
     }
 }

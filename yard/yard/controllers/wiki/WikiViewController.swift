@@ -39,7 +39,7 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        if metaLoading && meta == nil {
+        if !metaLoading && meta == nil {
             loadMeta()
         }
     }

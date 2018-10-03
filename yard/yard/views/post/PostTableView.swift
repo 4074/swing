@@ -10,11 +10,7 @@ import UIKit
 
 class PostTableView: UITableView {
 
-    var posts: [PostItem] = [] {
-        didSet {
-            reloadData()
-        }
-    }
+    var posts: [PostItem] = []
     
     var controller: UIViewController?
     var didScroll: ((UIScrollView) -> Void)?

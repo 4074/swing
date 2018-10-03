@@ -75,7 +75,7 @@ struct UserForFollow {
 
 struct UserSummary {
     var user: User
-    var message: Int
+    var notify: Int
     var follow: (from: Int, to: Int)
     var favorite: (list: Int, poetry: Int)
     var modify: (success: Int, total: Int)
@@ -84,7 +84,7 @@ struct UserSummary {
     static func parse(json: JSON) -> UserSummary {
         return UserSummary(
             user: User.parse(json: json["user"]),
-            message: json["message"].intValue,
+            notify: json["notify"].intValue,
             follow: (json["follow"]["from"].intValue, json["follow"]["to"].intValue),
             favorite: (json["favorite"]["list"].intValue, json["favorite"]["poetry"].intValue),
             modify: (json["modify"]["success"].intValue, json["modify"]["total"].intValue),

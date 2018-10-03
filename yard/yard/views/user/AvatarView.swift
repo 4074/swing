@@ -27,20 +27,11 @@ class AvatarView: UIView {
     func initView() {
         imageView = UIImageView(frame: CGRect(x: 0, y: 0, width: frame.width, height: frame.width))
         addSubview(imageView)
-        imageView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.top.equalToSuperview()
-            make.width.equalTo(imageView.frame.width)
-            make.height.equalTo(imageView.frame.height)
-        }
         imageView.layer.cornerRadius = imageView.frame.width / 2
         imageView.layer.masksToBounds = true
         
-        button = UIButton()
+        button = UIButton(frame: self.bounds)
         addSubview(button)
-        button.snp.makeConstraints { (make) in
-            make.edges.equalTo(imageView)
-        }
         button.addTarget(self, action: #selector(handle), for: .touchUpInside)
     }
     

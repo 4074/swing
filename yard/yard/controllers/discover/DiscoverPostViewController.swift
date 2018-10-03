@@ -10,6 +10,7 @@ import UIKit
 
 class DiscoverPostViewController: InputEditorViewController {
 
+    var id: Int?
     var post: PostItem!
     var comments: [Comment] = [] {
         didSet {
@@ -43,11 +44,13 @@ class DiscoverPostViewController: InputEditorViewController {
     var hasMore: Bool = false
     var moreThanOnePage: Bool = false
     
+    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
         initView()
-        loadComments()
+        loadPost()
     }
     
     func initView() {
@@ -73,6 +76,35 @@ class DiscoverPostViewController: InputEditorViewController {
         tableFooterView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 44))
         tableView.tableFooterView = tableFooterView
         
+        spinView = Shaper.createSpinView(view: view)
+        view.addSubview(spinView.component)
+        spinView.component.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.top.equalTo(tableView)
+        }
+    }
+    
+    func loadPost() {
+        if let id = self.id {
+            view.toggleSpinView(spinView, visible: true)
+            PostService.loadDetail(id: id).then{ result -> Void in
+                self.post = result
+                self.renderPost()
+                self.loadComments()
+                }.catch { (error) in
+                    self.displayToast(message: error.localizedDescription)
+                }.always {
+                    self.view.toggleSpinView(self.spinView, visible: false)
+            }
+        } else {
+            renderPost()
+            loadComments()
+        }
+    }
+    
+    func renderPost() {
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 36, height: 36))
         tableHeaderView.addSubview(avatarView)
         avatarView.snp.makeConstraints { (make) in

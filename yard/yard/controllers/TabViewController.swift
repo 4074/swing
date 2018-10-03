@@ -14,6 +14,7 @@ class TabViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
+        refreshMineBadge()
     }
     
     func initView() {
@@ -56,14 +57,29 @@ class TabViewController: UITabBarController {
         shadowView.layer.shadowOpacity = 0.8
         
         view.bringSubview(toFront: tabBar)
-        
-        addDotAtTabBarItemIndex(index: 3)
     }
     
+    func refreshMineBadge() {
+        guard let user = AuthServive.user else {
+            return
+        }
+        MineService.hasBadge(uid: user.id).then{ has -> Void in
+            if has {
+                self.addDotAtTabBarItemIndex(index: 4)
+            } else {
+                self.removeDotAtTabBarItemIndex(index: 4)
+            }
+        }
+    }
 }
 
 public extension UITabBarController {
     func addDotAtTabBarItemIndex(index: Int, radius: CGFloat = 4, color : UIColor = UIColor.red, text : String? = nil, xOffset: CGFloat = 0, yOffset: CGFloat = 0) {
+        
+        if index >= tabBar.subviews.count {
+            return
+        }
+        
         let tag = index + 999
         
         removeDotAtTabBarItemIndex(index: index)
@@ -89,6 +105,9 @@ public extension UITabBarController {
     }
     
     func removeDotAtTabBarItemIndex(index: Int) {
+        if index >= tabBar.subviews.count {
+            return
+        }
         let tag = index + 999
         if let subviews = tabBar.subviews[index].subviews.first?.subviews {
             for subview in subviews where subview.tag == tag {

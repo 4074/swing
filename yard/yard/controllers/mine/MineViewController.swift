@@ -283,8 +283,12 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             cell.iconLabel.textColor = Theme.color.yixinList.red.dark
             cell.hasTopSeparator = false
             cell.hasBottomSeparator = false
-            cell.badgeLabel.isHidden = false
-            cell.badgeLabel.text = "  1  "
+            if let summary = dataSource {
+                if summary.notify > 0 {
+                    cell.badgeLabel.isHidden = false
+                    cell.badgeLabel.text = "  \(summary.notify)  "
+                }
+            }
         case "opinion":
             cell.iconLabel.text = String.ionicon(with: .iosPaper)
             cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.green.light.cgColor

@@ -38,12 +38,13 @@ class MineNotifyViewController: BaseViewController {
         tableView.tableFooterView = UIView()
         tableView.register(MineNotifyTableViewChatCell.self, forCellReuseIdentifier: "Chat")
         tableView.register(MineNotifyTableViewPostCell.self, forCellReuseIdentifier: "Post")
+        tableView.register(MineNotifyTableViewFollowCell.self, forCellReuseIdentifier: "Follow")
         tableView.dataSource = self
         tableView.delegate = self
     }
     
     func loadData() {
-        MineService.loadNotify(uid: user.id).then{ result -> Void in
+        NotifyService.loadNotify(uid: user.id).then{ result -> Void in
             self.notify = result
             self.tableView.reloadData()
         }
@@ -67,9 +68,19 @@ extension MineNotifyViewController: UITableViewDataSource, UITableViewDelegate {
             
             if item.targetType == "post" {
                 let cell = tableView.dequeueReusableCell(withIdentifier: "Post", for: indexPath) as! MineNotifyTableViewPostCell
+                
                 cell.render(data: item)
                 cell.hasBottomSeparator = indexPath.row < notify.count
+                cell.avatarGroupView.controller = self
+                
                 return cell
+            } else if item.targetType == "user" {
+                if item.action == "follow" {
+                    let cell = tableView.dequeueReusableCell(withIdentifier: "Follow", for: indexPath) as! MineNotifyTableViewFollowCell
+                    cell.hasBottomSeparator = indexPath.row < notify.count
+                    cell.render(data: item)
+                    return cell
+                }
             }
             
             return UITableViewCell()
@@ -78,6 +89,18 @@ extension MineNotifyViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        
+        if indexPath.row == 0 {
+            
+        } else {
+            let item = notify[indexPath.row - 1]
+            
+            if item.targetType == "post", let post = item.target as? PostItem {
+                let controller = DiscoverPostViewController()
+                controller.id = post.id
+                navigationController?.pushViewController(controller, animated: true)
+            }
+        }
     }
 }
 
@@ -107,8 +130,8 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
         wrapView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.top.equalToSuperview().inset(16)
-            make.bottom.equalToSuperview().inset(16)
+            make.top.equalToSuperview().inset(8)
+            make.bottom.equalToSuperview().inset(8)
             make.height.equalTo(72)
         }
         wrapView.backgroundColor = Theme.color.white
@@ -163,8 +186,10 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
 class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
     
     var avatarView: AvatarView!
-    var nameLabel: UILabel!
+    var titleLabel: UILabel!
     var signatureLabel: UILabel!
+    var dateLabel: UILabel!
+    var followButton: FollowButton!
     
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -177,8 +202,61 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
     
     func initView() {
         Shaper.setCellSelectedView(self)
-        avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
+        avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 44, height: 44))
         contentView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview().inset(16)
+            make.top.equalToSuperview().inset(16)
+            make.width.equalTo(avatarView.frame.width)
+            make.height.equalTo(avatarView.frame.height)
+        }
+        
+        followButton = FollowButton()
+        contentView.addSubview(followButton)
+        followButton.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.trailing.equalToSuperview().inset(16)
+            make.width.equalTo(followButton.frame.width)
+            make.height.equalTo(followButton.frame.height)
+        }
+        
+        titleLabel = UILabel()
+        contentView.addSubview(titleLabel)
+        titleLabel.snp.makeConstraints { (make) in
+            make.leading.equalTo(avatarView.snp.trailing).offset(16)
+            make.centerY.equalTo(avatarView).offset(-4)
+            make.trailing.equalTo(followButton.snp.leading).offset(-16)
+        }
+        titleLabel.font = Theme.font.text.withSize(14)
+        titleLabel.textColor = Theme.textColor.darkGray
+        
+        signatureLabel = UILabel()
+        contentView.addSubview(signatureLabel)
+        signatureLabel.snp.makeConstraints { (make) in
+            make.leading.equalTo(titleLabel)
+            make.centerY.equalTo(avatarView).offset(2)
+            make.trailing.equalTo(titleLabel)
+        }
+        signatureLabel.font = Theme.font.text.withSize(12)
+        signatureLabel.textColor = Theme.textColor.gray
+        
+        dateLabel = UILabel()
+        contentView.addSubview(dateLabel)
+        dateLabel.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview().inset(16)
+            make.top.equalTo(avatarView.snp.bottom).offset(12)
+            make.bottom.equalToSuperview().inset(16)
+            make.height.equalTo(14)
+        }
+        dateLabel.font = Theme.font.text.withSize(12)
+        dateLabel.textColor = Theme.textColor.gray
+    }
+    
+    func render(data: Notify) {
+        avatarView.render(data: data.senders[0])
+        titleLabel.attributedText = NotifyService.getAttributedText(data: data)
+        dateLabel.text = Utils.getDateTextSinceNow(time: data.date, withTime: false)
+        followButton.followed = false
     }
     
 }
@@ -187,6 +265,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
     
     var iconLabel: UILabel!
     var titleLabel: UILabel!
+    var avatarGroupView: AvatarGroupView!
     var dateLabel: UILabel!
     var postImageView: UIImageView!
     
@@ -209,7 +288,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
             make.width.equalTo(14)
             make.height.equalTo(18)
         }
-        iconLabel.font = UIFont.ionicon(of: 12)
+        iconLabel.font = UIFont.ionicon(of: 14)
         iconLabel.textColor = Theme.textColor.lightGray
         
         postImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 60, height: 60))
@@ -220,6 +299,8 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
             make.width.equalTo(postImageView.frame.width)
             make.height.equalTo(postImageView.frame.height)
         }
+        postImageView.contentMode = .scaleAspectFill
+        postImageView.clipsToBounds = true
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
@@ -229,15 +310,25 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
             make.trailing.equalTo(postImageView.snp.leading).offset(-16)
         }
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.darkGray
         titleLabel.numberOfLines = 2
+        
+        avatarGroupView = AvatarGroupView(frame: CGRect(x: 0, y: 0, width: 200, height: 44))
+        contentView.addSubview(avatarGroupView)
+        avatarGroupView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview().inset(16)
+            make.trailing.equalTo(titleLabel)
+            make.top.equalTo(titleLabel.snp.bottom).offset(12)
+            make.height.equalTo(avatarGroupView.frame.height)
+        }
         
         dateLabel = UILabel()
         contentView.addSubview(dateLabel)
         dateLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(16)
-            make.top.equalTo(titleLabel.snp.bottom).offset(16)
+            make.top.equalTo(avatarGroupView.snp.bottom).offset(12)
             make.bottom.equalToSuperview().inset(16)
+            make.height.equalTo(14)
         }
         dateLabel.font = Theme.font.text.withSize(12)
         dateLabel.textColor = Theme.textColor.gray
@@ -245,11 +336,13 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
     
     func render(data: Notify) {
         iconLabel.text = data.action == "like" ? String.ionicon(with: .iosHeart) : String.ionicon(with: .iosText)
+        iconLabel.textColor = data.action == "like" ? Theme.textColor.red : Theme.textColor.green
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date, withTime: false)
-        titleLabel.text = "0x106d32530.top == UITableViewCellContentView:0x106d31f90.top"
+        titleLabel.attributedText = NotifyService.getAttributedText(data: data)
         if let post = data.target as? PostItem, let imageUrl = post.thumbnails.first {
             Shaper.setImage(imageView: postImageView, url: imageUrl)
         }
         
+        avatarGroupView.render(data: data.senders)
     }
 }

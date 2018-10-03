@@ -11,7 +11,7 @@ import SwiftyJSON
 
 struct Notify {
     let id: Int
-    let users: [UserLite]
+    let senders: [UserLite]
     let type: String
     let target: Any
     let targetType: String
@@ -21,9 +21,9 @@ struct Notify {
     
     static func parse(json: JSON) -> Notify {
         
-        var users = [UserLite]()
-        for (_, u) in json["users"] {
-            users.append(UserLite.parse(json: u))
+        var senders = [UserLite]()
+        for (_, u) in json["senders"] {
+            senders.append(UserLite.parse(json: u))
         }
         
         var target: Any = ""
@@ -34,7 +34,7 @@ struct Notify {
         
         return Notify(
             id: json["id"].intValue,
-            users: users,
+            senders: senders,
             type: json["type"].stringValue,
             target: target,
             targetType: targetType,

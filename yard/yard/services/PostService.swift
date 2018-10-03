@@ -15,6 +15,7 @@ fileprivate enum urls: String {
     case create = "post/create"
     case upload = "post/upload"
     case list = "post/list"
+    case detail = "post/detail"
     case like = "post/like"
     case comment = "post/comment"
     case comments = "post/comments"
@@ -67,6 +68,14 @@ class PostService {
                 )
             }
             return list
+        }
+    }
+    
+    static func loadDetail(id: Int) -> Promise<PostItem> {
+        let url = urls.detail.rawValue
+        let params: [String: Any] = ["id": id]
+        return Request.post(url, params: params).then{ result -> PostItem in
+            return PostItem.parse(json: result["post"])
         }
     }
     

@@ -36,6 +36,7 @@ fileprivate enum urls: String {
     case followList = "mine/follow-list"
     
     case notify = "mine/notify"
+    case hasBadge = "mine/has-badge"
 }
 
 class MineService {
@@ -216,9 +217,11 @@ class MineService {
         return Request.post(urls.followUser.rawValue, params: params).then{_ -> Void in }
     }
     
-    static func loadFollowList(uid: Int) -> Promise<(from: [UserForFollow], to: [UserForFollow])> {
+    static func loadFollowList(uid: Int, users: [UserLite] = []) -> Promise<(from: [UserForFollow], to: [UserForFollow])> {
         let url = urls.followList.rawValue
-        let params: [String: Any] = ["uid": uid]
+        let params: [String: Any] = ["uid": uid, "users": users.map({ (u) -> Int in
+            return u.id
+        })]
         return Request.post(url, params: params).then{ result -> (from: [UserForFollow], to: [UserForFollow]) in
             var from = [UserForFollow]()
             var to = [UserForFollow]()
@@ -234,14 +237,10 @@ class MineService {
         }
     }
     
-    static func loadNotify(uid: Int) -> Promise<[Notify]> {
-        let url = urls.notify.rawValue
-        return Request.post(url, params: ["uid": uid]).then{ result -> [Notify] in
-            var list = [Notify]()
-            for (_, item) in result["notify"] {
-                list.append(Notify.parse(json: item))
-            }
-            return list
+    static func hasBadge(uid: Int) -> Promise<Bool> {
+        let params: [String: Any] = ["uid": uid]
+        return Request.post(urls.hasBadge.rawValue, params: params).then{ result -> Bool in
+            return result["has"].boolValue
         }
     }
 }

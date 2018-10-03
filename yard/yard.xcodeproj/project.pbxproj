@@ -134,6 +134,9 @@
 		FBFA20BB2160EECC00741741 /* UserTopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20BA2160EECC00741741 /* UserTopView.swift */; };
 		FBFA20BD216395D000741741 /* MineNotifyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20BC216395D000741741 /* MineNotifyViewController.swift */; };
 		FBFA20BF21639C3B00741741 /* Notify.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20BE21639C3B00741741 /* Notify.swift */; };
+		FBFA20C121645BC300741741 /* AvatarGroupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20C021645BC300741741 /* AvatarGroupView.swift */; };
+		FBFA20C32164B21200741741 /* NotifyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20C22164B21200741741 /* NotifyService.swift */; };
+		FBFA20C52164B5DE00741741 /* UserListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20C42164B5DE00741741 /* UserListViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -268,6 +271,9 @@
 		FBFA20BA2160EECC00741741 /* UserTopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTopView.swift; sourceTree = "<group>"; };
 		FBFA20BC216395D000741741 /* MineNotifyViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineNotifyViewController.swift; sourceTree = "<group>"; };
 		FBFA20BE21639C3B00741741 /* Notify.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notify.swift; sourceTree = "<group>"; };
+		FBFA20C021645BC300741741 /* AvatarGroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarGroupView.swift; sourceTree = "<group>"; };
+		FBFA20C22164B21200741741 /* NotifyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotifyService.swift; sourceTree = "<group>"; };
+		FBFA20C42164B5DE00741741 /* UserListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserListViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -318,6 +324,7 @@
 				FBFA20A82153BEA200741741 /* CitySelectViewController.swift */,
 				FBFA20AA2154CB1D00741741 /* GroupSelectViewController.swift */,
 				FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */,
+				FBFA20C42164B5DE00741741 /* UserListViewController.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -386,6 +393,7 @@
 				FBA0416F210DC25700F5DB3B /* HomeService.swift */,
 				FB066262211B0A2B0043F136 /* MineService.swift */,
 				FB9A428A21294B7600BF0DEA /* PostService.swift */,
+				FBFA20C22164B21200741741 /* NotifyService.swift */,
 			);
 			path = services;
 			sourceTree = "<group>";
@@ -602,6 +610,7 @@
 				FB6B2B922146168A0029EC4C /* IndicatorView.swift */,
 				FBFA20B8215E55A500741741 /* UserFollowListTableView.swift */,
 				FBFA20BA2160EECC00741741 /* UserTopView.swift */,
+				FBFA20C021645BC300741741 /* AvatarGroupView.swift */,
 			);
 			path = user;
 			sourceTree = "<group>";
@@ -881,6 +890,7 @@
 				FB2FB4A9204900B300764D80 /* AppDelegate.swift in Sources */,
 				FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */,
 				FBFA20B12154DAC600741741 /* MineEditLocationViewController.swift in Sources */,
+				FBFA20C52164B5DE00741741 /* UserListViewController.swift in Sources */,
 				FB209E15206F6B590002C476 /* WikiCollectionTableView.swift in Sources */,
 				FBEA0FF1208881F3002E4F6A /* EmptyView.swift in Sources */,
 				FBFA20B5215B21C500741741 /* ImageSelectViewController.swift in Sources */,
@@ -899,6 +909,7 @@
 				FBFA20AD2154CB7F00741741 /* GroupSelectTableView.swift in Sources */,
 				FB35641B20776E6E005FEB0D /* WikiPoetryDescriptionView.swift in Sources */,
 				FB301E7C212E9C0A00A53898 /* PoetrySelectViewController.swift in Sources */,
+				FBFA20C32164B21200741741 /* NotifyService.swift in Sources */,
 				FBB2037E2143E29800112B7B /* CommentReplyLabel.swift in Sources */,
 				FB56E1E6207CDDF600B1D7D2 /* WikiPoetryViewController.swift in Sources */,
 				FBFA20BD216395D000741741 /* MineNotifyViewController.swift in Sources */,
@@ -923,6 +934,7 @@
 				FBFA20B9215E55A500741741 /* UserFollowListTableView.swift in Sources */,
 				FB56E1E8207CEA6200B1D7D2 /* WikiPoetryTableView.swift in Sources */,
 				FB209E1F20766EBF0002C476 /* UTitleView.swift in Sources */,
+				FBFA20C121645BC300741741 /* AvatarGroupView.swift in Sources */,
 				FBF1955720628EA900BA49D4 /* WikiPoetryContentView.swift in Sources */,
 				FB8E7F9A21204FE000D7CCCB /* TableLoadingFooterView.swift in Sources */,
 				FB458A3F20492E44001B769E /* MainService.swift in Sources */,

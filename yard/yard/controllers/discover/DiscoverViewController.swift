@@ -18,6 +18,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     var posts = [PostItem]() {
         didSet {
             tableView.posts = posts
+            tableView.reloadData()
         }
     }
     var postLoading: Bool = false

@@ -46,8 +46,59 @@ class MineNotifyViewController: BaseViewController {
     func loadData() {
         NotifyService.loadNotify(uid: user.id).then{ result -> Void in
             self.notify = result
+            self.readNotify()
             self.tableView.reloadData()
         }
+    }
+    
+    func readNotify() {
+        var ids = [Int]()
+        for item in notify {
+            if item.isRead {
+                break
+            } else {
+                ids += item.ids
+            }
+        }
+        if !ids.isEmpty {
+            _ = NotifyService.readNotify(uid: user.id, ids: ids)
+        }
+    }
+    
+    @objc
+    func handleFollow(sender: FollowButton) {
+        if sender.followed {
+            let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+            alert.view.tintColor = UIView().tintColor
+            
+            alert.addAction(UIAlertAction(title: "取消关注", style: .destructive, handler: { (_) in
+                self.follow(button: sender)
+            }))
+            
+            alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
+            present(alert, animated: true, completion: nil)
+        } else {
+            self.follow(button: sender)
+        }
+    }
+    
+    func follow(button: FollowButton) {
+        let index = button.tag
+        let item = notify[index - 1]
+        if let userForFollow = item.target as? UserForFollow {
+            let followResult = !button.followed
+            
+            button.loading = true
+            MineService.followUser(uid: user.id, id: userForFollow.user.id, follow: followResult).then{ _ -> Void in
+                button.loading = false
+                button.followed = followResult
+            }.catch(execute: { (error) in
+                button.loading = false
+                button.followed = !followResult
+                self.displayToast(message: error.localizedDescription)
+            })
+        }
+        
     }
 }
 
@@ -77,6 +128,8 @@ extension MineNotifyViewController: UITableViewDataSource, UITableViewDelegate {
             } else if item.targetType == "user" {
                 if item.action == "follow" {
                     let cell = tableView.dequeueReusableCell(withIdentifier: "Follow", for: indexPath) as! MineNotifyTableViewFollowCell
+                    cell.followButton.tag = indexPath.row
+                    cell.followButton.addTarget(self, action: #selector(handleFollow(sender:)), for: .touchUpInside)
                     cell.hasBottomSeparator = indexPath.row < notify.count
                     cell.render(data: item)
                     return cell
@@ -95,10 +148,16 @@ extension MineNotifyViewController: UITableViewDataSource, UITableViewDelegate {
         } else {
             let item = notify[indexPath.row - 1]
             
-            if item.targetType == "post", let post = item.target as? PostItem {
-                let controller = DiscoverPostViewController()
-                controller.id = post.id
-                navigationController?.pushViewController(controller, animated: true)
+            if item.targetType == "post" {
+                if let post = item.target as? PostItem {
+                    let controller = DiscoverPostViewController()
+                    controller.id = post.id
+                    navigationController?.pushViewController(controller, animated: true)
+                }
+            } else if item.targetType == "user" {
+                if item.action == "follow", let u = item.senders.first {
+                    MainService.pushUserViewController(navigation: navigationController, user: u)
+                }
             }
         }
     }
@@ -210,6 +269,7 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
             make.width.equalTo(avatarView.frame.width)
             make.height.equalTo(avatarView.frame.height)
         }
+        avatarView.button.isEnabled = false
         
         followButton = FollowButton()
         contentView.addSubview(followButton)
@@ -223,9 +283,10 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
-            make.leading.equalTo(avatarView.snp.trailing).offset(16)
-            make.centerY.equalTo(avatarView).offset(-4)
+            make.leading.equalTo(avatarView.snp.trailing).offset(12)
+            make.bottom.equalTo(avatarView.snp.centerY)
             make.trailing.equalTo(followButton.snp.leading).offset(-16)
+            make.height.equalTo(18)
         }
         titleLabel.font = Theme.font.text.withSize(14)
         titleLabel.textColor = Theme.textColor.darkGray
@@ -234,8 +295,9 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
         contentView.addSubview(signatureLabel)
         signatureLabel.snp.makeConstraints { (make) in
             make.leading.equalTo(titleLabel)
-            make.centerY.equalTo(avatarView).offset(2)
+            make.top.equalTo(avatarView.snp.centerY)
             make.trailing.equalTo(titleLabel)
+            make.height.equalTo(16)
         }
         signatureLabel.font = Theme.font.text.withSize(12)
         signatureLabel.textColor = Theme.textColor.gray
@@ -256,7 +318,14 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
         avatarView.render(data: data.senders[0])
         titleLabel.attributedText = NotifyService.getAttributedText(data: data)
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date, withTime: false)
-        followButton.followed = false
+        if let userForFollow = data.target as? UserForFollow {
+            followButton.followed = userForFollow.followed
+            signatureLabel.text = userForFollow.signature
+        } else {
+            followButton.followed = false
+            signatureLabel.text = ""
+        }
+        
     }
     
 }

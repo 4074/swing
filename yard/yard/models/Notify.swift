@@ -11,6 +11,7 @@ import SwiftyJSON
 
 struct Notify {
     let id: Int
+    let ids: [Int]
     let senders: [UserLite]
     let type: String
     let target: Any
@@ -28,17 +29,29 @@ struct Notify {
         
         var target: Any = ""
         let targetType = json["targetType"].stringValue
+        let action = json["action"].stringValue
+        
         if targetType == "post" {
             target = PostItem.parse(json: json["target"])
+        } else if targetType == "user" {
+            if action == "follow" {
+                target = UserForFollow.parse(json: json["target"])
+            }
+        }
+        
+        var ids = [Int]()
+        for (_, i) in json["ids"] {
+            ids.append(i.intValue)
         }
         
         return Notify(
             id: json["id"].intValue,
+            ids: ids,
             senders: senders,
             type: json["type"].stringValue,
             target: target,
             targetType: targetType,
-            action: json["action"].stringValue,
+            action: action,
             isRead: json["isRead"].boolValue,
             date: json["date"].intValue
         )

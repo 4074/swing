@@ -14,7 +14,15 @@ class TabViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
-        refreshMineBadge()
+//        refreshMineBadge()
+        
+        SocketService.onBadge { (badge) in
+            if badge.mine.has {
+                self.addDotAtTabBarItemIndex(index: 4)
+            } else {
+                self.removeDotAtTabBarItemIndex(index: 4)
+            }
+        }
     }
     
     func initView() {

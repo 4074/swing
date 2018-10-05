@@ -12,6 +12,7 @@ import SwiftyJSON
 
 fileprivate enum urls: String {
     case notify = "mine/notify"
+    case readNotify = "mine/read-notify"
 }
 
 class NotifyService {
@@ -24,6 +25,13 @@ class NotifyService {
                 list.append(Notify.parse(json: item))
             }
             return list
+        }
+    }
+    
+    static func readNotify(uid: Int, ids: [Int]) -> Promise<Bool> {
+        let url = urls.readNotify.rawValue
+        return Request.post(url, params: ["uid": uid, "ids": ids]).then{ result -> Bool in
+            return true
         }
     }
     

@@ -26,6 +26,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         AuthServive.loadUser()
         MainService.loadSetting()
+        SocketService.setup()
         
         navigationController = MainService.getRootViewController()
         

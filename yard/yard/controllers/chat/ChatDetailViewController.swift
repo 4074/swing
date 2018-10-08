@@ -1,0 +1,286 @@
+//
+//  ChatDetailViewController.swift
+//  yard
+//
+//  Created by wen on 2018/10/7.
+//  Copyright © 2018 wenfeng. All rights reserved.
+//
+
+import UIKit
+
+class ChatDetailViewController: InputEditorViewController {
+
+    var user: User!
+    var chat: Chat!
+    var messages: [ChatMessage] = []
+    
+    var tableView: ChatMessageTableView!
+    var dateShown: Int = 0
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = chat.partner.username
+        
+        setMessages()
+        initView()
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        chat.messages = messages.filter({ (item) -> Bool in
+            return !item.isDateMessage()
+        })
+        if let last = chat.messages.last {
+            chat.content = last.content
+            chat.date = last.date
+        }
+        
+        ChatService.chats[chat.id] = chat
+    }
+    
+    func initView() {
+        initNavigationBar()
+        
+        tableView = ChatMessageTableView()
+        view.addSubview(tableView)
+        tableView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview().inset(Consts.height.tabBar)
+        }
+        tableView.ower = user.toLite()
+        tableView.data = messages
+        
+        initEditor(y: view.frame.height - Consts.height.tabBar + 52, height: 52, visible: true)
+        inputEditor.textView.backgroundColor = Theme.color.grayBackground
+        inputEditor.textView.textContainerInset = UIEdgeInsets(top: 7, left: 8, bottom: 7, right: 8)
+        inputEditor.setPlaceholder(text: "")
+    }
+    
+    func setMessages() {
+        for item in chat.messages {
+            appendMessage(message: item)
+        }
+    }
+    
+    func appendMessage(message: ChatMessage) {
+        if message.date - dateShown >= 10 * 60 * 1000 {
+            dateShown = message.date
+            messages.append(message.getDateMessage())
+        }
+        messages.append(message)
+    }
+    
+    override func keyboardWillShow(height: CGFloat) {
+        let height = height + 52
+        let viewHeight = view.frame.height - Consts.height.navigationBar - height
+        if tableView.contentSize.height > viewHeight {
+            tableView.setContentOffset(CGPoint(x: 0, y: tableView.contentSize.height - viewHeight), animated: true)
+        }
+    }
+    
+    override func inputWillHide() {
+        let viewHeight = view.frame.height - Consts.height.navigationBar - Consts.height.tabBar
+        if tableView.contentSize.height > viewHeight {
+            tableView.setContentOffset(CGPoint(x: 0, y: tableView.contentSize.height - viewHeight), animated: true)
+        } else {
+            tableView.setContentOffset(CGPoint(x: 0, y: 0), animated: true)
+        }
+    }
+    
+    override func inputDidSend(_ text: String) {
+        inputEditor.textView.text = ""
+        var message = ChatMessage(
+            sender: user.toLite(),
+            receiver: chat.partner,
+            content: text,
+            date: Utils.getTimestamp(),
+            isRead: false,
+            status: .loading
+        )
+        appendMessage(message: message)
+        tableView.data = messages
+        
+        ChatService.send(message: message).then{ _ -> Void in
+            message.status = .success
+        }.catch { (error) in
+            message.status = .fail
+            self.displayToast(message: error.localizedDescription)
+        }
+    }
+
+}
+
+class ChatMessageTableView: UITableView {
+    
+    var ower: UserLite!
+    var data = [ChatMessage]() {
+        didSet {
+            reloadData()
+            if !data.isEmpty {
+                let indexPath = IndexPath(row: data.count - 1, section: 0)
+                scrollToRow(at: indexPath, at: .none, animated: true)
+            }
+        }
+    }
+    
+    override init(frame: CGRect, style: UITableViewStyle) {
+        super.init(frame: frame, style: style)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        backgroundColor = Theme.color.grayBackground
+        register(ChatMessageTableViewCell.self, forCellReuseIdentifier: "Cell")
+        register(ChatMessageRightTableViewCell.self, forCellReuseIdentifier: "Right")
+        register(ChatDateTableViewCell.self, forCellReuseIdentifier: "Date")
+        
+        rowHeight = UITableViewAutomaticDimension
+        separatorStyle = .none
+        estimatedRowHeight = 60
+        tableFooterView = UIView()
+        allowsSelection = false
+        
+        dataSource = self
+        delegate = self
+        
+        cellLayoutMarginsFollowReadableWidth = false
+    }
+}
+
+extension ChatMessageTableView: UITableViewDataSource, UITableViewDelegate {
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return data.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let item = data[indexPath.row]
+        
+        if item.isDateMessage() {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "Date", for: indexPath) as! ChatDateTableViewCell
+            cell.render(text: item.content)
+            return cell
+        }
+        
+        if item.sender.id == ower.id {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "Right", for: indexPath) as! ChatMessageRightTableViewCell
+            cell.avatarView.render(data: item.sender)
+            cell.textView.text = item.content
+            
+            return cell
+        } else {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! ChatMessageTableViewCell
+            cell.avatarView.render(data: item.sender)
+            cell.textView.text = item.content
+            
+            return cell
+        }
+        
+    }
+}
+
+class ChatDateTableViewCell: UITableViewCell {
+    
+    var dateLabel: UILabel!
+    
+    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        backgroundColor = .clear
+        dateLabel = UILabel()
+        contentView.addSubview(dateLabel)
+        dateLabel.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalToSuperview().inset(12)
+            make.bottom.equalToSuperview().inset(12)
+            make.height.equalTo(20)
+        }
+        dateLabel.font = Theme.font.text.withSize(12)
+        dateLabel.textColor = Theme.textColor.white
+        dateLabel.backgroundColor = Theme.textColor.extraLightGray
+        dateLabel.setCornerRadius(4)
+    }
+    
+    func render(text: String) {
+        dateLabel.text = "  \(text)  "
+    }
+}
+
+class ChatMessageTableViewCell: UITableViewCell {
+    
+    var avatarView: AvatarView!
+    let textView = UITextView()
+    var direction: String = "left"
+    
+    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        backgroundColor = .clear
+        avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 36, height: 36))
+        contentView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
+            if direction == "left" {
+                make.leading.equalToSuperview().inset(8)
+            } else {
+                make.trailing.equalToSuperview().inset(8)
+            }
+            
+            make.top.equalToSuperview().inset(8)
+            make.width.equalTo(36)
+            make.height.equalTo(36)
+        }
+        avatarView.layer.cornerRadius = 18
+        avatarView.layer.masksToBounds = true
+        avatarView.backgroundColor = Theme.textColor.lightGray
+        
+        contentView.addSubview(textView)
+        textView.snp.makeConstraints { (make) in
+            if direction == "left" {
+                make.leading.equalToSuperview().inset(52)
+                make.trailing.lessThanOrEqualToSuperview().inset(52)
+            } else {
+                make.trailing.equalToSuperview().inset(52)
+                make.leading.greaterThanOrEqualToSuperview().inset(52)
+            }
+            make.top.equalTo(avatarView)
+            make.height.greaterThanOrEqualTo(36)
+            make.bottom.equalToSuperview().inset(8)
+        }
+        textView.backgroundColor = Theme.color.white
+        textView.isEditable = false
+        textView.isScrollEnabled = false
+        textView.contentInset = .zero
+        textView.textContainerInset = UIEdgeInsets(top: 10, left: 6, bottom: 10, right: 6)
+        textView.setCornerRadius(6)
+        textView.font = Theme.font.text.withSize(14)
+    }
+}
+
+class ChatMessageRightTableViewCell: ChatMessageTableViewCell {
+    
+    override func initView() {
+        direction = "right"
+        super.initView()
+        textView.backgroundColor = Theme.color.yixinList.green.dark
+    }
+    
+}

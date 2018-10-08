@@ -85,20 +85,21 @@ class InputEditorViewController: BaseViewController {
     }
     
     func listenKeyboard() {
-        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow), name: NSNotification.Name.UIKeyboardWillShow, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: NSNotification.Name.UIKeyboardWillHide, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(handleKeyboardWillShow), name: NSNotification.Name.UIKeyboardWillShow, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(handleKeyboardWillHide), name: NSNotification.Name.UIKeyboardWillHide, object: nil)
     }
     
     @objc
-    func keyboardWillShow(notification: NSNotification) {
+    func handleKeyboardWillShow(notification: NSNotification) {
         if let keyboardSize = (notification.userInfo?[UIKeyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
             keyboardHeight = keyboardSize.height
+            keyboardWillShow(height: keyboardHeight)
             inputEditor.frame.origin.y = view.frame.height - keyboardSize.height - inputEditor.frame.height
         }
     }
     
     @objc
-    func keyboardWillHide(notification: NSNotification) {
+    func handleKeyboardWillHide(notification: NSNotification) {
         if let keyboardSize = (notification.userInfo?[UIKeyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
             keyboardHeight = keyboardSize.height
             inputEditor.frame.origin.y = originY
@@ -124,6 +125,10 @@ class InputEditorViewController: BaseViewController {
         UIView.animate(withDuration: 0.2) {
             self.inputEditor.frame = CGRect(x: 0, y: self.view.frame.height - self.keyboardHeight - height, width: self.inputEditor.frame.width, height: height)
         }
+    }
+    
+    func keyboardWillShow(height: CGFloat) {
+        
     }
     
     func inputWillHide() {

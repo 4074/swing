@@ -32,9 +32,33 @@ struct AppBadgeItem {
 }
 
 struct Chat {
+    var id: Int
     let partner: UserLite
-    let start: Int
-    var message: [ChatMessage]
+    var content: String
+    var date: Int
+    var messages: [ChatMessage]
+    
+    static func parse(json: JSON) -> Chat {
+        var messages = [ChatMessage]()
+        
+        for (_, item) in json["messages"] {
+            messages.append(ChatMessage.parse(json: item))
+        }
+        
+        return Chat(
+            id: json["id"].intValue,
+            partner: UserLite.parse(json: json["partner"]),
+            content: json["content"].stringValue,
+            date: json["date"].intValue,
+            messages: messages
+        )
+    }
+}
+
+enum ChatMessageStatus {
+    case loading
+    case success
+    case fail
 }
 
 struct ChatMessage {
@@ -43,6 +67,22 @@ struct ChatMessage {
     let content: String
     let date: Int
     var isRead: Bool
+    var status: ChatMessageStatus
+    
+    func getDateMessage() -> ChatMessage {
+        return ChatMessage(
+            sender: UserLite(id: -1, username: "", avatar: ""),
+            receiver: receiver,
+            content: Utils.getChatDateTextSinceNow(time: date),
+            date: date,
+            isRead: isRead,
+            status: .success
+        )
+    }
+    
+    func isDateMessage() -> Bool {
+        return sender.id == -1
+    }
     
     static func parse(json: JSON) -> ChatMessage {
         return ChatMessage(
@@ -50,7 +90,8 @@ struct ChatMessage {
             receiver: UserLite.parse(json: json["receiver"]),
             content: json["content"].stringValue,
             date: json["date"].intValue,
-            isRead: json["isRead"].boolValue
+            isRead: json["isRead"].boolValue,
+            status: .success
         )
     }
 }

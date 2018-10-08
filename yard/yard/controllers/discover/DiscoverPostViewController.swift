@@ -364,7 +364,7 @@ class DiscoverPostViewController: InputEditorViewController {
         _ = PostService.likePost(uid: user.id, id: actionView.post.id, like: actionView.like)
     }
     
-    @objc override func keyboardWillHide(notification: NSNotification) {
+    @objc override func handleKeyboardWillHide(notification: NSNotification) {
         selectedComment = nil
         replyUser = nil
         inputEditor.frame.origin.y = view.frame.height - actionView.frame.height - inputEditor.frame.height

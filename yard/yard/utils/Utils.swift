@@ -110,6 +110,24 @@ class Utils {
         return result
     }
     
+    static func getChatDateTextSinceNow(time: Int) -> String {
+        let now = DateInRegion(Date())
+        let date = DateInRegion(Date(milliseconds: time))
+        var result = ""
+
+        if date.year != now.year {
+            result = date.toString(.custom("yy年M月d日 HH:mm"))
+        } else if date.month != now.month {
+            result = date.toString(.custom("M月d日 HH:mm"))
+        } else if date.day != now.day {
+            result = date.toString(.custom("M月d日 HH:mm"))
+        } else {
+            result = date.toString(.custom("HH:mm"))
+        }
+        
+        return result
+    }
+    
     static func getDecade(birthday: String) -> String {
         if birthday.count == 10 {
             let year = String(birthday[birthday.index(birthday.startIndex, offsetBy: 2)..<birthday.index(birthday.startIndex, offsetBy: 4)])

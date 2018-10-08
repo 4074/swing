@@ -388,7 +388,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         return tabs
     }
     
-    @objc override func keyboardWillHide(notification: NSNotification) {
+    @objc override func handleKeyboardWillHide(notification: NSNotification) {
         inputEditor.frame.origin.y = view.frame.height - actionView.frame.height - inputEditor.frame.height
     }
     

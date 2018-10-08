@@ -144,7 +144,9 @@ extension MineNotifyViewController: UITableViewDataSource, UITableViewDelegate {
         tableView.deselectRow(at: indexPath, animated: true)
         
         if indexPath.row == 0 {
-            
+            let controller = ChatListViewController()
+            controller.user = user
+            navigationController?.pushViewController(controller, animated: true)
         } else {
             let item = notify[indexPath.row - 1]
             

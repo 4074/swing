@@ -14,8 +14,6 @@ class SocketService {
     static let manager = SocketManager(socketURL: URL(string: Config.host)!, config: [.log(true), .compress])
     static let notify = manager.socket(forNamespace: "/s/notify")
     
-    static var chats: [Int: Chat] = [:]
-    
     static func setup() {
         notify.on(clientEvent: .connect) { (_, _) in
             online()

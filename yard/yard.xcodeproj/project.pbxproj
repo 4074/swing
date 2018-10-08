@@ -139,6 +139,9 @@
 		FBFA20C52164B5DE00741741 /* UserListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20C42164B5DE00741741 /* UserListViewController.swift */; };
 		FBFA20C72166166800741741 /* SocketService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20C62166166700741741 /* SocketService.swift */; };
 		FBFA20C92167576200741741 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20C82167576200741741 /* App.swift */; };
+		FBFA20CC2168B4F800741741 /* ChatListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20CB2168B4F800741741 /* ChatListViewController.swift */; };
+		FBFA20CE2168BA4000741741 /* ChatService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20CD2168BA4000741741 /* ChatService.swift */; };
+		FBFA20D02169E64100741741 /* ChatDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20CF2169E64100741741 /* ChatDetailViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -278,6 +281,9 @@
 		FBFA20C42164B5DE00741741 /* UserListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserListViewController.swift; sourceTree = "<group>"; };
 		FBFA20C62166166700741741 /* SocketService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocketService.swift; sourceTree = "<group>"; };
 		FBFA20C82167576200741741 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		FBFA20CB2168B4F800741741 /* ChatListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListViewController.swift; sourceTree = "<group>"; };
+		FBFA20CD2168BA4000741741 /* ChatService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatService.swift; sourceTree = "<group>"; };
+		FBFA20CF2169E64100741741 /* ChatDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatDetailViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -399,6 +405,7 @@
 				FB9A428A21294B7600BF0DEA /* PostService.swift */,
 				FBFA20C22164B21200741741 /* NotifyService.swift */,
 				FBFA20C62166166700741741 /* SocketService.swift */,
+				FBFA20CD2168BA4000741741 /* ChatService.swift */,
 			);
 			path = services;
 			sourceTree = "<group>";
@@ -440,6 +447,7 @@
 		FB458A5220493089001B769E /* controllers */ = {
 			isa = PBXGroup;
 			children = (
+				FBFA20CA2168B4E300741741 /* chat */,
 				FB1BDFA1211AB40F008A063E /* public */,
 				FB458A5320493097001B769E /* home */,
 				FB458A54204930A4001B769E /* discover */,
@@ -642,6 +650,15 @@
 			path = mine;
 			sourceTree = "<group>";
 		};
+		FBFA20CA2168B4E300741741 /* chat */ = {
+			isa = PBXGroup;
+			children = (
+				FBFA20CB2168B4F800741741 /* ChatListViewController.swift */,
+				FBFA20CF2169E64100741741 /* ChatDetailViewController.swift */,
+			);
+			path = chat;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -834,6 +851,7 @@
 				FBB2037C2143E22100112B7B /* UserViewController.swift in Sources */,
 				FB066263211B0A2B0043F136 /* MineService.swift in Sources */,
 				FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */,
+				FBFA20CC2168B4F800741741 /* ChatListViewController.swift in Sources */,
 				FB8E7F98211F0CD600D7CCCB /* FavoriteFollowViewController.swift in Sources */,
 				FBD30A9E2115F04100083838 /* WikiCommentListView.swift in Sources */,
 				FBFA20BB2160EECC00741741 /* UserTopView.swift in Sources */,
@@ -861,8 +879,10 @@
 				FB458A3420492D6B001B769E /* Routers.swift in Sources */,
 				FB066267211C14DF0043F136 /* FavoriteListTableView.swift in Sources */,
 				FB6B2B91214610480029EC4C /* NameButton.swift in Sources */,
+				FBFA20CE2168BA4000741741 /* ChatService.swift in Sources */,
 				FB9A4289212913E300BF0DEA /* EditorViewController.swift in Sources */,
 				FBD30A9A2114447C00083838 /* InputEditor.swift in Sources */,
+				FBFA20D02169E64100741741 /* ChatDetailViewController.swift in Sources */,
 				FB6C3599214E968B00D69FBF /* MineEditUsernameViewController.swift in Sources */,
 				FBAC6684211D2D1D001EFE89 /* AvatarNameView.swift in Sources */,
 				FBFA20B3215A549E00741741 /* TagsView.swift in Sources */,

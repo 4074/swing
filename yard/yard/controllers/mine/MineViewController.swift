@@ -284,10 +284,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             cell.hasTopSeparator = false
             cell.hasBottomSeparator = false
             if let summary = dataSource {
-                if summary.notify > 0 {
-                    cell.badgeLabel.isHidden = false
-                    cell.badgeLabel.text = "  \(summary.notify)  "
-                }
+                cell.badgeLabel.count = summary.notify
             }
         case "opinion":
             cell.iconLabel.text = String.ionicon(with: .iosPaper)

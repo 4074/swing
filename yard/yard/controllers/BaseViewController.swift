@@ -14,10 +14,16 @@ class BaseViewController: UIViewController {
     var navigationBar: UINavigationBar!
     var navigationMockView: UIView!
     var backButton: UIBarButtonItem?
+    var isReAppear: Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        isReAppear = true
     }
     
     func initNavigationBar(title: String = "", withBack: Bool = true) {

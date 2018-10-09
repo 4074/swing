@@ -14,6 +14,7 @@ class MineNotifyViewController: BaseViewController {
     var tableView: UITableView!
     var tableHeaderView: UIView!
     var notify: [Notify] = []
+    var chatUnreadCount: Int = 0
     var chatCount: Int = 0
     
     override func viewDidLoad() {
@@ -21,6 +22,13 @@ class MineNotifyViewController: BaseViewController {
         title = "我的消息"
         initView()
         loadData()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if isReAppear {
+            loadData(isUpdate: true)
+        }
     }
 
     func initView() {
@@ -43,11 +51,26 @@ class MineNotifyViewController: BaseViewController {
         tableView.delegate = self
     }
     
-    func loadData() {
+    func loadData(isUpdate: Bool = false) {
         NotifyService.loadNotify(uid: user.id).then{ result -> Void in
-            self.notify = result
+            self.notify = []
+//            self.notifyForChat = []
+            
+            for item in result.notify {
+                if item.type == 2 {
+                    self.notify.append(item)
+                } else if item.type == 3 {
+//                    self.notifyForChat.append(item)
+                }
+            }
+            self.chatUnreadCount = result.chat
             self.readNotify()
-            self.tableView.reloadData()
+            if isUpdate {
+                self.tableView.reloadRows(at: [IndexPath(item: 0, section: 0)], with: .none)
+            } else {
+                self.tableView.reloadData()
+            }
+            
         }
     }
     
@@ -111,6 +134,7 @@ extension MineNotifyViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.row == 0 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "Chat", for: indexPath) as! MineNotifyTableViewChatCell
+            cell.render(count: chatUnreadCount)
             cell.hasTopSeparator = false
             cell.hasBottomSeparator = false
             return cell
@@ -172,6 +196,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
     var titleLabel: UILabel!
     var descriptionLabel: UILabel!
     var arrowLabel: UILabel!
+    var badgeLabel: BadgeLabel!
     
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -231,7 +256,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
         descriptionLabel.textColor = Theme.textColor.lightGray
-        descriptionLabel.text = "暂时没有新通知"
+        descriptionLabel.text = "暂时没有新消息"
         
         arrowLabel = UILabel()
         wrapView.addSubview(arrowLabel)
@@ -241,6 +266,20 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
         }
         arrowLabel.textColor = Theme.textColor.lightGray
         arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16)
+        
+        badgeLabel = BadgeLabel()
+        contentView.addSubview(badgeLabel)
+        badgeLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.centerX.equalTo(contentView.snp.trailing).inset(16 + 32)
+            make.height.equalTo(badgeLabel.frame.height)
+        }
+    }
+    
+    func render(count: Int) {
+        arrowLabel.isHidden = count > 0
+        badgeLabel.count = count
+        descriptionLabel.text = count == 0 ? "暂时没有新消息" : "\(count) 条新消息"
     }
 }
 

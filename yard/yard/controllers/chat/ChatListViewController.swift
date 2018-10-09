@@ -25,7 +25,7 @@ class ChatListViewController: BaseViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        if !loading {
+        if isReAppear {
             renderView()
         }
     }
@@ -85,7 +85,7 @@ extension ChatListViewController: UITableViewDataSource, UITableViewDelegate {
         let item = chats[indexPath.row]
         
         cell.hasBottomSeparator = indexPath.row < chats.count - 1
-        cell.render(data: item)
+        cell.render(data: item, user: user)
         return cell
     }
     
@@ -105,6 +105,7 @@ class ChatTableViewCell: TableViewSeparatorCell {
     var nameLabel: UILabel!
     var messageLabel: UILabel!
     var dateLabel: UILabel!
+    var badgeLabel: BadgeLabel!
     
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -125,6 +126,14 @@ class ChatTableViewCell: TableViewSeparatorCell {
             make.bottom.equalToSuperview().inset(16)
             make.width.equalTo(avatarView.frame.width)
             make.height.equalTo(avatarView.frame.height)
+        }
+        
+        badgeLabel = BadgeLabel()
+        contentView.addSubview(badgeLabel)
+        badgeLabel.snp.makeConstraints { (make) in
+            make.centerX.equalTo(avatarView.snp.trailing).offset(-4)
+            make.centerY.equalTo(avatarView.snp.top).offset(4)
+            make.height.equalTo(badgeLabel.frame.height)
         }
         
         nameLabel = UILabel()
@@ -156,11 +165,14 @@ class ChatTableViewCell: TableViewSeparatorCell {
         dateLabel.textColor = Theme.textColor.lightGray
     }
     
-    func render(data: Chat) {
+    func render(data: Chat, user: User!) {
         avatarView.render(data: data.partner)
         nameLabel.text = data.partner.username
         messageLabel.text = data.content
         dateLabel.text = Utils.getChatDateTextSinceNow(time: data.date)
+        badgeLabel.count = data.messages.filter({ (m) -> Bool in
+            return !m.isRead && m.receiver.id == user.id
+        }).count
     }
     
 }

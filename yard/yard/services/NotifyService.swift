@@ -17,14 +17,14 @@ fileprivate enum urls: String {
 
 class NotifyService {
     
-    static func loadNotify(uid: Int) -> Promise<[Notify]> {
+    static func loadNotify(uid: Int) -> Promise<(notify: [Notify], chat: Int)> {
         let url = urls.notify.rawValue
-        return Request.post(url, params: ["uid": uid]).then{ result -> [Notify] in
+        return Request.post(url, params: ["uid": uid]).then{ result -> (notify: [Notify], chat: Int) in
             var list = [Notify]()
             for (_, item) in result["notify"] {
                 list.append(Notify.parse(json: item))
             }
-            return list
+            return (list, result["chat"].intValue)
         }
     }
     

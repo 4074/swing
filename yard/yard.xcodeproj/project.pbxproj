@@ -56,6 +56,7 @@
 		FB46CAD921414DCD00042B89 /* InputEditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB46CAD821414DCD00042B89 /* InputEditorViewController.swift */; };
 		FB4C88A4208319C200617407 /* DiscoverPickupListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4C88A3208319C200617407 /* DiscoverPickupListViewController.swift */; };
 		FB4C88A620831BE800617407 /* DiscoverPickupListCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4C88A520831BE800617407 /* DiscoverPickupListCollectionView.swift */; };
+		FB4E192A216C587000A7DDBF /* BadgeLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E1929216C587000A7DDBF /* BadgeLabel.swift */; };
 		FB56E1E6207CDDF600B1D7D2 /* WikiPoetryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB56E1E5207CDDF600B1D7D2 /* WikiPoetryViewController.swift */; };
 		FB56E1E8207CEA6200B1D7D2 /* WikiPoetryTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB56E1E7207CEA6200B1D7D2 /* WikiPoetryTableView.swift */; };
 		FB6393B2207F847000511361 /* DiscoverPickupMatchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6393B1207F847000511361 /* DiscoverPickupMatchViewController.swift */; };
@@ -198,6 +199,7 @@
 		FB46CAD821414DCD00042B89 /* InputEditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputEditorViewController.swift; sourceTree = "<group>"; };
 		FB4C88A3208319C200617407 /* DiscoverPickupListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverPickupListViewController.swift; sourceTree = "<group>"; };
 		FB4C88A520831BE800617407 /* DiscoverPickupListCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverPickupListCollectionView.swift; sourceTree = "<group>"; };
+		FB4E1929216C587000A7DDBF /* BadgeLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeLabel.swift; sourceTree = "<group>"; };
 		FB56E1E5207CDDF600B1D7D2 /* WikiPoetryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryViewController.swift; sourceTree = "<group>"; };
 		FB56E1E7207CEA6200B1D7D2 /* WikiPoetryTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryTableView.swift; sourceTree = "<group>"; };
 		FB6393B1207F847000511361 /* DiscoverPickupMatchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverPickupMatchViewController.swift; sourceTree = "<group>"; };
@@ -560,6 +562,7 @@
 				FBFA20AC2154CB7F00741741 /* GroupSelectTableView.swift */,
 				FBFA20AE2154D57300741741 /* TitleTableViewHeader.swift */,
 				FBFA20B2215A549E00741741 /* TagsView.swift */,
+				FB4E1929216C587000A7DDBF /* BadgeLabel.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -878,6 +881,7 @@
 				FB458A72204D15B9001B769E /* SealLabel.swift in Sources */,
 				FB458A3420492D6B001B769E /* Routers.swift in Sources */,
 				FB066267211C14DF0043F136 /* FavoriteListTableView.swift in Sources */,
+				FB4E192A216C587000A7DDBF /* BadgeLabel.swift in Sources */,
 				FB6B2B91214610480029EC4C /* NameButton.swift in Sources */,
 				FBFA20CE2168BA4000741741 /* ChatService.swift in Sources */,
 				FB9A4289212913E300BF0DEA /* EditorViewController.swift in Sources */,

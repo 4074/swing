@@ -132,6 +132,8 @@ class InputEditorViewController: BaseViewController {
     }
     
     func inputWillHide() {
+        inputEditorButton?.isHidden = false
+        inputEditorMaskView.isHidden = true
         
     }
     

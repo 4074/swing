@@ -25,6 +25,23 @@ class ChatDetailViewController: InputEditorViewController {
         initView()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        SocketService.onChatMessage(id: chat.id) { (message) in
+            var m = message
+            m.isRead = true
+            _ = self.appendMessage(message: m)
+            self.tableView.data = self.messages
+            _ = ChatService.read(uid: self.user.id, chat: self.chat, ids: [m.id])
+        }
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        SocketService.offChatMessage(id: chat.id)
+    }
+    
     override func viewWillDisappear(_ animated: Bool) {
         chat.messages = messages.filter({ (item) -> Bool in
             return !item.isDateMessage()
@@ -40,7 +57,7 @@ class ChatDetailViewController: InputEditorViewController {
     func initView() {
         initNavigationBar()
         
-        tableView = ChatMessageTableView()
+        tableView = ChatMessageTableView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar - Consts.height.tabBar))
         view.addSubview(tableView)
         tableView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -50,6 +67,7 @@ class ChatDetailViewController: InputEditorViewController {
         }
         tableView.ower = user.toLite()
         tableView.data = messages
+        scrollToBottom()
         
         initEditor(y: view.frame.height - Consts.height.tabBar + 52, height: 52, visible: true)
         inputEditor.textView.backgroundColor = Theme.color.grayBackground
@@ -57,40 +75,63 @@ class ChatDetailViewController: InputEditorViewController {
         inputEditor.setPlaceholder(text: "")
     }
     
+    func scrollToBottom(animated: Bool = false) {
+        tableView.setContentOffset(CGPoint(x: 0, y: max(tableView.contentSize.height - tableView.frame.height, 0)), animated: animated)
+    }
+    
     func setMessages() {
-        for item in chat.messages {
-            appendMessage(message: item)
+        var ids = [Int]()
+        
+        if let chat = ChatService.chats[chat.id] {
+            for (index, item) in chat.messages.enumerated() {
+                var m = item
+                if item.receiver.id == user.id && !item.isRead {
+                    ids.append(item.id)
+                    ChatService.chats[chat.id]?.messages[index].isRead = true
+                    m.isRead = true
+                }
+                _ = appendMessage(message: m)
+            }
+        } else {
+            for item in chat.messages {
+                _ = appendMessage(message: item)
+            }
+        }
+        
+        if !ids.isEmpty {
+            _ = ChatService.read(uid: user.id, chat: chat, ids: ids)
         }
     }
     
-    func appendMessage(message: ChatMessage) {
+    func appendMessage(message: ChatMessage) -> Int {
         if message.date - dateShown >= 10 * 60 * 1000 {
             dateShown = message.date
             messages.append(message.getDateMessage())
         }
         messages.append(message)
+        return messages.count - 1
     }
     
     override func keyboardWillShow(height: CGFloat) {
         let height = height + 52
         let viewHeight = view.frame.height - Consts.height.navigationBar - height
         if tableView.contentSize.height > viewHeight {
-            tableView.setContentOffset(CGPoint(x: 0, y: tableView.contentSize.height - viewHeight), animated: true)
+            tableView.setContentOffset(CGPoint(x: 0, y: tableView.contentSize.height - viewHeight), animated: false)
         }
     }
     
     override func inputWillHide() {
-        let viewHeight = view.frame.height - Consts.height.navigationBar - Consts.height.tabBar
-        if tableView.contentSize.height > viewHeight {
-            tableView.setContentOffset(CGPoint(x: 0, y: tableView.contentSize.height - viewHeight), animated: true)
-        } else {
-            tableView.setContentOffset(CGPoint(x: 0, y: 0), animated: true)
+        super.inputWillHide()
+        scrollToBottom()
+        _ = Utils.setTimeout(0.4) {
+            self.scrollToBottom(animated: true)
         }
     }
     
     override func inputDidSend(_ text: String) {
         inputEditor.textView.text = ""
         var message = ChatMessage(
+            id: 0,
             sender: user.toLite(),
             receiver: chat.partner,
             content: text,
@@ -98,15 +139,19 @@ class ChatDetailViewController: InputEditorViewController {
             isRead: false,
             status: .loading
         )
-        appendMessage(message: message)
+        let index = appendMessage(message: message)
+
         tableView.data = messages
         
-        ChatService.send(message: message).then{ _ -> Void in
-            message.status = .success
-        }.catch { (error) in
-            message.status = .fail
-            self.displayToast(message: error.localizedDescription)
+        ChatService.send(message: message).then{ result -> Void in
+            self.messages[index] = result
+            self.tableView.data = self.messages
+            }.catch { (error) in
+                message.status = .fail
+                self.displayToast(message: error.localizedDescription)
         }
+        
+        
     }
 
 }
@@ -142,7 +187,7 @@ class ChatMessageTableView: UITableView {
         rowHeight = UITableViewAutomaticDimension
         separatorStyle = .none
         estimatedRowHeight = 60
-        tableFooterView = UIView()
+        tableFooterView = UIView(frame: CGRect(x: 0, y: 0, width: 100, height: 16))
         allowsSelection = false
         
         dataSource = self

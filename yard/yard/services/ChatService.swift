@@ -13,6 +13,7 @@ import SwiftyJSON
 fileprivate enum urls: String {
     case list = "chat/list"
     case send = "chat/send"
+    case read = "chat/read"
 }
 
 class ChatService {
@@ -36,7 +37,7 @@ class ChatService {
         }
     }
     
-    static func send(message: ChatMessage) -> Promise<Void> {
+    static func send(message: ChatMessage) -> Promise<ChatMessage> {
         let url = urls.send.rawValue
         let params: [String: Any] = [
             "sender": message.sender.id,
@@ -44,6 +45,15 @@ class ChatService {
             "content": message.content,
             "date": message.date
         ]
+        return Request.post(url, params: params).then{ result -> ChatMessage in
+            return ChatMessage.parse(json: result["message"])
+        }
+    }
+    
+    static func read(uid: Int, chat: Chat, ids: [Int]) -> Promise<Void> {
+        let url = urls.read.rawValue
+        let params: [String: Any] = ["uid": uid, "cid": chat.id, "ids": ids]
+        
         return Request.post(url, params: params).then{ result -> Void in}
     }
 }

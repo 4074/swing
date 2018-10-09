@@ -62,6 +62,7 @@ enum ChatMessageStatus {
 }
 
 struct ChatMessage {
+    var id: Int
     let sender: UserLite
     let receiver: UserLite
     let content: String
@@ -71,6 +72,7 @@ struct ChatMessage {
     
     func getDateMessage() -> ChatMessage {
         return ChatMessage(
+            id: 0,
             sender: UserLite(id: -1, username: "", avatar: ""),
             receiver: receiver,
             content: Utils.getChatDateTextSinceNow(time: date),
@@ -86,6 +88,7 @@ struct ChatMessage {
     
     static func parse(json: JSON) -> ChatMessage {
         return ChatMessage(
+            id: json["id"].intValue,
             sender: UserLite.parse(json: json["sender"]),
             receiver: UserLite.parse(json: json["receiver"]),
             content: json["content"].stringValue,

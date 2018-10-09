@@ -39,8 +39,11 @@ class SocketService {
     }
     
     static func emitBadge() {
+        guard let user = AuthServive.user else {
+            return
+        }
         notify.once(clientEvent: .connect) { (_, _) in
-            notify.emit("trigger", with: ["badge", ["uid": 1]])
+            notify.emit("trigger", with: ["badge", ["uid": user.id]])
         }
         notify.connect()
     }
@@ -49,11 +52,16 @@ class SocketService {
         notify.off("badge")
     }
     
-    static func onChat() {
-        notify.on("chat") { (data, emitter) in
+    static func onChatMessage(id: Int, handle: ((ChatMessage) -> Void)?) {
+        notify.on("chat-message-send-\(id)") { (data, emitter) in
             let json = JSON(data[0])
             let message = ChatMessage.parse(json: json)
+            handle?(message)
         }
+    }
+    
+    static func offChatMessage(id: Int) {
+        notify.off("chat-message-send-\(id)")
     }
     
     static func onReceive(handle: ((ChatMessage) -> Void)? = nil) {

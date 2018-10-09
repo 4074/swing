@@ -408,6 +408,7 @@ class UserViewController: BaseViewController {
         if let sender =  AuthServive.user {
             let chat = Chat(id: ChatService.idIndex, partner: user, content: "", date: Utils.getTimestamp(), messages: [])
             ChatService.idIndex -= 1
+            
             let controller = ChatDetailViewController()
             controller.user = sender
             controller.chat = chat

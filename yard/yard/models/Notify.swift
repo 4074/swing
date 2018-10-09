@@ -13,7 +13,7 @@ struct Notify {
     let id: Int
     let ids: [Int]
     let senders: [UserLite]
-    let type: String
+    let type: Int
     let target: Any
     let targetType: String
     let action: String
@@ -48,7 +48,7 @@ struct Notify {
             id: json["id"].intValue,
             ids: ids,
             senders: senders,
-            type: json["type"].stringValue,
+            type: json["type"].intValue,
             target: target,
             targetType: targetType,
             action: action,

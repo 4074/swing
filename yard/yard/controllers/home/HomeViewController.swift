@@ -8,9 +8,8 @@
 
 import UIKit
 
-class HomeViewController: UIViewController {
+class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
 
-    var navigationBar: DefaultNavigationBar!
     var scrollView: UIScrollView!
     var contentView: UIView!
     var cardViews = [HomeCardView]()
@@ -22,6 +21,10 @@ class HomeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        _ = Utils.setTimeout(1) {
+            self.navigationController?.interactivePopGestureRecognizer?.delegate = self
+        }
+        
         cardWidth = DeviceInfo.resolution.width - (cardSpace + cardInset) * 2
         
         initView()
@@ -32,9 +35,16 @@ class HomeViewController: UIViewController {
         super.viewDidLayoutSubviews()
     }
     
+    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        if(navigationController!.viewControllers.count > 1){
+            return true
+        }
+        return false
+    }
+    
     func initView() {
         view.backgroundColor = Theme.color.grayBackground
-        navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "今日")
+        initNavigationBar(title: "今日", withBack: false)
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.isTranslucent = true
         
@@ -69,11 +79,20 @@ class HomeViewController: UIViewController {
     
     func renderCardView() {
         for (index, item) in dataSource.enumerated() {
+            var card: HomeCardView?
             if let recommend = item as? HomeRecommendData {
-                let card = HomeCardRecommendView()
+                let c = HomeCardRecommendView()
+                c.dataSource = recommend
+                card = c
+            } else if let rank = item as? HomeReadRank {
+                let c = HomeCardReadRankView()
+                c.dataSource = rank
+                c.controller = self
+                card = c
+            }
+            
+            if let card = card {
                 card.tag = index
-                card.dataSource = recommend
-                
                 contentView.addSubview(card)
                 card.snp.makeConstraints({ (make) in
                     if let last = cardViews.last {
@@ -88,6 +107,7 @@ class HomeViewController: UIViewController {
                 
                 cardViews.append(card)
             }
+            
         }
         
         contentView.snp.updateConstraints { (make) in

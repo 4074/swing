@@ -1,0 +1,169 @@
+//
+//  HomeCardReadRankView.swift
+//  yard
+//
+//  Created by wen on 2018/10/12.
+//  Copyright © 2018 wenfeng. All rights reserved.
+//
+
+import UIKit
+
+class HomeCardReadRankView: HomeCardView {
+
+    var titleLabel: UILabel!
+    var descriptionLabel: UILabel!
+    var tableView: UITableView!
+    var dataSource: HomeReadRank! {
+        didSet {
+            render()
+        }
+    }
+    var controller: UIViewController?
+    
+    override func initView() {
+        super.initView()
+        
+        titleLabel = UILabel()
+        contentView.addSubview(titleLabel)
+        titleLabel.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview().inset(24)
+            make.top.equalToSuperview().inset(24)
+        }
+        titleLabel.font = Theme.font.text.withSize(24)
+        titleLabel.textColor = Theme.textColor.black
+        
+        descriptionLabel = UILabel()
+        contentView.addSubview(descriptionLabel)
+        descriptionLabel.snp.makeConstraints { (make) in
+            make.leading.equalTo(titleLabel)
+            make.top.equalTo(titleLabel.snp.bottom).offset(8)
+        }
+        descriptionLabel.font = Theme.font.text.withSize(12)
+        descriptionLabel.textColor = Theme.textColor.lightGray
+        
+        tableView = UITableView()
+        contentView.addSubview(tableView)
+        tableView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(descriptionLabel.snp.bottom).offset(24)
+            make.bottom.equalToSuperview().inset(24)
+        }
+        tableView.tableFooterView = UIView()
+        tableView.separatorStyle = .none
+        tableView.isScrollEnabled = false
+        tableView.register(ReadRankTableViewCell.self, forCellReuseIdentifier: "Cell")
+        tableView.dataSource = self
+        tableView.delegate = self
+    }
+    
+    func render() {
+        titleLabel.text = dataSource.title
+        descriptionLabel.text = dataSource.description
+        tableView.dataSource = self
+        tableView.delegate = self
+    }
+}
+
+extension HomeCardReadRankView: UITableViewDataSource, UITableViewDelegate {
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return dataSource.data.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! ReadRankTableViewCell
+        let item = dataSource.data[indexPath.row]
+        
+        cell.render(data: item)
+        
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 64
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        let item = dataSource.data[indexPath.row]
+        MainService.pushUserViewController(navigation: controller?.navigationController, user: item.user)
+    }
+}
+
+class ReadRankTableViewCell: UITableViewCell {
+    
+    var scoreLabel: UILabel!
+    var avatarView: AvatarView!
+    var nameLabel: UILabel!
+    var timeLabel: UILabel!
+    
+    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        Shaper.setCellSelectedView(self)
+        scoreLabel = UILabel()
+        contentView.addSubview(scoreLabel)
+        scoreLabel.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview().inset(24)
+            make.centerY.equalToSuperview()
+        }
+        scoreLabel.font = Theme.font.text.withSize(14)
+        scoreLabel.textColor = Theme.textColor.darkGray
+        
+        avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
+        contentView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.leading.equalToSuperview().inset(48)
+            make.width.equalTo(avatarView.frame.width)
+            make.height.equalTo(avatarView.frame.height)
+        }
+        
+        nameLabel = UILabel()
+        contentView.addSubview(nameLabel)
+        nameLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.leading.equalTo(avatarView.snp.trailing).offset(14)
+        }
+        nameLabel.font = Theme.font.text.withSize(15)
+        nameLabel.textColor = Theme.textColor.black
+        
+        timeLabel = UILabel()
+        contentView.addSubview(timeLabel)
+        timeLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.trailing.equalToSuperview().inset(24)
+        }
+        timeLabel.font = Theme.font.text.withSize(10)
+        timeLabel.textColor = Theme.textColor.darkGray
+    }
+    
+    func render(data: HomeReadRankItem) {
+        scoreLabel.text = String(data.score)
+        scoreLabel.textColor = data.score > 3 ? Theme.textColor.darkGray : Theme.color.yixinEditor.yellow.dark
+        avatarView.render(data: data.user)
+        nameLabel.text = data.user.username
+        
+        let hour = data.minute / 60
+        let minu = data.minute % 60
+        
+        if hour > 0 {
+            let attributedText = NSMutableAttributedString(string: "\(hour)小时\(minu)分钟")
+            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(hour).count))
+            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: String(hour).count + 2, length: String(minu).count))
+            timeLabel.attributedText = attributedText
+        } else {
+            let attributedText = NSMutableAttributedString(string: "\(minu)分钟")
+            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(minu).count))
+            timeLabel.attributedText = attributedText
+        }
+    }
+}

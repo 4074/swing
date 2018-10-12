@@ -18,6 +18,7 @@ class InputEditor: UIView {
     var lineSpacing: CGFloat = 2
     
     var didSend: ((_ text: String) -> Void)?
+    var autoClose: Bool = true
     var maxTextCount: Int = 140
     var placeholderLabel: UILabel?
     var autoHidden: Bool = true
@@ -84,7 +85,10 @@ extension InputEditor: UITextViewDelegate {
             if let d = didSend, !textView.text.isEmpty {
                 d(textView.text)
             }
-            textView.resignFirstResponder()
+            if autoClose {
+                textView.resignFirstResponder()
+            }
+            return false
         }
         return true
     }

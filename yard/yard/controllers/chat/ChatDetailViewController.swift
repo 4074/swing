@@ -15,6 +15,7 @@ class ChatDetailViewController: InputEditorViewController {
     var messages: [ChatMessage] = []
     
     var tableView: ChatMessageTableView!
+    var tableHeight: (normal: CGFloat, withKeyboard: CGFloat) = (0, 0)
     var dateShown: Int = 0
     
     override func viewDidLoad() {
@@ -57,15 +58,11 @@ class ChatDetailViewController: InputEditorViewController {
     func initView() {
         initNavigationBar()
         
-        tableView = ChatMessageTableView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar - Consts.height.tabBar))
+        tableHeight.normal = view.frame.height - Consts.height.navigationBar - Consts.height.tabBar
+        tableView = ChatMessageTableView(frame: CGRect(x: 0, y: Consts.height.navigationBar, width: view.frame.width, height: tableHeight.normal))
         view.addSubview(tableView)
-        tableView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.top.equalTo(navigationBar.snp.bottom)
-            make.bottom.equalToSuperview().inset(Consts.height.tabBar)
-        }
         tableView.ower = user.toLite()
+        tableView.controller = self
         tableView.data = messages
         scrollToBottom()
         
@@ -73,6 +70,7 @@ class ChatDetailViewController: InputEditorViewController {
         inputEditor.textView.backgroundColor = Theme.color.grayBackground
         inputEditor.textView.textContainerInset = UIEdgeInsets(top: 7, left: 8, bottom: 7, right: 8)
         inputEditor.setPlaceholder(text: "")
+        inputEditor.autoClose = false
     }
     
     func scrollToBottom(animated: Bool = false) {
@@ -114,18 +112,14 @@ class ChatDetailViewController: InputEditorViewController {
     
     override func keyboardWillShow(height: CGFloat) {
         let height = height + 52
-        let viewHeight = view.frame.height - Consts.height.navigationBar - height
-        if tableView.contentSize.height > viewHeight {
-            tableView.setContentOffset(CGPoint(x: 0, y: tableView.contentSize.height - viewHeight), animated: false)
-        }
+        tableHeight.withKeyboard = view.frame.height - Consts.height.navigationBar - height
+        tableView.frame = CGRect(x: tableView.frame.minX, y: tableView.frame.minY, width: tableView.frame.width, height: tableHeight.withKeyboard)
+        scrollToBottom()
     }
     
     override func inputWillHide() {
         super.inputWillHide()
-        scrollToBottom()
-        _ = Utils.setTimeout(0.4) {
-            self.scrollToBottom(animated: true)
-        }
+        tableView.frame = CGRect(x: tableView.frame.minX, y: tableView.frame.minY, width: tableView.frame.width, height: tableHeight.normal)
     }
     
     override func inputDidSend(_ text: String) {
@@ -142,6 +136,7 @@ class ChatDetailViewController: InputEditorViewController {
         let index = appendMessage(message: message)
 
         tableView.data = messages
+        scrollToBottom()
         
         ChatService.send(message: message).then{ result -> Void in
             self.messages[index] = result
@@ -168,6 +163,7 @@ class ChatMessageTableView: UITableView {
             }
         }
     }
+    var controller: BaseViewController?
     
     override init(frame: CGRect, style: UITableViewStyle) {
         super.init(frame: frame, style: style)
@@ -215,12 +211,14 @@ extension ChatMessageTableView: UITableViewDataSource, UITableViewDelegate {
         if item.sender.id == ower.id {
             let cell = tableView.dequeueReusableCell(withIdentifier: "Right", for: indexPath) as! ChatMessageRightTableViewCell
             cell.avatarView.render(data: item.sender)
+            cell.avatarView.controller = controller
             cell.textView.text = item.content
             
             return cell
         } else {
             let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! ChatMessageTableViewCell
             cell.avatarView.render(data: item.sender)
+            cell.avatarView.controller = controller
             cell.textView.text = item.content
             
             return cell

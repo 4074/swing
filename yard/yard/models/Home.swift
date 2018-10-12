@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import SwiftyJSON
 
 struct HomePoem {
     let title: String
@@ -18,4 +19,38 @@ struct HomeRecommendData {
     let image: String
     let content: String
     let author: String
+}
+
+struct HomeReadRank {
+    let title: String
+    let description: String
+    let data: [HomeReadRankItem]
+    
+    static func parse(json: JSON) -> HomeReadRank {
+        var data = [HomeReadRankItem]()
+        
+        for (_, item) in json["data"] {
+            data.append(HomeReadRankItem.parse(json: item))
+        }
+        
+        return HomeReadRank(
+            title: json["title"].stringValue,
+            description: json["description"].stringValue,
+            data: data
+        )
+    }
+}
+
+struct HomeReadRankItem {
+    let user: UserLite
+    let score: Int
+    let minute: Int
+    
+    static func parse(json: JSON) -> HomeReadRankItem {
+        return HomeReadRankItem(
+            user: UserLite.parse(json: json["user"]),
+            score: json["score"].intValue,
+            minute: json["minute"].intValue
+        )
+    }
 }

@@ -31,7 +31,7 @@ class Share {
         OpenShare.connectQQ(withAppId: QQAppID)
     }
     
-    static func share(target: ShareTarget, title: String = "分享", image: UIImage? = nil, desc: String = "来自诗词大师的分享", completion: @escaping (_ completed: Bool) -> Void) {
+    static func share(target: ShareTarget, title: String = "分享", image: UIImage? = nil, desc: String = "来自诗云的分享", completion: @escaping (_ completed: Bool) -> Void) {
         let message = OSMessage()
         if let image = image {
             message.image = image

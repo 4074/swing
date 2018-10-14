@@ -15,9 +15,13 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     var contentView: UIView!
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var poetry: WikiPoetrySummaryItem!
+    var readDuration: Int = 0
+    var readStartAt: Date?
+    
     var dataSource: WikiPoetry!
     var dataDidLoad: Bool = false {
         didSet {
+            readStartAt = Date()
             shouldListenKeyboard = dataDidLoad
         }
     }
@@ -27,6 +31,8 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     var descriptionTabs = [String]()
     var descriptionView: UIView!
     var descriptionTextViews = [UITextView]()
+    
+    var authorView: PoetryDetailAuthorView!
     
     var actionView: WikiPoetryActionView!
     
@@ -40,7 +46,51 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         initView()
         loadData()
     }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if dataDidLoad {
+            readStartAt = Date()
+        }
+        listen()
+    }
 
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        unlisten()
+        
+        if let d = readStartAt {
+            readDuration += Int(Date().timeIntervalSince(d))
+        }
+        
+        if dataDidLoad, let user = AuthServive.user, let id = dataSource.readHistoryId, readDuration > 0 {
+            WikiService.readEnd(uid: user.id, hid: id, duration: readDuration)
+        }
+    }
+    
+    func listen() {
+        NotificationCenter.default.addObserver(self, selector: #selector(handleNotification(sender:)), name: NSNotification.Name.UIApplicationDidEnterBackground, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(handleNotification(sender:)), name: NSNotification.Name.UIApplicationWillEnterForeground, object: nil)
+    }
+    
+    func unlisten() {
+        NotificationCenter.default.removeObserver(self)
+    }
+    
+    @objc
+    func handleNotification(sender: Notification) {
+        if sender.name == NSNotification.Name.UIApplicationDidEnterBackground {
+            if let d = readStartAt {
+                readDuration += Int(Date().timeIntervalSince(d))
+                readStartAt = nil
+            }
+        } else if sender.name == NSNotification.Name.UIApplicationWillEnterForeground {
+            if dataDidLoad {
+                readStartAt = Date()
+            }
+        }
+    }
+    
     func initView() {
         initNavigationBar()
         
@@ -109,12 +159,24 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         
         renderContentView()
         
+        authorView = PoetryDetailAuthorView(frame: CGRect(x: 0, y: 0, width: view.frame.width - 32, height: 0))
+        authorView.attributes = getTextAttributes(textView: authorView.textView)
+        authorView.controller = self
+        authorView.render(data: dataSource.author)
+        contentView.addSubview(authorView)
+        authorView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview().inset(16)
+            make.trailing.equalToSuperview().inset(16)
+            make.top.equalTo(descriptionView.snp.bottom).offset(24)
+            make.height.equalTo(authorView.frame.height)
+        }
+        
         likeListView = WikiLikeListView(width: view.frame.width - 32, likes: dataSource.info.likes)
         contentView.addSubview(likeListView)
         likeListView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(16)
             make.trailing.equalToSuperview().inset(16)
-            make.top.equalTo(descriptionView.snp.bottom).offset(16)
+            make.top.equalTo(authorView.snp.bottom).offset(16)
             make.height.equalTo(likeListView.frame.height)
         }
         
@@ -349,6 +411,9 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         }
         
         height += descriptionHeight
+        
+        height += 24
+        height += authorView.frame.height
         
         height += 16
         height += likeListView.frame.height

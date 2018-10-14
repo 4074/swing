@@ -19,6 +19,7 @@ class WikiService {
         "poetry_content": "wiki/poetry_content",
         "poetry_by_collection": "wiki/poetry_by_collection",
         "search": "wiki/search",
+        "readEnd": "wiki/read-end",
         
         "like": "poetry/like",
         "comment": "poetry/comment"
@@ -170,9 +171,20 @@ class WikiService {
                 )
             }
             
-            let result = WikiPoetry(content: poetryContent, action: poetryAction, info: poetryInfo)
+            let result = WikiPoetry(
+                author: WikiAuthorGroupItem.parse(json: response["author"]),
+                content: poetryContent,
+                action: poetryAction,
+                info: poetryInfo,
+                readHistoryId: response["readHistoryId"].int
+            )
             return result
         }
+    }
+    
+    static func readEnd(uid: Int, hid: Int, duration: Int) -> Void {
+        let url = urls["readEnd"]!
+        _ = Request.post(url, params: ["uid": uid, "hid": hid, "duration": duration])
     }
     
     static func loadPoetryContent(_ poetry: WikiPoetrySummaryItem) -> Promise<WikiPoetryContent> {

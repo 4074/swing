@@ -12,6 +12,7 @@ import SwiftyJSON
 struct DiscoverApplication {
     let key: String
     let name: String
+    let tag: String
 }
 
 struct PickupWord {

@@ -206,7 +206,7 @@ extension UIColor {
 extension String {
     public func height(width: CGFloat, attributes: [NSAttributedStringKey: Any]) -> CGFloat {
         let constraintRect = CGSize(width: width, height: .greatestFiniteMagnitude)
-        let boundingBox = self.boundingRect(with: constraintRect, options: .usesLineFragmentOrigin, attributes: attributes, context: nil)
+        let boundingBox = NSString(string: self).boundingRect(with: constraintRect, options: .usesLineFragmentOrigin, attributes: attributes, context: nil)
         
         return ceil(boundingBox.height)
     }

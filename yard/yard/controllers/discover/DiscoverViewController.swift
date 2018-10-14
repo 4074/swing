@@ -53,9 +53,9 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         navigationBar.topItem?.rightBarButtonItem = addButton
         
         apps = [
-            DiscoverApplication(key: "head", name: "藏头诗"),
-            DiscoverApplication(key: "pickup", name: "诗词消消看"),
-            DiscoverApplication(key: "exam", name: "诗词大会")
+            DiscoverApplication(key: "head", name: "藏头诗", tag: "beta"),
+            DiscoverApplication(key: "pickup", name: "诗词消消看", tag: ""),
+            DiscoverApplication(key: "exam", name: "诗词大会", tag: "")
         ]
         
         tableView = PostTableView()

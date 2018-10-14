@@ -52,6 +52,8 @@ class HomeCardReadRankView: HomeCardView {
         tableView.tableFooterView = UIView()
         tableView.separatorStyle = .none
         tableView.isScrollEnabled = false
+        tableView.rowHeight = UITableViewAutomaticDimension
+        tableView.estimatedRowHeight = 64
         tableView.register(ReadRankTableViewCell.self, forCellReuseIdentifier: "Cell")
         tableView.dataSource = self
         tableView.delegate = self
@@ -63,25 +65,36 @@ class HomeCardReadRankView: HomeCardView {
         tableView.dataSource = self
         tableView.delegate = self
     }
+    
+    var hasSeparatorCell: Bool = false
 }
 
 extension HomeCardReadRankView: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if let last = dataSource.data.last {
+            if last.score == dataSource.data.count {
+                return dataSource.data.count
+            } else {
+                hasSeparatorCell = true
+                return dataSource.data.count + 1
+            }
+        }
         return dataSource.data.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if hasSeparatorCell && indexPath.row == dataSource.data.count - 1 {
+            let cell = ReadRankTableViewSeparatorCell()
+            return cell
+        }
+        
         let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! ReadRankTableViewCell
-        let item = dataSource.data[indexPath.row]
+        let item = dataSource.data[min(indexPath.row, dataSource.data.count - 1)]
         
         cell.render(data: item)
         
         return cell
-    }
-    
-    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 64
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -89,6 +102,31 @@ extension HomeCardReadRankView: UITableViewDataSource, UITableViewDelegate {
         let item = dataSource.data[indexPath.row]
         MainService.pushUserViewController(navigation: controller?.navigationController, user: item.user)
     }
+}
+
+class ReadRankTableViewSeparatorCell: UITableViewCell {
+    
+    var titleLabel: UILabel!
+    
+    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        titleLabel = UILabel()
+        contentView.addSubview(titleLabel)
+        titleLabel.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.height.equalTo(36)
+        }
+        titleLabel.font = UIFont.ionicon(of: 40)
+        titleLabel.textColor = Theme.textColor.extraLightGray
+        titleLabel.text = String.ionicon(with: .iosMore)
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
 }
 
 class ReadRankTableViewCell: UITableViewCell {
@@ -121,7 +159,8 @@ class ReadRankTableViewCell: UITableViewCell {
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
         contentView.addSubview(avatarView)
         avatarView.snp.makeConstraints { (make) in
-            make.centerY.equalToSuperview()
+            make.top.equalToSuperview().inset(16)
+            make.bottom.equalToSuperview().inset(16)
             make.leading.equalToSuperview().inset(48)
             make.width.equalTo(avatarView.frame.width)
             make.height.equalTo(avatarView.frame.height)

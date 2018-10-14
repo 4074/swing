@@ -72,9 +72,11 @@ enum WikiPoetryContentGenre {
 }
 
 struct WikiPoetry {
+    let author: WikiAuthorGroupItem
     let content: WikiPoetryContent
     var action: WikiPoetryAction
     var info: WikiPoetryInfo
+    var readHistoryId: Int?
 }
 
 struct WikiPoetryAction {
@@ -150,6 +152,16 @@ struct WikiAuthorGroupItem {
     let description: String
     let dynasty: String
     let count: Int
+    
+    static func parse(json: JSON) -> WikiAuthorGroupItem {
+        return WikiAuthorGroupItem(
+            name: json["name"].stringValue,
+            sentence: json["poetry"].stringValue,
+            description: json["desc"].stringValue,
+            dynasty: json["dynasty"].stringValue,
+            count: json["count"].intValue
+        )
+    }
 }
 
 

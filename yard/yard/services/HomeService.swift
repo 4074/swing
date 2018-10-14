@@ -18,7 +18,11 @@ class HomeServive {
     
     static func loadList() -> Promise<[Any]> {
         let url = urls["list"]!
-        return Request.post(url).then { data -> [Any] in
+        var params: [String: Any] = [:]
+        if let user = AuthServive.user {
+            params["uid"] = user.id
+        }
+        return Request.post(url, params: params).then { data -> [Any] in
             var result = [Any]()
             
             for (_, item) in data["list"] {
@@ -28,45 +32,10 @@ class HomeServive {
                         content: item["content"].stringValue,
                         author: item["author"].stringValue
                     ))
+                } else if item["type"] == "readRank" {
+                    result.append(HomeReadRank.parse(json: item))
                 }
             }
-            let rank = HomeReadRank(
-                title: "阅读排行",
-                description: "10.1 ~ 10.7 诗词阅读时间",
-                data: [
-                    HomeReadRankItem(
-                        user: AuthServive.user!.toLite(),
-                        score: 1,
-                        minute: 345
-                    ),
-                    HomeReadRankItem(
-                        user: AuthServive.user!.toLite(),
-                        score: 2,
-                        minute: 302
-                    ),
-                    HomeReadRankItem(
-                        user: AuthServive.user!.toLite(),
-                        score: 3,
-                        minute: 209
-                    ),
-                    HomeReadRankItem(
-                        user: AuthServive.user!.toLite(),
-                        score: 4,
-                        minute: 100
-                    ),
-                    HomeReadRankItem(
-                        user: AuthServive.user!.toLite(),
-                        score: 5,
-                        minute: 73
-                    ),
-                    HomeReadRankItem(
-                        user: AuthServive.user!.toLite(),
-                        score: 6,
-                        minute: 54
-                    )
-                ]
-            )
-            result.insert(rank, at: 0)
             
             return result
         }

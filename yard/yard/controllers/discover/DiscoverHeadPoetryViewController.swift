@@ -302,7 +302,7 @@ class DiscoverHeadPoetryViewController: UIViewController {
     }
     
     func loadData() {
-        var keyword = "我爱诗词大师"
+        var keyword = "我爱诗词"
         if let k = keywordField.text, !k.isEmpty {
             keyword = k
         }

@@ -90,30 +90,30 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.width.equalTo(modeWidth * 3)
         }
         
-        collectionTableView = WikiCategoryTableView()
-        contentView.addSubview(collectionTableView)
-        collectionTableView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.top.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.width.equalTo(modeWidth)
-        }
-        collectionTableView.didSelected = collectionCellDidSelected
-        
         categoryTableView = WikiCategoryTableView()
         contentView.addSubview(categoryTableView)
         categoryTableView.snp.makeConstraints { (make) in
-            make.leading.equalTo(collectionTableView.snp.trailing)
+            make.leading.equalToSuperview()
             make.top.equalToSuperview()
             make.bottom.equalToSuperview()
             make.width.equalTo(modeWidth)
         }
         categoryTableView.didSelected = collectionCellDidSelected
         
+        collectionTableView = WikiCategoryTableView()
+        contentView.addSubview(collectionTableView)
+        collectionTableView.snp.makeConstraints { (make) in
+            make.leading.equalTo(categoryTableView.snp.trailing)
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.width.equalTo(modeWidth)
+        }
+        collectionTableView.didSelected = collectionCellDidSelected
+        
         authorTableView = WikiAuthorTableView()
         contentView.addSubview(authorTableView)
         authorTableView.snp.makeConstraints { (make) in
-            make.leading.equalTo(categoryTableView.snp.trailing)
+            make.leading.equalTo(collectionTableView.snp.trailing)
             make.top.equalToSuperview()
             make.bottom.equalToSuperview()
             make.width.equalTo(modeWidth)

@@ -156,7 +156,7 @@ class DiscoverPostViewController: InputEditorViewController {
         }
         
         pictureView = PictureView(width: view.frame.width - spacing * 2, data: [])
-        pictureView.render(data: post.images, thumbnail: post.images.count == 1 ? post.images : post.thumbnails)
+        pictureView.render(data: post.images, thumbnail: post.images.count == 1 ? post.images : post.thumbnails, size: post.imageSizes)
         tableHeaderView.addSubview(pictureView)
         pictureView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)

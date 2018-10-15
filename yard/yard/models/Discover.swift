@@ -39,6 +39,7 @@ struct PostItem {
     let content: String
     let thumbnails: [String]
     let images: [String]
+    let imageSizes: [CGSize]
     let poetry: WikiPoetryContent?
     let date: Int
     var likes: [UserLite]
@@ -48,6 +49,7 @@ struct PostItem {
     static func parse(json: JSON) -> PostItem {
         var thumbnails = [String]()
         var images = [String]()
+        var imageSizes = [CGSize]()
         
         for (_, i) in json["thumbnails"] {
             thumbnails.append(i.stringValue)
@@ -55,6 +57,10 @@ struct PostItem {
         
         for (_, i) in json["images"] {
             images.append(i.stringValue)
+        }
+        
+        for (_, i) in json["imageSizes"] {
+            imageSizes.append(CGSize(width: i["w"].intValue, height: i["h"].intValue))
         }
         
         let poetry = WikiService.getPoetryContentFromJSON(json: json["poetry"])
@@ -75,6 +81,7 @@ struct PostItem {
             content: json["content"].stringValue,
             thumbnails: thumbnails,
             images: images,
+            imageSizes: imageSizes,
             poetry: poetry.id.isEmpty ? nil : poetry,
             date: json["date"].intValue,
             likes: likes,

@@ -44,24 +44,33 @@ class PictureView: UIView {
         
     }
     
-    func render(data: [String], thumbnail: [String]) {
+    func render(data: [String], thumbnail: [String], size: [CGSize]) {
         self.data = data
         self.thumbnail = thumbnail
         
-        let sizes = PictureView.computeSize(width: width, data: data)
+        let sizes = PictureView.computeSize(width: width, data: data, size: size)
         frame = CGRect(origin: frame.origin, size: sizes.view)
         itemSize = sizes.item
         
         collectionView.reloadData()
     }
     
-    static func computeSize(width: CGFloat, data: [String]) -> (view: CGSize, item: CGSize) {
+    static func computeSize(width: CGFloat, data: [String], size: [CGSize]) -> (view: CGSize, item: CGSize) {
         var itemWidth = (width - 2 * spacing) / 3
+        var itemHeight = itemWidth
         var cols: Int = min(data.count, 3)
         var rows: Int = 0
         
         if data.count == 1 {
             itemWidth = (itemWidth + spacing) * 2
+            itemHeight = itemWidth
+            if let s = size.first {
+                if s.height >= s.width {
+                    itemWidth = itemHeight * (s.width / s.height)
+                } else {
+                    itemHeight = itemWidth * (s.height / s.width)
+                }
+            }
         }
         
         if data.count == 4 {
@@ -71,9 +80,9 @@ class PictureView: UIView {
             rows = cols == 0 ? 0 : Int(ceil(Double(data.count) / Double(cols)))
         }
         
-        let viewSize = CGSize(width: max(CGFloat(cols - 1) * spacing + CGFloat(cols) * itemWidth, 0), height: max(CGFloat(rows - 1) * spacing + CGFloat(rows) * itemWidth, 0))
+        let viewSize = CGSize(width: max(CGFloat(cols - 1) * spacing + CGFloat(cols) * itemWidth, 0), height: max(CGFloat(rows - 1) * spacing + CGFloat(rows) * itemHeight, 0))
         
-        return (viewSize, CGSize(width: itemWidth, height: itemWidth))
+        return (viewSize, CGSize(width: itemWidth, height: itemHeight))
     }
     
     func displayImages(index: Int) {

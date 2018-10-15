@@ -23,16 +23,22 @@ fileprivate enum urls: String {
 
 class PostService {
     
-    static func createPost(uid: Int, content: String, images: [URL] = [], poetry: WikiPoetryContent?) -> Promise<PostItem> {
+    static func createPost(uid: Int, content: String, images: [URL] = [], imageSizes: [CGSize], poetry: WikiPoetryContent?) -> Promise<PostItem> {
         let url = urls.create.rawValue
         let imageString = images.map { u -> String in
             return u.absoluteString
         }
+        var sizes = [[String: Int]]()
+        for s in imageSizes {
+            sizes.append(["w": Int(s.width), "h": Int(s.height)])
+        }
+        
         var params: [String: Any] = [
             "uid": uid,
             "content": content,
             "thumbnails": imageString,
             "images": imageString,
+            "imageSizes": sizes,
             "date": Utils.getTimestamp()
         ]
         if let p = poetry {

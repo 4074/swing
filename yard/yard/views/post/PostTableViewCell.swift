@@ -135,7 +135,7 @@ class PostTableViewCell: TableViewSeparatorCell {
         contentLabel.attributedText = NSAttributedString(string: data.content, attributes: PostTableViewCell.getContentTextAttributes())
         if !data.images.isEmpty {
             pictureView.isHidden = false
-            pictureView.render(data: data.images, thumbnail: data.images.count == 1 ? data.images : data.thumbnails)
+            pictureView.render(data: data.images, thumbnail: data.images.count == 1 ? data.images : data.thumbnails, size: data.imageSizes)
             pictureView.snp.updateConstraints { (make) in
                 make.top.equalTo(contentLabel.snp.bottom).offset(8)
                 make.width.equalTo(pictureView.frame.width)
@@ -215,7 +215,7 @@ class PostTableViewCell: TableViewSeparatorCell {
         }
         
         if !data.images.isEmpty {
-            height += PictureView.computeSize(width: wrapWidth, data: data.images).view.height
+            height += PictureView.computeSize(width: wrapWidth, data: data.images, size: data.imageSizes).view.height
             height += 12
         }
         

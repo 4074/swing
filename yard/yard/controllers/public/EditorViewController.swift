@@ -28,6 +28,7 @@ class EditorViewController: BaseViewController {
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     var imageUrls = [URL]()
+    var imageSizes = [CGSize]()
     var imageMaximum: Int = 9
     var poetry: WikiPoetryContent?
     
@@ -165,7 +166,7 @@ class EditorViewController: BaseViewController {
         }
         
         view.toggleSpinView(spinView, visible: true)
-        _ = PostService.createPost(uid: user.id, content: content, images: images, poetry: poetry).then{ result -> Void in
+        _ = PostService.createPost(uid: user.id, content: content, images: images, imageSizes: imageSizes, poetry: poetry).then{ result -> Void in
             self.view.toggleSpinView(self.spinView, visible: false)
             self.dismiss(animated: true, completion: nil)
             if let d = self.didCreate {
@@ -209,6 +210,11 @@ class EditorViewController: BaseViewController {
         imagePicker.didSelectAssets = {(assets: [DKAsset]) in
             imagePicker.exporter?.exportAssetsAsynchronously(assets: assets, completion: { (result) in
                 for a in assets {
+                    a.fetchOriginalImage(completeBlock: { (image, info) in
+                        if let im = image {
+                            self.imageSizes.append(im.size)
+                        }
+                    })
                     if let url = a.localTemporaryPath {
                         self.imageUrls.append(URL(string: url.absoluteString)!)
                         if self.imageUrls.count >= self.imageMaximum {
@@ -232,6 +238,7 @@ class EditorViewController: BaseViewController {
         weak var weakBrowser = browser
         removePlugin.didSelected = { index in
             self.imageUrls.remove(at: index)
+            self.imageSizes.remove(at: index)
             self.collectionView.reloadData()
             weakBrowser?.deleteItem(at: index)
         }

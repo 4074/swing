@@ -14,7 +14,6 @@ class TabViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
-//        refreshMineBadge()
         
         SocketService.onBadge { (badge) in
             if badge.mine.has {
@@ -65,19 +64,6 @@ class TabViewController: UITabBarController {
         shadowView.layer.shadowOpacity = 0.8
         
         view.bringSubview(toFront: tabBar)
-    }
-    
-    func refreshMineBadge() {
-        guard let user = AuthServive.user else {
-            return
-        }
-        MineService.hasBadge(uid: user.id).then{ has -> Void in
-            if has {
-                self.addDotAtTabBarItemIndex(index: 4)
-            } else {
-                self.removeDotAtTabBarItemIndex(index: 4)
-            }
-        }
     }
 }
 

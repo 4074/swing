@@ -23,9 +23,23 @@ class SocketService {
         }
     }
     
+    static func connect() {
+        notify.connect()
+    }
+    
+    static func disconnect() {
+        manager.disconnect()
+    }
+    
     static func online() {
         if let user = AuthServive.user {
             notify.emit("online", with: [["uid": user.id]])
+        }
+    }
+    
+    static func offline() {
+        if let user = AuthServive.user {
+            notify.emit("offline", with: [["uid": user.id]])
         }
     }
     
@@ -45,7 +59,7 @@ class SocketService {
         notify.once(clientEvent: .connect) { (_, _) in
             notify.emit("trigger", with: ["badge", ["uid": user.id]])
         }
-        notify.connect()
+        connect()
     }
     
     static func offBadge() {

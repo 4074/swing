@@ -24,6 +24,10 @@ class LoginViewController: UIViewController {
     var forgetLabel: UILabel!
     
     var loading = false
+    var didDisappear: ((Bool) -> Void)?
+    
+    var isChangeFocus: Bool = false
+    var loginBoxFrame: (normal: CGRect, focus: CGRect) = (.zero, .zero)
     
     static func present() {
         if var topController = UIApplication.shared.keyWindow?.rootViewController {
@@ -62,6 +66,13 @@ class LoginViewController: UIViewController {
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        if let _ = AuthServive.user {
+            SocketService.emitBadge()
+            didDisappear?(true)
+        } else {
+            didDisappear?(false)
+        }
+        
         unlisten()
     }
     
@@ -87,15 +98,14 @@ class LoginViewController: UIViewController {
         let backButton = Shaper.addCloseButton(navigationBar)
         backButton.action = #selector(self.goBack)
         
-        logoImage = UIImageView()
+        logoImage = UIImageView(frame: CGRect(
+            x: (view.frame.width - 300) / 2,
+            y: Consts.height.navigationBar + 40,
+            width: 300, height: 100)
+        )
         view.addSubview(logoImage)
-        logoImage.snp.makeConstraints { make in
-            make.centerX.equalToSuperview()
-            make.top.equalTo(navigationBar.snp.bottom).offset(40)
-            make.width.equalTo(300)
-            make.height.equalTo(100)
-        }
         logoImage.backgroundColor = Theme.color.grayBackground
+        logoImage.layer.opacity = 1
         
         initLoginBox()
         
@@ -103,14 +113,21 @@ class LoginViewController: UIViewController {
     }
     
     func initLoginBox() {
-        loginBox = UIView()
+        let boxWidth = min(300, DeviceInfo.resolution.width - 64)
+        loginBoxFrame.normal = CGRect(
+            x: (view.frame.width - boxWidth) / 2,
+            y: logoImage.frame.maxY + 40,
+            width: boxWidth,
+            height: 200
+        )
+        loginBoxFrame.focus = CGRect(
+            x: (view.frame.width - boxWidth) / 2,
+            y: logoImage.frame.maxY - 40,
+            width: boxWidth,
+            height: 200
+        )
+        loginBox = UIView(frame: loginBoxFrame.normal)
         view.addSubview(loginBox)
-        loginBox.snp.makeConstraints { make in
-            make.centerX.equalToSuperview()
-            make.top.equalTo(logoImage.snp.bottom).offset(40)
-            make.width.equalTo(min(300, DeviceInfo.resolution.width - 64))
-            make.height.equalTo(200)
-        }
         
         usernameTextField = UITextField(frame: CGRect(origin: CGPoint.zero, size: CGSize(width: DeviceInfo.resolution.width, height: 36)))
         loginBox.addSubview(usernameTextField)
@@ -126,6 +143,7 @@ class LoginViewController: UIViewController {
         usernameTextField.placeholder = "用户名/手机号/邮箱"
         usernameTextField.delegate = self
         usernameTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        usernameTextField.returnKeyType = .next
         styleTextField(usernameTextField)
         
         passwordTextField = UITextField(frame: usernameTextField.frame)
@@ -140,6 +158,7 @@ class LoginViewController: UIViewController {
         passwordTextField.placeholder = "密码"
         passwordTextField.delegate = self
         passwordTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        passwordTextField.returnKeyType = .done
         styleTextField(passwordTextField)
         
         loginButton = UIButton()
@@ -224,24 +243,16 @@ class LoginViewController: UIViewController {
         }
     }
     
-    @objc func handleKeyboardWillShow() {
-        UIView.animate(withDuration: 0.4, animations: {
-            self.logoImage.isHidden = true
-            self.logoImage.snp.updateConstraints({ make in
-                make.top.equalTo(self.navigationBar.snp.bottom).offset(-80)
-            })
-            self.view.layoutIfNeeded()
-        })
+    @objc
+    func handleKeyboardWillShow() {
+        logoImage.layer.opacity = 0
+        loginBox.frame = loginBoxFrame.focus
     }
     
-    @objc func handleKeyboardWillHide() {
-        UIView.animate(withDuration: 0.4, animations: {
-            self.logoImage.isHidden = false
-            self.logoImage.snp.updateConstraints({ make in
-                make.top.equalTo(self.navigationBar.snp.bottom).offset(40)
-            })
-            self.view.layoutIfNeeded()
-        })
+    @objc
+    func handleKeyboardWillHide() {
+        logoImage.layer.opacity = 1
+        loginBox.frame = loginBoxFrame.normal
     }
     
     @objc func handleLoginButton() {
@@ -293,5 +304,27 @@ class LoginViewController: UIViewController {
 }
 
 extension LoginViewController: UITextFieldDelegate {
-    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        if textField == usernameTextField {
+            isChangeFocus = true
+            passwordTextField.becomeFirstResponder()
+            _ = Utils.setTimeout(0.4, block: {
+                self.isChangeFocus = false
+            })
+        } else if textField == passwordTextField {
+            if verifyTextField() {
+                handleLoginButton()
+            } else {
+                if usernameTextField.text == nil || usernameTextField.text!.isEmpty {
+                    isChangeFocus = true
+                    usernameTextField.becomeFirstResponder()
+                    _ = Utils.setTimeout(0.4, block: {
+                        self.isChangeFocus = false
+                    })
+                }
+            }
+        }
+        
+        return true
+    }
 }

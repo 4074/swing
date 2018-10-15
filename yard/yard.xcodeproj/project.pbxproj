@@ -341,6 +341,7 @@
 				FBFA20AA2154CB1D00741741 /* GroupSelectViewController.swift */,
 				FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */,
 				FBFA20C42164B5DE00741741 /* UserListViewController.swift */,
+				FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -460,7 +461,6 @@
 				FB458A55204930AB001B769E /* wiki */,
 				FB458A56204930B2001B769E /* mine */,
 				FB458A612049317B001B769E /* TabViewController.swift */,
-				FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */,
 				FBD30A9321129CCD00083838 /* BaseViewController.swift */,
 			);
 			path = controllers;

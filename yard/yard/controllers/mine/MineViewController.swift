@@ -236,11 +236,22 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         if let user = AuthServive.user {
             MainService.pushUserViewController(navigation: navigationController, user: user.toLite())
         } else {
-            present(LoginViewController(), animated: true, completion: nil)
+            presentLoginView()
         }
     }
     
     func renderTableHeaderView() {
+    }
+    
+    func presentLoginView() {
+        let controller = LoginViewController()
+        controller.didDisappear = { success -> Void in
+            if success {
+                self.renderHeader()
+                self.loadData()
+            }
+        }
+        present(controller, animated: true, completion: nil)
     }
     
     @objc
@@ -374,7 +385,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         guard let user = AuthServive.user else {
-            self.present(LoginViewController(), animated: true, completion: nil)
+            self.presentLoginView()
             return
         }
         

@@ -37,6 +37,9 @@ class AuthServive {
                 "username": user.username,
                 "token": user.token
             ]
+            
+            SocketService.offline()
+            
             self.user = nil
             User.remove()
             MainService.setting = MainService.defaultSetting

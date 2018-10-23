@@ -59,6 +59,10 @@
 		FB4E192A216C587000A7DDBF /* BadgeLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E1929216C587000A7DDBF /* BadgeLabel.swift */; };
 		FB4E192C2170C42D00A7DDBF /* HomeCardReadRankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E192B2170C42D00A7DDBF /* HomeCardReadRankView.swift */; };
 		FB4E192E21737E8F00A7DDBF /* PoetryDetailAuthorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E192D21737E8F00A7DDBF /* PoetryDetailAuthorView.swift */; };
+		FB4E1932217DEBC000A7DDBF /* PickupGameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E1931217DEBC000A7DDBF /* PickupGameViewController.swift */; };
+		FB4E1937217DED2100A7DDBF /* PickupGameSence.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E1936217DED2100A7DDBF /* PickupGameSence.swift */; };
+		FB4E1939217DFAC200A7DDBF /* PickupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E1938217DFAC200A7DDBF /* PickupService.swift */; };
+		FB4E193C217F4C0300A7DDBF /* PickupMatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E193B217F4C0200A7DDBF /* PickupMatchView.swift */; };
 		FB56E1E6207CDDF600B1D7D2 /* WikiPoetryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB56E1E5207CDDF600B1D7D2 /* WikiPoetryViewController.swift */; };
 		FB56E1E8207CEA6200B1D7D2 /* WikiPoetryTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB56E1E7207CEA6200B1D7D2 /* WikiPoetryTableView.swift */; };
 		FB6393B2207F847000511361 /* DiscoverPickupMatchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6393B1207F847000511361 /* DiscoverPickupMatchViewController.swift */; };
@@ -204,6 +208,10 @@
 		FB4E1929216C587000A7DDBF /* BadgeLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeLabel.swift; sourceTree = "<group>"; };
 		FB4E192B2170C42D00A7DDBF /* HomeCardReadRankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardReadRankView.swift; sourceTree = "<group>"; };
 		FB4E192D21737E8F00A7DDBF /* PoetryDetailAuthorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoetryDetailAuthorView.swift; sourceTree = "<group>"; };
+		FB4E1931217DEBC000A7DDBF /* PickupGameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupGameViewController.swift; sourceTree = "<group>"; };
+		FB4E1936217DED2100A7DDBF /* PickupGameSence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupGameSence.swift; sourceTree = "<group>"; };
+		FB4E1938217DFAC200A7DDBF /* PickupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupService.swift; sourceTree = "<group>"; };
+		FB4E193B217F4C0200A7DDBF /* PickupMatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupMatchView.swift; sourceTree = "<group>"; };
 		FB56E1E5207CDDF600B1D7D2 /* WikiPoetryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryViewController.swift; sourceTree = "<group>"; };
 		FB56E1E7207CEA6200B1D7D2 /* WikiPoetryTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryTableView.swift; sourceTree = "<group>"; };
 		FB6393B1207F847000511361 /* DiscoverPickupMatchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverPickupMatchViewController.swift; sourceTree = "<group>"; };
@@ -367,6 +375,7 @@
 		FB2FB4A7204900B300764D80 /* yard */ = {
 			isa = PBXGroup;
 			children = (
+				FB4E1930217DEA7100A7DDBF /* games */,
 				FB458A2520492C72001B769E /* utils */,
 				FB458A2820492C8A001B769E /* style */,
 				FB458A6520493274001B769E /* views */,
@@ -413,6 +422,7 @@
 				FBFA20C22164B21200741741 /* NotifyService.swift */,
 				FBFA20C62166166700741741 /* SocketService.swift */,
 				FBFA20CD2168BA4000741741 /* ChatService.swift */,
+				FB4E1938217DFAC200A7DDBF /* PickupService.swift */,
 			);
 			path = services;
 			sourceTree = "<group>";
@@ -516,6 +526,7 @@
 		FB458A6520493274001B769E /* views */ = {
 			isa = PBXGroup;
 			children = (
+				FB4E193A217F4BEA00A7DDBF /* pickup */,
 				FB6B2B8D214610080029EC4C /* user */,
 				FB6B2B8A21460FB80029EC4C /* history */,
 				FB6B2B8921460F6C0029EC4C /* control */,
@@ -591,6 +602,31 @@
 				FB4E192D21737E8F00A7DDBF /* PoetryDetailAuthorView.swift */,
 			);
 			path = wiki;
+			sourceTree = "<group>";
+		};
+		FB4E1930217DEA7100A7DDBF /* games */ = {
+			isa = PBXGroup;
+			children = (
+				FB4E1933217DECD100A7DDBF /* pickup */,
+			);
+			path = games;
+			sourceTree = "<group>";
+		};
+		FB4E1933217DECD100A7DDBF /* pickup */ = {
+			isa = PBXGroup;
+			children = (
+				FB4E1931217DEBC000A7DDBF /* PickupGameViewController.swift */,
+				FB4E1936217DED2100A7DDBF /* PickupGameSence.swift */,
+			);
+			path = pickup;
+			sourceTree = "<group>";
+		};
+		FB4E193A217F4BEA00A7DDBF /* pickup */ = {
+			isa = PBXGroup;
+			children = (
+				FB4E193B217F4C0200A7DDBF /* PickupMatchView.swift */,
+			);
+			path = pickup;
 			sourceTree = "<group>";
 		};
 		FB6B2B8821460E4A0029EC4C /* post */ = {
@@ -876,9 +912,11 @@
 				FB458A5120493024001B769E /* Config.swift in Sources */,
 				FB4C88A4208319C200617407 /* DiscoverPickupListViewController.swift in Sources */,
 				FB458A3320492D6B001B769E /* NotificationName.swift in Sources */,
+				FB4E1939217DFAC200A7DDBF /* PickupService.swift in Sources */,
 				FB8E7F96211DBF1900D7CCCB /* Share.swift in Sources */,
 				FBEA0FEF20887990002E4F6A /* WikiSearchViewController.swift in Sources */,
 				FBD30A982112DFAF00083838 /* WikiPoetryActionView.swift in Sources */,
+				FB4E1932217DEBC000A7DDBF /* PickupGameViewController.swift in Sources */,
 				FB458A58204930C6001B769E /* HomeViewController.swift in Sources */,
 				FB458A77204D4BFA001B769E /* WikiOldCategoryTableView.swift in Sources */,
 				FB458A5C204930DB001B769E /* WikiViewController.swift in Sources */,
@@ -925,6 +963,7 @@
 				FB9D5E6C206A45B0000D813C /* DiscoverApplicationCollectionView.swift in Sources */,
 				FBB20382214423A700112B7B /* CommentViewController.swift in Sources */,
 				FBF195552062877600BA49D4 /* WikiPoetryDetailViewController.swift in Sources */,
+				FB4E193C217F4C0300A7DDBF /* PickupMatchView.swift in Sources */,
 				FB2FB4A9204900B300764D80 /* AppDelegate.swift in Sources */,
 				FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */,
 				FBFA20B12154DAC600741741 /* MineEditLocationViewController.swift in Sources */,
@@ -968,6 +1007,7 @@
 				FB1BDFA5211ABD45008A063E /* FavoriteEditorViewController.swift in Sources */,
 				FB209E1D207353760002C476 /* WikiCategoryListTableView.swift in Sources */,
 				FB6393B82080619E00511361 /* MiBackgroundView.swift in Sources */,
+				FB4E1937217DED2100A7DDBF /* PickupGameSence.swift in Sources */,
 				FB066265211BE13B0043F136 /* FavoriteListViewController.swift in Sources */,
 				FB458A3B20492E2E001B769E /* User.swift in Sources */,
 				FBB203862146096500112B7B /* PostTableView.swift in Sources */,

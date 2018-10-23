@@ -8,9 +8,8 @@
 
 import UIKit
 
-class DiscoverPickupListViewController: UIViewController {
+class DiscoverPickupListViewController: BaseViewController {
 
-    var navigationBar: UINavigationBar!
     var collectionView: DiscoverPickupListCollectionView!
     
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
@@ -19,21 +18,13 @@ class DiscoverPickupListViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        title = "诗词消消消"
         initView()
         loadData()
     }
     
     func initView() {
-        Shaper.setPickupBackground(view: view)
-        
-        navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "关卡地图")
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.isTranslucent = true
-        navigationBar.backgroundColor = .clear
-        navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.color.pickup.black]
-        
-        let backButton = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
-        backButton.tintColor = Theme.color.pickup.cyan
+        initNavigationBar()
         
         collectionView = DiscoverPickupListCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar))
         view.addSubview(collectionView)
@@ -59,7 +50,7 @@ class DiscoverPickupListViewController: UIViewController {
     
     func loadData() {
         view.toggleSpinView(spinView, visible: true)
-        DiscoverService.loadPickupMatchList().then{ result -> Void in
+        PickupService.loadPickupMatchList().then{ result -> Void in
             self.dataSource = result
             self.renderView()
             }.always {
@@ -72,14 +63,13 @@ class DiscoverPickupListViewController: UIViewController {
     }
     
     func matchDidSelected(_ match: PickupMatch) {
-        let controller = DiscoverPickupMatchViewController()
-        controller.matchIndex = match.index
-        navigationController?.pushViewController(controller, animated: true)
+        if let user = AuthServive.user {
+            let controller = DiscoverPickupMatchViewController()
+            controller.matchIndex = match.index
+            controller.user = user
+            navigationController?.pushViewController(controller, animated: true)
+        } else {
+            present(LoginViewController(), animated: true, completion: nil)
+        }
     }
-    
-    @objc
-    func goBack() {
-        navigationController?.popViewController(animated: true)
-    }
-
 }

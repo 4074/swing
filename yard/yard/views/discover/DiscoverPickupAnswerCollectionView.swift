@@ -123,9 +123,8 @@ class DiscoverPickupAnswerCollectionViewCell: UICollectionViewCell {
     }
     
     func initView() {
-//        contentView.backgroundColor = Theme.color.pickup.cyanLight.withAlphaComponent(0.6)
-        let color = Theme.color.pickup.cyan.withAlphaComponent(0.4)
-        background = MiBackgroundView(frame: self.frame, lineColor: color, borderColor: color, lineWidth: 0.6, borderWidth: 1)
+        let color = Theme.color.yixinList.yellow.dark.withAlphaComponent(0.8)
+        background = MiBackgroundView(frame: self.frame, lineColor: color, borderColor: color, lineWidth: 0.6, borderWidth: 0.6)
         contentView.addSubview(background)
         background.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()
@@ -136,7 +135,7 @@ class DiscoverPickupAnswerCollectionViewCell: UICollectionViewCell {
         titleLabel.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()
         }
-        titleLabel.setFont(Theme.font.text.withSize(20))
+        titleLabel.setFont(Theme.font.text.withSize(18))
         titleLabel.setTextColor(Theme.color.pickup.black)
         titleLabel.textAlignment = .center
     }

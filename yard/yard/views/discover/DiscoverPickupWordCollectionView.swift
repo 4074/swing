@@ -127,9 +127,8 @@ class DiscoverPickupWordCollectionViewCell: UICollectionViewCell {
         contentView.isHidden = !dataSource.word.active
         
         titleLabel.text = dataSource.word.text
-        titleLabel.setTextColor(dataSource.selected ? Theme.color.pickup.cyan : Theme.color.pickup.black)
-        contentView.backgroundColor = dataSource.selected ? Theme.color.pickup.cyanLight.withAlphaComponent(0.2) : Theme.color.grayBackground.withAlphaComponent(0.6)
-//        contentView.layer.shadowOpacity = dataSource.selected ? 1 : 0
+        titleLabel.setTextColor(dataSource.selected ? Theme.textColor.green : Theme.color.pickup.black)
+        contentView.backgroundColor = dataSource.selected ? Theme.textColor.green.withAlphaComponent(0.1) : Theme.color.grayBackground.withAlphaComponent(0.6)
         
     }
     

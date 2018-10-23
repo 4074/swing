@@ -202,21 +202,4 @@ class Shaper {
         view.sendSubview(toBack: shadowView)
     }
     
-    static func setPickupBackground(view: UIView) {
-        view.backgroundColor = Theme.color.white
-//        let backgroundImageView = UIImageView()
-//        view.addSubview(backgroundImageView)
-//        backgroundImageView.snp.makeConstraints { (make) in
-//            make.edges.equalToSuperview()
-//        }
-//        backgroundImageView.image = UIImage(named: "b")
-//        backgroundImageView.backgroundColor = Theme.color.tint
-    
-//        let gradient = CAGradientLayer()
-//        print(view.bounds)
-//        gradient.frame = view.bounds
-//        gradient.opacity = 0.6
-//        gradient.colors = Theme.color.pickup.background
-//        view.layer.insertSublayer(gradient, at: 0)
-    }
 }

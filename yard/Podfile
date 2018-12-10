@@ -29,6 +29,7 @@ def pods
     pod 'ActiveLabel'
     pod 'HXPhotoPicker'
     pod 'Socket.IO-Client-Swift', '~> 13.3.0'
+    pod 'VisualEffectView'
 end
 
 target ‘yard’ do

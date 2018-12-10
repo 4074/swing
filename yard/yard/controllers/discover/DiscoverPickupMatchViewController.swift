@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import LCActionSheet
 
 class DiscoverPickupMatchViewController: BaseViewController {
 
@@ -14,20 +15,33 @@ class DiscoverPickupMatchViewController: BaseViewController {
     var matchIndex: Int = 0
     var backgroundImageView: UIImageView!
     
-    var dataSource: PickupMatch!
+    var dataSource: PickupMatch?
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var matchView: PickupMatchView?
+    var doneView: PickupMatchDoneView!
+    
+    var actionSheet: LCActionSheet?
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "第\(matchIndex)关"
         
         initView()
         loadData()
     }
     
     func initView() {
-        initNavigationBar()
+        view.layer.masksToBounds = true
+        initNavigationBar(title: "第\(matchIndex)关", withBack: false)
+        let closeButton = Shaper.addCloseButton(navigationBar, action: #selector(handleClose))
+        closeButton.tintColor = Theme.textColor.black
+        
+        PickupService.addBackgroundView(view: view)
+        navigationBar.barTintColor = .clear
+        navigationBar.setBackgroundImage(UIImage(), for: .default)
+        navigationBar.isTranslucent = true
+        navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.textColor.black]
+        backButton?.tintColor = Theme.textColor.black
+        view.bringSubview(toFront: navigationBar)
         
         spinView = Shaper.createSpinView(view: view)
         view.addSubview(spinView.component)
@@ -39,6 +53,19 @@ class DiscoverPickupMatchViewController: BaseViewController {
             make.bottom.equalToSuperview()
             make.top.equalTo(navigationBar.snp.bottom)
         }
+        spinView.spin.color = Theme.color.black.withAlphaComponent(0.8)
+        
+        doneView = PickupMatchDoneView(frame: view.bounds)
+        view.addSubview(doneView)
+        doneView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+        }
+        doneView.didNext = {
+            self.nextMatch()
+        }
     }
     
     func loadData() {
@@ -46,12 +73,16 @@ class DiscoverPickupMatchViewController: BaseViewController {
         PickupService.loadPickupMatch(uid: user.id, index: matchIndex).then{ result -> Void in
             self.dataSource = result
             self.render()
+            PickupService.startTime[result.index] = Int(Date().timeIntervalSince1970)
             }.always {
                 self.view.toggleSpinView(self.spinView, visible: false)
         }
     }
     
     func render() {
+        guard let match = dataSource else {
+            return
+        }
         if let m = matchView {
             m.removeFromSuperview()
         }
@@ -63,12 +94,25 @@ class DiscoverPickupMatchViewController: BaseViewController {
             make.top.equalTo(navigationBar.snp.bottom).offset(32)
             make.bottom.equalToSuperview()
         })
-        matchView?.dataSource = dataSource
+        matchView?.dataSource = match
         matchView?.render()
         matchView?.done = { _ -> Void in
-            self.nextMatch()
+            UIImpactFeedbackGenerator().impactOccurred()
+            if let index = PickupService.Store.matches.firstIndex(where: { (item) -> Bool in
+                item.index == match.index
+            }) {
+                PickupService.Store.matches[index].got = true
+                self.dataSource?.got = true
+            }
+            
+            var second: Int?
+            if let start = PickupService.startTime[match.index] {
+                second = Int(Date().timeIntervalSince1970) - start
+            }
+            self.doneView.toggle(visible: true, second: second)
         }
         
+        view.bringSubview(toFront: doneView)
         view.bringSubview(toFront: spinView.component)
     }
     
@@ -77,6 +121,26 @@ class DiscoverPickupMatchViewController: BaseViewController {
         matchIndex += 1
         navigationBar.topItem?.title = "第\(matchIndex)关"
         loadData()
+    }
+    
+    @objc
+    func handleClose() {
+        if dataSource == nil || dataSource!.got == true {
+            dismiss(animated: true, completion: nil)
+            return
+        }
+        
+        if actionSheet == nil {
+            actionSheet = Shaper.createActionSheet(title: "确定退出吗？", buttons: ["退出"], didSelected: { (index) in
+                
+                if index == 1 {
+                    self.dismiss(animated: true, completion: nil)
+                }
+                
+            }, color: Theme.color.red)
+        }
+        
+        actionSheet!.show()
     }
 }
 

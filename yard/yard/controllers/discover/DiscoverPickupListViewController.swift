@@ -7,14 +7,13 @@
 //
 
 import UIKit
+import VisualEffectView
 
 class DiscoverPickupListViewController: BaseViewController {
 
     var collectionView: DiscoverPickupListCollectionView!
     
     var spinView: (component: UIView, spin: UIActivityIndicatorView)!
-    
-    var dataSource = [PickupMatch]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -23,8 +22,22 @@ class DiscoverPickupListViewController: BaseViewController {
         loadData()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        if isReAppear {
+            renderView()
+        }
+    }
+    
     func initView() {
         initNavigationBar()
+        
+        PickupService.addBackgroundView(view: view)
+        navigationBar.barTintColor = .clear
+        navigationBar.setBackgroundImage(UIImage(), for: .default)
+        navigationBar.isTranslucent = true
+        navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.textColor.black]
+        backButton?.tintColor = Theme.textColor.black
+        view.bringSubview(toFront: navigationBar)
         
         collectionView = DiscoverPickupListCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar))
         view.addSubview(collectionView)
@@ -34,6 +47,7 @@ class DiscoverPickupListViewController: BaseViewController {
             make.top.equalTo(navigationBar.snp.bottom)
             make.bottom.equalToSuperview()
         }
+        collectionView.backgroundColor = .clear
         collectionView.didChange = matchDidSelected
         
         spinView = Shaper.createSpinView(view: view)
@@ -51,7 +65,6 @@ class DiscoverPickupListViewController: BaseViewController {
     func loadData() {
         view.toggleSpinView(spinView, visible: true)
         PickupService.loadPickupMatchList().then{ result -> Void in
-            self.dataSource = result
             self.renderView()
             }.always {
                 self.view.toggleSpinView(self.spinView, visible: false)
@@ -59,7 +72,7 @@ class DiscoverPickupListViewController: BaseViewController {
     }
     
     func renderView() {
-        collectionView.data = dataSource
+        collectionView.data = PickupService.Store.matches
     }
     
     func matchDidSelected(_ match: PickupMatch) {
@@ -67,7 +80,8 @@ class DiscoverPickupListViewController: BaseViewController {
             let controller = DiscoverPickupMatchViewController()
             controller.matchIndex = match.index
             controller.user = user
-            navigationController?.pushViewController(controller, animated: true)
+            present(controller, animated: true, completion: nil)
+//            navigationController?.pushViewController(controller, animated: true)
         } else {
             present(LoginViewController(), animated: true, completion: nil)
         }

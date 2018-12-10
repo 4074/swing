@@ -11,13 +11,19 @@ import SwiftDate
 import OpenShare
 
 @UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class AppDelegate: UIResponder, UIApplicationDelegate, CrashEyeDelegate {
 
     var window: UIWindow?
     var navigationController: UINavigationController?
 
+    func crashEyeDidCatchCrash(with model:CrashModel) {
+        print(model)
+    }
+    
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
 
+        CrashEye.add(delegate: self)
+        
         DeviceInfo.setup()
         Consts.setup()
         Store.shared.setup()

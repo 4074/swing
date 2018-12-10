@@ -8,6 +8,7 @@
 
 import Foundation
 import PromiseKit
+import VisualEffectView
 
 fileprivate enum urls: String {
     case pickupList = "discover/pickup/list"
@@ -21,6 +22,12 @@ class PickupService {
     static var pickupStore = [
         "matchIndex"
     ]
+    
+    static var startTime = [Int: Int]()
+    
+    struct Store {
+        static var matches: [PickupMatch] = []
+    }
     
     static func loadPickupMatchList() -> Promise<[PickupMatch]> {
         return Request.post(urls.pickupList.rawValue, params: ["uid": AuthServive.user?.id ?? -1]).then{ response -> [PickupMatch] in
@@ -38,6 +45,8 @@ class PickupService {
                 )
             }
             
+            
+            Store.matches = result
             return result
         }
     }
@@ -76,5 +85,24 @@ class PickupService {
         return Request.post(urls.pickupPass.rawValue, params: ["uid": uid, "index": index]).then{ response -> Bool in
             return true
         }
+    }
+    
+    static func addBackgroundView(view: UIView) {
+        let image = UIImage(named: "g")!
+        let imageView = UIImageView()
+        view.addSubview(imageView)
+        imageView.snp.makeConstraints { (make) in
+            make.edges.equalToSuperview()
+        }
+        imageView.contentMode = .scaleAspectFill
+        imageView.image = image
+        imageView.layer.masksToBounds = true
+        
+        let visualEffectView = VisualEffectView(frame: view.bounds)
+        
+        visualEffectView.colorTint = Theme.color.black
+        visualEffectView.colorTintAlpha = 0.1
+        visualEffectView.blurRadius = 20
+        view.addSubview(visualEffectView)
     }
 }

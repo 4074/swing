@@ -30,12 +30,12 @@ class DiscoverPickupListCollectionView: UICollectionView {
     
     init(frame: CGRect) {
         let collectionViewLayout = UICollectionViewFlowLayout()
-        let cols: CGFloat = 8
-        let cellWidth: CGFloat = (frame.width - (cols - 1) * 8 - 32) / cols
+        let cols: CGFloat = 7
+        let cellWidth: CGFloat = (frame.width - (cols - 1) * 12 - 32) / cols
         
         collectionViewLayout.itemSize = CGSize(width: cellWidth, height: cellWidth)
-        collectionViewLayout.minimumLineSpacing = 8
-        collectionViewLayout.minimumInteritemSpacing = 8
+        collectionViewLayout.minimumLineSpacing = 12
+        collectionViewLayout.minimumInteritemSpacing = 12
         collectionViewLayout.sectionInset = UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
         
         super.init(frame: frame, collectionViewLayout: collectionViewLayout)
@@ -98,8 +98,8 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
     
     func initView() {
         
-        contentView.layer.cornerRadius = 4
-        contentView.layer.masksToBounds = true
+//        contentView.layer.cornerRadius = 4
+//        contentView.layer.masksToBounds = true
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
@@ -125,10 +125,9 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
             make.edges.equalToSuperview()
         }
         lockLabel.setFont(UIFont.ionicon(of: 20))
-        lockLabel.textColor = Theme.textColor.gray
+        lockLabel.textColor = Theme.textColor.white.withAlphaComponent(0.6)
         lockLabel.textAlignment = .center
         lockLabel.text = String.ionicon(with: .iosLock)
-        lockLabel.backgroundColor = Theme.color.grayBackground.withAlphaComponent(0.4)
     }
     
     func renderView(match: PickupMatch, active: Bool) {
@@ -140,17 +139,17 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
         lockLabel.isHidden = true
         
         if active {
-            titleLabel.textColor = Theme.color.white
-            titleLabel.backgroundColor = Theme.color.tint
+            titleLabel.textColor = Theme.textColor.black
+            titleLabel.backgroundColor = Theme.color.black.withAlphaComponent(0.1)
             titleLabel.setFont(Theme.font.text.withSize(18))
         } else if match.got {
-            titleLabel.setFont(UIFont.ionicon(of: 24))
-            titleLabel.text = String.ionicon(with: .mdCheckmarkCircleOutline)
-            titleLabel.textColor = Theme.textColor.green
-            titleLabel.backgroundColor = Theme.textColor.green.withAlphaComponent(0.2)
+            titleLabel.setFont(UIFont.ionicon(of: 28))
+            titleLabel.text = String.ionicon(with: .iosCheckmarkCircleOutline)
+            titleLabel.textColor = Theme.textColor.black
+            titleLabel.backgroundColor = Theme.color.black.withAlphaComponent(0.1)
         } else {
             titleLabel.text = ""
-            titleLabel.backgroundColor = Theme.textColor.black.withAlphaComponent(0.2)
+            titleLabel.backgroundColor = Theme.color.black.withAlphaComponent(0.6)
             lockLabel.isHidden = false
         }
     }

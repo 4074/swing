@@ -36,12 +36,12 @@ class DiscoverPickupWordCollectionView: UICollectionView {
     init(frame: CGRect) {
         let collectionViewLayout = UICollectionViewFlowLayout()
         let cols: CGFloat = 6
-        let cellWidth: CGFloat = (frame.width - (cols - 1) * 8) / cols
+        let cellWidth: CGFloat = (frame.width - 24 - (cols - 1) * 12) / cols
         
         collectionViewLayout.itemSize = CGSize(width: cellWidth, height: cellWidth)
-        collectionViewLayout.minimumLineSpacing = 8
-        collectionViewLayout.minimumInteritemSpacing = 8
-        collectionViewLayout.sectionInset = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0)
+        collectionViewLayout.minimumLineSpacing = 12
+        collectionViewLayout.minimumInteritemSpacing = 12
+        collectionViewLayout.sectionInset = UIEdgeInsets(top: 12, left: 12, bottom: 12, right: 12)
         
         super.init(frame: frame, collectionViewLayout: collectionViewLayout)
         initView()
@@ -110,10 +110,6 @@ class DiscoverPickupWordCollectionViewCell: UICollectionViewCell {
     }
     
     func initView() {
-        
-        contentView.layer.cornerRadius = 4
-        contentView.layer.masksToBounds = true
-        
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
@@ -127,8 +123,8 @@ class DiscoverPickupWordCollectionViewCell: UICollectionViewCell {
         contentView.isHidden = !dataSource.word.active
         
         titleLabel.text = dataSource.word.text
-        titleLabel.setTextColor(dataSource.selected ? Theme.textColor.green : Theme.color.pickup.black)
-        contentView.backgroundColor = dataSource.selected ? Theme.textColor.green.withAlphaComponent(0.1) : Theme.color.grayBackground.withAlphaComponent(0.6)
+        titleLabel.setTextColor(Theme.textColor.white.withAlphaComponent(0.9))
+        contentView.backgroundColor = dataSource.selected ? Theme.textColor.black.withAlphaComponent(0.2) : Theme.color.black.withAlphaComponent(0.6)
         
     }
     

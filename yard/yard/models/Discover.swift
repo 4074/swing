@@ -30,7 +30,7 @@ struct PickupMatch {
     let index: Int
     let questions: [PickupQuestion]
     var words: [PickupWord]
-    let got: Bool
+    var got: Bool
 }
 
 struct PostItem {

@@ -15,8 +15,9 @@ class DiscoverPickupAnswerCollectionView: UICollectionView {
             self.reloadData()
         }
     }
+    var disableIndex: [Int] = []
     
-    var textColor: UIColor = Theme.color.pickup.black {
+    var textColor: UIColor = Theme.textColor.black {
         didSet {
             self.reloadData()
         }
@@ -64,8 +65,15 @@ extension DiscoverPickupAnswerCollectionView: UICollectionViewDataSource, UIColl
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Cell", for: indexPath) as! DiscoverPickupAnswerCollectionViewCell
         
 //        let cell = DiscoverPickupAnswerCollectionViewCell(frame: CGRect(x: 0, y: 0, width: itemSize.width, height: itemSize.height))
+        if disableIndex.contains(indexPath.row) {
+            cell.backgroundColor = Theme.color.white.withAlphaComponent(0.2)
+        }
+        
         let s = data[indexPath.row]
         cell.titleLabel.text = s
+        cell.backgroundColor = nil
+        
+        
         cell.titleLabel.textColor = textColor
         
         return cell
@@ -123,7 +131,7 @@ class DiscoverPickupAnswerCollectionViewCell: UICollectionViewCell {
     }
     
     func initView() {
-        let color = Theme.color.yixinList.yellow.dark.withAlphaComponent(0.8)
+        let color = Theme.color.black.withAlphaComponent(0.2)
         background = MiBackgroundView(frame: self.frame, lineColor: color, borderColor: color, lineWidth: 0.6, borderWidth: 0.6)
         contentView.addSubview(background)
         background.snp.makeConstraints { (make) in
@@ -136,7 +144,7 @@ class DiscoverPickupAnswerCollectionViewCell: UICollectionViewCell {
             make.edges.equalToSuperview()
         }
         titleLabel.setFont(Theme.font.text.withSize(18))
-        titleLabel.setTextColor(Theme.color.pickup.black)
+        titleLabel.setTextColor(Theme.color.black)
         titleLabel.textAlignment = .center
     }
     

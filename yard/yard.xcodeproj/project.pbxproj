@@ -96,6 +96,7 @@
 		FBA30E622057AAC100FA53E8 /* WikiAuthorTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E612057AAC100FA53E8 /* WikiAuthorTableView.swift */; };
 		FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E63205A1D0300FA53E8 /* WikiService.swift */; };
 		FBA30E66205A494500FA53E8 /* WikiAuthorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */; };
+		FBA50C5321AD3BDF00E55B98 /* CrashEye.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA50C5221AD3BDF00E55B98 /* CrashEye.swift */; };
 		FBAC6682211C5E91001EFE89 /* FavoriteDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */; };
 		FBAC6684211D2D1D001EFE89 /* AvatarNameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */; };
 		FBB2037C2143E22100112B7B /* UserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037B2143E22100112B7B /* UserViewController.swift */; };
@@ -245,6 +246,7 @@
 		FBA30E612057AAC100FA53E8 /* WikiAuthorTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiAuthorTableView.swift; sourceTree = "<group>"; };
 		FBA30E63205A1D0300FA53E8 /* WikiService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiService.swift; sourceTree = "<group>"; };
 		FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiAuthorViewController.swift; sourceTree = "<group>"; };
+		FBA50C5221AD3BDF00E55B98 /* CrashEye.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashEye.swift; sourceTree = "<group>"; };
 		FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteDetailViewController.swift; sourceTree = "<group>"; };
 		FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarNameView.swift; sourceTree = "<group>"; };
 		FBB2037B2143E22100112B7B /* UserViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserViewController.swift; sourceTree = "<group>"; };
@@ -398,6 +400,7 @@
 			isa = PBXGroup;
 			children = (
 				FB458A2C20492D6B001B769E /* Consts.swift */,
+				FBA50C5221AD3BDF00E55B98 /* CrashEye.swift */,
 				FB458A2A20492D6B001B769E /* DeviceInfo.swift */,
 				FB458A2D20492D6B001B769E /* NotificationName.swift */,
 				FB458A2F20492D6B001B769E /* Request.swift */,
@@ -489,8 +492,8 @@
 			children = (
 				FB458A59204930D3001B769E /* DiscoverViewController.swift */,
 				FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */,
-				FB6393B1207F847000511361 /* DiscoverPickupMatchViewController.swift */,
 				FB4C88A3208319C200617407 /* DiscoverPickupListViewController.swift */,
+				FB6393B1207F847000511361 /* DiscoverPickupMatchViewController.swift */,
 				FBBAFEEC2138243600E7362E /* DiscoverPostViewController.swift */,
 			);
 			path = discover;
@@ -831,6 +834,7 @@
 				"${BUILT_PRODUCTS_DIR}/SwiftyJSON/SwiftyJSON.framework",
 				"${BUILT_PRODUCTS_DIR}/TextFieldEffects/TextFieldEffects.framework",
 				"${BUILT_PRODUCTS_DIR}/Toast-Swift/Toast_Swift.framework",
+				"${BUILT_PRODUCTS_DIR}/VisualEffectView/VisualEffectView.framework",
 				"${BUILT_PRODUCTS_DIR}/ZLSwipeableViewSwift/ZLSwipeableViewSwift.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
@@ -867,6 +871,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftyJSON.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TextFieldEffects.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Toast_Swift.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/VisualEffectView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ZLSwipeableViewSwift.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -939,6 +944,7 @@
 				FBA30E602057788000FA53E8 /* UTabControl.swift in Sources */,
 				FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */,
 				FB63B7D3213BFF64004CFFF4 /* RefreshAnimator.swift in Sources */,
+				FBA50C5321AD3BDF00E55B98 /* CrashEye.swift in Sources */,
 				FBA04170210DC25700F5DB3B /* HomeService.swift in Sources */,
 				FBBAFEED2138243600E7362E /* DiscoverPostViewController.swift in Sources */,
 				FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */,

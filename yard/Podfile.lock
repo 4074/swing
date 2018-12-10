@@ -87,6 +87,7 @@ PODS:
   - SwiftyJSON (4.1.0)
   - TextFieldEffects (1.4.0)
   - Toast-Swift (3.0.1)
+  - VisualEffectView (3.0.2)
   - ZLSwipeableViewSwift (0.0.8)
 
 DEPENDENCIES:
@@ -117,6 +118,7 @@ DEPENDENCIES:
   - SwiftyJSON
   - TextFieldEffects
   - Toast-Swift
+  - VisualEffectView
   - ZLSwipeableViewSwift (from `https://github.com/zhxnlai/ZLSwipeableViewSwift`)
 
 SPEC REPOS:
@@ -149,6 +151,7 @@ SPEC REPOS:
     - SwiftyJSON
     - TextFieldEffects
     - Toast-Swift
+    - VisualEffectView
 
 EXTERNAL SOURCES:
   DKImagePickerController:
@@ -218,8 +221,9 @@ SPEC CHECKSUMS:
   SwiftyJSON: c29297daf073d2aa016295d5809cdd68045c39b3
   TextFieldEffects: 4ee41b5216e674d55fb6ac25107bf1af7629176f
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
+  VisualEffectView: 42c25f5a3c643d7c3021a3e50dac9946642225d7
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: eebfb2508489ba27f719d21059207ae7a23831e1
+PODFILE CHECKSUM: 4c779c3be731f712d80f0d281fa45a56ae62ea8d
 
 COCOAPODS: 1.5.2

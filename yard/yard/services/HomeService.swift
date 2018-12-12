@@ -26,14 +26,17 @@ class HomeServive {
             var result = [Any]()
             
             for (_, item) in data["list"] {
-                if item["type"] == "recommend" {
+                let type = item["type"].stringValue
+                if type == "recommend" {
                     result.append(HomeRecommendData(
                         image: item["image"].stringValue,
                         content: item["content"].stringValue,
                         author: item["author"].stringValue
                     ))
-                } else if item["type"] == "readRank" {
+                } else if type == "readRank" {
                     result.append(HomeReadRank.parse(json: item))
+                } else if type == "kr" {
+                    result.append(HomeKr.parse(json: item))
                 }
             }
             

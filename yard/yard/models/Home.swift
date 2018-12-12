@@ -41,6 +41,35 @@ struct HomeReadRank {
     }
 }
 
+struct HomeKr {
+    let title: String
+    let mode: HomeKrMode
+    let description: String
+    let author: String
+    let content: [String]
+    
+    static func parse(json: JSON) -> HomeKr {
+        var content = [String]()
+        
+        for (_, item) in json["content"] {
+            content.append(item.stringValue)
+        }
+        
+        return HomeKr(
+            title: json["title"].stringValue,
+            mode: json["mode"].stringValue == "朝" ? .m : .e,
+            description: json["description"].stringValue,
+            author: json["author"].stringValue,
+            content: content
+        )
+    }
+}
+
+enum HomeKrMode: String {
+    case m = "朝"
+    case e = "夕"
+}
+
 struct HomeReadRankItem {
     let user: UserLite
     let score: Int

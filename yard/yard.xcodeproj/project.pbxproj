@@ -97,6 +97,8 @@
 		FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E63205A1D0300FA53E8 /* WikiService.swift */; };
 		FBA30E66205A494500FA53E8 /* WikiAuthorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */; };
 		FBA50C5321AD3BDF00E55B98 /* CrashEye.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA50C5221AD3BDF00E55B98 /* CrashEye.swift */; };
+		FBA50C7321BE964500E55B98 /* HomeCardKrView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA50C7221BE964500E55B98 /* HomeCardKrView.swift */; };
+		FBA50C7921BFF2AB00E55B98 /* fht_cxs_fan.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FBA50C7821BFF2AB00E55B98 /* fht_cxs_fan.ttf */; };
 		FBAC6682211C5E91001EFE89 /* FavoriteDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */; };
 		FBAC6684211D2D1D001EFE89 /* AvatarNameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */; };
 		FBB2037C2143E22100112B7B /* UserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037B2143E22100112B7B /* UserViewController.swift */; };
@@ -247,6 +249,8 @@
 		FBA30E63205A1D0300FA53E8 /* WikiService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiService.swift; sourceTree = "<group>"; };
 		FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiAuthorViewController.swift; sourceTree = "<group>"; };
 		FBA50C5221AD3BDF00E55B98 /* CrashEye.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashEye.swift; sourceTree = "<group>"; };
+		FBA50C7221BE964500E55B98 /* HomeCardKrView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardKrView.swift; sourceTree = "<group>"; };
+		FBA50C7821BFF2AB00E55B98 /* fht_cxs_fan.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = fht_cxs_fan.ttf; sourceTree = "<group>"; };
 		FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteDetailViewController.swift; sourceTree = "<group>"; };
 		FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarNameView.swift; sourceTree = "<group>"; };
 		FBB2037B2143E22100112B7B /* UserViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserViewController.swift; sourceTree = "<group>"; };
@@ -547,6 +551,7 @@
 		FB458A6820494C01001B769E /* fonts */ = {
 			isa = PBXGroup;
 			children = (
+				FBA50C7821BFF2AB00E55B98 /* fht_cxs_fan.ttf */,
 				FB458A6920494C70001B769E /* fz_song_fan.ttf */,
 			);
 			path = fonts;
@@ -559,6 +564,7 @@
 				FB816D642060B458001703A7 /* HomeCardView.swift */,
 				FBA0416D210D877500F5DB3B /* HomeCardRecommendView.swift */,
 				FB4E192B2170C42D00A7DDBF /* HomeCardReadRankView.swift */,
+				FBA50C7221BE964500E55B98 /* HomeCardKrView.swift */,
 			);
 			path = home;
 			sourceTree = "<group>";
@@ -770,6 +776,7 @@
 			files = (
 				FB2FB4B3204900B300764D80 /* LaunchScreen.storyboard in Resources */,
 				FB2FB4B0204900B300764D80 /* Assets.xcassets in Resources */,
+				FBA50C7921BFF2AB00E55B98 /* fht_cxs_fan.ttf in Resources */,
 				FB458A6A20494C70001B769E /* fz_song_fan.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -940,6 +947,7 @@
 				FB6C3599214E968B00D69FBF /* MineEditUsernameViewController.swift in Sources */,
 				FBAC6684211D2D1D001EFE89 /* AvatarNameView.swift in Sources */,
 				FBFA20B3215A549E00741741 /* TagsView.swift in Sources */,
+				FBA50C7321BE964500E55B98 /* HomeCardKrView.swift in Sources */,
 				FB458A602049314A001B769E /* Setting.swift in Sources */,
 				FBA30E602057788000FA53E8 /* UTabControl.swift in Sources */,
 				FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */,

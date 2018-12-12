@@ -64,6 +64,7 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>fz_song_fan.ttf</string>
+		<string>fht_cxs_fan.ttf</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>

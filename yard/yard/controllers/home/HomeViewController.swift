@@ -89,6 +89,11 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
                 c.dataSource = rank
                 c.controller = self
                 card = c
+            } else if let kr = item as? HomeKr {
+                let c = HomeCardKrView()
+                c.dataSource = kr
+                c.controller = self
+                card = c
             }
             
             if let card = card {

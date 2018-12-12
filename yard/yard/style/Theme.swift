@@ -206,6 +206,7 @@ class Theme {
     
     struct font {
         static let poem = UIFont(name: "FZFangSong-Z02T", size: 14)!
+        static let xs = UIFont(name: "FZYingBiXingShu-S16T", size: 14)!
         static let text = UIFont.systemFont(ofSize: 14)
         static let boldText = UIFont.boldSystemFont(ofSize: 14)
     }

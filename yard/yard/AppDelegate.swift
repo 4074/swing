@@ -42,9 +42,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CrashEyeDelegate {
         self.window?.backgroundColor = UIColor.white
         self.window?.makeKeyAndVisible()
         
-//        for n in UIFont.familyNames {
-//            print(n)
-//        }
+        for n in UIFont.familyNames {
+            print(n)
+        }
         
         return true
     }

@@ -27,6 +27,7 @@ struct HomeReadRank {
     let data: [HomeReadRankItem]
     
     static func parse(json: JSON) -> HomeReadRank {
+        let json = json["data"]
         var data = [HomeReadRankItem]()
         
         for (_, item) in json["data"] {
@@ -42,6 +43,7 @@ struct HomeReadRank {
 }
 
 struct HomeKr {
+    let id: String
     let title: String
     let mode: HomeKrMode
     let description: String
@@ -49,17 +51,19 @@ struct HomeKr {
     let content: [String]
     
     static func parse(json: JSON) -> HomeKr {
+        let data = json["data"]
         var content = [String]()
         
-        for (_, item) in json["content"] {
+        for (_, item) in data["content"] {
             content.append(item.stringValue)
         }
         
         return HomeKr(
-            title: json["title"].stringValue,
-            mode: json["mode"].stringValue == "朝" ? .m : .e,
-            description: json["description"].stringValue,
-            author: json["author"].stringValue,
+            id: data["id"].stringValue,
+            title: data["title"].stringValue,
+            mode: data["mode"].stringValue == "朝" ? .m : .e,
+            description: data["description"].stringValue,
+            author: data["author"].stringValue,
             content: content
         )
     }

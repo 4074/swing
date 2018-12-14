@@ -134,4 +134,17 @@ class HomeCardKrView: HomeCardView {
         authorLineLabel.numberOfLines = 0
         authorLineLabel.text = "|\n|"
     }
+    
+    override func handleSelect() {
+        let next = WikiPoetryDetailViewController()
+        let poetry = WikiPoetrySummaryItem(
+            id: dataSource.id,
+            title: "",
+            description: "",
+            author: "",
+            dynasty: ""
+        )
+        next.poetry = poetry
+        controller?.navigationController?.pushViewController(next, animated: true)
+    }
 }

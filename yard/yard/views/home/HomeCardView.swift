@@ -11,6 +11,11 @@ import UIKit
 class HomeCardView: UIView {
 
     var contentView: UIView!
+    var selectable: Bool {
+        get {
+            return true
+        }
+    }
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -36,6 +41,14 @@ class HomeCardView: UIView {
         }
         contentView.layer.cornerRadius = 8
         contentView.layer.masksToBounds = true
+        
+        if selectable {
+            let tap = UITapGestureRecognizer(target: self, action: #selector(handleSelect))
+            contentView.addGestureRecognizer(tap)
+        }
     }
 
+    @objc func handleSelect() {
+        
+    }
 }

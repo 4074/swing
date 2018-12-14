@@ -20,6 +20,12 @@ class HomeCardReadRankView: HomeCardView {
     }
     var controller: UIViewController?
     
+    override var selectable: Bool {
+        get {
+            return false
+        }
+    }
+    
     override func initView() {
         super.initView()
         

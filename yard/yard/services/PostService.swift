@@ -19,6 +19,7 @@ fileprivate enum urls: String {
     case like = "post/like"
     case comment = "post/comment"
     case comments = "post/comments"
+    case view = "post/view"
 }
 
 class PostService {
@@ -116,5 +117,9 @@ class PostService {
             
             return (comments, response["lastId"].intValue, response["hasMore"].boolValue)
         }
+    }
+    
+    static func viewPost(id: Int, uid: Int) -> Promise<JSON> {
+        return Request.post(urls.view.rawValue, params: ["id": id, "uid": uid])
     }
 }

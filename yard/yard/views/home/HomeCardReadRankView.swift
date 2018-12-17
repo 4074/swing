@@ -18,7 +18,6 @@ class HomeCardReadRankView: HomeCardView {
             render()
         }
     }
-    var controller: UIViewController?
     
     override var selectable: Bool {
         get {

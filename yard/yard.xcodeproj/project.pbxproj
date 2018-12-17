@@ -86,6 +86,7 @@
 		FB8E7F98211F0CD600D7CCCB /* FavoriteFollowViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F97211F0CD600D7CCCB /* FavoriteFollowViewController.swift */; };
 		FB8E7F9A21204FE000D7CCCB /* TableLoadingFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F9921204FE000D7CCCB /* TableLoadingFooterView.swift */; };
 		FB8E7F9C21206D4900D7CCCB /* FollowButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F9B21206D4900D7CCCB /* FollowButton.swift */; };
+		FB8F545721C7D3B60015324E /* HomeCardHotPostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8F545621C7D3B60015324E /* HomeCardHotPostView.swift */; };
 		FB9A4289212913E300BF0DEA /* EditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9A4288212913E300BF0DEA /* EditorViewController.swift */; };
 		FB9A428B21294B7600BF0DEA /* PostService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9A428A21294B7600BF0DEA /* PostService.swift */; };
 		FB9D5E6C206A45B0000D813C /* DiscoverApplicationCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9D5E6B206A45B0000D813C /* DiscoverApplicationCollectionView.swift */; };
@@ -238,6 +239,7 @@
 		FB8E7F97211F0CD600D7CCCB /* FavoriteFollowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteFollowViewController.swift; sourceTree = "<group>"; };
 		FB8E7F9921204FE000D7CCCB /* TableLoadingFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableLoadingFooterView.swift; sourceTree = "<group>"; };
 		FB8E7F9B21206D4900D7CCCB /* FollowButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowButton.swift; sourceTree = "<group>"; };
+		FB8F545621C7D3B60015324E /* HomeCardHotPostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardHotPostView.swift; sourceTree = "<group>"; };
 		FB9A4288212913E300BF0DEA /* EditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorViewController.swift; sourceTree = "<group>"; };
 		FB9A428A21294B7600BF0DEA /* PostService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostService.swift; sourceTree = "<group>"; };
 		FB9D5E6B206A45B0000D813C /* DiscoverApplicationCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverApplicationCollectionView.swift; sourceTree = "<group>"; };
@@ -565,6 +567,7 @@
 				FBA0416D210D877500F5DB3B /* HomeCardRecommendView.swift */,
 				FB4E192B2170C42D00A7DDBF /* HomeCardReadRankView.swift */,
 				FBA50C7221BE964500E55B98 /* HomeCardKrView.swift */,
+				FB8F545621C7D3B60015324E /* HomeCardHotPostView.swift */,
 			);
 			path = home;
 			sourceTree = "<group>";
@@ -957,6 +960,7 @@
 				FBBAFEED2138243600E7362E /* DiscoverPostViewController.swift in Sources */,
 				FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */,
 				FBFA20A92153BEA200741741 /* CitySelectViewController.swift in Sources */,
+				FB8F545721C7D3B60015324E /* HomeCardHotPostView.swift in Sources */,
 				FB6393B2207F847000511361 /* DiscoverPickupMatchViewController.swift in Sources */,
 				FBC75A54212304CA0088AA49 /* ShareButtonView.swift in Sources */,
 				FBD30A9C21154E2E00083838 /* WikiLikeListView.swift in Sources */,

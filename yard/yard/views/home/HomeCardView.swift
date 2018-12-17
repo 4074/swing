@@ -16,6 +16,7 @@ class HomeCardView: UIView {
             return true
         }
     }
+    var controller: UIViewController?
     
     override init(frame: CGRect) {
         super.init(frame: frame)

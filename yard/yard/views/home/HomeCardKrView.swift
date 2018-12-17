@@ -23,7 +23,6 @@ class HomeCardKrView: HomeCardView {
             render()
         }
     }
-    var controller: UIViewController?
     
     var colors: [String: (head: String, background: String, text: String, description: String)] = [
         "blue": ("#daf7f4", "#f1fcfb", "#05334c", "#70939d"),

@@ -37,6 +37,8 @@ class HomeServive {
                     result.append(HomeReadRank.parse(json: item))
                 } else if type == "kr" {
                     result.append(HomeKr.parse(json: item))
+                } else if type == "hotPost" {
+                    result.append(HomeHotPost.parse(json: item))
                 }
             }
             

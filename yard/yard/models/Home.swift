@@ -87,3 +87,25 @@ struct HomeReadRankItem {
         )
     }
 }
+
+struct HomeHotPost {
+    let id: Int
+    let author: UserLite
+    let content: String
+    let image: String
+    let date: Int
+    let poetry: WikiPoetryContent?
+    
+    static func parse(json: JSON) -> HomeHotPost {
+        let data = json["data"]
+        let poetry = WikiService.getPoetryContentFromJSON(json: data["poetry"])
+        return HomeHotPost(
+            id: data["id"].intValue,
+            author: UserLite.parse(json: data["author"]),
+            content: data["content"].stringValue,
+            image: data["image"].stringValue,
+            date: data["date"].intValue,
+            poetry: poetry.id.isEmpty ? nil : poetry
+        )
+    }
+}

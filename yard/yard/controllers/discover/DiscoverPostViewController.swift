@@ -92,6 +92,7 @@ class DiscoverPostViewController: InputEditorViewController {
             PostService.loadDetail(id: id).then{ result -> Void in
                 self.post = result
                 self.renderPost()
+                self.addViewCount()
                 self.loadComments()
                 }.catch { (error) in
                     self.displayToast(message: error.localizedDescription)
@@ -100,8 +101,17 @@ class DiscoverPostViewController: InputEditorViewController {
             }
         } else {
             renderPost()
+            addViewCount()
             loadComments()
         }
+    }
+    
+    func addViewCount() {
+        var uid: Int = -1
+        if let user = AuthServive.user {
+            uid = user.id
+        }
+        _ = PostService.viewPost(id: post.id, uid: uid)
     }
     
     func renderPost() {

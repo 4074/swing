@@ -78,6 +78,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func renderCardView() {
+        let cardFrame = CGRect(x: 0, y: 0, width: cardWidth, height: view.frame.height - cardInset * 2 - Consts.height.navigationBar - Consts.height.tabBar)
         for (index, item) in dataSource.enumerated() {
             var card: HomeCardView?
             if let recommend = item as? HomeRecommendData {
@@ -92,6 +93,11 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
             } else if let kr = item as? HomeKr {
                 let c = HomeCardKrView()
                 c.dataSource = kr
+                c.controller = self
+                card = c
+            } else if let hotPost = item as? HomeHotPost {
+                let c = HomeCardHotPostView(frame: cardFrame)
+                c.dataSource = hotPost
                 c.controller = self
                 card = c
             }

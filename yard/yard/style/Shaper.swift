@@ -12,8 +12,10 @@ import IoniconsKit
 import ExtensionKit
 import SwiftIcons
 import LCActionSheet
+import Haneke
 
 class Shaper {
+    
     static func setDefaultNavigationBar(bar: DefaultNavigationBar, title: String = "") {
         bar.pushItem(UINavigationItem(title: title), animated: false)
         bar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.textColor.navigation]
@@ -161,6 +163,9 @@ class Shaper {
         if setNilBefore { imageView.image = nil }
         
         if let url = URL(string: url) {
+//            Shared.imageCache.fetch(URL: url).onSuccess { (image) in
+//                imageView.image = image
+//            }
             imageView.hnk_setImageFromURL(url)
         } else {
             imageView.image = nil

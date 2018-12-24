@@ -35,7 +35,7 @@ class HomeCardView: UIView {
         
         self.layer.roundCornersWithShadow(radius: 8)
         
-        contentView = UIView()
+        contentView = UIView(frame: bounds)
         self.addSubview(contentView)
         contentView.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()

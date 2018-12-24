@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import VisualEffectView
 
 class HomeCardHotPostView: HomeCardView {
 
@@ -15,6 +16,7 @@ class HomeCardHotPostView: HomeCardView {
     var dateLabel: UILabel!
     var contentLabel: UILabel!
     var imageView: UIImageView!
+    var poetryView: PostPoetryView!
     var dataSource: HomeHotPost! {
         didSet {
             render()
@@ -79,7 +81,39 @@ class HomeCardHotPostView: HomeCardView {
             make.bottom.equalToSuperview()
         }
         imageView.contentMode = .scaleAspectFill
+        imageView.clipsToBounds = true
         
+        if let poetry = dataSource.poetry {
+            poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: contentView.frame.width, height: 0))
+            poetryView.titleLabel.font = Theme.font.text.withSize(18)
+            var attributes = PostPoetryView.getContentTextAttributes()
+            attributes[NSAttributedStringKey.font] = Theme.font.text.withSize(16)
+            poetryView.render(data: poetry, attributes: attributes, maxHeight: 100)
+            let visualEffectView = VisualEffectView(frame: CGRect(x: 0, y: 0, width: contentView.frame.width, height: poetryView.frame.height + 4))
+            visualEffectView.colorTint = Theme.color.black
+            visualEffectView.colorTintAlpha = 0.4
+            visualEffectView.blurRadius = 8
+            contentView.addSubview(visualEffectView)
+            visualEffectView.snp.makeConstraints { (make) in
+                make.leading.equalToSuperview()
+                make.trailing.equalToSuperview()
+                make.bottom.equalTo(imageView)
+                make.height.equalTo(visualEffectView.frame.height)
+            }
+            
+            contentView.addSubview(poetryView)
+            poetryView.snp.makeConstraints { (make) in
+                make.leading.equalToSuperview()
+                make.trailing.equalToSuperview()
+                make.bottom.equalTo(imageView)
+                make.height.equalTo(poetryView.frame.height)
+            }
+            poetryView.lineView.backgroundColor = .clear
+            poetryView.backgroundColor = .clear
+            poetryView.titleLabel.textColor = .white
+            poetryView.contentLabel.textColor = .white
+            poetryView.layer.cornerRadius = 0
+        }
         
         avatarView.render(data: dataSource.author)
         nameButton.render(data: dataSource.author)

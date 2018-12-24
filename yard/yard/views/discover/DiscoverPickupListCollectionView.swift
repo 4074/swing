@@ -10,8 +10,16 @@ import UIKit
 
 class DiscoverPickupListCollectionView: UICollectionView {
     
+    var lastGot: Int = 0
     var data = [PickupMatch]() {
         didSet {
+            lastGot = 0
+            for item in data {
+                if !item.got {
+                    lastGot = (item.index - 1)
+                    break
+                }
+            }
             self.reloadData()
         }
     }
@@ -68,6 +76,9 @@ extension DiscoverPickupListCollectionView: UICollectionViewDataSource, UICollec
         let match = data[indexPath.row]
         
         cell.renderView(match: match, active: isActive(index: indexPath.row))
+        let diff = Float(match.index - lastGot)
+        let opacity = diff <= 0 ? 1 : (diff >= 16 ? 0 : (diff <= 4 ? 1 : (1 - ((diff - 4) / 12))))
+        cell.layer.opacity = opacity
         
         return cell
     }
@@ -125,7 +136,7 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
             make.edges.equalToSuperview()
         }
         lockLabel.setFont(UIFont.ionicon(of: 20))
-        lockLabel.textColor = Theme.textColor.white.withAlphaComponent(0.6)
+        lockLabel.textColor = Theme.textColor.black.withAlphaComponent(0.8) //Theme.textColor.white.withAlphaComponent(0.2)
         lockLabel.textAlignment = .center
         lockLabel.text = String.ionicon(with: .iosLock)
     }

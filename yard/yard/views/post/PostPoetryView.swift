@@ -19,6 +19,9 @@ class PostPoetryView: UIView {
     var didSelected: ((WikiPoetryContent?) -> Void)?
     var controller: UIViewController?
     
+    var titleSpacing: CGFloat = 4
+    var insets: UIEdgeInsets = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16)
+    
     var active: Bool = false {
         didSet {
             backgroundColor = active ? Theme.color.grayBackground : Theme.color.grayBackgroundCellSelected
@@ -86,9 +89,9 @@ class PostPoetryView: UIView {
         titleLabel = UILabel()
         addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview().inset(16)
-            make.trailing.equalToSuperview().inset(16)
-            make.top.equalToSuperview().inset(12)
+            make.leading.equalToSuperview().inset(insets.left)
+            make.trailing.equalToSuperview().inset(insets.right)
+            make.top.equalToSuperview().inset(insets.top)
             make.height.equalTo(20)
         }
         titleLabel.font = Theme.font.text.withSize(16)
@@ -99,7 +102,7 @@ class PostPoetryView: UIView {
         contentLabel.snp.makeConstraints { (make) in
             make.leading.equalTo(titleLabel)
             make.trailing.equalTo(titleLabel)
-            make.top.equalTo(titleLabel.snp.bottom).offset(4)
+            make.top.equalTo(titleLabel.snp.bottom).offset(titleSpacing)
             make.height.equalTo(0)
         }
         contentLabel.numberOfLines = 4
@@ -121,16 +124,17 @@ class PostPoetryView: UIView {
         return textAttributes
     }
     
-    func render(data: WikiPoetryContent?) {
+    func render(data: WikiPoetryContent?, attributes: [NSAttributedStringKey : Any] = [:], maxHeight: CGFloat? = nil) {
         dataSource = data
-        let height = PostPoetryView.computeHeight(width: frame.width, data: data)
+        let attributes = attributes.isEmpty ? PostPoetryView.getContentTextAttributes() : attributes
+        let height = PostPoetryView.computeHeight(width: frame.width, data: data, attributes: attributes, maxHeight: maxHeight)
         if let p = data {
             titleLabel.text = p.title
             contentLabel.snp.updateConstraints { (make) in
                 make.height.equalTo(height.content)
             }
             let text = p.paragraghs.joined(separator: "\n")
-            contentLabel.attributedText = NSAttributedString(string: text, attributes: PostPoetryView.getContentTextAttributes())
+            contentLabel.attributedText = NSAttributedString(string: text, attributes: attributes)
             contentLabel.lineBreakMode = .byTruncatingTail
 
         } else {
@@ -149,14 +153,16 @@ class PostPoetryView: UIView {
         lineView.backgroundColor = Theme.color.tint
     }
     
-    static func computeHeight(width: CGFloat, data: WikiPoetryContent?, minHeight: CGFloat = minHeight) -> (view: CGFloat, content: CGFloat) {
+    static func computeHeight(width: CGFloat, data: WikiPoetryContent?, minHeight: CGFloat = minHeight, attributes: [NSAttributedStringKey : Any] = [:], maxHeight: CGFloat? = nil) -> (view: CGFloat, content: CGFloat) {
         var height = minHeight
         var textHeight: CGFloat = 0
+        let attributes = attributes.isEmpty ? PostPoetryView.getContentTextAttributes() : attributes
         if let p = data {
-            textHeight = maxTextHeight
+            let maxHeight = maxHeight ?? maxTextHeight
+            textHeight = maxHeight
             let text = p.paragraghs.joined(separator: "\n")
-            textHeight = text.height(width: width - 32, attributes: PostPoetryView.getContentTextAttributes())
-            textHeight = min(textHeight, maxTextHeight)
+            textHeight = text.height(width: width - 32, attributes: attributes)
+            textHeight = min(textHeight, maxHeight)
             
             height = textHeight + 16 + 20 + 12
         }

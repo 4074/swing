@@ -277,7 +277,7 @@ class UserViewController: BaseViewController {
     func renderView() {
         let selfText = AuthServive.getSelfText(u: dataSource.user)
         
-        Shaper.setImage(imageView: userBackgroundView, url: dataSource.user.cover)
+        Shaper.setImage(imageView: userBackgroundView, url: dataSource.user.cover, setNilBefore: false)
         signatureLabel.text = dataSource.user.signature
         tagsView.render(data: dataSource.user.getTags())
         tagsView.snp.updateConstraints { (make) in

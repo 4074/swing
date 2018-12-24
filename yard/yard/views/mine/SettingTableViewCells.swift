@@ -11,6 +11,7 @@ import UIKit
 class SettingTableViewDefaultCell: TableViewSeparatorCell {
     
     var titleLabel: UILabel!
+    var arrowLabel: UILabel!
     
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -33,6 +34,15 @@ class SettingTableViewDefaultCell: TableViewSeparatorCell {
         }
         titleLabel.setFont(14)
         titleLabel.setTextColor(Theme.textColor.black)
+        
+        arrowLabel = UILabel()
+        contentView.addSubview(arrowLabel)
+        arrowLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.trailing.equalToSuperview().inset(16)
+        }
+        arrowLabel.textColor = Theme.textColor.extraLightGray
+        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16)
     }
 }
 
@@ -89,5 +99,31 @@ class SettingTableViewSwitchCell: SettingTableViewTipsCell {
             make.trailing.equalToSuperview().offset(-16)
             make.centerY.equalToSuperview()
         }
+    }
+}
+
+class SettingTableViewLogoutCell: TableViewSeparatorCell {
+    var titleLabel: UILabel!
+    
+    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        self.selectedBackgroundView = UIView()
+        self.selectedBackgroundView?.backgroundColor = Theme.color.grayBackgroundCellSelected
+        
+        titleLabel = UILabel()
+        contentView.addSubview(titleLabel)
+        titleLabel.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+        }
+        titleLabel.setFont(14)
+        titleLabel.setTextColor(Theme.textColor.red)
     }
 }

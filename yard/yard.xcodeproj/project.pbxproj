@@ -11,6 +11,7 @@
 		FB066263211B0A2B0043F136 /* MineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066262211B0A2B0043F136 /* MineService.swift */; };
 		FB066265211BE13B0043F136 /* FavoriteListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066264211BE13B0043F136 /* FavoriteListViewController.swift */; };
 		FB066267211C14DF0043F136 /* FavoriteListTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066266211C14DF0043F136 /* FavoriteListTableView.swift */; };
+		FB0D3A9921D100BC00E38671 /* FeedbackViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB0D3A9821D100BC00E38671 /* FeedbackViewController.swift */; };
 		FB102002213F7E6800ADDC98 /* OverlayPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB102001213F7E6800ADDC98 /* OverlayPlugin.swift */; };
 		FB15DA5B212AF76E00DD1101 /* PostTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB15DA5A212AF76E00DD1101 /* PostTableViewCell.swift */; };
 		FB1BDFA3211AB438008A063E /* FavoriteSelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA2211AB438008A063E /* FavoriteSelectViewController.swift */; };
@@ -162,6 +163,7 @@
 		FB066262211B0A2B0043F136 /* MineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineService.swift; sourceTree = "<group>"; };
 		FB066264211BE13B0043F136 /* FavoriteListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListViewController.swift; sourceTree = "<group>"; };
 		FB066266211C14DF0043F136 /* FavoriteListTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListTableView.swift; sourceTree = "<group>"; };
+		FB0D3A9821D100BC00E38671 /* FeedbackViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackViewController.swift; sourceTree = "<group>"; };
 		FB102001213F7E6800ADDC98 /* OverlayPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayPlugin.swift; sourceTree = "<group>"; };
 		FB15DA5A212AF76E00DD1101 /* PostTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostTableViewCell.swift; sourceTree = "<group>"; };
 		FB1BDFA2211AB438008A063E /* FavoriteSelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteSelectViewController.swift; sourceTree = "<group>"; };
@@ -528,6 +530,7 @@
 				FBFA20BC216395D000741741 /* MineNotifyViewController.swift */,
 				FBBDF8E621109B86000CFF3D /* SettingViewController.swift */,
 				FBBEEBAD2126AFF3008A9D0B /* ReadHistoryViewController.swift */,
+				FB0D3A9821D100BC00E38671 /* FeedbackViewController.swift */,
 			);
 			path = mine;
 			sourceTree = "<group>";
@@ -826,6 +829,7 @@
 				"${BUILT_PRODUCTS_DIR}/HanekeSwift/Haneke.framework",
 				"${BUILT_PRODUCTS_DIR}/IoniconsKit/IoniconsKit.framework",
 				"${BUILT_PRODUCTS_DIR}/JXPhotoBrowser/JXPhotoBrowser.framework",
+				"${BUILT_PRODUCTS_DIR}/KMPlaceholderTextView/KMPlaceholderTextView.framework",
 				"${BUILT_PRODUCTS_DIR}/Kingfisher/Kingfisher.framework",
 				"${BUILT_PRODUCTS_DIR}/LCActionSheet/LCActionSheet.framework",
 				"${BUILT_PRODUCTS_DIR}/Masonry/Masonry.framework",
@@ -863,6 +867,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Haneke.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/IoniconsKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/JXPhotoBrowser.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/KMPlaceholderTextView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Kingfisher.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LCActionSheet.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Masonry.framework",
@@ -957,6 +962,7 @@
 				FB63B7D3213BFF64004CFFF4 /* RefreshAnimator.swift in Sources */,
 				FBA50C5321AD3BDF00E55B98 /* CrashEye.swift in Sources */,
 				FBA04170210DC25700F5DB3B /* HomeService.swift in Sources */,
+				FB0D3A9921D100BC00E38671 /* FeedbackViewController.swift in Sources */,
 				FBBAFEED2138243600E7362E /* DiscoverPostViewController.swift in Sources */,
 				FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */,
 				FBFA20A92153BEA200741741 /* CitySelectViewController.swift in Sources */,

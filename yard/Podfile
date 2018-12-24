@@ -30,6 +30,7 @@ def pods
     pod 'HXPhotoPicker'
     pod 'Socket.IO-Client-Swift', '~> 13.3.0'
     pod 'VisualEffectView'
+    pod 'KMPlaceholderTextView'
 end
 
 target ‘yard’ do

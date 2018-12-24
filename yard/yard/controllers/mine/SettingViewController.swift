@@ -15,9 +15,9 @@ class SettingViewController: UIViewController {
     var tableView: UITableView!
     
     var cellTypes = [
-        ["wifi", "feedback", "clear"],
         ["account", "notification"],
-        ["device", "lisence", "upgrate", "logout"]
+        ["feedback", "about"],
+        ["logout"]
     ]
     
     override func viewDidLoad() {
@@ -38,9 +38,9 @@ class SettingViewController: UIViewController {
             make.top.equalTo(navigationBar.snp.bottom)
             make.bottom.equalToSuperview()
         }
-        tableView.tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: 0, height: 16))
+        tableView.tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: 0, height: 12))
         tableView.tableFooterView = UIView()
-        tableView.sectionHeaderHeight = 16
+        tableView.sectionHeaderHeight = 12
         tableView.sectionFooterHeight = 0
         tableView.backgroundColor = Theme.color.grayBackground
         tableView.separatorStyle = .none
@@ -83,55 +83,48 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let row = indexPath.row
-        switch indexPath.section {
-        case 0:
-            if row == 0 {
-                let cell = SettingTableViewSwitchCell()
-                cell.hasTopSeparator = false
-                cell.titleLabel.text = "省流量模式"
-                cell.tipsLabel.text = "仅在 WiFi 环境下才会自动加载图片"
-                cell.switchView.isOn = MainService.setting.withoutImageOnWifi
-                cell.switchView.addTarget(self, action: #selector(self.handleImageDownloadSetting(sender:)), for: .valueChanged)
-                return cell
-            } else if row == 1 {
-                let cell = SettingTableViewSwitchCell()
-                cell.titleLabel.text = "摇动发送反馈"
-                cell.tipsLabel.text = "遇到问题？摇一摇手机就能反馈～"
-                return cell
-            } else {
-                let cell = SettingTableViewTipsCell()
-                cell.hasBottomSeparator = false
-                cell.titleLabel.text = "清除缓存"
-                cell.tipsLabel.text = "包括图片、文字缓存（共5.00MB）"
-                return cell
-            }
-        case 1:
+        let type = cellTypes[indexPath.section][indexPath.row]
+        switch type {
+//        case "wifi":
+//            let cell = SettingTableViewSwitchCell()
+//            cell.hasTopSeparator = false
+//            cell.titleLabel.text = "省流量模式"
+//            cell.tipsLabel.text = "仅在 WiFi 环境下才会自动加载图片"
+//            cell.switchView.isOn = MainService.setting.withoutImageOnWifi
+//            cell.switchView.addTarget(self, action: #selector(self.handleImageDownloadSetting(sender:)), for: .valueChanged)
+//            return cell
+//        case "clear":
+//            let cell = SettingTableViewTipsCell()
+//            cell.hasBottomSeparator = false
+//            cell.titleLabel.text = "清除缓存"
+//            cell.tipsLabel.text = "包括图片、文字缓存（共5.00MB）"
+//            return cell
+        case "account":
             let cell = SettingTableViewDefaultCell()
-            if row == 0 {
-                cell.hasTopSeparator = false
-                cell.titleLabel.text = "帐号和密码"
-            } else {
-                cell.hasBottomSeparator = false
-                cell.titleLabel.text = "推送消息设置"
-            }
+            cell.hasTopSeparator = false
+            cell.titleLabel.text = "帐号与安全"
             return cell
-        case 2:
+        case "notification":
             let cell = SettingTableViewDefaultCell()
-            if row == 0 {
-                cell.hasTopSeparator = false
-                cell.titleLabel.text = "意见反馈"
-            } else if row == 1 {
-                let tipsCell = SettingTableViewTipsCell()
-                tipsCell.titleLabel.text = "检查新版本"
-                tipsCell.tipsLabel.text = "当前版本 2.12.0"
-                return tipsCell
-            } else if row == 2 {
-                cell.titleLabel.text = "开源协议"
-            } else {
-                cell.hasBottomSeparator = false
-                cell.titleLabel.text = "退出帐号"
-            }
+            cell.hasBottomSeparator = false
+            cell.titleLabel.text = "推送消息设置"
+            return cell
+        case "feedback":
+            let cell = SettingTableViewDefaultCell()
+            cell.hasTopSeparator = false
+            cell.titleLabel.text = "意见反馈"
+            return cell
+        case "about":
+            let cell = SettingTableViewDefaultCell()
+            cell.hasBottomSeparator = false
+            cell.titleLabel.text = "关于诗芸"
+            return cell
+        case "logout":
+            let cell = SettingTableViewLogoutCell()
+            cell.hasTopSeparator = false
+            cell.hasBottomSeparator = false
+            cell.hasBottomSeparator = false
+            cell.titleLabel.text = "退出帐号"
             return cell
         default:
             return UITableViewCell()
@@ -139,15 +132,11 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        let row = indexPath.row
+        let type = cellTypes[indexPath.section][indexPath.row]
         var height: CGFloat = 44
-        switch indexPath.section {
-        case 0:
+        switch type {
+        case "wifi", "feedback", "clear", "upgrate":
             height = 60
-        case 2:
-            if row == 1 {
-                height = 60
-            }
         default:
             break
         }
@@ -156,13 +145,14 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let row = indexPath.row
+        let type = cellTypes[indexPath.section][indexPath.row]
         tableView.deselectRow(at: indexPath, animated: true)
-        switch indexPath.section {
-        case 2:
-            if row == 3 {
-                logout()
-            }
+        switch type {
+        case "feedback":
+            let controller = FeedbackViewController()
+            present(controller, animated: true, completion: nil)
+        case "logout":
+            logout()
         default:
             break
         }

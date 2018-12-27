@@ -22,7 +22,9 @@ class WikiService {
         "readEnd": "wiki/read-end",
         
         "like": "poetry/like",
-        "comment": "poetry/comment"
+        "comment": "poetry/comment",
+        "modify": "poetry/createPoetryModify",
+        "modifyList": "poetry/modifyList"
     ]
     
     static func loadMeta() -> Promise<WikiMeta> {
@@ -271,6 +273,21 @@ class WikiService {
             let comment = response["comment"]
             return Comment.parse(json: comment)
         }
+    }
+    
+    static func loadModify(pid: String) -> Promise<[PoetryModify]> {
+        return Request.post(urls["modifyList"]!, params: ["pid": pid]).then{ response -> [PoetryModify] in
+            var list = [PoetryModify]()
+            for (_, item) in response["list"] {
+                list.append(PoetryModify.parse(json: item))
+            }
+            return list
+        }
+        
+    }
+    
+    static func createModify(uid: Int, pid: String, content: String) -> Promise<Void> {
+        return Request.post(urls["modify"]!, params: ["uid": uid, "pid": pid, "content": content]).then{ response -> Void in }
     }
     
     static func getIconColorForCollection(collection: WikiCollectionItem) -> ((light: UIColor, dark: UIColor)?) {

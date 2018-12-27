@@ -50,9 +50,9 @@ class FavoriteListViewController: BaseViewController {
         title = "诗单"
         initNavigationBar()
         
-        let image = UIImage.ionicon(with: .iosAdd, textColor: .black, size: CGSize(width: 36, height: 36))
-        addButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(create))
-        addButton.tintColor = Theme.textColor.darkGray
+        addButton = UIBarButtonItem(title: "添加", style: .plain, target: self, action: #selector(create))
+        addButton.tintColor = Theme.textColor.green
+        addButton.setTitleTextAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(16)], for: .normal)
         navigationBar.topItem?.rightBarButtonItem = addButton
         
         tabControl = UTabColorControl()
@@ -147,5 +147,6 @@ class FavoriteListViewController: BaseViewController {
         mineTableView.isHidden = index != 0
         focusTableView.isHidden = index != 1
         loadData(index: index)
+        addButton.title = ["添加", "关注"][index]
     }
 }

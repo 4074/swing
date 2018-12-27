@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import LCActionSheet
 
 class WikiPoetryDetailViewController: InputEditorViewController {
 
@@ -39,6 +40,8 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     var likeListView: WikiLikeListView!
     var commentListView: WikiCommentListView!
     var shareButtonView: ShareButtonView?
+    
+    var actionSheet: LCActionSheet?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -129,7 +132,19 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     
     @objc
     func handleMore() {
+        if actionSheet == nil {
+            actionSheet = Shaper.createActionSheet(title: "", buttons: ["勘误"], didSelected: {index in
+                
+                if index == 1 {
+                    let controller = WikiModifyViewController()
+                    controller.poetry = self.poetry
+                    self.navigationController?.pushViewController(controller, animated: true)
+                }
+                
+            })
+        }
         
+        actionSheet!.show()
     }
     
     func loadData() {

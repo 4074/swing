@@ -12,6 +12,8 @@
 		FB066265211BE13B0043F136 /* FavoriteListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066264211BE13B0043F136 /* FavoriteListViewController.swift */; };
 		FB066267211C14DF0043F136 /* FavoriteListTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066266211C14DF0043F136 /* FavoriteListTableView.swift */; };
 		FB0D3A9921D100BC00E38671 /* FeedbackViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB0D3A9821D100BC00E38671 /* FeedbackViewController.swift */; };
+		FB0D3A9B21D25B5800E38671 /* WikiModifyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB0D3A9A21D25B5800E38671 /* WikiModifyViewController.swift */; };
+		FB0D3AA121D3B95F00E38671 /* ModifyCreateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB0D3AA021D3B95F00E38671 /* ModifyCreateViewController.swift */; };
 		FB102002213F7E6800ADDC98 /* OverlayPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB102001213F7E6800ADDC98 /* OverlayPlugin.swift */; };
 		FB15DA5B212AF76E00DD1101 /* PostTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB15DA5A212AF76E00DD1101 /* PostTableViewCell.swift */; };
 		FB1BDFA3211AB438008A063E /* FavoriteSelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA2211AB438008A063E /* FavoriteSelectViewController.swift */; };
@@ -164,6 +166,8 @@
 		FB066264211BE13B0043F136 /* FavoriteListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListViewController.swift; sourceTree = "<group>"; };
 		FB066266211C14DF0043F136 /* FavoriteListTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListTableView.swift; sourceTree = "<group>"; };
 		FB0D3A9821D100BC00E38671 /* FeedbackViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackViewController.swift; sourceTree = "<group>"; };
+		FB0D3A9A21D25B5800E38671 /* WikiModifyViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiModifyViewController.swift; sourceTree = "<group>"; };
+		FB0D3AA021D3B95F00E38671 /* ModifyCreateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyCreateViewController.swift; sourceTree = "<group>"; };
 		FB102001213F7E6800ADDC98 /* OverlayPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayPlugin.swift; sourceTree = "<group>"; };
 		FB15DA5A212AF76E00DD1101 /* PostTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostTableViewCell.swift; sourceTree = "<group>"; };
 		FB1BDFA2211AB438008A063E /* FavoriteSelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteSelectViewController.swift; sourceTree = "<group>"; };
@@ -515,6 +519,8 @@
 				FBF195542062877600BA49D4 /* WikiPoetryDetailViewController.swift */,
 				FB56E1E5207CDDF600B1D7D2 /* WikiPoetryViewController.swift */,
 				FBEA0FEE20887990002E4F6A /* WikiSearchViewController.swift */,
+				FB0D3A9A21D25B5800E38671 /* WikiModifyViewController.swift */,
+				FB0D3AA021D3B95F00E38671 /* ModifyCreateViewController.swift */,
 			);
 			path = wiki;
 			sourceTree = "<group>";
@@ -921,6 +927,7 @@
 				FBD30A9E2115F04100083838 /* WikiCommentListView.swift in Sources */,
 				FBFA20BB2160EECC00741741 /* UserTopView.swift in Sources */,
 				FB6C3597214E64FF00D69FBF /* SelectViewController.swift in Sources */,
+				FB0D3A9B21D25B5800E38671 /* WikiModifyViewController.swift in Sources */,
 				FBA0416E210D877500F5DB3B /* HomeCardRecommendView.swift in Sources */,
 				FB458A7B20515F24001B769E /* Wiki.swift in Sources */,
 				FBFA20AB2154CB1D00741741 /* GroupSelectViewController.swift in Sources */,
@@ -960,6 +967,7 @@
 				FBA30E602057788000FA53E8 /* UTabControl.swift in Sources */,
 				FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */,
 				FB63B7D3213BFF64004CFFF4 /* RefreshAnimator.swift in Sources */,
+				FB0D3AA121D3B95F00E38671 /* ModifyCreateViewController.swift in Sources */,
 				FBA50C5321AD3BDF00E55B98 /* CrashEye.swift in Sources */,
 				FBA04170210DC25700F5DB3B /* HomeService.swift in Sources */,
 				FB0D3A9921D100BC00E38671 /* FeedbackViewController.swift in Sources */,

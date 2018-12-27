@@ -164,7 +164,23 @@ struct WikiAuthorGroupItem {
     }
 }
 
-
+struct PoetryModify {
+    let id: Int
+    let author: UserLite
+    let pid: String
+    let content: String
+    let status: String
+    
+    static func parse(json: JSON) -> PoetryModify {
+        return PoetryModify(
+            id: json["id"].intValue,
+            author: UserLite.parse(json: json["author"]),
+            pid: json["pid"].stringValue,
+            content: json["content"].stringValue,
+            status: json["status"].stringValue
+        )
+    }
+}
 
 
 

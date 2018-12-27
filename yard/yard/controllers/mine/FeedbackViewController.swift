@@ -14,17 +14,24 @@ class FeedbackViewController: BaseViewController {
     var usernameTextField: UITextField!
     var contentTextView: KMPlaceholderTextView!
     var borderView: UIView!
-    var imageView: UIImageView!
-    var imageMaskView: UIView!
-    var imageCloseLabel: UILabel!
+    var imageView: UIImageView?
+    var imageMaskView: UIView?
+    var imageCloseLabel: UILabel?
     var image: UIImage?
     var keyboardVisible = false
     var type = 1
     var placeholder = ""
     
+    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var errorView: UIView!
     
     var sending = false
+    
+    var withImage: Bool {
+        get {
+            return false
+        }
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -85,45 +92,48 @@ class FeedbackViewController: BaseViewController {
         }
         borderView.backgroundColor = Theme.textColor.lightGray.withAlphaComponent(0.4)
         
-        let imageViewHeight: CGFloat = 110
-        imageView = UIImageView()
-        view.addSubview(imageView)
-        imageView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview().inset(12)
-            make.height.equalTo(imageViewHeight)
-            make.width.equalTo(80)
-            make.bottom.equalToSuperview().inset(16)
+        if withImage {
+            let imageViewHeight: CGFloat = 110
+            imageView = UIImageView()
+            view.addSubview(imageView!)
+            imageView!.snp.makeConstraints { (make) in
+                make.leading.equalToSuperview().inset(12)
+                make.height.equalTo(imageViewHeight)
+                make.width.equalTo(80)
+                make.bottom.equalToSuperview().inset(16)
+            }
+            imageView?.image = image
+            imageView?.contentMode = .scaleAspectFill
+            imageView?.clipsToBounds = true
+            
+            imageMaskView = UIView()
+            view.addSubview(imageMaskView!)
+            imageMaskView!.snp.makeConstraints { (make) in
+                make.edges.equalTo(imageView!)
+            }
+            imageMaskView?.backgroundColor = UIColor.black.withAlphaComponent(0.1)
+            
+            imageCloseLabel = UILabel()
+            view.addSubview(imageCloseLabel!)
+            imageCloseLabel!.snp.makeConstraints { (make) in
+                make.centerX.equalTo(imageMaskView!.snp.trailing).offset(-4)
+                make.centerY.equalTo(imageMaskView!.snp.top).offset(4)
+                make.width.equalTo(20)
+                make.height.equalTo(20)
+            }
+            imageCloseLabel?.font = UIFont.ionicon(of: 16)
+            imageCloseLabel?.textAlignment = .center
+            imageCloseLabel?.textColor = UIColor.white.withAlphaComponent(0.8)
+            imageCloseLabel?.text = String.ionicon(with: .iosClose)
+            imageCloseLabel?.layer.cornerRadius = 10
+            imageCloseLabel?.layer.masksToBounds = true
+            imageCloseLabel?.backgroundColor = UIColor.black.withAlphaComponent(0.6)
+            
+            let tap = UITapGestureRecognizer(target: self, action: #selector(self.removeImage))
+            imageCloseLabel?.isUserInteractionEnabled = true
+            imageCloseLabel?.addGestureRecognizer(tap)
         }
-        imageView.image = image
-        imageView.contentMode = .scaleAspectFill
-        imageView.clipsToBounds = true
         
-        imageMaskView = UIView()
-        view.addSubview(imageMaskView)
-        imageMaskView.snp.makeConstraints { (make) in
-            make.edges.equalTo(imageView)
-        }
-        imageMaskView.backgroundColor = UIColor.black.withAlphaComponent(0.1)
-        
-        imageCloseLabel = UILabel()
-        view.addSubview(imageCloseLabel)
-        imageCloseLabel.snp.makeConstraints { (make) in
-            make.centerX.equalTo(imageMaskView.snp.trailing).offset(-4)
-            make.centerY.equalTo(imageMaskView.snp.top).offset(4)
-            make.width.equalTo(20)
-            make.height.equalTo(20)
-        }
-        imageCloseLabel.font = UIFont.ionicon(of: 16)
-        imageCloseLabel.textAlignment = .center
-        imageCloseLabel.textColor = UIColor.white.withAlphaComponent(0.8)
-        imageCloseLabel.text = String.ionicon(with: .iosClose)
-        imageCloseLabel.layer.cornerRadius = 10
-        imageCloseLabel.layer.masksToBounds = true
-        imageCloseLabel.backgroundColor = UIColor.black.withAlphaComponent(0.6)
-        
-        let tap = UITapGestureRecognizer(target: self, action: #selector(self.removeImage))
-        imageCloseLabel.isUserInteractionEnabled = true
-        imageCloseLabel.addGestureRecognizer(tap)
         
         contentTextView = KMPlaceholderTextView()
         view.addSubview(contentTextView)
@@ -131,7 +141,12 @@ class FeedbackViewController: BaseViewController {
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(borderView.snp.bottom)
-            make.bottom.equalTo(imageView.snp.top).offset(-16)
+            
+            if withImage {
+                make.bottom.equalTo(imageView!.snp.top).offset(-16)
+            } else {
+                make.bottom.equalToSuperview().inset(16)
+            }
         }
         contentTextView.font = UIFont.systemFont(ofSize: 16)
         contentTextView.textColor = Theme.textColor.black
@@ -173,6 +188,15 @@ class FeedbackViewController: BaseViewController {
         errorTextLabel.font = UIFont.systemFont(ofSize: 16)
         errorTextLabel.textColor = Theme.textColor.red
         errorTextLabel.text = "发送失败"
+        
+        spinView = Shaper.createSpinView(view: view)
+        view.addSubview(spinView.component)
+        spinView.component.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
     }
     
     func renderErrorView() {
@@ -209,7 +233,7 @@ class FeedbackViewController: BaseViewController {
         keyboardVisible = true
         if let info = notification.userInfo {
             let keyboardFrame: CGRect = (info[UIKeyboardFrameEndUserInfoKey] as! NSValue).cgRectValue
-            imageView.snp.updateConstraints({ (make) in
+            imageView?.snp.updateConstraints({ (make) in
                 make.bottom.equalToSuperview().inset(16 + keyboardFrame.height)
             })
             UIView.animate(withDuration: 0.2, animations: {
@@ -224,17 +248,17 @@ class FeedbackViewController: BaseViewController {
     
     @objc func removeImage() {
         UIView.animate(withDuration: 0.2, animations: {
-            self.imageView.layer.opacity = 0
-            self.imageMaskView.layer.opacity = 0
-            self.imageCloseLabel.layer.opacity = 0
+            self.imageView?.layer.opacity = 0
+            self.imageMaskView?.layer.opacity = 0
+            self.imageCloseLabel?.layer.opacity = 0
         }, completion: {done in
-            self.imageView.snp.updateConstraints({ (make) in
+            self.imageView?.snp.updateConstraints({ (make) in
                 make.height.equalTo(0)
             })
-            self.imageView.image = nil
-            self.imageView.isHidden = true
-            self.imageMaskView.isHidden = true
-            self.imageCloseLabel.isHidden = true
+            self.imageView?.image = nil
+            self.imageView?.isHidden = true
+            self.imageMaskView?.isHidden = true
+            self.imageCloseLabel?.isHidden = true
         })
     }
     

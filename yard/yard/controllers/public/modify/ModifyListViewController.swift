@@ -1,5 +1,5 @@
 //
-//  WikiModifyViewController.swift
+//  ModifyListViewController.swift
 //  yard
 //
 //  Created by wen on 2018/12/25.
@@ -8,16 +8,22 @@
 
 import UIKit
 
-class WikiModifyViewController: BaseViewController {
+class ModifyListViewController: BaseViewController {
 
     var addButton: UIBarButtonItem!
     var tableView: UITableView!
     var dataSource: [PoetryModify] = [] {
         didSet {
+            tableView.tableHeaderView = dataSource.isEmpty ? emptyView : nil
             tableView.reloadData()
         }
     }
-    var poetry: WikiPoetrySummaryItem!
+    var poetry: WikiPoetrySummaryItem?
+    var params: [String: Any] = [:]
+    var needRefresh: Bool = false
+    
+    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
+    var emptyView: EmptyView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -26,14 +32,24 @@ class WikiModifyViewController: BaseViewController {
         loadData()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        if needRefresh {
+            needRefresh = false
+            loadData(silent: true)
+        }
+    }
+    
     func initView() {
-        title = "勘误记录"
+        title = title ?? "勘误记录"
         initNavigationBar()
         
-        let image = UIImage.ionicon(with: .iosAdd, textColor: .black, size: CGSize(width: 36, height: 36))
-        addButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(create))
-        addButton.tintColor = Theme.textColor.green
-        navigationBar.topItem?.rightBarButtonItem = addButton
+        if poetry != nil {
+            let image = UIImage.ionicon(with: .iosAdd, textColor: .black, size: CGSize(width: 36, height: 36))
+            addButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(create))
+            addButton.tintColor = Theme.textColor.green
+            navigationBar.topItem?.rightBarButtonItem = addButton
+        }
         
         tableView = UITableView()
         view.addSubview(tableView)
@@ -48,23 +64,43 @@ class WikiModifyViewController: BaseViewController {
         tableView.register(WikiModifyTableViewCell.self, forCellReuseIdentifier: "Cell")
         tableView.dataSource = self
         tableView.delegate = self
+        
+        emptyView = EmptyView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: EmptyView.height))
+        
+        spinView = Shaper.createSpinView(view: view)
+        view.addSubview(spinView.component)
+        spinView.component.snp.makeConstraints { (make) in
+            make.edges.equalTo(tableView)
+        }
     }
 
-    func loadData() {
-        WikiService.loadModify(pid: poetry.id).then{ result -> Void in
+    func loadData(silent: Bool = false) {
+        if !silent {
+            view.toggleSpinView(spinView, visible: true)
+        }
+        WikiService.loadModify(params: params).then{ result -> Void in
             self.dataSource = result
+            }.catch(execute: { (error) in
+            self.dataSource = []
+            }).always {
+            if !silent {
+                self.view.toggleSpinView(self.spinView, visible: false)
+            }
         }
     }
     
     @objc
     func create() {
-        let controller = ModifyCreateViewController()
-        controller.poetry = poetry
-        present(controller, animated: true, completion: nil)
+        if let p = poetry {
+            let controller = ModifyCreateViewController()
+            controller.poetry = p
+            needRefresh = true
+            present(controller, animated: true, completion: nil)
+        }
     }
 }
 
-extension WikiModifyViewController: UITableViewDataSource, UITableViewDelegate {
+extension ModifyListViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return dataSource.count
@@ -91,6 +127,12 @@ class WikiModifyTableViewCell: UITableViewCell {
     var statusLabel: UILabel!
     var dateLabel: UILabel!
     
+    let statusColor: [String: UIColor] = [
+        "已采纳": Theme.textColor.success,
+        "待商榷": Theme.textColor.error,
+        "待处理": Theme.textColor.darkGray
+    ]
+    
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
@@ -105,10 +147,9 @@ class WikiModifyTableViewCell: UITableViewCell {
         statusLabel = UILabel()
         contentView.addSubview(statusLabel)
         statusLabel.snp.makeConstraints { (make) in
-            make.bottom.equalTo(contentView.snp.centerY).offset(-4)
+            make.bottom.equalTo(contentView.snp.centerY).offset(-2)
             make.trailing.equalToSuperview().inset(16)
             make.width.equalTo(80)
-            make.height.equalTo(32)
         }
         statusLabel.font = Theme.font.text.withSize(14)
         statusLabel.textAlignment = .center
@@ -127,10 +168,10 @@ class WikiModifyTableViewCell: UITableViewCell {
         contentLabel = UILabel()
         contentView.addSubview(contentLabel)
         contentLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
             make.leading.equalToSuperview().inset(16)
-            make.top.equalToSuperview().inset(16)
-            make.bottom.equalToSuperview().inset(16)
             make.trailing.equalTo(statusLabel.snp.leading).offset(-16)
+            make.height.equalTo(38)
         }
         contentLabel.font = Theme.font.text.withSize(14)
         contentLabel.textColor = Theme.textColor.black
@@ -139,6 +180,11 @@ class WikiModifyTableViewCell: UITableViewCell {
     
     func render(data: PoetryModify) {
         statusLabel.text = data.status
-        contentLabel.text = data.content
+        statusLabel.textColor = statusColor[data.status] ?? Theme.textColor.darkGray
+        let style = NSMutableParagraphStyle()
+        style.lineSpacing = 4
+        style.lineBreakMode = .byTruncatingTail
+        contentLabel.attributedText = NSAttributedString(string: data.content, attributes: [NSAttributedStringKey.paragraphStyle: style])
+        dateLabel.text = Utils.getDateTextSinceNow(time: data.date, withTime: false)
     }
 }

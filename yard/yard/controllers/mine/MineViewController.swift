@@ -38,7 +38,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     ]
     
     let cellTitles = [
-        ["消息", "关注", "诗单"], ["我的编辑", "最近阅读"],
+        ["消息", "关注", "诗单"], ["我的勘误", "最近阅读"],
     ]
     
     override func viewDidLoad() {
@@ -351,7 +351,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
                 let upText = NSMutableAttributedString(string: "\(success) 次被采纳", attributes: [:])
                 upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 0, length: String(success).count))
                 cell.upLabel.attributedText = upText
-                cell.downLabel.text = "共提交\(total)次编辑"
+                cell.downLabel.text = "共提交\(total)次勘误"
             }
             
         case "history":
@@ -404,6 +404,11 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
         case "follow":
             let controller = MineFollowViewController()
             controller.user = user
+            navigationController?.pushViewController(controller, animated: true)
+        case "modify":
+            let controller = ModifyListViewController()
+            controller.title = "我的勘误"
+            controller.params = ["uid": user.id]
             navigationController?.pushViewController(controller, animated: true)
         default:
             break

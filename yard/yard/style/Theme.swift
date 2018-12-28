@@ -199,6 +199,7 @@ class Theme {
         
         static let success = UIColor.fromHexString("46BC5A")
         static let warn = UIColor.fromHexString("FDAB3C")
+        static let error = UIColor.fromHexString("fa605c")
         static let info = UIColor.fromHexString("2A86E4")
         
         static let whiteButton = UIColor.white.withAlphaComponent(0.94)

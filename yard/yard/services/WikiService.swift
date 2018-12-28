@@ -275,8 +275,8 @@ class WikiService {
         }
     }
     
-    static func loadModify(pid: String) -> Promise<[PoetryModify]> {
-        return Request.post(urls["modifyList"]!, params: ["pid": pid]).then{ response -> [PoetryModify] in
+    static func loadModify(params: [String: Any]) -> Promise<[PoetryModify]> {
+        return Request.post(urls["modifyList"]!, params: params).then{ response -> [PoetryModify] in
             var list = [PoetryModify]()
             for (_, item) in response["list"] {
                 list.append(PoetryModify.parse(json: item))
@@ -287,7 +287,8 @@ class WikiService {
     }
     
     static func createModify(uid: Int, pid: String, content: String) -> Promise<Void> {
-        return Request.post(urls["modify"]!, params: ["uid": uid, "pid": pid, "content": content]).then{ response -> Void in }
+        let date = Utils.getTimestamp()
+        return Request.post(urls["modify"]!, params: ["uid": uid, "pid": pid, "content": content, "date": date]).then{ response -> Void in }
     }
     
     static func getIconColorForCollection(collection: WikiCollectionItem) -> ((light: UIColor, dark: UIColor)?) {

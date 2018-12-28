@@ -136,7 +136,8 @@ class WikiPoetryDetailViewController: InputEditorViewController {
             actionSheet = Shaper.createActionSheet(title: "", buttons: ["勘误"], didSelected: {index in
                 
                 if index == 1 {
-                    let controller = WikiModifyViewController()
+                    let controller = ModifyListViewController()
+                    controller.params = ["pid": self.poetry.id]
                     controller.poetry = self.poetry
                     self.navigationController?.pushViewController(controller, animated: true)
                 }

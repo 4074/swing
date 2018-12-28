@@ -169,6 +169,7 @@ struct PoetryModify {
     let author: UserLite
     let pid: String
     let content: String
+    let date: Int
     let status: String
     
     static func parse(json: JSON) -> PoetryModify {
@@ -177,6 +178,7 @@ struct PoetryModify {
             author: UserLite.parse(json: json["author"]),
             pid: json["pid"].stringValue,
             content: json["content"].stringValue,
+            date: json["date"].intValue,
             status: json["status"].stringValue
         )
     }

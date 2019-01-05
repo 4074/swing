@@ -24,7 +24,7 @@ class SettingTableViewDefaultCell: TableViewSeparatorCell {
     
     func initView() {
         self.selectedBackgroundView = UIView()
-        self.selectedBackgroundView?.backgroundColor = Theme.color.grayBackgroundCellSelected
+        self.selectedBackgroundView?.backgroundColor = Theme.color.selected
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
@@ -62,7 +62,7 @@ class SettingTableViewTipsCell: TableViewSeparatorCell {
     
     func initView() {
         self.selectedBackgroundView = UIView()
-        self.selectedBackgroundView?.backgroundColor = Theme.color.grayBackgroundCellSelected
+        self.selectedBackgroundView?.backgroundColor = Theme.color.selected
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
@@ -116,7 +116,7 @@ class SettingTableViewLogoutCell: TableViewSeparatorCell {
     
     func initView() {
         self.selectedBackgroundView = UIView()
-        self.selectedBackgroundView?.backgroundColor = Theme.color.grayBackgroundCellSelected
+        self.selectedBackgroundView?.backgroundColor = Theme.color.selected
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)

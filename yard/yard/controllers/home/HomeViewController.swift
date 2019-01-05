@@ -43,7 +43,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func initView() {
-        view.backgroundColor = Theme.color.grayBackground
+        view.backgroundColor = Theme.color.background
         initNavigationBar(title: "今日", withBack: false)
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.isTranslucent = true

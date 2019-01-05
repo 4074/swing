@@ -124,8 +124,8 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
             make.height.equalTo(18)
         }
         moreButton.titleLabel?.font = Theme.font.text.withSize(14)
-        moreButton.setTitleColor(Theme.textColor.green, for: .normal)
-        moreButton.setTitleColor(Theme.textColor.green.withAlphaComponent(0.6), for: .highlighted)
+        moreButton.setTitleColor(Theme.textColor.link, for: .normal)
+        moreButton.setTitleColor(Theme.textColor.link.withAlphaComponent(0.6), for: .highlighted)
         moreButton.addTarget(self, action: #selector(handleMore), for: .touchUpInside)
     }
     

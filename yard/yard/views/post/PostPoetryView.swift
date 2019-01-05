@@ -24,8 +24,7 @@ class PostPoetryView: UIView {
     
     var active: Bool = false {
         didSet {
-            backgroundColor = active ? Theme.color.grayBackground : Theme.color.grayBackgroundCellSelected
-            
+            backgroundColor = active ? Theme.color.background : Theme.color.selected
             
             if oldValue && !active {
                 if let d = dataSource {
@@ -73,7 +72,7 @@ class PostPoetryView: UIView {
     
     func initView() {
         isUserInteractionEnabled = true
-        backgroundColor = Theme.color.grayBackgroundCellSelected
+        backgroundColor = Theme.color.selected
         setCornerRadius(8)
         
         lineView = UIView()
@@ -84,7 +83,7 @@ class PostPoetryView: UIView {
             make.bottom.equalToSuperview()
             make.width.equalTo(3)
         }
-        lineView.backgroundColor = Theme.color.tint
+//        lineView.backgroundColor = Theme.textColor.tint
         
         titleLabel = UILabel()
         addSubview(titleLabel)
@@ -95,7 +94,7 @@ class PostPoetryView: UIView {
             make.height.equalTo(20)
         }
         titleLabel.font = Theme.font.text.withSize(16)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.dark
         
         contentLabel = UILabel()
         addSubview(contentLabel)
@@ -118,7 +117,7 @@ class PostPoetryView: UIView {
         let textAttributes: [NSAttributedStringKey : Any] = [
             NSAttributedStringKey.paragraphStyle: style,
             NSAttributedStringKey.font: Theme.font.text.withSize(14),
-            NSAttributedStringKey.foregroundColor: Theme.textColor.black
+            NSAttributedStringKey.foregroundColor: Theme.textColor.dark
         ]
         
         return textAttributes
@@ -150,7 +149,7 @@ class PostPoetryView: UIView {
     }
     
     func setLineColor() {
-        lineView.backgroundColor = Theme.color.tint
+//        lineView.backgroundColor = Theme.color.tint
     }
     
     static func computeHeight(width: CGFloat, data: WikiPoetryContent?, minHeight: CGFloat = minHeight, attributes: [NSAttributedStringKey : Any] = [:], maxHeight: CGFloat? = nil) -> (view: CGFloat, content: CGFloat) {

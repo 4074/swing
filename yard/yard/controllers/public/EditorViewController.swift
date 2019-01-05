@@ -25,7 +25,6 @@ class EditorViewController: BaseViewController {
     var collectionViewLayout: UICollectionViewFlowLayout!
     
     var poetryView: PostPoetryView!
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     var imageUrls = [URL]()
     var imageSizes = [CGSize]()
@@ -118,9 +117,7 @@ class EditorViewController: BaseViewController {
         poetryButton.titleLabel?.font = Theme.font.text.withSize(16)
         poetryButton.addTarget(self, action: #selector(handlePoetryButton), for: .touchUpInside)
         
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
+        view.addLoadingView().component.snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(navigationBar.snp.bottom)
@@ -165,17 +162,17 @@ class EditorViewController: BaseViewController {
             return
         }
         
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView()
         _ = PostService.createPost(uid: user.id, content: content, images: images, imageSizes: imageSizes, poetry: poetry).then{ result -> Void in
-            self.view.toggleSpinView(self.spinView, visible: false)
             self.dismiss(animated: true, completion: nil)
             if let d = self.didCreate {
                 d(result)
                 self.uploadImage(id: result.id, urls: self.imageUrls)
             }
         }.catch{ error in
-            self.view.toggleSpinView(self.spinView, visible: false)
             self.displayToast(message: "保存失败")
+        }.always {
+            self.view.hideLoadingView()
         }
     }
     

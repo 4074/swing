@@ -17,7 +17,6 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     var scrollView: UIScrollView!
     var contentView: UIView!
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     var collectionTableView: WikiCategoryTableView!
     var categoryTableView: WikiCategoryTableView!
@@ -28,7 +27,7 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         super.viewDidLoad()
         navigationController?.interactivePopGestureRecognizer?.delegate = self
         
-        initNavigationBar(title: "文库", withBack: false)
+        initNavigationBar(title: "", withBack: false)
         
         searchButton = UIBarButtonItem(barButtonSystemItem: .search, target: self, action: #selector(self.handleSearch(sender:)))
         searchButton.tintColor = Theme.textColor.darkGray
@@ -58,15 +57,17 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         let modes: [String] = meta.group.map { (item) -> String in
             return item.title
         }
-        tabControl = UTabControl(items: modes, itemWidth: DeviceInfo.resolution.width / CGFloat(modes.count))
-        view.addSubview(tabControl)
+        tabControl = UTabControl(items: modes, itemWidth: 180 / CGFloat(modes.count))
+        tabControl.frame = CGRect(x: 0, y: 0, width: 180, height: 32)
+        navigationBar.topItem?.titleView = tabControl
+        
+//        view.addSubview(tabControl)
         tabControl.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.top.equalTo(navigationBar.snp.bottom)
+            make.centerX.equalToSuperview()
+            make.width.equalTo(180)
             make.height.equalTo(32)
+            make.bottom.equalToSuperview()
         }
-        tabControl.backgroundColor = UIColor.white.withAlphaComponent(0.88)
         tabControl.lineView?.isHidden = true
         tabControl.addTarget(self, action: #selector(self.handleSegmentedChange), for: .valueChanged)
         
@@ -75,7 +76,7 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         scrollView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.top.equalTo(tabControl.snp.bottom)
+            make.top.equalTo(navigationBar.snp.bottom)
             make.bottom.equalToSuperview()
         }
         scrollView.isPagingEnabled = true
@@ -120,9 +121,7 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
         authorTableView.didSelected = authorCellDidSelected
         
-        spinView = Shaper.createSpinView(view: scrollView)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
+        view.addLoadingView().component.snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -132,9 +131,9 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func toggleSpin(visible: Bool) {
         if visible {
-            view.toggleSpinView(spinView, visible: true)
+            view.showLoadingView()
         } else {
-            view.toggleSpinView(spinView, visible: false)
+            view.hideLoadingView()
         }
     }
     
@@ -217,7 +216,7 @@ extension WikiViewController: UIScrollViewDelegate {
         }
         let x = scrollView.contentOffset.x
         if x <= modeWidth * 2 && x >= 0 {
-            tabControl.setLinePosition(x / CGFloat(meta.group.count))
+            tabControl.setLinePosition(x * (tabControl.frame.width/view.frame.width) / CGFloat(meta.group.count))
         }
     }
     

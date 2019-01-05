@@ -16,7 +16,7 @@ class FavoriteSelectViewController: BaseViewController {
     var indexSelectedCache: [Int] = []
     var indexSelected: [Int] = [] {
         didSet {
-            doneButton.tintColor = hasChange() ? Theme.textColor.green : Theme.textColor.lightGray
+            doneButton.tintColor = hasChange() ? Theme.textColor.tint : Theme.textColor.lightGray
         }
     }
     
@@ -53,7 +53,7 @@ class FavoriteSelectViewController: BaseViewController {
             make.bottom.equalToSuperview()
         }
         tableView.tableFooterView = UIView()
-        tableView.backgroundColor = Theme.color.grayBackground
+        tableView.backgroundColor = Theme.color.background
         
         let tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 60))
         
@@ -66,7 +66,7 @@ class FavoriteSelectViewController: BaseViewController {
             make.bottom.equalToSuperview().inset(8)
         }
         createButton.setTitle("创建诗单", for: .normal)
-        createButton.setTitleColor(Theme.textColor.green, for: .normal)
+        createButton.setTitleColor(Theme.textColor.tint, for: .normal)
         createButton.titleLabel?.font = Theme.font.text.withSize(16)
         createButton.backgroundColor = Theme.color.white
         createButton.addTarget(self, action: #selector(create), for: .touchUpInside)
@@ -205,7 +205,7 @@ class FavoriteSelectTableViewCell: TableViewSeparatorCell {
     
     func initView() {
         selectedBackgroundView = UIView()
-        selectedBackgroundView?.backgroundColor = Theme.color.grayBackgroundCellSelected
+        selectedBackgroundView?.backgroundColor = Theme.color.selected
         
         nameLabel = UILabel()
         contentView.addSubview(nameLabel)
@@ -250,6 +250,6 @@ class FavoriteSelectTableViewCell: TableViewSeparatorCell {
         nameLabel.text = data.name
         countLabel.text = "\(data.pids.count) 首诗词"
         lockLabel.isHidden = !data.privacy
-        selectLabel.textColor = selected ? Theme.textColor.green : Theme.textColor.extraLightGray
+        selectLabel.textColor = selected ? Theme.textColor.tint : Theme.textColor.extraLightGray
     }
 }

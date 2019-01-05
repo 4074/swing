@@ -28,12 +28,12 @@ class TabViewController: UITabBarController {
         self.viewControllers = [HomeViewController(), DiscoverViewController(), WikiViewController(), MineViewController()]
         let titles = ["今日", "发现", "文库", "我的"]
         let icons: [[String: Ionicons]] = [
-            ["default": .iosBrowsersOutline, "selected": .iosBrowsers],
-            ["default": .iosCompassOutline, "selected": .iosCompass],
-            ["default": .iosBookOutline, "selected": .iosBook],
-            ["default": .iosPersonOutline, "selected": .iosPerson]
+            ["default": .iosBrowsersOutline, "selected": .iosBrowsersOutline],
+            ["default": .iosCompassOutline, "selected": .iosCompassOutline],
+            ["default": .iosBookOutline, "selected": .iosBookOutline],
+            ["default": .iosPersonOutline, "selected": .iosPersonOutline]
         ]
-        let imageSize = CGSize(width: 28, height: 28)
+        let imageSize = CGSize(width: 24, height: 24)
         
         tabBar.tintColor = Theme.color.barTint
         tabBar.layer.borderWidth = 0
@@ -42,26 +42,24 @@ class TabViewController: UITabBarController {
         tabBar.backgroundColor = Theme.color.white
         for (index, item) in tabBar.items!.enumerated() {
             let title = titles[index]
-            let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: UIColor.orange, size: imageSize)
-            let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: UIColor.orange, size: imageSize)
+            let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.darkGray, size: imageSize).withRenderingMode(.alwaysOriginal)
+            let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: Theme.color.barTint, size: imageSize).withRenderingMode(.alwaysOriginal)
             item.title = title
             item.image = image
             item.selectedImage = imageSelected
             item.tag = index
+            item.setTitleTextAttributes([NSAttributedStringKey.foregroundColor: Theme.textColor.darkGray], for: .normal)
+            item.setTitleTextAttributes([NSAttributedStringKey.foregroundColor: Theme.color.barTint], for: .highlighted)
         }
         
-        let shadowView = UIView()
+        let shadowView = Shaper.createShadowView()
         view.addSubview(shadowView)
         shadowView.snp.makeConstraints { (make) in
             make.leading.equalTo(tabBar)
             make.trailing.equalTo(tabBar)
             make.bottom.equalTo(tabBar)
-            make.top.equalTo(tabBar).offset(-0.6)
+            make.top.equalTo(tabBar).offset(0)
         }
-        shadowView.backgroundColor = Theme.color.lightGrayBorder
-        shadowView.layer.shadowColor = Theme.color.lightGrayBorder.cgColor
-        shadowView.layer.shadowRadius = 8
-        shadowView.layer.shadowOpacity = 0.8
         
         view.bringSubview(toFront: tabBar)
     }

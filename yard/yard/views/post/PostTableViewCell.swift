@@ -46,7 +46,7 @@ class PostTableViewCell: TableViewSeparatorCell {
             make.bottom.equalToSuperview()
             make.height.equalTo(lineHeight)
         }
-        lineView.backgroundColor = Theme.color.grayBackground
+        lineView.backgroundColor = Theme.color.background
         
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 28, height: 28))
         contentView.addSubview(avatarView)
@@ -177,13 +177,13 @@ class PostTableViewCell: TableViewSeparatorCell {
     
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
-        lineView.backgroundColor = Theme.color.grayBackground
+        lineView.backgroundColor = Theme.color.background
         poetryView.setLineColor()
     }
     
     override func setHighlighted(_ highlighted: Bool, animated: Bool) {
         super.setHighlighted(highlighted, animated: animated)
-        lineView.backgroundColor = Theme.color.grayBackground
+        lineView.backgroundColor = Theme.color.background
         poetryView.setLineColor()
     }
     

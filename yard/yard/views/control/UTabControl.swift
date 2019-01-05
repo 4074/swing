@@ -19,8 +19,11 @@ class UTabControl: UIControl {
     var itemViews = [UIView]()
     var itemLabels = [UILabel?]()
     var lineView: UIView?
+    var lineHeight: CGFloat = 0
     var activeLineView: UIView?
-    var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.gray, Theme.color.tint)
+    var activeLineWidth: CGFloat = 20
+    var activeLineHeight: CGFloat = 2
+    var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.black, Theme.color.tint)
     var selectedIndex: Int = -1
     
     var isAnimating = false
@@ -60,7 +63,7 @@ class UTabControl: UIControl {
                     make.edges.equalToSuperview()
                 })
                 itemLabel.textAlignment = .center
-                itemLabel.font = Theme.font.text.withSize(14)
+                itemLabel.font = Theme.font.medium.withSize(16)
                 itemLabel.text = s
                 itemLabels.append(itemLabel)
             } else if let v = item as? UIView {
@@ -87,7 +90,7 @@ class UTabControl: UIControl {
                 make.leading.equalToSuperview()
                 make.trailing.equalToSuperview()
                 make.bottom.equalToSuperview()
-                make.height.equalTo(0.4)
+                make.height.equalTo(lineHeight)
             }
             line.backgroundColor = colors.normal
             lineView = line
@@ -99,10 +102,21 @@ class UTabControl: UIControl {
             activeLineView!.snp.makeConstraints{ (make) in
                 make.leading.equalToSuperview()
                 make.bottom.equalToSuperview()
-                make.height.equalTo(1)
+                make.height.equalTo(activeLineHeight)
                 make.width.equalTo(itemWidth)
             }
-            activeLineView!.backgroundColor = colors.active
+            
+            let line = UIView()
+            activeLineView!.addSubview(line)
+            line.snp.makeConstraints { (make) in
+                make.centerX.equalToSuperview()
+                make.top.equalToSuperview()
+                make.bottom.equalToSuperview()
+                make.width.equalTo(activeLineWidth)
+            }
+            line.backgroundColor = colors.active
+            line.layer.cornerRadius = activeLineHeight / 2
+            line.layer.masksToBounds = true
         }
     }
     

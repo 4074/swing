@@ -19,7 +19,6 @@ class PoetrySelectViewController: BaseViewController {
     
     var isDataEmpty = false
     var emptyView: EmptyView!
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     var didSelected: ((_ data: WikiPoetrySummaryItem) -> Void)?
     
@@ -60,7 +59,7 @@ class PoetrySelectViewController: BaseViewController {
             make.trailing.equalToSuperview().inset(12)
         }
         cancelButton.setTitle("取消", for: .normal)
-        cancelButton.setTitleColor(Theme.textColor.green, for: .normal)
+        cancelButton.setTitleColor(Theme.textColor.tint, for: .normal)
         cancelButton.titleLabel?.font = Theme.font.text.withSize(14)
         cancelButton.addTarget(self, action: #selector(close), for: .touchUpInside)
         
@@ -76,12 +75,6 @@ class PoetrySelectViewController: BaseViewController {
         tableView.didSelected = handleSelected
         
         emptyView = EmptyView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: EmptyView.height))
-        
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.edges.equalTo(tableView)
-        }
     }
     
     func loadHistory() {
@@ -89,7 +82,7 @@ class PoetrySelectViewController: BaseViewController {
             return
         }
         
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: tableView)
         MineService.loadReadHistory(uid: user.id, type: "poetry", limit: 20).then{ result -> Void in
             var list = [WikiPoetrySummaryItem]()
             
@@ -104,7 +97,7 @@ class PoetrySelectViewController: BaseViewController {
                 self.renderView(isHistory: true)
             }
             }.always {
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
         }
     }
     
@@ -113,12 +106,12 @@ class PoetrySelectViewController: BaseViewController {
             return
         }
         
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: tableView)
         WikiService.search(keyword: keyword).then{result -> Void in
             self.dataSource = result.poetrys.isEmpty ? [] : [WikiCollectionPoetryGroup(title: "", data: result.poetrys)]
             self.renderView()
             }.always {
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
         }
     }
     

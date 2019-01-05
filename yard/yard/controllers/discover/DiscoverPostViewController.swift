@@ -14,7 +14,11 @@ class DiscoverPostViewController: InputEditorViewController {
     var post: PostItem!
     var comments: [Comment] = [] {
         didSet {
-            lineView.isHidden = comments.isEmpty
+            if comments.isEmpty {
+                tableView.showEmptyLabel(text: "还没有评论～")
+            } else {
+                tableView.hideEmptyLabel()
+            }
         }
     }
     var selectedComment: Comment?
@@ -43,8 +47,6 @@ class DiscoverPostViewController: InputEditorViewController {
     var lastId: Int = 0
     var hasMore: Bool = false
     var moreThanOnePage: Bool = false
-    
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -75,20 +77,18 @@ class DiscoverPostViewController: InputEditorViewController {
         
         tableFooterView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 44))
         tableView.tableFooterView = tableFooterView
-        
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.top.equalTo(tableView)
+        tableView.addLoadingView().component.snp.remakeConstraints { (make) in
+            make.leading.equalTo(view)
+            make.trailing.equalTo(view)
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalTo(view).inset(Consts.height.tabBar)
         }
+
     }
     
     func loadPost() {
         if let id = self.id {
-            view.toggleSpinView(spinView, visible: true)
+            tableView.showLoadingView()
             PostService.loadDetail(id: id).then{ result -> Void in
                 self.post = result
                 self.renderPost()
@@ -97,7 +97,7 @@ class DiscoverPostViewController: InputEditorViewController {
                 }.catch { (error) in
                     self.displayToast(message: error.localizedDescription)
                 }.always {
-                    self.view.toggleSpinView(self.spinView, visible: false)
+                    self.tableView.hideLoadingView()
             }
         } else {
             renderPost()
@@ -229,7 +229,6 @@ class DiscoverPostViewController: InputEditorViewController {
             make.height.equalTo(0.4)
         }
         lineView.backgroundColor = Theme.color.grayBorder
-        lineView.isHidden = true
         
         setHeaderHeight()
         

@@ -30,7 +30,7 @@ class WikiPoemTableView: UITableView {
     }
     
     func initView() {
-        self.backgroundColor = Theme.color.grayBackground
+        self.backgroundColor = Theme.color.background
         self.tableFooterView = UIView()
         self.register(WikiPoemTableViewCell.self, forCellReuseIdentifier: "Cell")
         self.dataSource = self

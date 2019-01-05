@@ -39,7 +39,7 @@ class WikiPoetryTableView: UITableView {
     }
     
     func initView() {
-//        self.backgroundColor = Theme.color.grayBackground
+//        self.backgroundColor = Theme.color.background
         self.tableFooterView = UIView()
         self.register(WikiPoetryTableViewCell.self, forCellReuseIdentifier: "Cell")
         self.register(TitleTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")

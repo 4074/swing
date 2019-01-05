@@ -12,25 +12,29 @@ import ExtensionKit
 class Theme {
     
     struct color {
-        static let tint = UIColor.fromHexString("46BC5A") //("46BC5A") //("e0453e")
-        static let barTint = UIColor.fromHexString("46BC5A") //("787878")
+        static let systemTint: UIColor = UIColor.fromHexString("#333333")
+        static let tint = UIColor.fromHexString("d83b2f") //d83b2f //("46BC5A") //("e0453e")
+        static let barTint = UIColor.fromHexString("d83b2f") //d83b2f //("787878")
         static let white = UIColor.white
         static let black = UIColor.black
         static let toastBackground = Theme.color.black.withAlphaComponent(0.8)
         static let darkBorder = UIColor.fromHexString("c8c8c8")
         static let grayBorder = UIColor.fromHexString("e8e8e8")
+        static let green = UIColor.fromHexString("46BC5A")
+        static let shadow = UIColor.black.withAlphaComponent(0.04)
+        static let loading = UIColor.fromHexString("d83b2f")
         
         static let lightGrayBorder = UIColor.groupTableViewBackground
-        static let grayBackground = UIColor.fromHexString("f0F2f0")
-        static let lightGrayBackground = UIColor.fromHexString("f0F2f0").withAlphaComponent(0.5)
-        static let grayBackgroundCellSelected = UIColor.black.withAlphaComponent(0.04)
+        static let background = UIColor.fromHexString("f4f4f4")
+        static let lightGrayBackground = UIColor.fromHexString("f4f4f4").withAlphaComponent(0.5)
+        static let selected = UIColor.fromHexString("f4f4f4")
         
         static let whiteBackgroundAlpha = UIColor.white.withAlphaComponent(0.96)
         
         static let red = UIColor.fromHexString("fa605c")
         static let darkRed = UIColor.fromHexString("fa605c")
         
-        static let green = UIColor.fromHexString("73d559")
+//        static let green = UIColor.fromHexString("73d559")
         static let blue = UIColor.fromHexString("4089ee")
         static let orange = UIColor.fromHexString("fd8344")
         static let yellow = UIColor.fromHexString("ffbb2c")
@@ -181,17 +185,17 @@ class Theme {
     }
     
     struct textColor {
-        static let navigation = UIColor.darkGray
+        static let navigation = UIColor.fromHexString("242424")
         
-        static let black = UIColor.fromHexString("242424")
+        static let tint = UIColor.fromHexString("d83b2f")
+        
+        static let black = UIColor.fromHexString("333333")
         static let dark = UIColor.fromHexString("484848")
         static let white = UIColor.white
         static let extraLightGray = UIColor.fromHexString("d8d8d8")
         static let lightGray = UIColor.fromHexString("cccccc")
         static let gray = UIColor.fromHexString("a0a0a0")
         static let darkGray = UIColor.fromHexString("787878")
-        
-        static let green = UIColor.fromHexString("46BC5A") 
         
         static let red = UIColor.fromHexString("fa605c")
 //        static let darkRed = UIColor.fromHexString("fa605c")
@@ -202,6 +206,8 @@ class Theme {
         static let error = UIColor.fromHexString("fa605c")
         static let info = UIColor.fromHexString("2A86E4")
         
+        static let link = UIColor.fromHexString("587fab")
+        
         static let whiteButton = UIColor.white.withAlphaComponent(0.94)
     }
     
@@ -209,6 +215,7 @@ class Theme {
         static let poem = UIFont(name: "FZFangSong-Z02T", size: 14)!
         static let xs = UIFont(name: "FZYingBiXingShu-S16T", size: 14)!
         static let text = UIFont.systemFont(ofSize: 14)
+        static let medium = UIFont.systemFont(ofSize: 14, weight: UIFont.Weight.medium)
         static let boldText = UIFont.boldSystemFont(ofSize: 14)
     }
 }

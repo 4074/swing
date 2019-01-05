@@ -158,13 +158,13 @@ class FlatSelectorCollectionViewCell: UICollectionViewCell {
         titleLabel.textAlignment = .center
         titleLabel.font = UIFont.ionicon(of: 13)
         titleLabel.layer.borderWidth = 1
-        titleLabel.backgroundColor = Theme.color.grayBackgroundCellSelected
+        titleLabel.backgroundColor = Theme.color.selected
         titleLabel.layer.cornerRadius = 4
         titleLabel.layer.masksToBounds = true
     }
     
     func renderView(title: String, selected: Bool) {
-        titleLabel.backgroundColor = selected ? UIColor.clear : Theme.color.grayBackgroundCellSelected
+        titleLabel.backgroundColor = selected ? UIColor.clear : Theme.color.selected
         titleLabel.textColor = selected ? colors.active : colors.normal
         titleLabel.text = selected ? (String.ionicon(with: .mdCheckmark) + " " + title) : title
         titleLabel.layer.borderColor = selected ? colors.active.cgColor : UIColor.groupTableViewBackground.cgColor

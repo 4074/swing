@@ -63,7 +63,7 @@ struct PostItem {
             imageSizes.append(CGSize(width: i["w"].intValue, height: i["h"].intValue))
         }
         
-        let poetry = WikiService.getPoetryContentFromJSON(json: json["poetry"])
+        let poetry = WikiPoetryContent.parse(json: json["poetry"])
         
         var likes = [UserLite]()
         for (_, l) in json["likes"] {

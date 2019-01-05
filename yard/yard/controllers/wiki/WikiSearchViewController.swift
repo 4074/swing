@@ -18,7 +18,6 @@ class WikiSearchViewController: UIViewController {
     var emptyView: EmptyView!
     
     var appeared = false
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     var historyTableView: HistoryTableView!
     
@@ -60,7 +59,7 @@ class WikiSearchViewController: UIViewController {
             make.trailing.equalToSuperview().inset(12)
         }
         cancelButton.setTitle("取消", for: .normal)
-        cancelButton.setTitleColor(Theme.textColor.green, for: .normal)
+        cancelButton.setTitleColor(Theme.textColor.tint, for: .normal)
         cancelButton.titleLabel?.font = Theme.font.text.withSize(14)
         cancelButton.addTarget(self, action: #selector(self.goBack), for: .touchUpInside)
         
@@ -93,12 +92,6 @@ class WikiSearchViewController: UIViewController {
         historyTableView.didSelected = handleHistoryDidSelected
         historyTableView.didDeleted = handleHistoryDidDeleted
         historyTableView.didScroll = scrollViewDidScroll
-        
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.edges.equalTo(tableView)
-        }
     }
     
     func renderView() {
@@ -114,12 +107,12 @@ class WikiSearchViewController: UIViewController {
         
         pushHistory(keyword)
         
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: tableView)
         WikiService.search(keyword: keyword).then{result -> Void in
             self.dataSource = result
             self.renderView()
         }.always {
-            self.view.toggleSpinView(self.spinView, visible: false)
+            self.view.hideLoadingView()
         }
     }
     

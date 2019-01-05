@@ -15,7 +15,6 @@ class ImageSelectViewController: BaseViewController {
     var imageUrl: String?
     var imageView: UIImageView!
     var editButton: UIBarButtonItem!
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     var didSave: ((UIImage) -> Promise<String>)?
     
@@ -51,9 +50,7 @@ class ImageSelectViewController: BaseViewController {
             Shaper.setImage(imageView: imageView, url: s)
         }
         
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
+        view.addLoadingView().component.snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -92,13 +89,13 @@ extension ImageSelectViewController: UINavigationControllerDelegate, UIImagePick
         
         if let image = info[UIImagePickerControllerEditedImage] as? UIImage {
             if let d = didSave {
-                view.toggleSpinView(spinView, visible: true)
+                view.showLoadingView()
                 d(image).then{ _ -> Void in
                     self.imageView.image = image
                     }.catch { (error) in
                     self.displayToast(message: error.localizedDescription)
                     }.always {
-                    self.view.toggleSpinView(self.spinView, visible: false)
+                    self.view.hideLoadingView()
                 }
             } else {
                 imageView.image = image

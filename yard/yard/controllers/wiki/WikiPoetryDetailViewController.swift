@@ -14,7 +14,6 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     var moreButton: UIBarButtonItem!
     var scrollView: UIScrollView!
     var contentView: UIView!
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var poetry: WikiPoetrySummaryItem!
     var readDuration: Int = 0
     var readStartAt: Date?
@@ -119,15 +118,6 @@ class WikiPoetryDetailViewController: InputEditorViewController {
             make.centerX.equalTo(scrollView)
             make.height.equalTo(scrollView.frame.height + 1)
         }
-        
-        spinView = Shaper.createSpinView(view: scrollView)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.top.equalTo(scrollView)
-        }
     }
     
     @objc
@@ -149,13 +139,13 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     }
     
     func loadData() {
-        scrollView.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: scrollView)
         WikiService.loadPoetryDetail(poetry).then{ result -> Void in
             self.dataSource = result
             self.dataDidLoad = true
             self.renderView()
         }.always {
-            self.scrollView.toggleSpinView(self.spinView, visible: false)
+            self.view.hideLoadingView()
         }
     }
     

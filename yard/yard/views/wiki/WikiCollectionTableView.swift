@@ -28,7 +28,7 @@ class WikiCollectionTableView: UITableView {
     }
     
     func initView() {
-        self.backgroundColor = Theme.color.grayBackground
+        self.backgroundColor = Theme.color.background
         self.separatorStyle = .none
         self.tableFooterView = UIView()
         self.register(WikiCollectionTableViewCell.self, forCellReuseIdentifier: "Cell")
@@ -90,7 +90,7 @@ class WikiCollectionTableViewCell: UITableViewCell {
     
     func initView() {
         
-        self.backgroundColor = Theme.color.grayBackground
+        self.backgroundColor = Theme.color.background
         
         let collectionViewLayout = UICollectionViewFlowLayout()
         let cols: CGFloat = DeviceInfo.resolution.width >= 375 ? self.cols : (self.cols - 1)

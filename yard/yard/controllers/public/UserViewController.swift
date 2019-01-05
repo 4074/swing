@@ -36,8 +36,6 @@ class UserViewController: BaseViewController {
     var headerTabControl: UTabColorControl?
     var favoriteTableView: FavoriteListTableView!
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
-    
     var avatarView: UIImageView!
     var nameLabel: UILabel!
     var signatureLabel: UILabel!
@@ -93,7 +91,7 @@ class UserViewController: BaseViewController {
             make.top.equalToSuperview()
             make.bottom.equalToSuperview()
         }
-        tableView.backgroundColor = Theme.color.grayBackground
+        tableView.backgroundColor = Theme.color.background
         tableView.register(PostTableViewCell.self, forCellReuseIdentifier: "Post")
         tableView.register(WikiPoetryTableViewCell.self, forCellReuseIdentifier: "Poetry")
         tableView.register(FavoriteListTableViewCell.self, forCellReuseIdentifier: "Favorite")
@@ -102,6 +100,7 @@ class UserViewController: BaseViewController {
         tableView.tableFooterView = UIView()
         
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 296))
+        tableHeaderView.backgroundColor = .white
         tableView.tableHeaderView = tableHeaderView
         
         userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 296))
@@ -120,7 +119,7 @@ class UserViewController: BaseViewController {
         
         userBlackView = UIView(frame: userBackgroundView.frame)
         userView.addSubview(userBlackView)
-        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.3)
+//        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.3)
         
         avatarView = UIImageView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
         userView.addSubview(avatarView)
@@ -131,7 +130,7 @@ class UserViewController: BaseViewController {
             make.height.equalTo(80)
         }
         avatarView.setCornerRadius(40)
-        avatarView.backgroundColor = Theme.color.grayBackground
+        avatarView.backgroundColor = Theme.color.background
         Shaper.setImage(imageView: avatarView, url: user.avatar)
         
         nameLabel = UILabel()
@@ -140,7 +139,7 @@ class UserViewController: BaseViewController {
             make.leading.equalToSuperview().inset(16)
             make.top.equalTo(avatarView.snp.bottom).offset(16)
         }
-        nameLabel.setFont(Theme.font.text.withSize(16))
+        nameLabel.setFont(Theme.font.medium.withSize(16))
         nameLabel.setTextColor(Theme.textColor.white)
         nameLabel.text = user.username
         
@@ -204,9 +203,7 @@ class UserViewController: BaseViewController {
         
         tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height + 12)
         
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
+        view.addLoadingView().component.snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -257,12 +254,12 @@ class UserViewController: BaseViewController {
     }
     
     func loadData() {
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView()
         MineService.loadUserIndicator(id: user.id).then{ result -> Void in
             self.dataSource = result
             self.renderView()
         }.always {
-            self.view.toggleSpinView(self.spinView, visible: false)
+            self.view.hideLoadingView()
         }
     }
     

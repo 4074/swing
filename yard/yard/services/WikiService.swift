@@ -148,7 +148,7 @@ class WikiService {
                 paragraghs.append(p.stringValue)
             }
             
-            let poetryContent = getPoetryContentFromJSON(json: content)
+            let poetryContent = WikiPoetryContent.parse(json: content)
 
             let action = response["action"]
             let poetryAction = WikiPoetryAction(
@@ -192,37 +192,19 @@ class WikiService {
     static func loadPoetryContent(_ poetry: WikiPoetrySummaryItem) -> Promise<WikiPoetryContent> {
         return Request.post(urls["poetry_content"]!, params: ["id": poetry.id]).then{ response -> WikiPoetryContent in
             let content = response["content"]
-            var paragraghs = [String]()
-            
-            for (_, p) in response["content"]["paragraphs"] {
-                paragraghs.append(p.stringValue)
-            }
-            
-            return getPoetryContentFromJSON(json: content)
+            return WikiPoetryContent.parse(json: content)
         }
     }
     
-    static func getPoetryContentFromJSON(json: JSON) -> WikiPoetryContent {
-        var genre: WikiPoetryContentGenre = .诗
-        if json["genre"].stringValue == "词" {
-            genre = .词
-        } else if json["genre"].stringValue == "文" {
-            genre = .文
-        }
-        
-        return WikiPoetryContent(
-            id: json["_id"].stringValue,
-            title: json["title"].stringValue,
-            author: json["author"].stringValue,
-            dynasty: json["dynasty"].stringValue,
-            genre: genre,
-            description: json["desc"].stringValue,
-            paragraghs: Utils.getStringFromJSON(source: json["paragraphs"]),
-            translate: Utils.getStringFromJSON(source: json["translate"]),
-            annotate: Utils.getStringFromJSON(source: json["annotate"]),
-            appreciation: Utils.getStringFromJSON(source: json["appreciation"]),
-            background: Utils.getStringFromJSON(source: json["background"]),
-            tags: Utils.getStringFromJSON(source: json["tags"])
+    static func loadPoetryContent(id: String) -> Promise<WikiPoetryContent> {
+        return loadPoetryContent(
+            WikiPoetrySummaryItem(
+                id: id,
+                title: "",
+                description: "",
+                author: "",
+                dynasty: ""
+            )
         )
     }
     

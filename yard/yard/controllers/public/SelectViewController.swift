@@ -61,7 +61,7 @@ class SelectTableView: UITableView {
     }
     
     func initView() {
-        backgroundColor = Theme.color.grayBackground
+        backgroundColor = Theme.color.background
         register(SelectTableViewCell.self, forCellReuseIdentifier: "Cell")
         tableFooterView = UIView()
         dataSource = self
@@ -141,7 +141,7 @@ class SelectTableViewCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(24)
         }
         checkLabel.font = UIFont.ionicon(of: 28)
-        checkLabel.textColor = Theme.textColor.green
+        checkLabel.textColor = Theme.textColor.tint
         checkLabel.text = String.ionicon(with: .iosCheckmark)
     }
     

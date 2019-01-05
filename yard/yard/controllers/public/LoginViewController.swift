@@ -104,7 +104,7 @@ class LoginViewController: UIViewController {
             width: 300, height: 100)
         )
         view.addSubview(logoImage)
-        logoImage.backgroundColor = Theme.color.grayBackground
+        logoImage.backgroundColor = Theme.color.background
         logoImage.layer.opacity = 1
         
         initLoginBox()
@@ -208,7 +208,7 @@ class LoginViewController: UIViewController {
             make.trailing.equalToSuperview().inset(16)
         }
         signupLabel.setFont(15)
-        signupLabel.setTextColor(Theme.textColor.green)
+        signupLabel.setTextColor(Theme.textColor.tint)
         signupLabel.text = "注册用户"
         
         forgetLabel = UILabel()

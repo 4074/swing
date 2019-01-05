@@ -37,7 +37,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CrashEyeDelegate {
         navigationController = MainService.getRootViewController()
         
         self.window = UIWindow(frame: UIScreen.main.bounds)
-        self.window?.tintColor = Theme.color.tint
+        self.window?.tintColor = Theme.color.systemTint
         self.window?.rootViewController = navigationController
         self.window?.backgroundColor = UIColor.white
         self.window?.makeKeyAndVisible()

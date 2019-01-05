@@ -48,6 +48,16 @@ struct WikiPoetrySummaryItem {
     let description: String
     let author: String
     let dynasty: String
+    
+    static func parse(json: JSON) -> WikiPoetrySummaryItem {
+        return WikiPoetrySummaryItem(
+            id: json["_id"].stringValue,
+            title: json["title"].stringValue,
+            description: json["description"].stringValue,
+            author: json["author"].stringValue,
+            dynasty: json["dynasty"].stringValue
+        )
+    }
 }
 
 struct WikiPoetryContent {
@@ -63,6 +73,30 @@ struct WikiPoetryContent {
     let appreciation: [String]
     let background: [String]
     let tags: [String]
+    
+    static func parse(json: JSON) -> WikiPoetryContent {
+        var genre: WikiPoetryContentGenre = .诗
+        if json["genre"].stringValue == "词" {
+            genre = .词
+        } else if json["genre"].stringValue == "文" {
+            genre = .文
+        }
+        
+        return WikiPoetryContent(
+            id: json["_id"].stringValue,
+            title: json["title"].stringValue,
+            author: json["author"].stringValue,
+            dynasty: json["dynasty"].stringValue,
+            genre: genre,
+            description: json["desc"].stringValue,
+            paragraghs: Utils.getStringFromJSON(source: json["paragraphs"]),
+            translate: Utils.getStringFromJSON(source: json["translate"]),
+            annotate: Utils.getStringFromJSON(source: json["annotate"]),
+            appreciation: Utils.getStringFromJSON(source: json["appreciation"]),
+            background: Utils.getStringFromJSON(source: json["background"]),
+            tags: Utils.getStringFromJSON(source: json["tags"])
+        )
+    }
 }
 
 enum WikiPoetryContentGenre {
@@ -171,12 +205,31 @@ struct PoetryModify {
     let content: String
     let date: Int
     let status: String
+    let reply: PoetryModifyReply?
     
     static func parse(json: JSON) -> PoetryModify {
+        let reply = PoetryModifyReply.parse(json: json["reply"])
         return PoetryModify(
             id: json["id"].intValue,
             author: UserLite.parse(json: json["author"]),
             pid: json["pid"].stringValue,
+            content: json["content"].stringValue,
+            date: json["date"].intValue,
+            status: json["status"].stringValue,
+            reply: reply.status.isEmpty ? nil : reply
+        )
+    }
+}
+
+struct PoetryModifyReply {
+    let author: UserLite
+    let content: String
+    let date: Int
+    let status: String
+    
+    static func parse(json: JSON) -> PoetryModifyReply {
+        return PoetryModifyReply(
+            author: UserLite.parse(json: json["author"]),
             content: json["content"].stringValue,
             date: json["date"].intValue,
             status: json["status"].stringValue

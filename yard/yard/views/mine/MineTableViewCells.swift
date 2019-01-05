@@ -35,7 +35,7 @@ class MineTableViewAvatarCell: TableViewSeparatorCell {
             make.height.equalTo(avatarViewWidth)
         }
         avatarView.setCornerRadius(avatarViewWidth / 2)
-        avatarView.backgroundColor = Theme.color.grayBackground
+        avatarView.backgroundColor = Theme.color.background
         
         nameLabel = UILabel()
         contentView.addSubview(nameLabel)
@@ -78,7 +78,7 @@ class MineTableViewIconCell: TableViewSeparatorCell {
 //            make.width.equalTo(28)
 //        }
 //        iconLabel.font = UIFont.ionicon(of: 28)
-//        iconLabel.textColor = Theme.textColor.green
+//        iconLabel.textColor = Theme.textColor.tint
         
         iconLabel = UILabel()
         contentView.addSubview(iconLabel)

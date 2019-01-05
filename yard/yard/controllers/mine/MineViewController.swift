@@ -23,8 +23,6 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     var arrowLabel: UILabel!
     var tagsView: TagsView!
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
-    
     var dataSource: UserSummary? {
         didSet {
             renderTableHeaderView()
@@ -100,7 +98,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         tableView.sectionHeaderHeight = 12
         tableView.sectionFooterHeight = 0
         tableView.clipsToBounds = false
-        tableView.backgroundColor = Theme.color.grayBackground
+        tableView.backgroundColor = Theme.color.background
         tableView.separatorStyle = .none
         
         tableView.dataSource = self
@@ -108,9 +106,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         
         initTableHeaderView()
         
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
+        view.addLoadingView().component.snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -133,7 +129,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.width.equalTo(80)
             make.height.equalTo(80)
         }
-        avatarView.imageView.backgroundColor = Theme.color.grayBackground
+        avatarView.imageView.backgroundColor = Theme.color.background
         avatarView.enableToUserView = false
         avatarView.button.isEnabled = false
         
@@ -153,7 +149,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.centerX.equalToSuperview()
             make.top.equalTo(avatarView.snp.bottom).offset(16)
         }
-        nameLabel.setFont(Theme.font.text.withSize(16))
+        nameLabel.setFont(Theme.font.medium.withSize(16))
         nameLabel.setTextColor(Theme.textColor.black)
         
         signatureLabel = UILabel()
@@ -174,7 +170,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.height.equalTo(0)
         }
         tagsView.textColor = Theme.textColor.gray
-        tagsView.labelBackgroundColor = Theme.color.grayBackground
+        tagsView.labelBackgroundColor = Theme.color.background
         
         let lineView = UIView()
         tableHeaderView.addSubview(lineView)
@@ -184,7 +180,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.bottom.equalToSuperview()
             make.height.equalTo(12)
         }
-        lineView.backgroundColor = Theme.color.grayBackground
+        lineView.backgroundColor = Theme.color.background
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleHeaderView))
         tableHeaderView.addGestureRecognizer(tap)
@@ -216,13 +212,13 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             if loading { return }
             loading = true
             if dataSource == nil {
-                view.toggleSpinView(spinView, visible: true)
+                view.showLoadingView()
             }
             MineService.loadUserSummary(id: user.id).then{ result -> Void in
                 self.dataSource = result
                 }.always {
                 self.loading = false
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
             }
         } else {
             // TODO: Default User Summary

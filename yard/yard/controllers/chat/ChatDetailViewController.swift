@@ -67,7 +67,7 @@ class ChatDetailViewController: InputEditorViewController {
         scrollToBottom()
         
         initEditor(y: view.frame.height - Consts.height.tabBar + 52, height: 52, visible: true)
-        inputEditor.textView.backgroundColor = Theme.color.grayBackground
+        inputEditor.textView.backgroundColor = Theme.color.background
         inputEditor.textView.textContainerInset = UIEdgeInsets(top: 7, left: 8, bottom: 7, right: 8)
         inputEditor.setPlaceholder(text: "")
         inputEditor.autoClose = false
@@ -175,7 +175,7 @@ class ChatMessageTableView: UITableView {
     }
     
     func initView() {
-        backgroundColor = Theme.color.grayBackground
+        backgroundColor = Theme.color.background
         register(ChatMessageTableViewCell.self, forCellReuseIdentifier: "Cell")
         register(ChatMessageRightTableViewCell.self, forCellReuseIdentifier: "Right")
         register(ChatDateTableViewCell.self, forCellReuseIdentifier: "Date")

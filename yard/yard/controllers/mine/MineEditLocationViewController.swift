@@ -9,8 +9,6 @@
 import UIKit
 
 class MineEditLocationViewController: GroupSelectViewController {
-
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -19,23 +17,14 @@ class MineEditLocationViewController: GroupSelectViewController {
 
     override func initView() {
         super.initView()
-        
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.top.equalTo(tableView)
-        }
     }
     
     func loadData() {
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: tableView)
         MineService.loadProvince().then{ result -> Void in
             self.tableView.data = result
             }.always {
-            self.view.toggleSpinView(self.spinView, visible: false)
+            self.view.hideLoadingView()
         }
     }
 }

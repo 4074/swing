@@ -21,7 +21,6 @@ class TextEditViewController: BaseViewController {
     var textField: UITextField!
     var tipsLabel: UILabel!
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var didChange: ((String) -> Promise<Any>)?
     var editable: Bool = true
     
@@ -37,7 +36,7 @@ class TextEditViewController: BaseViewController {
         doneButton = UIBarButtonItem(title: "保存", style: .plain, target: self, action: #selector(self.handleDoneButton))
         navigationBar.topItem?.rightBarButtonItem = doneButton
         
-        view.backgroundColor = Theme.color.grayBackground
+        view.backgroundColor = Theme.color.background
         textWrapView = UIView()
         view.addSubview(textWrapView)
         textWrapView.snp.makeConstraints { (make) in
@@ -71,9 +70,7 @@ class TextEditViewController: BaseViewController {
         tipsLabel.textColor = Theme.textColor.gray
         tipsLabel.text = tips
         
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
+        view.addLoadingView().component.snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()

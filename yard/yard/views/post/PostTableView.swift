@@ -25,7 +25,7 @@ class PostTableView: UITableView {
     }
     
     func initView() {
-        backgroundColor = Theme.color.grayBackground
+        backgroundColor = Theme.color.background
         tableFooterView = UIView()
         
         rowHeight = UITableViewAutomaticDimension

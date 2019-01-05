@@ -14,7 +14,6 @@ class DiscoverHeadPoetryViewController: UIViewController {
     var navigationBar: UINavigationBar!
     var scrollView: TouchThroughScrollView!
     var contentView: UIView!
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     
     var poetryView: UIView!
     var poetryTextView: UITextView!
@@ -191,15 +190,6 @@ class DiscoverHeadPoetryViewController: UIViewController {
         doneButton.addTarget(self, action: #selector(self.handleDone), for: .touchUpInside)
         doneButton.setCornerRadius(4)
         
-        spinView = Shaper.createSpinView(view: scrollView)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.top.equalTo(scrollView)
-        }
-        
         setContentHeight()
     }
     
@@ -309,7 +299,7 @@ class DiscoverHeadPoetryViewController: UIViewController {
         
         params["start"] = keyword
         poetryErrorView.isHidden = true
-        scrollView.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: scrollView)
         DiscoverService.loadHeadPoetry(params: params).then{ result -> Void in
             if result.isEmpty {
                 self.poetryErrorView.isHidden = false
@@ -320,7 +310,7 @@ class DiscoverHeadPoetryViewController: UIViewController {
                 self.renderView()
             }
         }.always {
-            self.scrollView.toggleSpinView(self.spinView, visible: false)
+            self.view.hideLoadingView()
         }
     }
     

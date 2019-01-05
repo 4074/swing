@@ -19,15 +19,15 @@ class ShareButtonView: UIView {
     var duration: TimeInterval = 0.4
     var animating: Bool = false
     var dataSourceOne = [
-        ShareButtonDataItem(title: "微信", target: .Weixin, color: Theme.textColor.green, image: UIImage(named: "wx_128")),
-        ShareButtonDataItem(title: "朋友圈", target: .WeixinTimeline, color: Theme.textColor.green, image: UIImage(named: "wxtl_128")),
+        ShareButtonDataItem(title: "微信", target: .Weixin, color: Theme.textColor.tint, image: UIImage(named: "wx_128")),
+        ShareButtonDataItem(title: "朋友圈", target: .WeixinTimeline, color: Theme.textColor.tint, image: UIImage(named: "wxtl_128")),
         ShareButtonDataItem(title: "微博", target: .Weibo, color: Theme.color.red, image: UIImage(named: "weibo_128")),
         ShareButtonDataItem(title: "QQ", target: .QQ, color: Theme.color.blue, image: UIImage(named: "qq_128")),
         ShareButtonDataItem(title: "QQ空间", target: .QQZone, color: Theme.color.yellow, image: UIImage(named: "qqzone_128"))
     ]
     var dataSourceTwo = [
-        ShareButtonDataItem(title: "保存图片", target: .Download, color: Theme.color.grayBackground, image: nil),
-        ShareButtonDataItem(title: "更多", target: .More, color: Theme.color.grayBackground, image: nil)
+        ShareButtonDataItem(title: "保存图片", target: .Download, color: Theme.color.background, image: nil),
+        ShareButtonDataItem(title: "更多", target: .More, color: Theme.color.background, image: nil)
     ]
     
     var didSelected: ((_ data: ShareButtonDataItem) -> Void)? {

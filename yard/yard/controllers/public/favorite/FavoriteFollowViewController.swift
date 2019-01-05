@@ -13,7 +13,6 @@ class FavoriteFollowViewController: BaseViewController, UIGestureRecognizerDeleg
     var searchBar: UISearchBar!
     var tableView: TouchThroughTableView!
     var dataSource: [FavoriteItem] = []
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var footerView: TableLoadingFooterView!
     var isLoading: Bool = false
     var noMore: Bool = false
@@ -74,15 +73,6 @@ class FavoriteFollowViewController: BaseViewController, UIGestureRecognizerDeleg
         
         footerView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 44))
         tableView.tableFooterView = footerView
-        
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.top.equalTo(tableView)
-        }
     }
 
     func loadData(offset: Int = 0) {
@@ -91,7 +81,7 @@ class FavoriteFollowViewController: BaseViewController, UIGestureRecognizerDeleg
         }
         if offset == 0 {
             noMore = false
-            view.toggleSpinView(spinView, visible: true)
+            view.showLoadingView(cover: tableView)
         }
         isLoading = true
         dataKeyword = searchBar.text ?? ""
@@ -108,7 +98,7 @@ class FavoriteFollowViewController: BaseViewController, UIGestureRecognizerDeleg
         }.always {
             self.isLoading = false
             if offset == 0 {
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
             }
         }
     }

@@ -43,11 +43,10 @@ class DiscoverPickupMatchViewController: BaseViewController {
         backButton?.tintColor = Theme.textColor.black
         view.bringSubview(toFront: navigationBar)
         
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
+        spinView = view.addLoadingView()
         spinView.spin.color = Theme.color.pickup.cyan
         spinView.component.backgroundColor = .clear
-        spinView.component.snp.makeConstraints { (make) in
+        spinView.component.snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -69,13 +68,13 @@ class DiscoverPickupMatchViewController: BaseViewController {
     }
     
     func loadData() {
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView()
         PickupService.loadPickupMatch(uid: user.id, index: matchIndex).then{ result -> Void in
             self.dataSource = result
             self.render()
             PickupService.startTime[result.index] = Int(Date().timeIntervalSince1970)
             }.always {
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
         }
     }
     

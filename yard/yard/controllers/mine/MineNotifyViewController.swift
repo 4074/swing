@@ -42,7 +42,7 @@ class MineNotifyViewController: BaseViewController {
             make.top.equalTo(navigationBar.snp.bottom)
             make.bottom.equalToSuperview()
         }
-        tableView.backgroundColor = Theme.color.grayBackground
+        tableView.backgroundColor = Theme.color.background
         tableView.tableFooterView = UIView()
         tableView.register(MineNotifyTableViewChatCell.self, forCellReuseIdentifier: "Chat")
         tableView.register(MineNotifyTableViewPostCell.self, forCellReuseIdentifier: "Post")
@@ -209,7 +209,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
     
     func initView() {
         Shaper.setCellSelectedView(self)
-        contentView.backgroundColor = Theme.color.grayBackground
+        contentView.backgroundColor = Theme.color.background
         
         wrapView = UIView()
         contentView.addSubview(wrapView)
@@ -232,7 +232,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
             make.height.equalTo(40)
         }
         iconLabel.setCornerRadius(20)
-        iconLabel.layer.backgroundColor = Theme.color.tint.cgColor
+        iconLabel.layer.backgroundColor = Theme.color.green.cgColor
         iconLabel.font = UIFont.ionicon(of: 24)
         iconLabel.textColor = Theme.textColor.white
         iconLabel.text = String.ionicon(with: .iosChatboxes)
@@ -446,7 +446,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
     
     func render(data: Notify) {
         iconLabel.text = data.action == "like" ? String.ionicon(with: .iosHeart) : String.ionicon(with: .iosText)
-        iconLabel.textColor = data.action == "like" ? Theme.textColor.red : Theme.textColor.green
+        iconLabel.textColor = data.action == "like" ? Theme.textColor.red : Theme.textColor.tint
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date, withTime: false)
         titleLabel.attributedText = NotifyService.getAttributedText(data: data)
         if let post = data.target as? PostItem, let imageUrl = post.thumbnails.first {

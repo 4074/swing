@@ -54,7 +54,7 @@ class FollowButton: UIButton {
     }
     
     func setBackgroundColor() {
-        backgroundColor = followed ? Theme.color.grayBackground : Theme.textColor.green.withAlphaComponent(0.8)
+        backgroundColor = followed ? Theme.color.background : Theme.textColor.tint.withAlphaComponent(0.8)
     }
     
 }

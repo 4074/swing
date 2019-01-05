@@ -94,14 +94,14 @@ class CommentReplyLabel: UIView {
         let text = dataSource.getText()
         var enabledType = [ActiveType]()
         let authorType = ActiveType.custom(pattern: "\(dataSource.author.username)")
-        label.customColor[authorType] = Theme.textColor.green
-        label.customSelectedColor[authorType] = Theme.textColor.green.withAlphaComponent(0.8)
+        label.customColor[authorType] = Theme.textColor.link
+        label.customSelectedColor[authorType] = Theme.textColor.link.withAlphaComponent(0.8)
         enabledType.append(authorType)
         
         if let r = dataSource.reply {
             let replyType = ActiveType.custom(pattern: "\(r.username)")
-            label.customColor[replyType] = Theme.textColor.green
-            label.customSelectedColor[replyType] = Theme.textColor.green.withAlphaComponent(0.8)
+            label.customColor[replyType] = Theme.textColor.link
+            label.customSelectedColor[replyType] = Theme.textColor.link.withAlphaComponent(0.8)
             enabledType.append(replyType)
             
             label.handleCustomTap(for: replyType) { _ in

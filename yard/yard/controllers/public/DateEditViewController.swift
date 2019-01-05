@@ -16,7 +16,6 @@ class DateEditViewController: BaseViewController {
     var doneButton: UIBarButtonItem!
     var errorMessage: String = "保存失败"
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var didChange: ((Date) -> Promise<Any>)?
     var editable: Bool = true
     
@@ -32,7 +31,7 @@ class DateEditViewController: BaseViewController {
         doneButton = UIBarButtonItem(title: "保存", style: .plain, target: self, action: #selector(self.handleDoneButton))
         navigationBar.topItem?.rightBarButtonItem = doneButton
         
-        view.backgroundColor = Theme.color.grayBackground
+        view.backgroundColor = Theme.color.background
         
         datePicker = UIDatePicker()
         view.addSubview(datePicker)
@@ -47,9 +46,7 @@ class DateEditViewController: BaseViewController {
         datePicker.locale = Locale(identifier: "zh_CN")
         datePicker.datePickerMode = .date
         
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
+        view.addLoadingView().component.snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()

@@ -29,7 +29,7 @@ class UserFollowListTableView: UITableView {
     }
     
     func initView() {
-        backgroundColor = Theme.color.grayBackground
+        backgroundColor = Theme.color.background
         tableFooterView = UIView()
         register(UserFollowListTableViewCell.self, forCellReuseIdentifier: "Cell")
         dataSource = self

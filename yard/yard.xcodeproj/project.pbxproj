@@ -105,6 +105,7 @@
 		FBA50C7921BFF2AB00E55B98 /* fht_cxs_fan.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FBA50C7821BFF2AB00E55B98 /* fht_cxs_fan.ttf */; };
 		FBAC6682211C5E91001EFE89 /* FavoriteDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */; };
 		FBAC6684211D2D1D001EFE89 /* AvatarNameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */; };
+		FBB1A5F721E0A461009EC815 /* ModifyDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1A5F621E0A45F009EC815 /* ModifyDetailViewController.swift */; };
 		FBB2037C2143E22100112B7B /* UserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037B2143E22100112B7B /* UserViewController.swift */; };
 		FBB2037E2143E29800112B7B /* CommentReplyLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037D2143E29800112B7B /* CommentReplyLabel.swift */; };
 		FBB203802143E2F000112B7B /* WikiCommentTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037F2143E2F000112B7B /* WikiCommentTableViewCell.swift */; };
@@ -261,6 +262,7 @@
 		FBA50C7821BFF2AB00E55B98 /* fht_cxs_fan.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = fht_cxs_fan.ttf; sourceTree = "<group>"; };
 		FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteDetailViewController.swift; sourceTree = "<group>"; };
 		FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarNameView.swift; sourceTree = "<group>"; };
+		FBB1A5F621E0A45F009EC815 /* ModifyDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyDetailViewController.swift; sourceTree = "<group>"; };
 		FBB2037B2143E22100112B7B /* UserViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserViewController.swift; sourceTree = "<group>"; };
 		FBB2037D2143E29800112B7B /* CommentReplyLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentReplyLabel.swift; sourceTree = "<group>"; };
 		FBB2037F2143E2F000112B7B /* WikiCommentTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCommentTableViewCell.swift; sourceTree = "<group>"; };
@@ -360,6 +362,7 @@
 			children = (
 				FB0D3A9A21D25B5800E38671 /* ModifyListViewController.swift */,
 				FB0D3AA021D3B95F00E38671 /* ModifyCreateViewController.swift */,
+				FBB1A5F621E0A45F009EC815 /* ModifyDetailViewController.swift */,
 			);
 			path = modify;
 			sourceTree = "<group>";
@@ -1011,6 +1014,7 @@
 				FB9D5E6C206A45B0000D813C /* DiscoverApplicationCollectionView.swift in Sources */,
 				FBB20382214423A700112B7B /* CommentViewController.swift in Sources */,
 				FBF195552062877600BA49D4 /* WikiPoetryDetailViewController.swift in Sources */,
+				FBB1A5F721E0A461009EC815 /* ModifyDetailViewController.swift in Sources */,
 				FB4E193C217F4C0300A7DDBF /* PickupMatchView.swift in Sources */,
 				FB2FB4A9204900B300764D80 /* AppDelegate.swift in Sources */,
 				FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */,

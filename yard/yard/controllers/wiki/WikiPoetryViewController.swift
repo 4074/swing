@@ -17,8 +17,6 @@ class WikiPoetryViewController: UIViewController {
     var tableView: WikiPoetryTableView!
     var titleLabel: UILabel!
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
-    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -67,21 +65,15 @@ class WikiPoetryViewController: UIViewController {
         descriptionLabel.text = collection.description
         
         tableView.tableHeaderView = tableHeaderView
-        
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.edges.equalTo(tableView)
-        }
     }
     
     func loadData() {
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: tableView)
         WikiService.loadCollectionPoetry(collection: collection).then{ result -> Void in
             self.dataSource = result
             self.renderView()
             }.always {
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
         }
     }
     

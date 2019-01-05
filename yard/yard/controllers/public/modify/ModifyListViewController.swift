@@ -22,7 +22,6 @@ class ModifyListViewController: BaseViewController {
     var params: [String: Any] = [:]
     var needRefresh: Bool = false
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var emptyView: EmptyView!
     
     override func viewDidLoad() {
@@ -47,7 +46,7 @@ class ModifyListViewController: BaseViewController {
         if poetry != nil {
             let image = UIImage.ionicon(with: .iosAdd, textColor: .black, size: CGSize(width: 36, height: 36))
             addButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(create))
-            addButton.tintColor = Theme.textColor.green
+            addButton.tintColor = Theme.textColor.tint
             navigationBar.topItem?.rightBarButtonItem = addButton
         }
         
@@ -66,17 +65,11 @@ class ModifyListViewController: BaseViewController {
         tableView.delegate = self
         
         emptyView = EmptyView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: EmptyView.height))
-        
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.edges.equalTo(tableView)
-        }
     }
 
     func loadData(silent: Bool = false) {
         if !silent {
-            view.toggleSpinView(spinView, visible: true)
+            view.showLoadingView(cover: tableView)
         }
         WikiService.loadModify(params: params).then{ result -> Void in
             self.dataSource = result
@@ -84,7 +77,7 @@ class ModifyListViewController: BaseViewController {
             self.dataSource = []
             }).always {
             if !silent {
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
             }
         }
     }
@@ -115,6 +108,13 @@ extension ModifyListViewController: UITableViewDataSource, UITableViewDelegate {
         return cell
     }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        let controller = ModifyDetailViewController()
+        controller.modify = dataSource[indexPath.row]
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 64
     }
@@ -123,9 +123,11 @@ extension ModifyListViewController: UITableViewDataSource, UITableViewDelegate {
 
 class WikiModifyTableViewCell: UITableViewCell {
     
+    var iconLabel: UILabel!
     var contentLabel: UILabel!
-    var statusLabel: UILabel!
     var dateLabel: UILabel!
+    
+    var avatarView: AvatarNameView!
     
     let statusColor: [String: UIColor] = [
         "已采纳": Theme.textColor.success,
@@ -144,33 +146,46 @@ class WikiModifyTableViewCell: UITableViewCell {
     
     func initView() {
         Shaper.setCellSelectedView(self)
-        statusLabel = UILabel()
-        contentView.addSubview(statusLabel)
-        statusLabel.snp.makeConstraints { (make) in
-            make.bottom.equalTo(contentView.snp.centerY).offset(-2)
-            make.trailing.equalToSuperview().inset(16)
-            make.width.equalTo(80)
+        
+        iconLabel = UILabel(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
+        contentView.addSubview(iconLabel)
+        iconLabel.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.leading.equalToSuperview().inset(16)
+            make.width.equalTo(iconLabel.frame.width)
+            make.height.equalTo(iconLabel.frame.height)
         }
-        statusLabel.font = Theme.font.text.withSize(14)
-        statusLabel.textAlignment = .center
-        statusLabel.text = "未处理"
+
+        iconLabel.layer.cornerRadius = iconLabel.frame.width / 2
+        iconLabel.layer.masksToBounds = true
+        iconLabel.textAlignment = .center
+        
+        avatarView = AvatarNameView(avatar: "", name: "", avatarSize: 16, fontSize: 12, spacing: 4)
+        contentView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
+            make.trailing.equalToSuperview().inset(16)
+            make.bottom.equalTo(contentView.snp.centerY).offset(-2)
+            make.width.equalTo(80)
+            make.height.equalTo(16)
+        }
         
         dateLabel = UILabel()
         contentView.addSubview(dateLabel)
         dateLabel.snp.makeConstraints { (make) in
-            make.centerX.equalTo(statusLabel)
-            make.top.equalTo(statusLabel.snp.bottom).offset(8)
+            make.trailing.equalTo(avatarView)
+            make.top.equalTo(avatarView.snp.bottom).offset(8)
         }
         dateLabel.font = UIFont.ionicon(of: 12)
         dateLabel.text = String.ionicon(with: .iosCalendarOutline)
+        dateLabel.textAlignment = .right
         dateLabel.textColor = Theme.textColor.lightGray
         
         contentLabel = UILabel()
         contentView.addSubview(contentLabel)
         contentLabel.snp.makeConstraints { (make) in
             make.centerY.equalToSuperview()
-            make.leading.equalToSuperview().inset(16)
-            make.trailing.equalTo(statusLabel.snp.leading).offset(-16)
+            make.leading.equalTo(iconLabel.snp.trailing).offset(16)
+            make.trailing.equalTo(avatarView.snp.leading).offset(-16)
             make.height.equalTo(38)
         }
         contentLabel.font = Theme.font.text.withSize(14)
@@ -179,12 +194,33 @@ class WikiModifyTableViewCell: UITableViewCell {
     }
     
     func render(data: PoetryModify) {
-        statusLabel.text = data.status
-        statusLabel.textColor = statusColor[data.status] ?? Theme.textColor.darkGray
+        switch data.status {
+        case "已采纳":
+            iconLabel.font = UIFont.ionicon(of: 32)
+            iconLabel.text = String.ionicon(with: .iosCheckmark)
+            iconLabel.textColor = Theme.textColor.success
+            iconLabel.layer.backgroundColor = Theme.textColor.success.to(target: .white, ratio: 0.8).cgColor
+        case "未采纳":
+            iconLabel.font = UIFont.ionicon(of: 32)
+            iconLabel.text = String.ionicon(with: .iosClose)
+            iconLabel.textColor = Theme.textColor.error
+            iconLabel.layer.backgroundColor = Theme.textColor.error.to(target: .white, ratio: 0.8).cgColor
+        default:
+            iconLabel.font = UIFont.ionicon(of: 24)
+            iconLabel.text = String.ionicon(with: .iosBulbOutline)
+            iconLabel.textColor = Theme.textColor.darkGray
+            iconLabel.layer.backgroundColor = Theme.color.background.cgColor
+            break
+        }
+        
         let style = NSMutableParagraphStyle()
         style.lineSpacing = 4
         style.lineBreakMode = .byTruncatingTail
         contentLabel.attributedText = NSAttributedString(string: data.content, attributes: [NSAttributedStringKey.paragraphStyle: style])
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date, withTime: false)
+        avatarView.renderView(avatar: data.author.avatar, name: data.author.username)
+        avatarView.snp.updateConstraints { (make) in
+            make.width.equalTo(avatarView.frame.width)
+        }
     }
 }

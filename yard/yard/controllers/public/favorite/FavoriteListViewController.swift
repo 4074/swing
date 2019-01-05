@@ -15,7 +15,6 @@ class FavoriteListViewController: BaseViewController {
     var dataStatus: [Bool] = [false, false]
     var addButton: UIBarButtonItem!
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var modeWidth = DeviceInfo.resolution.width
     
     var mineTableView: FavoriteListTableView!
@@ -51,7 +50,7 @@ class FavoriteListViewController: BaseViewController {
         initNavigationBar()
         
         addButton = UIBarButtonItem(title: "添加", style: .plain, target: self, action: #selector(create))
-        addButton.tintColor = Theme.textColor.green
+        addButton.tintColor = Theme.textColor.tint
         addButton.setTitleTextAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(16)], for: .normal)
         navigationBar.topItem?.rightBarButtonItem = addButton
         
@@ -66,7 +65,7 @@ class FavoriteListViewController: BaseViewController {
             make.top.equalTo(navigationBar.snp.bottom)
             make.height.equalTo(32)
         }
-        tabControl.renderShadow()
+//        tabControl.renderShadow()
         tabControl.setFont(Theme.font.text.withSize(14))
         tabControl.addTarget(self, action: #selector(self.handleSegmentedChange), for: .valueChanged)
         

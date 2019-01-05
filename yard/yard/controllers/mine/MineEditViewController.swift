@@ -58,7 +58,7 @@ class MineEditViewController: BaseViewController {
         tableView.tableHeaderView = tableHeaderView
         tableView.tableFooterView = UIView()
         tableView.register(MineEditTableViewCell.self, forCellReuseIdentifier: "Cell")
-        tableView.backgroundColor = Theme.color.grayBackground
+        tableView.backgroundColor = Theme.color.background
         tableView.dataSource = self
         tableView.delegate = self
 //        tableView.allowsSelection = false
@@ -109,7 +109,7 @@ class MineEditViewController: BaseViewController {
             make.width.equalTo(avatarView.frame.width)
             make.height.equalTo(avatarView.frame.width)
         }
-        avatarView.backgroundColor = Theme.color.grayBackground
+        avatarView.backgroundColor = Theme.color.background
         Shaper.setImage(imageView: avatarView, url: user.avatar)
         
         avatarButton = UIButton()

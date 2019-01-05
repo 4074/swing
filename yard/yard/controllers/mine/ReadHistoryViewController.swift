@@ -24,7 +24,7 @@ class ReadHistoryViewController: BaseViewController {
     
     func initView() {
         initNavigationBar()
-        addNavigationBarShadow()
+//        addNavigationBarShadow()
         
         tableView = UITableView()
         view.addSubview(tableView)
@@ -39,7 +39,7 @@ class ReadHistoryViewController: BaseViewController {
         tableView.dataSource = self
         tableView.delegate = self
         
-        view.bringSubview(toFront: navigationMockView)
+//        view.bringSubview(toFront: navigationMockView)
         view.bringSubview(toFront: navigationBar)
     }
 
@@ -123,6 +123,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
         titleLabel.snp.makeConstraints { (make) in
             make.leading.equalTo(iconLabel.snp.trailing).offset(8)
             make.top.equalTo(iconLabel).offset(-2)
+            make.trailing.equalToSuperview().inset(16)
         }
         titleLabel.font = Theme.font.text.withSize(14)
         titleLabel.textColor = Theme.textColor.black
@@ -132,6 +133,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
         descriptionLabel.snp.makeConstraints { (make) in
             make.leading.equalTo(titleLabel)
             make.bottom.equalTo(iconLabel).offset(2)
+            make.trailing.equalToSuperview().inset(16)
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
         descriptionLabel.textColor = Theme.textColor.gray

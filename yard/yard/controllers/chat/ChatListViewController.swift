@@ -35,7 +35,7 @@ class ChatListViewController: BaseViewController {
         addNavigationBarShadow()
 
         tableView = UITableView()
-        tableView.backgroundColor = Theme.color.grayBackground
+        tableView.backgroundColor = Theme.color.background
         view.addSubview(tableView)
         tableView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()

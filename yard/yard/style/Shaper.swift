@@ -18,7 +18,10 @@ class Shaper {
     
     static func setDefaultNavigationBar(bar: DefaultNavigationBar, title: String = "") {
         bar.pushItem(UINavigationItem(title: title), animated: false)
-        bar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.textColor.navigation]
+        bar.titleTextAttributes = [
+            NSAttributedStringKey.foregroundColor: Theme.textColor.navigation,
+            NSAttributedStringKey.font: Theme.font.medium.withSize(17)
+        ]
         bar.barTintColor = Theme.color.white
         bar.tintColor = Theme.color.tint
         bar.isTranslucent = false
@@ -63,7 +66,7 @@ class Shaper {
     static func addBackButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
         let image = self.createBackButtonImage(size: CGSize(width: 36, height: 36))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
-        backButton.tintColor = Theme.textColor.darkGray
+        backButton.tintColor = Theme.textColor.black
         navigationBar.topItem?.leftBarButtonItem = backButton
         backButton.action = action
         
@@ -120,41 +123,31 @@ class Shaper {
     
     static func setCellSelectedView(_ cell: UITableViewCell) {
         let selectedView = UIView()
-        selectedView.backgroundColor = Theme.color.grayBackgroundCellSelected
+        selectedView.backgroundColor = Theme.color.selected
         cell.selectedBackgroundView = selectedView
-    }
-    
-    static func createSpinView(view: UIView) -> (component: UIView, spin: UIActivityIndicatorView) {
-        let spinView = view.createSpinView()
-        spinView.spin.color = Theme.color.tint
-        spinView.spin.frame = spinView.spin.frame.offsetBy(dx: 0, dy: 80 - (spinView.component.frame.height / 2))
-        return spinView
     }
     
     @discardableResult
     static func addTopShadowView(view: UIView) -> UIView {
-        let shadowView = UIView()
+        let shadowView = createShadowView()
         view.addSubview(shadowView)
         shadowView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
-            make.top.equalToSuperview().offset(-0.6)
+            make.top.equalToSuperview() //.offset(-0.6)
         }
         shadowView.backgroundColor = .white
-        shadowView.layer.shadowColor = Theme.color.lightGrayBorder.cgColor
-        shadowView.layer.shadowRadius = 8
-        shadowView.layer.shadowOpacity = 0.8
         
-        let lineView = UIView()
-        shadowView.addSubview(lineView)
-        lineView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.top.equalToSuperview()
-            make.height.equalTo(0.6)
-        }
-        lineView.backgroundColor = Theme.color.lightGrayBorder
+//        let lineView = UIView()
+//        shadowView.addSubview(lineView)
+//        lineView.snp.makeConstraints { (make) in
+//            make.leading.equalToSuperview()
+//            make.trailing.equalToSuperview()
+//            make.top.equalToSuperview()
+//            make.height.equalTo(0.6)
+//        }
+//        lineView.backgroundColor = Theme.color.lightGrayBorder
         
         return shadowView
     }
@@ -172,6 +165,11 @@ class Shaper {
         }
     }
     
+    static func setImageColor(image: UIImage?, color: UIColor) -> UIImage? {
+        return nil
+//        return image?.maskWithColor(color: color)?.withRenderingMode(.alwaysOriginal)
+    }
+    
     static func createActionSheet(title: String, buttons: [String], didSelected: ((_ index: Int) -> Void)? = nil, color: UIColor? = nil) -> LCActionSheet {
         let sheet = LCActionSheet(title: title, cancelButtonTitle: "取消", clicked: { (actionSheet, buttonIndex) in
             var index = buttonIndex
@@ -185,26 +183,126 @@ class Shaper {
         }, otherButtonTitleArray: buttons)
         sheet.buttonColor = color ?? Theme.textColor.black
         sheet.cancelButtonColor = Theme.textColor.black
-        sheet.destructiveButtonBgColor = Theme.color.grayBackgroundCellSelected
+        sheet.destructiveButtonBgColor = Theme.color.selected
         return sheet
     }
     
     static func renderShadow(view: UIView) {
-        let shadowView = UIView()
+        let shadowView = createShadowView()
         view.addSubview(shadowView)
         shadowView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview().offset(-0.6)
+            make.bottom.equalToSuperview()
             make.height.equalTo(10)
         }
-        shadowView.backgroundColor = Theme.color.lightGrayBorder
-        shadowView.layer.shadowColor = Theme.color.lightGrayBorder.cgColor
-        shadowView.layer.shadowRadius = 8
-        shadowView.layer.shadowOpacity = 1
         shadowView.layer.shadowOffset = CGSize(width: 0, height: 2)
         
         view.sendSubview(toBack: shadowView)
     }
     
+    static func createShadowView() -> UIView {
+        let shadowView = UIView()
+        shadowView.backgroundColor = .white
+        shadowView.layer.shadowColor = Theme.color.shadow.cgColor
+        shadowView.layer.shadowRadius = 8
+        shadowView.layer.shadowOpacity = 1
+        return shadowView
+    }
+    
+}
+
+extension UITableView {
+    
+    @discardableResult
+    func addEmptyLabel(text: String = "没有数据~", y: CGFloat = 40) -> UILabel {
+        let label = UILabel()
+        addSubview(label)
+        
+        let centerX = NSLayoutConstraint(item: label, attribute: .centerX, relatedBy: .equal, toItem: self, attribute: .centerX, multiplier: 1, constant: 0)
+        var top: NSLayoutConstraint!
+        if let header = tableHeaderView {
+            top = NSLayoutConstraint(item: label, attribute: .top, relatedBy: .equal, toItem: header, attribute: .bottom, multiplier: 1, constant: y)
+        } else {
+            top = NSLayoutConstraint(item: label, attribute: .top, relatedBy: .equal, toItem: self, attribute: .top, multiplier: 1, constant: -y)
+        }
+        
+        label.translatesAutoresizingMaskIntoConstraints = false
+        addConstraints([centerX, top])
+        
+        label.font = Theme.font.text.withSize(12)
+        label.textColor = Theme.textColor.lightGray
+        label.text = text
+        label.textAlignment = .center
+        
+        label.tag = 1998
+        label.isHidden = true
+        
+        return label
+    }
+    
+    func showEmptyLabel(text: String = "没有数据~", y: CGFloat = 40) {
+        for sub in subviews {
+            if sub.tag == 1998 {
+                sub.isHidden = false
+                return
+            }
+        }
+        
+        let label = addEmptyLabel(text: text, y: y)
+        label.isHidden = false
+    }
+    
+    func hideEmptyLabel() {
+        for sub in subviews {
+            if sub.tag == 1998 {
+                sub.isHidden = true
+                return
+            }
+        }
+    }
+}
+
+extension UIView {
+    
+    @discardableResult
+    func addLoadingView(cover: UIView? = nil) -> (component: UIView, spin: UIActivityIndicatorView) {
+        let widget = createSpinView()
+        widget.spin.color = Theme.color.loading
+        
+        addSubview(widget.component)
+        widget.component.snp.makeConstraints { (make) in
+            make.edges.equalTo(cover ?? self)
+        }
+        
+        widget.spin.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalToSuperview().inset(80)
+            make.width.equalTo(widget.spin.frame.width)
+            make.height.equalTo(widget.spin.frame.height)
+        }
+        
+        widget.component.tag = 1999
+        return widget
+    }
+    
+    func showLoadingView(cover: UIView? = nil) {
+        for sub in subviews {
+            if sub.tag == 1999, let ai = sub.subviews.first as? UIActivityIndicatorView {
+                toggleSpinView((sub, ai), visible: true)
+                return
+            }
+        }
+        
+        let spin = addLoadingView(cover: cover)
+        toggleSpinView(spin, visible: true)
+    }
+    
+    func hideLoadingView() {
+        for sub in subviews {
+            if sub.tag == 1999, let ai = sub.subviews.first as? UIActivityIndicatorView {
+                toggleSpinView((sub, ai), visible: false)
+            }
+        }
+    }
 }

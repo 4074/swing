@@ -29,14 +29,14 @@ class ModifyCreateViewController: FeedbackViewController {
         sending = true
         
         if let user = AuthServive.user, let content = contentTextView.text, !content.isEmpty {
-            view.toggleSpinView(spinView, visible: true)
+            view.showLoadingView()
             WikiService.createModify(uid: user.id, pid: poetry.id, content: content).then{ result -> Void in
                     self.close()
                 }.catch{err in
                     self.renderErrorView()
                 }.always {
                     self.sending = false
-                    self.view.toggleSpinView(self.spinView, visible: true)
+                    self.view.hideLoadingView()
             }
         }
     }

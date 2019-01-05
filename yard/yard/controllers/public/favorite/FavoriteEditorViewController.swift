@@ -14,14 +14,13 @@ class FavoriteEditorViewController: BaseViewController {
     var doneButton: UIBarButtonItem!
     var tableView: TouchThroughTableView!
     var dataSource: FavoriteItem?
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var removeButton: UIButton!
     var actionSheet: LCActionSheet?
     var removeVisible: Bool = true
     
     var verified: Bool = false {
         didSet {
-            doneButton.tintColor = verified ? Theme.textColor.green : Theme.textColor.lightGray
+            doneButton.tintColor = verified ? Theme.textColor.tint : Theme.textColor.lightGray
         }
     }
     var descriptionMaxCount: Int = 80
@@ -82,7 +81,7 @@ class FavoriteEditorViewController: BaseViewController {
             make.bottom.equalToSuperview()
         }
         tableView.tableFooterView = UIView()
-        tableView.backgroundColor = Theme.color.grayBackground
+        tableView.backgroundColor = Theme.color.background
         
         let tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 320))
         
@@ -186,17 +185,7 @@ class FavoriteEditorViewController: BaseViewController {
             removeButton.titleLabel?.font = Theme.font.text.withSize(16)
             removeButton.addTarget(self, action: #selector(handleRemove), for: .touchUpInside)
         }
-        
         tableView.tableHeaderView = tableHeaderView
-        
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.top.equalTo(tableView)
-        }
         
         if let item = dataSource {
             verified = !item.name.isEmpty
@@ -255,14 +244,14 @@ class FavoriteEditorViewController: BaseViewController {
         guard let item = dataSource else {
             return
         }
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: tableView)
         MineService.removePoetryFavorite(source: item).then{ _ -> Void in
             if let d = self.didSave {
                 d(item, true)
             }
             self.close()
         }.always {
-            self.view.toggleSpinView(self.spinView, visible: false)
+            self.view.hideLoadingView()
         }
     }
     
@@ -271,7 +260,7 @@ class FavoriteEditorViewController: BaseViewController {
         guard let item = dataSource else {
             return
         }
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: tableView)
         MineService.savePoetryFavorite(source: item).then{ result -> Void in
             self.dataSource = result
             if let d = self.didSave {
@@ -279,7 +268,7 @@ class FavoriteEditorViewController: BaseViewController {
             }
             self.close()
         }.always {
-            self.view.toggleSpinView(self.spinView, visible: false)
+            self.view.hideLoadingView()
         }
     }
     

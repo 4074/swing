@@ -46,7 +46,7 @@ class TableLoadingFooterView: UIView {
             make.center.equalToSuperview()
             make.height.equalTo(40)
         }
-        aiView.color = Theme.color.tint
+        aiView.color = Theme.color.loading
         
         tipsLabel = UILabel()
         self.addSubview(tipsLabel)

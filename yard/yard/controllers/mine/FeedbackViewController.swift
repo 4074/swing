@@ -22,7 +22,6 @@ class FeedbackViewController: BaseViewController {
     var type = 1
     var placeholder = ""
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var errorView: UIView!
     
     var sending = false
@@ -163,7 +162,7 @@ class FeedbackViewController: BaseViewController {
             make.width.equalTo(100)
             make.height.equalTo(80)
         }
-        errorView.backgroundColor = Theme.color.grayBackground
+        errorView.backgroundColor = Theme.color.background
         errorView.layer.cornerRadius = 4
         errorView.layer.masksToBounds = true
         errorView.isHidden = true
@@ -189,9 +188,7 @@ class FeedbackViewController: BaseViewController {
         errorTextLabel.textColor = Theme.textColor.red
         errorTextLabel.text = "发送失败"
         
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
+        view.addLoadingView().component.snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(navigationBar.snp.bottom)

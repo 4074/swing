@@ -44,14 +44,14 @@ class MineEditUsernameViewController: TextEditViewController {
     }
     
     func saveUser(key: String, value: String) {
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView()
         MineService.saveUserInfo(id: user.id, key: key, value: value).then{ result -> Void in
             self.didUserChange?(result)
             self.navigationController?.popViewController(animated: true)
             }.catch{ error in
                 self.displayToast(message: error.localizedDescription)
             }.always {
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
         }
     }
 }

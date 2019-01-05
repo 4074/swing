@@ -98,7 +98,7 @@ struct HomeHotPost {
     
     static func parse(json: JSON) -> HomeHotPost {
         let data = json["data"]
-        let poetry = WikiService.getPoetryContentFromJSON(json: data["poetry"])
+        let poetry = WikiPoetryContent.parse(json: data["poetry"])
         return HomeHotPost(
             id: data["id"].intValue,
             author: UserLite.parse(json: data["author"]),

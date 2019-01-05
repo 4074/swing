@@ -13,8 +13,6 @@ class DiscoverPickupListViewController: BaseViewController {
 
     var collectionView: DiscoverPickupListCollectionView!
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "诗词消消消"
@@ -49,25 +47,14 @@ class DiscoverPickupListViewController: BaseViewController {
         }
         collectionView.backgroundColor = .clear
         collectionView.didChange = matchDidSelected
-        
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.spin.color = Theme.color.pickup.cyan
-        spinView.component.backgroundColor = .clear
-        spinView.component.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.top.equalTo(navigationBar.snp.bottom)
-        }
     }
     
     func loadData() {
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: collectionView)
         PickupService.loadPickupMatchList().then{ result -> Void in
             self.renderView()
             }.always {
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
         }
     }
     

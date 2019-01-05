@@ -36,7 +36,7 @@ class PoetryDetailAuthorView: UIView {
             make.height.equalTo(20)
         }
         titleLabel.font = Theme.font.text.withSize(16)
-        titleLabel.textColor = Theme.textColor.green
+        titleLabel.textColor = Theme.textColor.tint
         titleLabel.text = "作者"
         
         moreButton = UIButton()
@@ -47,7 +47,7 @@ class PoetryDetailAuthorView: UIView {
         }
         moreButton.setTitleColor(Theme.textColor.gray, for: .normal)
         moreButton.titleLabel?.font = Theme.font.text.withSize(12)
-        moreButton.setTitle("更多 >", for: .normal)
+        moreButton.setTitle("更多作品", for: .normal)
         moreButton.addTarget(self, action: #selector(handle), for: .touchUpInside)
         
         textView = UITextView()

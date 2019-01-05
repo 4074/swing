@@ -13,6 +13,6 @@ class Config {
     static let env = 0
     
     static let host: String = {
-        return ["https://yard.4074.name/", "https://yard.4074.name/", "http://10.249.45.71:4080/", "http://10.0.0.2:4080/"][env]
+        return ["https://yard.4074.name/", "https://yard.4074.name/", "http://10.249.45.71:4080/", "http://169.254.122.149:4080/"][env]
     }()
 }

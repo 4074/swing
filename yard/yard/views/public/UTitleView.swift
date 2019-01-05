@@ -38,7 +38,7 @@ class UTitleView: UIView {
             make.leading.equalToSuperview().inset(16)
         }
         titleLabel.setFont(Theme.font.text.withSize(16))
-        titleLabel.setTextColor(Theme.textColor.green)
+        titleLabel.setTextColor(Theme.textColor.tint)
         
         lineView = UIView()
         self.addSubview(lineView)

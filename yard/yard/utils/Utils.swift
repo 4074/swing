@@ -97,7 +97,7 @@ class Utils {
             result = "\(Int(diff/60))分钟前"
         } else if diff < 10800 {
             result = "\(Int(diff/3600))小时前"
-        } else if date.year != now.year {
+        } else if diff > 3600 * 24 * 30 * 2 {
             result = date.toString(.custom(withTime ? "yy年M月d日 HH:mm" : "yy年M月d日"))
         } else if date.month != now.month {
             result = date.toString(.custom(withTime ? "M月d日 HH:mm" : "M月d日"))

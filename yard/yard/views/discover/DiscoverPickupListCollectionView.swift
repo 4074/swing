@@ -144,7 +144,7 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
     func renderView(match: PickupMatch, active: Bool) {
         titleLabel.text = String(match.index)
         titleLabel.textColor = Theme.textColor.black
-        titleLabel.backgroundColor = Theme.color.grayBackground
+        titleLabel.backgroundColor = Theme.color.background
         titleLabel.setFont(Theme.font.text.withSize(14))
         checkLabel.isHidden = true
         lockLabel.isHidden = true

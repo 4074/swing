@@ -165,7 +165,7 @@ class FavoriteDetailViewController: BaseViewController {
             make.bottom.equalToSuperview()
             make.height.equalTo(12)
         }
-        grayView.backgroundColor = Theme.color.grayBackground
+        grayView.backgroundColor = Theme.color.background
         
         renderFavorite()
     }

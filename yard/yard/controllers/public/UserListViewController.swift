@@ -17,7 +17,6 @@ class UserListViewController: BaseViewController {
     var tabControl: UTabColorControl!
     var tableView: UserFollowListTableView!
     
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var defaultIndex: Int = 0
     
     override func viewDidLoad() {
@@ -29,7 +28,7 @@ class UserListViewController: BaseViewController {
     
     func initView() {
         initNavigationBar()
-        addNavigationBarShadow()
+//        addNavigationBarShadow()
 
         tableView = UserFollowListTableView()
         view.addSubview(tableView)
@@ -44,26 +43,17 @@ class UserListViewController: BaseViewController {
             return MineService.followUser(uid: AuthServive.user!.id, id: data.user.id, follow: bool)
         }
         
-        spinView = Shaper.createSpinView(view: view)
-        view.addSubview(spinView.component)
-        spinView.component.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.top.equalTo(tableView)
-        }
-        
-        view.bringSubview(toFront: navigationMockView)
+//        view.bringSubview(toFront: navigationMockView)
         view.bringSubview(toFront: navigationBar)
     }
     
     func loadData() {
-        view.toggleSpinView(spinView, visible: true)
+        view.showLoadingView(cover: tableView)
         MineService.loadFollowList(uid: user.id, users: users).then{ result -> Void in
             self.dataSource = result.from
             self.renderView()
             }.always {
-                self.view.toggleSpinView(self.spinView, visible: false)
+                self.view.hideLoadingView()
         }
     }
     

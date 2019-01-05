@@ -42,7 +42,7 @@ class SettingViewController: UIViewController {
         tableView.tableFooterView = UIView()
         tableView.sectionHeaderHeight = 12
         tableView.sectionFooterHeight = 0
-        tableView.backgroundColor = Theme.color.grayBackground
+        tableView.backgroundColor = Theme.color.background
         tableView.separatorStyle = .none
         
         tableView.dataSource = self

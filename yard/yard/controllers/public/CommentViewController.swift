@@ -122,7 +122,7 @@ class CommentViewController: InputEditorViewController {
         tableView.tableFooterView = UIView()
         
         initEditor(y: view.frame.height - Consts.height.tabBar + 52, height: 52, visible: true)
-        inputEditor.textView.backgroundColor = Theme.color.grayBackground
+        inputEditor.textView.backgroundColor = Theme.color.background
         inputEditor.textView.textContainerInset = UIEdgeInsets(top: 7, left: 8, bottom: 7, right: 8)
         inputEditor.setPlaceholder(text: "回复")
     }
@@ -224,8 +224,8 @@ class CommentReplyTableViewCell: TableViewSeparatorCell {
             make.top.equalTo(avatarView).offset(-2)
             make.height.equalTo(18)
         }
-        nameButton.setTitleColor(Theme.textColor.green, for: .normal)
-        nameButton.setTitleColor(Theme.textColor.green.withAlphaComponent(0.6), for: .highlighted)
+        nameButton.setTitleColor(Theme.textColor.link, for: .normal)
+        nameButton.setTitleColor(Theme.textColor.link.withAlphaComponent(0.6), for: .highlighted)
         
         replyLabel = UILabel()
         contentView.addSubview(replyLabel)
@@ -244,8 +244,8 @@ class CommentReplyTableViewCell: TableViewSeparatorCell {
             make.centerY.equalTo(nameButton)
             make.height.equalTo(18)
         }
-        replyButton.setTitleColor(Theme.textColor.green, for: .normal)
-        replyButton.setTitleColor(Theme.textColor.green.withAlphaComponent(0.6), for: .highlighted)
+        replyButton.setTitleColor(Theme.textColor.link, for: .normal)
+        replyButton.setTitleColor(Theme.textColor.link.withAlphaComponent(0.6), for: .highlighted)
         
         dateLabel = UILabel()
         contentView.addSubview(dateLabel)

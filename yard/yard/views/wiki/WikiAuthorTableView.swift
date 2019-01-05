@@ -28,7 +28,7 @@ class WikiAuthorTableView: UITableView {
     }
     
     func initView() {
-        backgroundColor = Theme.color.grayBackground
+        backgroundColor = Theme.color.background
         self.tableFooterView = UIView()
         self.register(WikiAuthorTableViewCell.self, forCellReuseIdentifier: "Cell")
         self.register(TitleTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")

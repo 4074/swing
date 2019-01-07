@@ -112,7 +112,7 @@ class PostPoetryView: UIView {
         let style = NSMutableParagraphStyle()
         style.paragraphSpacing = 2
         style.lineSpacing = 2
-        style.alignment = .left
+        style.alignment = .justified
         
         let textAttributes: [NSAttributedStringKey : Any] = [
             NSAttributedStringKey.paragraphStyle: style,

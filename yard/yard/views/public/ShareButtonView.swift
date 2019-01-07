@@ -19,8 +19,8 @@ class ShareButtonView: UIView {
     var duration: TimeInterval = 0.4
     var animating: Bool = false
     var dataSourceOne = [
-        ShareButtonDataItem(title: "微信", target: .Weixin, color: Theme.textColor.tint, image: UIImage(named: "wx_128")),
-        ShareButtonDataItem(title: "朋友圈", target: .WeixinTimeline, color: Theme.textColor.tint, image: UIImage(named: "wxtl_128")),
+        ShareButtonDataItem(title: "微信", target: .Weixin, color: Theme.textColor.green, image: UIImage(named: "wx_128")),
+        ShareButtonDataItem(title: "朋友圈", target: .WeixinTimeline, color: Theme.textColor.green, image: UIImage(named: "wxtl_128")),
         ShareButtonDataItem(title: "微博", target: .Weibo, color: Theme.color.red, image: UIImage(named: "weibo_128")),
         ShareButtonDataItem(title: "QQ", target: .QQ, color: Theme.color.blue, image: UIImage(named: "qq_128")),
         ShareButtonDataItem(title: "QQ空间", target: .QQZone, color: Theme.color.yellow, image: UIImage(named: "qqzone_128"))
@@ -149,10 +149,16 @@ struct ShareButtonDataItem {
     let image: UIImage?
 }
 
+enum ShareButtonCollectionViewTheme {
+    case dark
+    case white
+}
+
 class ShareButtonCollectionView: UICollectionView {
     
     static var itemSize: CGSize = CGSize(width: 64, height: 80)
     static var spacing: CGFloat = 14
+    var theme: ShareButtonCollectionViewTheme = .white
     
     var didSelected: ((_ data: ShareButtonDataItem) -> Void)?
     
@@ -193,7 +199,7 @@ extension ShareButtonCollectionView: UICollectionViewDataSource, UICollectionVie
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Cell", for: indexPath) as! ShareButtonCollectionViewCell
         let item = data[indexPath.row]
         
-        cell.render(data: item)
+        cell.render(data: item, theme: theme)
         
         return cell
     }
@@ -259,8 +265,12 @@ class ShareButtonCollectionViewCell: UICollectionViewCell {
         fatalError("init(coder:) has not been implemented")
     }
     
-    func render(data: ShareButtonDataItem) {
+    func render(data: ShareButtonDataItem, theme: ShareButtonCollectionViewTheme) {
+        
+//        contentView.backgroundColor = theme == .white ? Theme.color.white : Theme.color.black
+        titleLabel.textColor = theme == .white ? Theme.textColor.darkGray : Theme.textColor.white
         titleLabel.text = data.title
+        iconLabel.textColor = theme == .white ? Theme.textColor.black : Theme.textColor.white
         wrapView.backgroundColor = data.color
         
         if data.target == .Download {

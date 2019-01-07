@@ -38,6 +38,7 @@ class NotifyService {
     static func getAttributedText(data: Notify) -> NSMutableAttributedString {
         let style = NSMutableParagraphStyle()
         style.lineSpacing = 4
+        style.alignment = .justified
         
         if data.targetType == "post" {
             var senderArr = [String]()

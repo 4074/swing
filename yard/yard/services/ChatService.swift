@@ -12,6 +12,7 @@ import SwiftyJSON
 
 fileprivate enum urls: String {
     case list = "chat/list"
+    case detail = "chat/detail"
     case send = "chat/send"
     case read = "chat/read"
 }
@@ -34,6 +35,20 @@ class ChatService {
                 list.append(Chat.parse(json: item))
             }
             return list
+        }
+    }
+    
+    static func loadChat(id: Int, uid: Int, partner: Int) -> Promise<Chat> {
+        let url = urls.detail.rawValue
+        return Request.post(url, params: ["uid": uid, "partner": partner]).then{ result -> Chat in
+            let chat = Chat.parse(json: result)
+            
+            if chat.id > 0 {
+                chats.removeValue(forKey: id)
+                chats[chat.id] = chat
+            }
+            
+            return chat
         }
     }
     

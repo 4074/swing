@@ -21,9 +21,14 @@ class ChatDetailViewController: InputEditorViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = chat.partner.username
-        
-        setMessages()
         initView()
+        
+        if chat.id < 0 {
+            loadChat()
+        } else {
+            setMessages()
+            renderTableView()
+        }
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -55,6 +60,16 @@ class ChatDetailViewController: InputEditorViewController {
         ChatService.chats[chat.id] = chat
     }
     
+    func loadChat() {
+        ChatService.loadChat(id: chat.id, uid: user.id, partner: chat.partner.id).then { result -> Void in
+            if result.id > 0 {
+                self.chat = result
+                self.setMessages()
+                self.renderTableView()
+            }
+        }
+    }
+    
     func initView() {
         initNavigationBar()
         
@@ -63,14 +78,17 @@ class ChatDetailViewController: InputEditorViewController {
         view.addSubview(tableView)
         tableView.ower = user.toLite()
         tableView.controller = self
-        tableView.data = messages
-        scrollToBottom()
         
         initEditor(y: view.frame.height - Consts.height.tabBar + 52, height: 52, visible: true)
         inputEditor.textView.backgroundColor = Theme.color.background
         inputEditor.textView.textContainerInset = UIEdgeInsets(top: 7, left: 8, bottom: 7, right: 8)
         inputEditor.setPlaceholder(text: "")
         inputEditor.autoClose = false
+    }
+    
+    func renderTableView() {
+        tableView.data = messages
+        scrollToBottom()
     }
     
     func scrollToBottom(animated: Bool = false) {

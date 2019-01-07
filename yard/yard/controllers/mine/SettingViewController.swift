@@ -149,12 +149,32 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
         tableView.deselectRow(at: indexPath, animated: true)
         switch type {
         case "feedback":
-            let controller = FeedbackViewController()
-            present(controller, animated: true, completion: nil)
+            feedback()
         case "logout":
             logout()
         default:
             break
+        }
+    }
+    
+    func feedback() {
+        if let sender = AuthServive.user, let admin = AuthServive.admin {
+            var chat: Chat?
+            for (_, c) in ChatService.chats {
+                if c.partner.id == admin.id {
+                    chat = c
+                    break
+                }
+            }
+            if chat == nil {
+                chat = Chat(id: ChatService.idIndex, partner: admin, content: "", date: Utils.getTimestamp(), messages: [])
+                ChatService.idIndex -= 1
+            }
+            
+            let controller = ChatDetailViewController()
+            controller.user = sender
+            controller.chat = chat!
+            navigationController?.pushViewController(controller, animated: true)
         }
     }
 }

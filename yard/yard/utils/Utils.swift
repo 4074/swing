@@ -110,6 +110,11 @@ class Utils {
         return result
     }
     
+    static func getDateText(time: Int, format: String = "yyyy/M/d") -> String {
+        let date = DateInRegion(Date(milliseconds: time))
+        return date.toString(.custom(format))
+    }
+    
     static func getChatDateTextSinceNow(time: Int) -> String {
         let now = DateInRegion(Date())
         let date = DateInRegion(Date(milliseconds: time))

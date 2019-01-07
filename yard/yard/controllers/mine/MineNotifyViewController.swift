@@ -446,7 +446,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
     
     func render(data: Notify) {
         iconLabel.text = data.action == "like" ? String.ionicon(with: .iosHeart) : String.ionicon(with: .iosText)
-        iconLabel.textColor = data.action == "like" ? Theme.textColor.red : Theme.textColor.tint
+        iconLabel.textColor = data.action == "like" ? Theme.textColor.red : Theme.textColor.green
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date, withTime: false)
         titleLabel.attributedText = NotifyService.getAttributedText(data: data)
         if let post = data.target as? PostItem, let imageUrl = post.thumbnails.first {

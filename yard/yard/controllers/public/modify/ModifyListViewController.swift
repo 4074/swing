@@ -216,6 +216,7 @@ class WikiModifyTableViewCell: UITableViewCell {
         let style = NSMutableParagraphStyle()
         style.lineSpacing = 4
         style.lineBreakMode = .byTruncatingTail
+        style.alignment = .justified
         contentLabel.attributedText = NSAttributedString(string: data.content, attributes: [NSAttributedStringKey.paragraphStyle: style])
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date, withTime: false)
         avatarView.renderView(avatar: data.author.avatar, name: data.author.username)

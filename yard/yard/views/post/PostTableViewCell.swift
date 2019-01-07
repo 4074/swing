@@ -191,6 +191,7 @@ class PostTableViewCell: TableViewSeparatorCell {
         let style = NSMutableParagraphStyle()
 //        style.lineSpacing = 4
         style.lineHeightMultiple = 1.2
+        style.alignment = .justified
         
         return [
             NSAttributedStringKey.font: Theme.font.text.withSize(16),

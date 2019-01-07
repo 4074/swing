@@ -10,29 +10,37 @@ import Foundation
 import PromiseKit
 import SwiftyJSON
 
+fileprivate enum urls: String {
+    case login = "auth/signin"
+    case logout = "auth/logout"
+    case admin = "auth/admin"
+}
+
 class AuthServive {
-    
-    private static let urls = [
-        "login": "auth/signin",
-        "logout": "auth/logout"
-    ]
-    
     static var user: User?
+    static var admin: UserLite?
     
     static func login(username: String, password: String) -> Promise<User> {
-        let url = urls["login"]!
         let params = [
             "email": username,
             "password": password
         ]
-        return Request.post(url, params: params).then { response -> User in
+        return Request.post(urls.login.rawValue, params: params).then { response -> User in
             return User.parse(json: response)
+        }
+    }
+    
+    static func loadAdmin() {
+        Request.post(urls.admin.rawValue).then{ response -> Void in
+            let admin = UserLite.parse(json: response)
+            if admin.id > 0 {
+                self.admin = admin
+            }
         }
     }
     
     static func logout() {
         if let user = self.user {
-            let url = urls["logout"]!
             let params = [
                 "username": user.username,
                 "token": user.token
@@ -45,7 +53,7 @@ class AuthServive {
             MainService.setting = MainService.defaultSetting
             _ = MainService.setting.save()
             
-            _ = Request.post(url, params: params).then{ response -> Void in
+            _ = Request.post(urls.logout.rawValue, params: params).then{ response -> Void in
                 print(response["status"].boolValue ? "logout success" : "logout fail")
             }
         }

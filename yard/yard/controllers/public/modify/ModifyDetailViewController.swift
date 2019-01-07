@@ -50,7 +50,7 @@ class ModifyDetailViewController: BaseViewController {
     }
     
     func renderView() {
-        
+        var height: CGFloat = 0
         let poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: view.frame.width - 32, height: 0))
         poetryView.render(data: poetry)
         poetryView.controller = self
@@ -61,6 +61,8 @@ class ModifyDetailViewController: BaseViewController {
             make.top.equalToSuperview().inset(32)
             make.height.equalTo(poetryView.frame.height)
         }
+        
+        height += 32 + poetryView.frame.height
         
         let applyView = ModifyDetailItemView(frame: CGRect(x: 0, y: 0, width: view.frame.width - 32, height: 0))
         contentView.addSubview(applyView)
@@ -75,6 +77,8 @@ class ModifyDetailViewController: BaseViewController {
             make.height.equalTo(applyView.frame.height)
         }
         
+        height += 32 + applyView.frame.height
+        
         if let reply = modify.reply {
             let replyView = ModifyDetailItemView(frame: CGRect(x: 0, y: 0, width: view.frame.width - 32, height: 0))
             contentView.addSubview(replyView)
@@ -85,6 +89,13 @@ class ModifyDetailViewController: BaseViewController {
                 make.top.equalTo(applyView.snp.bottom)
                 make.height.equalTo(replyView.frame.height)
             }
+            
+            height += replyView.frame.height
+        }
+        
+        height = max(height, contentView.frame.height)
+        contentView.snp.updateConstraints { (make) in
+            make.height.equalTo(height)
         }
     }
     
@@ -189,6 +200,9 @@ class ModifyDetailItemView: UIView {
         contentLabel.textColor = Theme.textColor.black
         contentLabel.numberOfLines = 0
         contentLabel.attributedText = NSAttributedString(string: content, attributes: PostTableViewCell.getContentTextAttributes())
+        contentLabel.textAlignment = .justified
+        
+        print(contentLabel.frame.height)
         
         height += 12 + content.height(width: frame.width - 16, attributes: PostTableViewCell.getContentTextAttributes())
         

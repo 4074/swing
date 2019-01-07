@@ -64,11 +64,17 @@ class PostTableView: UITableView {
             goPostViewController(actionView.post, true)
             break
         case "share":
-            //            share()
+            sharePost(actionView.post)
             break
         default:
             break
         }
+    }
+    
+    func sharePost(_ post: PostItem) {
+        let next = SharePostViewController()
+        next.post = post
+        controller?.navigationController?.pushViewController(next, animated: true)
     }
     
     func likePost(_ actionView: PostActionView) {

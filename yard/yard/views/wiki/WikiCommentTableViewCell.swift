@@ -25,6 +25,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
     static var attributes: [NSAttributedStringKey: Any] {
         let style = NSMutableParagraphStyle()
         style.lineSpacing = 6
+        style.alignment = .justified
         return [
             NSAttributedStringKey.font: Theme.font.text.withSize(14),
             NSAttributedStringKey.paragraphStyle: style

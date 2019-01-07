@@ -98,7 +98,7 @@ class WikiPoetryContentView: UIView {
         style.alignment = .center
         
         if dataSource.genre != .诗 {
-            style.alignment = .left
+            style.alignment = .justified
             style.firstLineHeadIndent = 28
         }
         let textAttributes: [NSAttributedStringKey : Any] = [

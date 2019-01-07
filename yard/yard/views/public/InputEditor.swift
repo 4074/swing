@@ -58,6 +58,7 @@ class InputEditor: UIView {
         
         let style = NSMutableParagraphStyle()
         style.lineSpacing = lineSpacing
+        style.alignment = .justified
         textView.typingAttributes = [
             NSAttributedStringKey.paragraphStyle.rawValue: style,
             NSAttributedStringKey.font.rawValue: textView.font!
@@ -102,6 +103,7 @@ extension InputEditor: UITextViewDelegate {
         
         let style = NSMutableParagraphStyle()
         style.lineSpacing = lineSpacing
+        style.alignment = .justified
         let attributes = [
             NSAttributedStringKey.paragraphStyle: style,
             NSAttributedStringKey.font: textView.font!

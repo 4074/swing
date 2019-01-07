@@ -15,6 +15,7 @@ class TabViewController: UITabBarController {
         super.viewDidLoad()
         initView()
         
+        AuthServive.loadAdmin()
         SocketService.onBadge { (badge) in
             if badge.mine.has {
                 self.addDotAtTabBarItemIndex(index: 4)

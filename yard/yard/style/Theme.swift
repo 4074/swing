@@ -197,6 +197,8 @@ class Theme {
         static let gray = UIColor.fromHexString("a0a0a0")
         static let darkGray = UIColor.fromHexString("787878")
         
+        static let green = UIColor.fromHexString("46BC5A")
+        
         static let red = UIColor.fromHexString("fa605c")
 //        static let darkRed = UIColor.fromHexString("fa605c")
         static let darkRed = UIColor.fromHexString("860b1f")

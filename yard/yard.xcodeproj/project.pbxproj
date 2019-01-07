@@ -106,6 +106,8 @@
 		FBAC6682211C5E91001EFE89 /* FavoriteDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */; };
 		FBAC6684211D2D1D001EFE89 /* AvatarNameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */; };
 		FBB1A5F721E0A461009EC815 /* ModifyDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1A5F621E0A45F009EC815 /* ModifyDetailViewController.swift */; };
+		FBB1A5F921E241C4009EC815 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1A5F821E241C4009EC815 /* ShareViewController.swift */; };
+		FBB1A5FC21E242E1009EC815 /* SharePostViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1A5FB21E242E1009EC815 /* SharePostViewController.swift */; };
 		FBB2037C2143E22100112B7B /* UserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037B2143E22100112B7B /* UserViewController.swift */; };
 		FBB2037E2143E29800112B7B /* CommentReplyLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037D2143E29800112B7B /* CommentReplyLabel.swift */; };
 		FBB203802143E2F000112B7B /* WikiCommentTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2037F2143E2F000112B7B /* WikiCommentTableViewCell.swift */; };
@@ -263,6 +265,8 @@
 		FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteDetailViewController.swift; sourceTree = "<group>"; };
 		FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarNameView.swift; sourceTree = "<group>"; };
 		FBB1A5F621E0A45F009EC815 /* ModifyDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyDetailViewController.swift; sourceTree = "<group>"; };
+		FBB1A5F821E241C4009EC815 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		FBB1A5FB21E242E1009EC815 /* SharePostViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharePostViewController.swift; sourceTree = "<group>"; };
 		FBB2037B2143E22100112B7B /* UserViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserViewController.swift; sourceTree = "<group>"; };
 		FBB2037D2143E29800112B7B /* CommentReplyLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentReplyLabel.swift; sourceTree = "<group>"; };
 		FBB2037F2143E2F000112B7B /* WikiCommentTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCommentTableViewCell.swift; sourceTree = "<group>"; };
@@ -370,6 +374,7 @@
 		FB1BDFA1211AB40F008A063E /* public */ = {
 			isa = PBXGroup;
 			children = (
+				FBB1A5FA21E242AE009EC815 /* share */,
 				FB0D3AA721D65C8D00E38671 /* modify */,
 				FB0D3AA621D65C7200E38671 /* favorite */,
 				FB9A4288212913E300BF0DEA /* EditorViewController.swift */,
@@ -725,6 +730,15 @@
 			path = discover;
 			sourceTree = "<group>";
 		};
+		FBB1A5FA21E242AE009EC815 /* share */ = {
+			isa = PBXGroup;
+			children = (
+				FBB1A5F821E241C4009EC815 /* ShareViewController.swift */,
+				FBB1A5FB21E242E1009EC815 /* SharePostViewController.swift */,
+			);
+			path = share;
+			sourceTree = "<group>";
+		};
 		FBEA0FEB2085E797002E4F6A /* mine */ = {
 			isa = PBXGroup;
 			children = (
@@ -955,6 +969,7 @@
 				FB4E192C2170C42D00A7DDBF /* HomeCardReadRankView.swift in Sources */,
 				FB458A3E20492E44001B769E /* AuthService.swift in Sources */,
 				FBBDF8E921109BF6000CFF3D /* SettingTableViewCells.swift in Sources */,
+				FBB1A5FC21E242E1009EC815 /* SharePostViewController.swift in Sources */,
 				FB458A5120493024001B769E /* Config.swift in Sources */,
 				FB4C88A4208319C200617407 /* DiscoverPickupListViewController.swift in Sources */,
 				FB458A3320492D6B001B769E /* NotificationName.swift in Sources */,
@@ -984,6 +999,7 @@
 				FBA50C7321BE964500E55B98 /* HomeCardKrView.swift in Sources */,
 				FB458A602049314A001B769E /* Setting.swift in Sources */,
 				FBA30E602057788000FA53E8 /* UTabControl.swift in Sources */,
+				FBB1A5F921E241C4009EC815 /* ShareViewController.swift in Sources */,
 				FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */,
 				FB63B7D3213BFF64004CFFF4 /* RefreshAnimator.swift in Sources */,
 				FB0D3AA121D3B95F00E38671 /* ModifyCreateViewController.swift in Sources */,

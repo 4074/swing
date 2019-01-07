@@ -401,6 +401,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         let style = NSMutableParagraphStyle()
         style.paragraphSpacing = 8
         style.lineSpacing = 4
+        style.alignment = .justified
         
         return [
             NSAttributedStringKey.paragraphStyle: style,

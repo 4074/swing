@@ -13,7 +13,6 @@ class HomeCardKrView: HomeCardView {
     var headerView: UIView!
     var shadowLayer: CALayer!
     var titleLabel: UILabel!
-    var modeLabel: UILabel!
     var descriptionLabel: UILabel!
     var contentLabels: [UILabel] = []
     var authorLabel: UILabel!
@@ -59,15 +58,6 @@ class HomeCardKrView: HomeCardView {
         }
         titleLabel.font = Theme.font.text.withSize(24)
         titleLabel.textColor = Theme.textColor.black
-        
-        modeLabel = UILabel()
-        contentView.addSubview(modeLabel)
-        modeLabel.snp.makeConstraints { (make) in
-            make.leading.equalTo(titleLabel.snp.trailing).offset(42)
-            make.centerY.equalTo(titleLabel)
-        }
-        modeLabel.font = Theme.font.xs.withSize(32)
-        modeLabel.textColor = Theme.textColor.black
         
         descriptionLabel = UILabel()
         contentView.addSubview(descriptionLabel)

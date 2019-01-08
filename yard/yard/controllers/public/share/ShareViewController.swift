@@ -27,6 +27,10 @@ class ShareViewController: BaseViewController {
         ShareButtonDataItem(title: "更多", target: .More, color: Theme.color.background, image: nil)
     ]
     
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        return .lightContent
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -36,6 +40,13 @@ class ShareViewController: BaseViewController {
     func initView() {
         title = title ?? "分享"
         initNavigationBar()
+        navigationBar.titleTextAttributes = [
+            NSAttributedStringKey.foregroundColor: Theme.textColor.white,
+            NSAttributedStringKey.font: Theme.font.medium.withSize(17)
+        ]
+        navigationBar.barTintColor = Theme.color.black
+        navigationBar.tintColor = Theme.color.white
+        backButton?.tintColor = Theme.color.white
         view.backgroundColor = Theme.color.black
         
         shareCollectView = ShareButtonCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 80))
@@ -57,7 +68,7 @@ class ShareViewController: BaseViewController {
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(navigationBar.snp.bottom)
-            make.bottom.equalToSuperview().inset(shareCollectView.frame.height + 48)
+            make.bottom.equalTo(shareCollectView.snp.top)
         }
         
         contentView = UIView()
@@ -74,7 +85,7 @@ class ShareViewController: BaseViewController {
             shareCollectView.snp.updateConstraints { (make) in
                 make.bottom.equalToSuperview().inset(24)
             }
-            UIView.animate(withDuration: 0.4) {
+            UIView.animate(withDuration: 0.2) {
                 self.view.layoutIfNeeded()
             }
         } else {

@@ -166,8 +166,7 @@ class Shaper {
     }
     
     static func setImageColor(image: UIImage?, color: UIColor) -> UIImage? {
-        return nil
-//        return image?.maskWithColor(color: color)?.withRenderingMode(.alwaysOriginal)
+        return image?.maskWithColor(color: color)?.withRenderingMode(.alwaysOriginal)
     }
     
     static func createActionSheet(title: String, buttons: [String], didSelected: ((_ index: Int) -> Void)? = nil, color: UIColor? = nil) -> LCActionSheet {
@@ -306,3 +305,36 @@ extension UIView {
         }
     }
 }
+
+extension UIImage {
+    
+    func maskWithColor(color: UIColor) -> UIImage? {
+        let maskImage = cgImage!
+        
+        let width = size.width * UIScreen.main.scale
+        let height = size.height * UIScreen.main.scale
+        let bounds = CGRect(x: 0, y: 0, width: width, height: height)
+        
+        let colorSpace = CGColorSpaceCreateDeviceRGB()
+        let bitmapInfo = CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue)
+        let context = CGContext(data: nil, width: Int(width), height: Int(height), bitsPerComponent: 8, bytesPerRow: 0, space: colorSpace, bitmapInfo: bitmapInfo.rawValue)!
+        
+        context.clip(to: bounds, mask: maskImage)
+        context.setFillColor(color.cgColor)
+        context.fill(bounds)
+        
+        if let cgImage = context.makeImage() {
+            let coloredImage = UIImage(cgImage: cgImage)
+            let rect = CGRect(x: 0, y: 0, width: size.width, height: size.height)
+            UIGraphicsBeginImageContextWithOptions(size, false, UIScreen.main.scale)
+            coloredImage.draw(in: rect)
+            let result = UIGraphicsGetImageFromCurrentImageContext()
+            UIGraphicsEndImageContext()
+            return result
+        } else {
+            return nil
+        }
+    }
+    
+}
+

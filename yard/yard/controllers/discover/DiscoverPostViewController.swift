@@ -303,17 +303,20 @@ class DiscoverPostViewController: InputEditorViewController {
         switch key {
         case "like":
             likePost(actionView)
-            break
         case "comment":
             inputEditor.setPlaceholder()
             displayEditor()
-            break
         case "share":
-            //            share()
-            break
+            sharePost()
         default:
             break
         }
+    }
+    
+    func sharePost() {
+        let next = SharePostViewController()
+        next.post = post
+        navigationController?.pushViewController(next, animated: true)
     }
     
     func replyDidSelected(_ comment: Comment, _ reply: CommentReply, _ type: CommentReplyLabelSelectType) {

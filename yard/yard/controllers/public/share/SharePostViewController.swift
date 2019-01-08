@@ -125,9 +125,45 @@ class SharePostViewController: ShareViewController {
         }
         
         contentView.snp.updateConstraints { (make) in
-            make.height.equalTo(height + 64)
+            make.height.equalTo(height + 32 + 24 + 24)
         }
         
-        showShare(delay: 0.1)
+        renderFooter()
+        
+        showShare(delay: 0.4)
+    }
+    
+    func renderFooter() {
+        let logoView = UIView()
+        contentView.addSubview(logoView)
+        logoView.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview().offset(-16)
+            make.bottom.equalToSuperview().inset(12)
+            make.width.equalTo(24)
+            make.height.equalTo(24)
+        }
+        logoView.backgroundColor = Theme.color.white.withAlphaComponent(0.2)
+        logoView.layer.cornerRadius = 6
+        logoView.layer.masksToBounds = true
+        
+        let logoLabel = UILabel()
+        logoView.addSubview(logoLabel)
+        logoLabel.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.centerY.equalToSuperview().offset(1)
+        }
+        logoLabel.font = Theme.font.logo.withSize(9)
+        logoLabel.textColor = Theme.textColor.white.withAlphaComponent(0.8)
+        logoLabel.text = "诗芸"
+        
+        let titleLabel = UILabel()
+        contentView.addSubview(titleLabel)
+        titleLabel.snp.makeConstraints { (make) in
+            make.centerY.equalTo(logoView)
+            make.leading.equalTo(logoView.snp.trailing).offset(6)
+        }
+        titleLabel.font = Theme.font.medium.withSize(12)
+        titleLabel.textColor = Theme.textColor.white
+        titleLabel.text = "诗芸"
     }
 }

@@ -16,6 +16,7 @@
 		FB0D3AA121D3B95F00E38671 /* ModifyCreateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB0D3AA021D3B95F00E38671 /* ModifyCreateViewController.swift */; };
 		FB102002213F7E6800ADDC98 /* OverlayPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB102001213F7E6800ADDC98 /* OverlayPlugin.swift */; };
 		FB15DA5B212AF76E00DD1101 /* PostTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB15DA5A212AF76E00DD1101 /* PostTableViewCell.swift */; };
+		FB19A20D21E4DE4C0011FE99 /* fz_zzh_jian.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FB19A20C21E4DE4C0011FE99 /* fz_zzh_jian.ttf */; };
 		FB1BDFA3211AB438008A063E /* FavoriteSelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA2211AB438008A063E /* FavoriteSelectViewController.swift */; };
 		FB1BDFA5211ABD45008A063E /* FavoriteEditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA4211ABD45008A063E /* FavoriteEditorViewController.swift */; };
 		FB1BDFA7211ABDD4008A063E /* Mine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1BDFA6211ABDD4008A063E /* Mine.swift */; };
@@ -102,7 +103,6 @@
 		FBA30E66205A494500FA53E8 /* WikiAuthorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */; };
 		FBA50C5321AD3BDF00E55B98 /* CrashEye.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA50C5221AD3BDF00E55B98 /* CrashEye.swift */; };
 		FBA50C7321BE964500E55B98 /* HomeCardKrView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA50C7221BE964500E55B98 /* HomeCardKrView.swift */; };
-		FBA50C7921BFF2AB00E55B98 /* fht_cxs_fan.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FBA50C7821BFF2AB00E55B98 /* fht_cxs_fan.ttf */; };
 		FBAC6682211C5E91001EFE89 /* FavoriteDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */; };
 		FBAC6684211D2D1D001EFE89 /* AvatarNameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */; };
 		FBB1A5F721E0A461009EC815 /* ModifyDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1A5F621E0A45F009EC815 /* ModifyDetailViewController.swift */; };
@@ -173,6 +173,7 @@
 		FB0D3AA021D3B95F00E38671 /* ModifyCreateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyCreateViewController.swift; sourceTree = "<group>"; };
 		FB102001213F7E6800ADDC98 /* OverlayPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayPlugin.swift; sourceTree = "<group>"; };
 		FB15DA5A212AF76E00DD1101 /* PostTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostTableViewCell.swift; sourceTree = "<group>"; };
+		FB19A20C21E4DE4C0011FE99 /* fz_zzh_jian.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = fz_zzh_jian.ttf; sourceTree = "<group>"; };
 		FB1BDFA2211AB438008A063E /* FavoriteSelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteSelectViewController.swift; sourceTree = "<group>"; };
 		FB1BDFA4211ABD45008A063E /* FavoriteEditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteEditorViewController.swift; sourceTree = "<group>"; };
 		FB1BDFA6211ABDD4008A063E /* Mine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mine.swift; sourceTree = "<group>"; };
@@ -261,7 +262,6 @@
 		FBA30E65205A494500FA53E8 /* WikiAuthorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiAuthorViewController.swift; sourceTree = "<group>"; };
 		FBA50C5221AD3BDF00E55B98 /* CrashEye.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashEye.swift; sourceTree = "<group>"; };
 		FBA50C7221BE964500E55B98 /* HomeCardKrView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardKrView.swift; sourceTree = "<group>"; };
-		FBA50C7821BFF2AB00E55B98 /* fht_cxs_fan.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = fht_cxs_fan.ttf; sourceTree = "<group>"; };
 		FBAC6681211C5E91001EFE89 /* FavoriteDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteDetailViewController.swift; sourceTree = "<group>"; };
 		FBAC6683211D2D1D001EFE89 /* AvatarNameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarNameView.swift; sourceTree = "<group>"; };
 		FBB1A5F621E0A45F009EC815 /* ModifyDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyDetailViewController.swift; sourceTree = "<group>"; };
@@ -586,7 +586,7 @@
 		FB458A6820494C01001B769E /* fonts */ = {
 			isa = PBXGroup;
 			children = (
-				FBA50C7821BFF2AB00E55B98 /* fht_cxs_fan.ttf */,
+				FB19A20C21E4DE4C0011FE99 /* fz_zzh_jian.ttf */,
 				FB458A6920494C70001B769E /* fz_song_fan.ttf */,
 			);
 			path = fonts;
@@ -821,8 +821,8 @@
 			files = (
 				FB2FB4B3204900B300764D80 /* LaunchScreen.storyboard in Resources */,
 				FB2FB4B0204900B300764D80 /* Assets.xcassets in Resources */,
-				FBA50C7921BFF2AB00E55B98 /* fht_cxs_fan.ttf in Resources */,
 				FB458A6A20494C70001B769E /* fz_song_fan.ttf in Resources */,
+				FB19A20D21E4DE4C0011FE99 /* fz_zzh_jian.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

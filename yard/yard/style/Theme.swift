@@ -13,7 +13,7 @@ class Theme {
     
     struct color {
         static let systemTint: UIColor = UIColor.fromHexString("#333333")
-        static let tint = UIColor.fromHexString("d83b2f") //d83b2f //("46BC5A") //("e0453e")
+        static let tint = UIColor.fromHexString("d83b2f") //c3493c //("46BC5A") //("e0453e")
         static let barTint = UIColor.fromHexString("d83b2f") //d83b2f //("787878")
         static let white = UIColor.white
         static let black = UIColor.black
@@ -215,9 +215,11 @@ class Theme {
     
     struct font {
         static let poem = UIFont(name: "FZFangSong-Z02T", size: 14)!
-        static let xs = UIFont(name: "FZYingBiXingShu-S16T", size: 14)!
+        static let logo = UIFont(name: "FZZhengHeiS-DB-GB", size: 14)!
         static let text = UIFont.systemFont(ofSize: 14)
         static let medium = UIFont.systemFont(ofSize: 14, weight: UIFont.Weight.medium)
         static let boldText = UIFont.boldSystemFont(ofSize: 14)
     }
+    
+    static var fontNames: [String] = []
 }

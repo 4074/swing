@@ -13,4 +13,8 @@ struct NotificationName {
         static let loginSuccess = NSNotification.Name("auth.loginSuccess")
         static let logoutSuccess = NSNotification.Name("auth.logoutSuccess")
     }
+    
+    struct post {
+        static let remove = NSNotification.Name("post.remove")
+    }
 }

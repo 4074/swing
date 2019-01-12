@@ -29,6 +29,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         
         initView()
         loadPost()
+        listen()
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -43,6 +44,19 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
             return true
         }
         return false
+    }
+    
+    func listen() {
+        NotificationCenter.default.addObserver(self, selector: #selector(handleRemove), name: NotificationName.post.remove, object: nil)
+    }
+    
+    @objc
+    func handleRemove(_ sender: Notification) {
+        if let id = sender.object as? Int {
+            posts = posts.filter({ (item) -> Bool in
+                return item.id != id
+            })
+        }
     }
     
     func initView() {

@@ -29,8 +29,10 @@ class Utils {
      - parameter controller: controller
      - returns: alert
      */
-    static func alert(_ title: String, message: String, controller: UIViewController, sure: (()->Void)? = nil, cancel: (()->Void)? = nil) -> UIAlertController {
-        let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+    @discardableResult
+    static func alert(_ title: String, message: String?, controller: UIViewController, sure: (()->Void)? = nil, cancel: (()->Void)? = nil, style: UIAlertController.Style = .alert) -> UIAlertController {
+        let alertController = UIAlertController(title: title, message: message, preferredStyle: style)
+        
         let OKAction = UIAlertAction(title: "确定", style: .destructive) {
             action in
             if sure != nil {

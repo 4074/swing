@@ -45,7 +45,7 @@ class PoetryDetailAuthorView: UIView {
             make.centerY.equalTo(titleLabel)
             make.trailing.equalToSuperview()
         }
-        moreButton.setTitleColor(Theme.textColor.gray, for: .normal)
+        moreButton.setTitleColor(Theme.textColor.link, for: .normal)
         moreButton.titleLabel?.font = Theme.font.text.withSize(12)
         moreButton.setTitle("更多作品", for: .normal)
         moreButton.addTarget(self, action: #selector(handle), for: .touchUpInside)

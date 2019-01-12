@@ -14,6 +14,7 @@ import Alamofire
 fileprivate enum urls: String {
     case create = "post/create"
     case upload = "post/upload"
+    case remove = "post/remove"
     case list = "post/list"
     case detail = "post/detail"
     case like = "post/like"
@@ -49,6 +50,10 @@ class PostService {
         return Request.post(url, params: params).then{ result -> PostItem in
             return PostItem.parse(json: result["post"])
         }
+    }
+    
+    static func removePost(uid: Int, id: Int) -> Promise<Void> {
+        return Request.post(urls.remove.rawValue, params: ["uid": uid, "id": id]).then{ _ -> Void in }
     }
     
     static func uploadImage(id: Int, images: [RequestUploadFileItem] = []) -> Promise<PostItem> {

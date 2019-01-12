@@ -95,6 +95,17 @@ class Shaper {
         return backButton
     }
     
+    @discardableResult
+    static func addMoreButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
+        let image = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
+        let moreButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
+        moreButton.tintColor = Theme.textColor.darkGray
+        navigationBar.topItem?.rightBarButtonItem = moreButton
+        moreButton.action = action
+        
+        return moreButton
+    }
+    
     static func createCloseButtonImage(size: CGSize) -> UIImage {
         let iconImage = UIImage.ionicon(with: .iosClose, textColor: UIColor.orange, size: size)
         UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
@@ -262,6 +273,9 @@ extension UITableView {
     }
 }
 
+
+private let loadingViewTag: Int = 1887
+
 extension UIView {
     
     @discardableResult
@@ -270,8 +284,12 @@ extension UIView {
         widget.spin.color = Theme.color.loading
         
         addSubview(widget.component)
+        let cover: UIView = cover ?? self
         widget.component.snp.makeConstraints { (make) in
-            make.edges.equalTo(cover ?? self)
+            make.edges.equalTo(cover)
+            if let _ = cover as? UITableView {
+                make.center.equalTo(cover)
+            }
         }
         
         widget.spin.snp.makeConstraints { (make) in
@@ -281,13 +299,13 @@ extension UIView {
             make.height.equalTo(widget.spin.frame.height)
         }
         
-        widget.component.tag = 1999
+        widget.component.tag = loadingViewTag
         return widget
     }
     
     func showLoadingView(cover: UIView? = nil) {
         for sub in subviews {
-            if sub.tag == 1999, let ai = sub.subviews.first as? UIActivityIndicatorView {
+            if sub.tag == loadingViewTag, let ai = sub.subviews.first as? UIActivityIndicatorView {
                 toggleSpinView((sub, ai), visible: true)
                 return
             }
@@ -299,8 +317,9 @@ extension UIView {
     
     func hideLoadingView() {
         for sub in subviews {
-            if sub.tag == 1999, let ai = sub.subviews.first as? UIActivityIndicatorView {
+            if sub.tag == loadingViewTag, let ai = sub.subviews.first as? UIActivityIndicatorView {
                 toggleSpinView((sub, ai), visible: false)
+                return
             }
         }
     }

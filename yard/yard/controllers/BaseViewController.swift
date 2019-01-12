@@ -26,6 +26,14 @@ class BaseViewController: UIViewController {
         isReAppear = true
     }
     
+    override func didReceiveMemoryWarning() {
+        unlisten()
+    }
+    
+    func unlisten() {
+        NotificationCenter.default.removeObserver(self)
+    }
+    
     func initNavigationBar(title: String = "", withBack: Bool = true) {
         navigationBar = Shaper.addDefaultNavigationBar(view: view, title: title.isEmpty ? (self.title ?? "") : title)
         if withBack {

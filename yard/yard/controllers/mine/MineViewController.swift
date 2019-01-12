@@ -69,10 +69,6 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         NotificationCenter.default.addObserver(self, selector: #selector(self.handleLoginSuccess), name: NotificationName.auth.loginSuccess, object: nil)
     }
     
-    func unlisten() {
-        NotificationCenter.default.removeObserver(self, name: NotificationName.auth.loginSuccess, object: nil)
-    }
-    
     @objc func handleLoginSuccess() {
         tableView.reloadData()
     }

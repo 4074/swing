@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import LCActionSheet
 
 class DiscoverPostViewController: InputEditorViewController {
 
@@ -47,6 +48,8 @@ class DiscoverPostViewController: InputEditorViewController {
     var lastId: Int = 0
     var hasMore: Bool = false
     var moreThanOnePage: Bool = false
+    
+    var actionSheet: LCActionSheet?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -115,6 +118,10 @@ class DiscoverPostViewController: InputEditorViewController {
     }
     
     func renderPost() {
+        if post.author.id == AuthServive.user?.id {
+            Shaper.addMoreButton(navigationBar, action: #selector(handleMore))
+        }
+        
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 36, height: 36))
         tableHeaderView.addSubview(avatarView)
         avatarView.snp.makeConstraints { (make) in
@@ -295,6 +302,34 @@ class DiscoverPostViewController: InputEditorViewController {
             )
             controller.poetry = poetry
             navigationController?.pushViewController(controller, animated: true)
+        }
+    }
+    
+    @objc
+    func handleMore() {
+        if actionSheet == nil {
+            actionSheet = Shaper.createActionSheet(title: "", buttons: ["删除动态"], didSelected: {index in
+                if index == 1 {
+                    Utils.alert("确定删除吗？", message: nil, controller: self, sure: {
+                       self.delete()
+                    }, cancel: {}, style: .actionSheet)
+                }
+
+            }, color: Theme.textColor.red)
+        }
+        
+        actionSheet?.show()
+    }
+    
+    func delete() {
+        tableView.showLoadingView()
+        PostService.removePost(uid: post.author.id, id: post.id).then{ _ -> Void in
+            self.tableView.hideLoadingView()
+            NotificationCenter.default.post(name: NotificationName.post.remove, object: self.post.id)
+            self.goBack()
+        }.catch { (error) in
+            self.tableView.hideLoadingView()
+            self.displayToast(message: error.localizedDescription)
         }
     }
     

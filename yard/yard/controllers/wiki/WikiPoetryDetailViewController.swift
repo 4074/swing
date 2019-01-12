@@ -11,7 +11,6 @@ import LCActionSheet
 
 class WikiPoetryDetailViewController: InputEditorViewController {
 
-    var moreButton: UIBarButtonItem!
     var scrollView: UIScrollView!
     var contentView: UIView!
     var poetry: WikiPoetrySummaryItem!
@@ -75,10 +74,6 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(handleNotification(sender:)), name: NSNotification.Name.UIApplicationWillEnterForeground, object: nil)
     }
     
-    func unlisten() {
-        NotificationCenter.default.removeObserver(self)
-    }
-    
     @objc
     func handleNotification(sender: Notification) {
         if sender.name == NSNotification.Name.UIApplicationDidEnterBackground {
@@ -96,10 +91,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     func initView() {
         initNavigationBar()
         
-        let moreImage = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
-        moreButton = UIBarButtonItem(image: moreImage, style: .plain, target: self, action: #selector(handleMore))
-        moreButton.tintColor = Theme.textColor.darkGray
-        navigationBar.topItem?.rightBarButtonItem = moreButton
+        Shaper.addMoreButton(navigationBar, action: #selector(handleMore))
         
         scrollView = UIScrollView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar - Consts.height.tabBar))
         view.addSubview(scrollView)

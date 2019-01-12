@@ -13,10 +13,18 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     var scrollView: UIScrollView!
     var contentView: UIView!
     var cardViews = [HomeCardView]()
-    var dataSource: [Any] = []
+    var dataSource: [HomeCard] = []
     var cardWidth: CGFloat = 0
     var cardSpace: CGFloat = 16
     var cardInset: CGFloat = 20
+    
+    var refreshDate: Date = Date()
+    var needRefresh: Bool {
+        get {
+            // 60分钟刷新
+            return Date().timeIntervalSince(refreshDate) > 60 * 60
+        }
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -70,22 +78,40 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
     }
     
-    func loadData() {
-        HomeServive.loadList().then{ result -> Void in
-            self.dataSource = result
-            self.renderCardView()
+    func scrollToLeft(force: Bool = false) {
+        scrollView.setContentOffset(.zero, animated: true)
+        if needRefresh || force {
+            loadData(beforeId: dataSource.first?.id)
         }
     }
     
-    func renderCardView() {
+    func loadData(beforeId: Int? = nil, afterId: Int? = nil) {
+        HomeServive.loadList(beforeId: beforeId, afterId: afterId).then{ result -> Void in
+            self.refreshDate = Date()
+            if afterId != nil {
+                if !result.isEmpty {
+                    self.dataSource += result
+                    self.renderCardView(cards: result, direction: .right)
+                }
+            } else if beforeId != nil {
+                if !result.isEmpty {
+                    self.dataSource = result + self.dataSource
+                    self.renderCardView(cards: result, direction: .left)
+                }
+            } else {
+                self.dataSource = result
+                self.renderCardView(cards: result, direction: .right)
+            }
+        }
+    }
+    
+    func renderCardView(cards: [Any], direction: NSTextAlignment) {
         let cardFrame = CGRect(x: 0, y: 0, width: cardWidth, height: view.frame.height - cardInset * 2 - Consts.height.navigationBar - Consts.height.tabBar)
-        for (index, item) in dataSource.enumerated() {
+        var currentCardView: [HomeCardView] = []
+        
+        for (index, item) in cards.enumerated() {
             var card: HomeCardView?
-            if let recommend = item as? HomeRecommendData {
-                let c = HomeCardRecommendView()
-                c.dataSource = recommend
-                card = c
-            } else if let rank = item as? HomeReadRank {
+            if let rank = item as? HomeReadRank {
                 let c = HomeCardReadRankView()
                 c.dataSource = rank
                 c.controller = self
@@ -106,23 +132,44 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
                 card.tag = index
                 contentView.addSubview(card)
                 card.snp.makeConstraints({ (make) in
-                    if let last = cardViews.last {
-                        make.leading.equalTo(last.snp.trailing).offset(cardSpace)
-                    } else {
-                        make.leading.equalToSuperview().inset(cardSpace + cardInset)
+                    if direction == .right {
+                        if let last = cardViews.last {
+                            make.leading.equalTo(last.snp.trailing).offset(cardSpace)
+                        } else {
+                            make.leading.equalToSuperview().inset(cardSpace + cardInset)
+                        }
+                    } else if direction == .left {
+                        if let last = currentCardView.last {
+                            make.leading.equalTo(last.snp.trailing).offset(cardSpace)
+                        } else {
+                            make.leading.equalToSuperview().inset(cardSpace + cardInset)
+                        }
                     }
                     make.top.equalToSuperview()
                     make.bottom.equalToSuperview().inset(cardSpace)
                     make.width.equalTo(cardWidth)
                 })
                 
-                cardViews.append(card)
+                if direction == .right {
+                    cardViews.append(card)
+                } else {
+                    currentCardView.append(card)
+                }
             }
-            
+        }
+        
+        if direction == .left, let first = cardViews.first, let last = currentCardView.last {
+            first.snp.remakeConstraints({ (make) in
+                make.leading.equalTo(last.snp.trailing).offset(cardSpace)
+                make.top.equalToSuperview()
+                make.bottom.equalToSuperview().inset(cardSpace)
+                make.width.equalTo(cardWidth)
+            })
+            cardViews = currentCardView + cardViews
         }
         
         contentView.snp.updateConstraints { (make) in
-            make.width.equalTo(CGFloat(dataSource.count) * (cardWidth + cardSpace))
+            make.width.equalTo(CGFloat(cardViews.count) * (cardWidth + cardSpace))
         }
     }
 }

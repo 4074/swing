@@ -127,7 +127,7 @@ class HomeCardKrView: HomeCardView {
     override func handleSelect() {
         let next = WikiPoetryDetailViewController()
         let poetry = WikiPoetrySummaryItem(
-            id: dataSource.id,
+            id: dataSource.pid,
             title: "",
             description: "",
             author: "",

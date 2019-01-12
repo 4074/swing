@@ -11,9 +11,12 @@ import IoniconsKit
 
 class TabViewController: UITabBarController {
     
+    var currentIndex: Int = 0
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
+        delegate = self
         
         AuthServive.loadAdmin()
         SocketService.onBadge { (badge) in
@@ -64,6 +67,19 @@ class TabViewController: UITabBarController {
         
         view.bringSubview(toFront: tabBar)
     }
+}
+
+extension TabViewController: UITabBarControllerDelegate {
+    
+    func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
+        if selectedIndex == 0, let c = viewController as? HomeViewController {
+            if currentIndex == 0 || c.needRefresh {
+                c.scrollToLeft(force: currentIndex == 0)
+            }
+        }
+        currentIndex = selectedIndex
+    }
+    
 }
 
 public extension UITabBarController {

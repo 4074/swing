@@ -65,7 +65,8 @@ class SharePostViewController: ShareViewController {
         var attributes = PostTableViewCell.getContentTextAttributes()
         attributes[NSAttributedStringKey.font] = Theme.font.medium.withSize(18)
         
-        let contentHeight = post.content.height(width: view.frame.width - 32, attributes: attributes)
+        var contentHeight = post.content.height(width: view.frame.width - 32, attributes: attributes)
+        contentHeight = post.content.isEmpty ? 0 : contentHeight
         contentLabel.font = Theme.font.text.withSize(16)
         contentLabel.textColor = Theme.textColor.black
         contentLabel.numberOfLines = 0

@@ -123,7 +123,7 @@ class HomeCardHotPostView: HomeCardView {
     
     override func handleSelect() {
         let next = DiscoverPostViewController()
-        next.id = dataSource.id
+        next.id = dataSource.pid
         controller?.navigationController?.pushViewController(next, animated: true)
     }
 }

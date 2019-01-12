@@ -9,69 +9,41 @@
 import Foundation
 import SwiftyJSON
 
-struct HomePoem {
-    let title: String
-    let soul: [String]
-    let author: String
+class HomeCard {
+    var id: Int
+    
+    init(id: Int) {
+        self.id = id
+    }
 }
 
-struct HomeRecommendData {
-    let image: String
-    let content: String
-    let author: String
-}
-
-struct HomeReadRank {
-    let title: String
-    let description: String
-    let data: [HomeReadRankItem]
+class HomeReadRank: HomeCard {
+    var title: String
+    var description: String
+    var data: [HomeReadRankItem]
+    
+    init(id: Int, title: String, description: String, data: [HomeReadRankItem]) {
+        self.title = title
+        self.description = description
+        self.data = data
+        
+        super.init(id: id)
+    }
     
     static func parse(json: JSON) -> HomeReadRank {
-        let json = json["data"]
         var data = [HomeReadRankItem]()
         
-        for (_, item) in json["data"] {
+        for (_, item) in json["data"]["data"] {
             data.append(HomeReadRankItem.parse(json: item))
         }
         
         return HomeReadRank(
-            title: json["title"].stringValue,
-            description: json["description"].stringValue,
+            id: json["id"].intValue,
+            title: json["data"]["title"].stringValue,
+            description: json["data"]["description"].stringValue,
             data: data
         )
     }
-}
-
-struct HomeKr {
-    let id: String
-    let title: String
-    let mode: HomeKrMode
-    let description: String
-    let author: String
-    let content: [String]
-    
-    static func parse(json: JSON) -> HomeKr {
-        let data = json["data"]
-        var content = [String]()
-        
-        for (_, item) in data["content"] {
-            content.append(item.stringValue)
-        }
-        
-        return HomeKr(
-            id: data["id"].stringValue,
-            title: data["title"].stringValue,
-            mode: data["mode"].stringValue == "朝" ? .m : .e,
-            description: data["description"].stringValue,
-            author: data["author"].stringValue,
-            content: content
-        )
-    }
-}
-
-enum HomeKrMode: String {
-    case m = "朝"
-    case e = "夕"
 }
 
 struct HomeReadRankItem {
@@ -88,19 +60,76 @@ struct HomeReadRankItem {
     }
 }
 
-struct HomeHotPost {
-    let id: Int
+
+class HomeKr: HomeCard {
+    var pid: String
+    var title: String
+    var mode: HomeKrMode
+    var description: String
+    var author: String
+    var content: [String]
+    
+    init(id: Int, pid: String, title: String, mode: HomeKrMode, description: String, author: String, content: [String]) {
+        self.pid = pid
+        self.title = title
+        self.mode = mode
+        self.description = description
+        self.author = author
+        self.content = content
+        
+        super.init(id: id)
+    }
+    
+    static func parse(json: JSON) -> HomeKr {
+        let data = json["data"]
+        var content = [String]()
+        
+        for (_, item) in data["content"] {
+            content.append(item.stringValue)
+        }
+        
+        return HomeKr(
+            id: json["id"].intValue,
+            pid: data["id"].stringValue,
+            title: data["title"].stringValue,
+            mode: data["mode"].stringValue == "朝" ? .m : .e,
+            description: data["description"].stringValue,
+            author: data["author"].stringValue,
+            content: content
+        )
+    }
+}
+
+enum HomeKrMode: String {
+    case m = "朝"
+    case e = "夕"
+}
+
+class HomeHotPost: HomeCard {
+    var pid: Int
     let author: UserLite
     let content: String
     let image: String
     let date: Int
     let poetry: WikiPoetryContent?
     
+    init(id: Int, pid: Int, author: UserLite, content: String, image: String, date: Int, poetry: WikiPoetryContent?) {
+        self.pid = pid
+        self.author = author
+        self.content = content
+        self.image = image
+        self.date = date
+        self.poetry = poetry
+        
+        super.init(id: id)
+    }
+    
     static func parse(json: JSON) -> HomeHotPost {
         let data = json["data"]
         let poetry = WikiPoetryContent.parse(json: data["poetry"])
         return HomeHotPost(
-            id: data["id"].intValue,
+            id: json["id"].intValue,
+            pid: data["id"].intValue,
             author: UserLite.parse(json: data["author"]),
             content: data["content"].stringValue,
             image: data["image"].stringValue,

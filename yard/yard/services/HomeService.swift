@@ -16,24 +16,25 @@ class HomeServive {
         "list": "home/list",
     ]
     
-    static func loadList() -> Promise<[Any]> {
+    static func loadList(beforeId: Int? = nil, afterId: Int? = nil) -> Promise<[HomeCard]> {
         let url = urls["list"]!
         var params: [String: Any] = [:]
         if let user = AuthServive.user {
             params["uid"] = user.id
         }
-        return Request.post(url, params: params).then { data -> [Any] in
-            var result = [Any]()
+        if let b = beforeId {
+            params["beforeId"] = b
+        }
+        if let a = afterId {
+            params["afterId"] = a
+        }
+        
+        return Request.post(url, params: params).then { data -> [HomeCard] in
+            var result = [HomeCard]()
             
             for (_, item) in data["list"] {
                 let type = item["type"].stringValue
-                if type == "recommend" {
-                    result.append(HomeRecommendData(
-                        image: item["image"].stringValue,
-                        content: item["content"].stringValue,
-                        author: item["author"].stringValue
-                    ))
-                } else if type == "readRank" {
+                if type == "readRank" {
                     result.append(HomeReadRank.parse(json: item))
                 } else if type == "kr" {
                     result.append(HomeKr.parse(json: item))

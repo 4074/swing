@@ -140,7 +140,7 @@ class LoginViewController: UIViewController {
         usernameTextField.keyboardType = .asciiCapable
         usernameTextField.autocapitalizationType = .none
         usernameTextField.autocorrectionType = .no
-        usernameTextField.placeholder = "用户名/手机号/邮箱"
+        usernameTextField.placeholder = "手机号/邮箱"
         usernameTextField.delegate = self
         usernameTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         usernameTextField.returnKeyType = .next

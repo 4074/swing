@@ -13,8 +13,8 @@ class Theme {
     
     struct color {
         static let systemTint: UIColor = UIColor.fromHexString("#333333")
-        static let tint = UIColor.fromHexString("d83b2f") //c3493c //("46BC5A") //("e0453e")
-        static let barTint = UIColor.fromHexString("d83b2f") //d83b2f //("787878")
+        static let tint = UIColor.fromHexString("e02829") //c3493c //("46BC5A") //("e0453e")
+        static let barTint = UIColor.fromHexString("e02829") //e02829 //("787878")
         static let white = UIColor.white
         static let black = UIColor.black
         static let toastBackground = Theme.color.black.withAlphaComponent(0.8)
@@ -22,7 +22,7 @@ class Theme {
         static let grayBorder = UIColor.fromHexString("e8e8e8")
         static let green = UIColor.fromHexString("46BC5A")
         static let shadow = UIColor.black.withAlphaComponent(0.04)
-        static let loading = UIColor.fromHexString("d83b2f")
+        static let loading = UIColor.fromHexString("e02829")
         
         static let lightGrayBorder = UIColor.groupTableViewBackground
         static let background = UIColor.fromHexString("f4f4f4")
@@ -187,7 +187,7 @@ class Theme {
     struct textColor {
         static let navigation = UIColor.fromHexString("242424")
         
-        static let tint = UIColor.fromHexString("d83b2f")
+        static let tint = UIColor.fromHexString("e02829")
         
         static let black = UIColor.fromHexString("333333")
         static let dark = UIColor.fromHexString("484848")

@@ -50,7 +50,6 @@
 		FB458A632049317C001B769E /* TabViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A612049317B001B769E /* TabViewController.swift */; };
 		FB458A6720493299001B769E /* DefaultNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A6620493299001B769E /* DefaultNavigationBar.swift */; };
 		FB458A6A20494C70001B769E /* fz_song_fan.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FB458A6920494C70001B769E /* fz_song_fan.ttf */; };
-		FB458A6D204CE15B001B769E /* HomeCardPoetryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A6C204CE15B001B769E /* HomeCardPoetryView.swift */; };
 		FB458A6F204CE281001B769E /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A6E204CE281001B769E /* Home.swift */; };
 		FB458A72204D15B9001B769E /* SealLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A71204D15B9001B769E /* SealLabel.swift */; };
 		FB458A74204D1E8F001B769E /* USegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB458A73204D1E8F001B769E /* USegmentedControl.swift */; };
@@ -94,7 +93,6 @@
 		FB9A4289212913E300BF0DEA /* EditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9A4288212913E300BF0DEA /* EditorViewController.swift */; };
 		FB9A428B21294B7600BF0DEA /* PostService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9A428A21294B7600BF0DEA /* PostService.swift */; };
 		FB9D5E6C206A45B0000D813C /* DiscoverApplicationCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9D5E6B206A45B0000D813C /* DiscoverApplicationCollectionView.swift */; };
-		FBA0416E210D877500F5DB3B /* HomeCardRecommendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA0416D210D877500F5DB3B /* HomeCardRecommendView.swift */; };
 		FBA04170210DC25700F5DB3B /* HomeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA0416F210DC25700F5DB3B /* HomeService.swift */; };
 		FBA30E5E20567B2E00FA53E8 /* WikiPoemTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E5D20567B2E00FA53E8 /* WikiPoemTableView.swift */; };
 		FBA30E602057788000FA53E8 /* UTabControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA30E5F2057788000FA53E8 /* UTabControl.swift */; };
@@ -209,7 +207,6 @@
 		FB458A612049317B001B769E /* TabViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TabViewController.swift; sourceTree = "<group>"; };
 		FB458A6620493299001B769E /* DefaultNavigationBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DefaultNavigationBar.swift; sourceTree = "<group>"; };
 		FB458A6920494C70001B769E /* fz_song_fan.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = fz_song_fan.ttf; sourceTree = "<group>"; };
-		FB458A6C204CE15B001B769E /* HomeCardPoetryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardPoetryView.swift; sourceTree = "<group>"; };
 		FB458A6E204CE281001B769E /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
 		FB458A71204D15B9001B769E /* SealLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SealLabel.swift; sourceTree = "<group>"; };
 		FB458A73204D1E8F001B769E /* USegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USegmentedControl.swift; sourceTree = "<group>"; };
@@ -253,7 +250,6 @@
 		FB9A4288212913E300BF0DEA /* EditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorViewController.swift; sourceTree = "<group>"; };
 		FB9A428A21294B7600BF0DEA /* PostService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostService.swift; sourceTree = "<group>"; };
 		FB9D5E6B206A45B0000D813C /* DiscoverApplicationCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverApplicationCollectionView.swift; sourceTree = "<group>"; };
-		FBA0416D210D877500F5DB3B /* HomeCardRecommendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardRecommendView.swift; sourceTree = "<group>"; };
 		FBA0416F210DC25700F5DB3B /* HomeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeService.swift; sourceTree = "<group>"; };
 		FBA30E5D20567B2E00FA53E8 /* WikiPoemTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoemTableView.swift; sourceTree = "<group>"; };
 		FBA30E5F2057788000FA53E8 /* UTabControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTabControl.swift; sourceTree = "<group>"; };
@@ -595,9 +591,7 @@
 		FB458A6B204CE136001B769E /* home */ = {
 			isa = PBXGroup;
 			children = (
-				FB458A6C204CE15B001B769E /* HomeCardPoetryView.swift */,
 				FB816D642060B458001703A7 /* HomeCardView.swift */,
-				FBA0416D210D877500F5DB3B /* HomeCardRecommendView.swift */,
 				FB4E192B2170C42D00A7DDBF /* HomeCardReadRankView.swift */,
 				FBA50C7221BE964500E55B98 /* HomeCardKrView.swift */,
 				FB8F545621C7D3B60015324E /* HomeCardHotPostView.swift */,
@@ -961,7 +955,6 @@
 				FBFA20BB2160EECC00741741 /* UserTopView.swift in Sources */,
 				FB6C3597214E64FF00D69FBF /* SelectViewController.swift in Sources */,
 				FB0D3A9B21D25B5800E38671 /* ModifyListViewController.swift in Sources */,
-				FBA0416E210D877500F5DB3B /* HomeCardRecommendView.swift in Sources */,
 				FB458A7B20515F24001B769E /* Wiki.swift in Sources */,
 				FBFA20AB2154CB1D00741741 /* GroupSelectViewController.swift in Sources */,
 				FBFA20AF2154D57300741741 /* TitleTableViewHeader.swift in Sources */,
@@ -1042,7 +1035,6 @@
 				FB4C88A620831BE800617407 /* DiscoverPickupListCollectionView.swift in Sources */,
 				FB458A6F204CE281001B769E /* Home.swift in Sources */,
 				FB6B2B8F214610280029EC4C /* AvatarView.swift in Sources */,
-				FB458A6D204CE15B001B769E /* HomeCardPoetryView.swift in Sources */,
 				FB6393B4207F870D00511361 /* DiscoverPickupWordCollectionView.swift in Sources */,
 				FBB203842144C67800112B7B /* TouchEventLabel.swift in Sources */,
 				FBD30A962112DA9400083838 /* ActionView.swift in Sources */,

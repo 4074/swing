@@ -117,7 +117,7 @@ class EditorViewController: BaseViewController {
         poetryButton.titleLabel?.font = Theme.font.text.withSize(16)
         poetryButton.addTarget(self, action: #selector(handlePoetryButton), for: .touchUpInside)
         
-        view.addLoadingView().component.snp.remakeConstraints { (make) in
+        view.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(navigationBar.snp.bottom)
@@ -170,7 +170,7 @@ class EditorViewController: BaseViewController {
                 self.uploadImage(id: result.id, urls: self.imageUrls)
             }
         }.catch{ error in
-            self.displayToast(message: "保存失败")
+            self.toast(error: error)
         }.always {
             self.view.hideLoadingView()
         }

@@ -118,7 +118,7 @@ class MineNotifyViewController: BaseViewController {
             }.catch(execute: { (error) in
                 button.loading = false
                 button.followed = !followResult
-                self.displayToast(message: error.localizedDescription)
+                self.toast(error: error)
             })
         }
         

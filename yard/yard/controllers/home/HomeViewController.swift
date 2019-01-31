@@ -13,10 +13,12 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     var scrollView: UIScrollView!
     var contentView: UIView!
     var cardViews = [HomeCardView]()
+    var loadingView: HomeCardLoadingView?
     var dataSource: [HomeCard] = []
     var cardWidth: CGFloat = 0
     var cardSpace: CGFloat = 16
     var cardInset: CGFloat = 20
+    var hasMore: Bool = true
     
     var refreshDate: Date = Date()
     var needRefresh: Bool {
@@ -67,6 +69,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
         scrollView.isPagingEnabled = true
         scrollView.clipsToBounds = false
         scrollView.showsHorizontalScrollIndicator = false
+        scrollView.delegate = self
         view.addGestureRecognizer(scrollView.panGestureRecognizer)
         
         contentView = UIView()
@@ -76,6 +79,24 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.centerY.equalTo(scrollView)
             make.width.equalTo(CGFloat(dataSource.count) * (cardWidth + cardSpace))
         }
+        
+        let e = view.addErrorView()
+        e.snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom).offset(8)
+            make.bottom.equalToSuperview()
+        }
+        e.backgroundColor = nil
+        
+        let l = view.addLoadingView()
+        l.snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom).offset(8)
+            make.bottom.equalToSuperview()
+        }
+        l.backgroundColor = nil
     }
     
     func scrollToLeft(force: Bool = false) {
@@ -86,12 +107,18 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func loadData(beforeId: Int? = nil, afterId: Int? = nil) {
+        if beforeId == nil && afterId == nil {
+            view.showLoadingView()
+        }
         HomeServive.loadList(beforeId: beforeId, afterId: afterId).then{ result -> Void in
             self.refreshDate = Date()
             if afterId != nil {
                 if !result.isEmpty {
                     self.dataSource += result
                     self.renderCardView(cards: result, direction: .right)
+                } else {
+                    self.hasMore = false
+                    self.loadingView?.contentView.showEmptyView(message: "没有更多了")
                 }
             } else if beforeId != nil {
                 if !result.isEmpty {
@@ -102,6 +129,14 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
                 self.dataSource = result
                 self.renderCardView(cards: result, direction: .right)
             }
+            }.catch { error in
+                self.view.showErrorView(error: error, retry: {
+                    self.loadData()
+                })
+            }.always {
+                if beforeId == nil && afterId == nil {
+                    self.view.hideLoadingView()
+                }
         }
     }
     
@@ -168,12 +203,49 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
             cardViews = currentCardView + cardViews
         }
         
+        if let last = cardViews.last {
+            if let l = loadingView {
+                l.snp.remakeConstraints { (make) in
+                    make.leading.equalTo(last.snp.trailing).offset(cardSpace)
+                    make.top.equalToSuperview()
+                    make.bottom.equalToSuperview().inset(cardSpace)
+                    make.width.equalTo(cardWidth)
+                }
+            } else {
+                loadingView = HomeCardLoadingView()
+                contentView.addSubview(loadingView!)
+                loadingView?.snp.makeConstraints { (make) in
+                    make.leading.equalTo(last.snp.trailing).offset(cardSpace)
+                    make.top.equalToSuperview()
+                    make.bottom.equalToSuperview().inset(cardSpace)
+                    make.width.equalTo(cardWidth)
+                }
+                
+            }
+        }
+        
         contentView.snp.updateConstraints { (make) in
-            make.width.equalTo(CGFloat(cardViews.count) * (cardWidth + cardSpace))
+            make.width.equalTo(CGFloat(cardViews.count + 1) * (cardWidth + cardSpace))
         }
     }
 }
 
-
+extension HomeViewController: UIScrollViewDelegate {
+    
+    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
+        print((view.frame.width - cardInset * 2 - cardSpace) * CGFloat(cardViews.count))
+        if hasMore && scrollView.contentOffset.x == (view.frame.width - cardInset * 2 - cardSpace) * CGFloat(cardViews.count) {
+            loadingView?.contentView.showLoadingView()
+            if let last = dataSource.last {
+                loadData(beforeId: nil, afterId: last.id)
+            }
+        } else {
+            if let l = loadingView?.contentView.loadingView, !l.isHidden {
+                loadingView?.contentView.hideLoadingView()
+            }
+        }
+    }
+    
+}
 
 

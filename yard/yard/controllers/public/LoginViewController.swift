@@ -8,11 +8,9 @@
 
 import UIKit
 import ExtensionKit
-import Toast_Swift
 
-class LoginViewController: UIViewController {
+class LoginViewController: BaseViewController {
     
-    var navigationBar: UINavigationBar!
     var logoImage: UIImageView!
     var loginBox: UIView!
     var usernameTextField: UITextField!
@@ -81,7 +79,7 @@ class LoginViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(self.handleKeyboardWillHide), name: .UIKeyboardWillHide, object: nil)
     }
     
-    func unlisten() {
+    override func unlisten() {
         NotificationCenter.default.removeObserver(self, name: .UIKeyboardWillShow, object: nil)
         NotificationCenter.default.removeObserver(self, name: .UIKeyboardWillHide, object: nil)
     }
@@ -230,7 +228,7 @@ class LoginViewController: UIViewController {
         textField.tintColor = Theme.color.green
     }
     
-    @objc func goBack() {
+    @objc override func goBack() {
         self.dismiss(animated: true, completion: nil)
     }
     
@@ -281,9 +279,7 @@ class LoginViewController: UIViewController {
             NotificationCenter.default.post(name: NotificationName.auth.loginSuccess, object: nil)
             self.goBack()
         }.catch(execute: { (error) in
-            var style = ToastStyle()
-            style.backgroundColor = Theme.color.toastBackground
-            self.view.makeToast("  " + error.localizedDescription + "  ", duration: 2, point: CGPoint(x: self.view.frame.width / 2, y: self.view.frame.height / 2 - 120), title: nil, image: nil, style: style, completion: nil)
+            self.toast(message: error.localizedDescription, type: .error)
         }).always {
             self.loading = false
         }

@@ -46,7 +46,7 @@ class DateEditViewController: BaseViewController {
         datePicker.locale = Locale(identifier: "zh_CN")
         datePicker.datePickerMode = .date
         
-        view.addLoadingView().component.snp.remakeConstraints { (make) in
+        view.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -59,7 +59,7 @@ class DateEditViewController: BaseViewController {
         didChange?(datePicker.date).then{ _ -> Void in
             self.navigationController?.popViewController(animated: true)
             }.catch{ error in
-                self.displayToast(message: self.errorMessage)
+                self.toast(error: error)
         }
     }
 }

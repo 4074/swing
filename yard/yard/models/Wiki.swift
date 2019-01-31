@@ -99,10 +99,10 @@ struct WikiPoetryContent {
     }
 }
 
-enum WikiPoetryContentGenre {
-    case 诗
-    case 词
-    case 文
+enum WikiPoetryContentGenre: String {
+    case 诗 = "诗"
+    case 词 = "词"
+    case 文 = "文"
 }
 
 struct WikiPoetry {

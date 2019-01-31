@@ -25,7 +25,7 @@ class WikiPoetryContentView: UIView {
     }
     
     init(poetry: WikiPoetryContent) {
-        super.init(frame: .zero)
+        super.init(frame: CGRect(x: 0, y: 0, width: DeviceInfo.resolution.width, height: 0))
         dataSource = poetry
         renderView()
     }
@@ -35,7 +35,7 @@ class WikiPoetryContentView: UIView {
     }
     
     func computeFrame(_ poetry: WikiPoetryContent) -> CGRect {
-        let width = DeviceInfo.resolution.width
+        let width = frame.width
         var height: CGFloat = 0
         
         height += 16

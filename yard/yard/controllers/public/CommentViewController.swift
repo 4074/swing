@@ -147,11 +147,11 @@ class CommentViewController: InputEditorViewController {
                 reply: replyUser?.id ?? 0
                 ).then{ comment -> Void in
                     self.inputEditor.textView.text = ""
-                    self.displayToast(message: "发送成功")
+                    self.toast(message: "发送成功")
                     self.comment.reply = comment.reply
                     self.renderView()
                 }.catch { (error) in
-                    self.displayToast(message: "发送失败")
+                    self.toast(error: error)
                 }.always {
                     self.inputEditorMaskView.isHidden = true
             }

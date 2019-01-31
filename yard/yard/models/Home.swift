@@ -17,6 +17,10 @@ class HomeCard {
     }
 }
 
+class HomeLoading: HomeCard {
+    
+}
+
 class HomeReadRank: HomeCard {
     var title: String
     var description: String

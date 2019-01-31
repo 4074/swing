@@ -104,9 +104,10 @@ class ShareViewController: BaseViewController {
         }
         Share.share(target: data.target, title: shareTitle, image: image, desc: shareDescription) { completed -> Void in
             if completed {
-                self.displayToast(message: "分享成功")
+                self.toast(message: "分享成功")
+                self.goBack()
             } else {
-                self.displayToast(message: "分享失败")
+                self.toast(message: "分享失败", type: .error)
             }
         }
     }
@@ -123,9 +124,9 @@ class ShareViewController: BaseViewController {
     @objc func imageDidSave(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
         if let error = error {
             print(error)
-            displayToast(message: "保存失败")
+            toast(message: "保存失败")
         } else {
-            displayToast(message: "保存成功")
+            toast(message: "保存成功")
         }
     }
     
@@ -135,9 +136,9 @@ class ShareViewController: BaseViewController {
             if completed {
                 if let error = error {
                     print(error)
-                    self.displayToast(message: "分享失败")
+                    self.toast(message: "分享失败", type: .error)
                 } else {
-                    self.displayToast(message: "分享成功")
+                    self.toast(message: "分享成功")
                 }
             }
         }

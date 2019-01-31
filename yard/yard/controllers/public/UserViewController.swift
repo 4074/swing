@@ -60,12 +60,9 @@ class UserViewController: BaseViewController {
     
     func initView() {
         initNavigationBar()
-        navigationBar.tintColor = .clear
-        navigationBar.barTintColor = .clear
+        Shaper.setNavigationBarClear(navigationBar)
         backButton?.tintColor = Theme.color.white
-        navigationBar.isTranslucent = true
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.shadowImage = UIImage()
+        
         
         userTopView = UserTopView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: Consts.height.navigationBar))
         view.addSubview(userTopView)
@@ -203,7 +200,7 @@ class UserViewController: BaseViewController {
         
         tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height + 12)
         
-        view.addLoadingView().component.snp.remakeConstraints { (make) in
+        view.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -396,7 +393,7 @@ class UserViewController: BaseViewController {
         }.catch { error in
             self.dataSource.followed = !follow
             self.renderFollowButton()
-            self.displayToast(message: error.localizedDescription)
+            self.toast(error: error)
         }
     }
     

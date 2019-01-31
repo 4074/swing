@@ -13,6 +13,7 @@ import ExtensionKit
 import SwiftIcons
 import LCActionSheet
 import Haneke
+import URefresher
 
 class Shaper {
     
@@ -63,11 +64,25 @@ class Shaper {
         return navigationBar
     }
     
+    static func setNavigationBarClear(_ navigationBar: UINavigationBar) {
+        navigationBar.tintColor = .clear
+        navigationBar.barTintColor = .clear
+        navigationBar.isTranslucent = true
+        navigationBar.setBackgroundImage(UIImage(), for: .default)
+        navigationBar.shadowImage = UIImage()
+    }
+    
+    @discardableResult
     static func addBackButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
+        let backButton = createBackButton(action: action)
+        navigationBar.topItem?.leftBarButtonItem = backButton
+        return backButton
+    }
+    
+    static func createBackButton(action: Selector? = nil) -> UIBarButtonItem {
         let image = self.createBackButtonImage(size: CGSize(width: 36, height: 36))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.black
-        navigationBar.topItem?.leftBarButtonItem = backButton
         backButton.action = action
         
         return backButton
@@ -85,6 +100,7 @@ class Shaper {
         return image!
     }
     
+    @discardableResult
     static func addCloseButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
         let image = self.createCloseButtonImage(size: CGSize(width: 36, height: 36))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
@@ -107,10 +123,14 @@ class Shaper {
     }
     
     static func createCloseButtonImage(size: CGSize) -> UIImage {
-        let iconImage = UIImage.ionicon(with: .iosClose, textColor: UIColor.orange, size: size)
+        return createBarButtonImage(size: size, icon: .iosClose, x: -8)
+    }
+    
+    static func createBarButtonImage(size: CGSize, icon: Ionicons, x: CGFloat = 0) -> UIImage {
+        let iconImage = UIImage.ionicon(with: icon, textColor: UIColor.orange, size: size)
         UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
         
-        iconImage.draw(in: CGRect(x: -8, y: 0, width: size.width, height: size.height))
+        iconImage.draw(in: CGRect(x: x, y: 0, width: size.width, height: size.height))
         
         let image = UIGraphicsGetImageFromCurrentImageContext()
         UIGraphicsEndImageContext()
@@ -220,6 +240,15 @@ class Shaper {
         return shadowView
     }
     
+    static func createRefresherAnimator() -> URefresherArticleAnimator {
+        let animator = URefresherArticleAnimator(frame: CGRect(x: 0, y: 0, width: DeviceInfo.resolution.width, height: 48))
+        animator.wrap.removeFromSuperview()
+        animator.bars.removeAll()
+        animator.barColor = Theme.color.tint
+        animator.render()
+        return animator
+    }
+    
 }
 
 extension UITableView {
@@ -274,56 +303,56 @@ extension UITableView {
 }
 
 
-private let loadingViewTag: Int = 1887
+//private let loadingViewTag: Int = 1887
 
-extension UIView {
-    
-    @discardableResult
-    func addLoadingView(cover: UIView? = nil) -> (component: UIView, spin: UIActivityIndicatorView) {
-        let widget = createSpinView()
-        widget.spin.color = Theme.color.loading
-        
-        addSubview(widget.component)
-        let cover: UIView = cover ?? self
-        widget.component.snp.makeConstraints { (make) in
-            make.edges.equalTo(cover)
-            if let _ = cover as? UITableView {
-                make.center.equalTo(cover)
-            }
-        }
-        
-        widget.spin.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview()
-            make.top.equalToSuperview().inset(80)
-            make.width.equalTo(widget.spin.frame.width)
-            make.height.equalTo(widget.spin.frame.height)
-        }
-        
-        widget.component.tag = loadingViewTag
-        return widget
-    }
-    
-    func showLoadingView(cover: UIView? = nil) {
-        for sub in subviews {
-            if sub.tag == loadingViewTag, let ai = sub.subviews.first as? UIActivityIndicatorView {
-                toggleSpinView((sub, ai), visible: true)
-                return
-            }
-        }
-        
-        let spin = addLoadingView(cover: cover)
-        toggleSpinView(spin, visible: true)
-    }
-    
-    func hideLoadingView() {
-        for sub in subviews {
-            if sub.tag == loadingViewTag, let ai = sub.subviews.first as? UIActivityIndicatorView {
-                toggleSpinView((sub, ai), visible: false)
-                return
-            }
-        }
-    }
-}
+//extension UIView {
+//
+//    @discardableResult
+//    func addLoadingView(cover: UIView? = nil) -> (component: UIView, spin: UIActivityIndicatorView) {
+//        let widget = createSpinView()
+//        widget.spin.color = Theme.color.loading
+//
+//        addSubview(widget.component)
+//        let cover: UIView = cover ?? self
+//        widget.component.snp.makeConstraints { (make) in
+//            make.edges.equalTo(cover)
+//            if let _ = cover as? UITableView {
+//                make.center.equalTo(cover)
+//            }
+//        }
+//
+//        widget.spin.snp.makeConstraints { (make) in
+//            make.centerX.equalToSuperview()
+//            make.top.equalToSuperview().inset(80)
+//            make.width.equalTo(widget.spin.frame.width)
+//            make.height.equalTo(widget.spin.frame.height)
+//        }
+//
+//        widget.component.tag = loadingViewTag
+//        return widget
+//    }
+//
+//    func showLoadingView(cover: UIView? = nil) {
+//        for sub in subviews {
+//            if sub.tag == loadingViewTag, let ai = sub.subviews.first as? UIActivityIndicatorView {
+//                toggleSpinView((sub, ai), visible: true)
+//                return
+//            }
+//        }
+//
+//        let spin = addLoadingView(cover: cover)
+//        toggleSpinView(spin, visible: true)
+//    }
+//
+//    func hideLoadingView() {
+//        for sub in subviews {
+//            if sub.tag == loadingViewTag, let ai = sub.subviews.first as? UIActivityIndicatorView {
+//                toggleSpinView((sub, ai), visible: false)
+//                return
+//            }
+//        }
+//    }
+//}
 
 extension UIImage {
     

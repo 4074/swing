@@ -38,7 +38,6 @@ class TableLoadingFooterView: UIView {
     }
     
     func initView() {
-        self.backgroundColor = Theme.color.white
         
         aiView = UIActivityIndicatorView()
         self.addSubview(aiView)

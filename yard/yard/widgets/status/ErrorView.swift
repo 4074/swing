@@ -197,16 +197,9 @@ extension UIView {
     
     func showErrorView(
         error: Error,
-        retry: (()->())? = nil,
-        controller: BaseViewController? = nil
+        retry: (()->())? = nil
         ) {
         let error = UError(error: error)
-        
-        if let c = controller {
-            c.toast(error: error)
-            return
-        }
-        
         showErrorView(error: error, retry: retry)
     }
     
@@ -343,7 +336,7 @@ class ErrorView: UIView {
         self.error = error
         self.tapToHide = tapToHide
         
-//        plate.image = ThemeCreator.getImage(name: error.plate)
+        plate.image = UIImage(named: error.plate)
         label.text = error.message
         
         button.isHidden = retry == nil
@@ -440,64 +433,4 @@ enum UErrorType: String {
     case network = "network"
     case forbidden = "forbidden"
     case custom = "custom"
-}
-
-class ToastView: UIView {
-    var label: UILabel!
-    var insets = UIEdgeInsets(top: 0, left: 20, bottom: 0, right: 20)
-    var originY: CGFloat = 0
-    var height: CGFloat = 36
-    var distance: CGFloat = 32
-    var interval: TimeInterval = 0.2
-    var duration: TimeInterval = 2
-    
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        
-        originY = frame.minY
-        
-        isHidden = true
-        
-        layer.cornerRadius = height / 2
-        layer.masksToBounds = true
-        layer.opacity = 0
-        backgroundColor = UTheme.color.toast
-        
-        label = UILabel()
-        addSubview(label)
-        label.font = UTheme.font.text.withSize(14)
-        label.snp.makeConstraints { (make) in
-            make.centerY.equalToSuperview()
-            make.leading.equalToSuperview().inset(insets.left)
-            make.trailing.equalToSuperview().inset(insets.right)
-        }
-        label.textAlignment = .center
-        label.textColor = UTheme.textColor.w1
-    }
-    
-    func render(message: String) {
-        let width = message.width(font: label.font) + insets.left + insets.right
-        frame = CGRect(x: (superview!.frame.width - width) / 2, y: originY, width: width, height: height)
-        
-        label.text = message
-        
-        isHidden = false
-        UIView.animate(withDuration: interval) {
-            self.layer.opacity = 1
-            self.frame = CGRect(x: self.frame.minX, y: self.originY + self.distance, width: self.frame.width, height: self.frame.height)
-        }
-        
-        Utils.setTimeout(duration) {
-            UIView.animate(withDuration: self.interval, animations: {
-                self.layer.opacity = 0
-                self.frame = CGRect(x: self.frame.minX, y: self.originY, width: self.frame.width, height: self.frame.height)
-            }, completion: { (_) in
-                self.isHidden = true
-            })
-        }
-    }
-    
-    required init?(coder aDecoder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
 }

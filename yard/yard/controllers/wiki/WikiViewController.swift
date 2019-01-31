@@ -38,9 +38,9 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        if !metaLoading && meta == nil {
-            loadMeta()
-        }
+//        if !metaLoading && meta == nil {
+//            loadMeta()
+//        }
     }
     
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
@@ -121,7 +121,14 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
         authorTableView.didSelected = authorCellDidSelected
         
-        view.addLoadingView().component.snp.remakeConstraints { (make) in
+        view.addLoadingView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.top.equalTo(scrollView)
+        }
+        
+        view.addErrorView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -139,12 +146,18 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func loadMeta() {
         metaLoading = true
+        view.showLoadingView()
         WikiService.loadMeta().then{ result -> Void in
             self.meta = result
             self.initView()
             self.loadData()
+            }.catch{ error in
+                self.view.showErrorView(error: error, retry: {
+                    self.loadMeta()
+                })
             }.always {
-            self.metaLoading = false
+                self.metaLoading = false
+                self.view.hideLoadingView()
         }
     }
     

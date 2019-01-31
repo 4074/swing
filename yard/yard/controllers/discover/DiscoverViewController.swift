@@ -7,7 +7,14 @@
 //
 
 import UIKit
-import Refresher
+import URefresher
+import PromiseKit
+
+enum LoadReason {
+    case load
+    case more
+    case refresh
+}
 
 class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     
@@ -22,6 +29,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
     }
     var postLoading: Bool = false
+    var loadReason: LoadReason = .load
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -34,9 +42,9 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        if !postLoading && posts.isEmpty {
-            loadPost()
-        }
+//        if !postLoading && posts.isEmpty {
+//            loadPost()
+//        }
     }
     
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
@@ -72,7 +80,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
 //            DiscoverApplication(key: "exam", name: "诗词大会", tag: "")
         ]
         
-        tableView = PostTableView()
+        tableView = PostTableView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar))
         view.addSubview(tableView)
         tableView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -101,22 +109,85 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         tableHeaderWrap.addSubview(tableHeaderView)
         
         tableView.tableHeaderView = tableHeaderWrap
+        tableView.didLoadMore = handleLoadMore
         
-        tableView.addPullToRefreshWithAction({
-            self.loadPost()
-        }, withAnimator: RefreshAnimator(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 60)))
+        let animator = URefresherArticleAnimator(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 48))
+        animator.barColor = Theme.color.tint
+        animator.render()
+//        tableView.addURefresher({
+//            self.loadPost()
+//        }, animator: animator)
+        tableView.addURefresher(launcher: { () -> (Any) in
+            self.loadReason = .refresh
+            return self.loadPostPromise(beforeId: self.posts.first?.id)
+        }, recycler: { (promise) in
+            if let promise = promise as? Promise<[PostItem]> {
+                self.handlePostPromise(promise: promise)
+            }
+        }, animator: animator)
+        
+        view.addErrorView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom).offset(tableHeaderWrap.frame.height)
+            make.bottom.equalToSuperview()
+        }
+        
+        view.addLoadingView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom).offset(tableHeaderWrap.frame.height)
+            make.bottom.equalToSuperview()
+        }
     }
     
-    func loadPost() {
-        postLoading = true
-        PostService.loadList().then{ result -> Void in
-            self.postLoading = false
-            self.tableView.stopPullToRefresh()
-            self.posts = result
-        }.catch{ error in
-            self.postLoading = false
-            self.tableView.stopPullToRefresh()
+    func loadPost(beforeId: Int? = nil, afterId: Int? = nil) {
+        if loadReason == .load {
+            view.showLoadingView()
         }
+        handlePostPromise(promise: loadPostPromise(beforeId: beforeId, afterId: afterId))
+    }
+    
+    func loadPostPromise(beforeId: Int? = nil, afterId: Int? = nil) -> Promise<[PostItem]> {
+        postLoading = true
+        return PostService.loadList(uid: nil, beforeId: beforeId, afterId: afterId)
+    }
+    
+    func handlePostPromise(promise: Promise<[PostItem]>) {
+        promise.then{ result -> Void in
+            if self.loadReason == .load {
+                self.tableView.hasMore = true
+                self.posts = result
+            } else if self.loadReason == .more {
+                if result.isEmpty {
+                    self.tableView.hasMore = false
+                } else {
+                    self.tableView.footerView.status = .normal
+                }
+                self.posts += result
+            } else if self.loadReason == .refresh {
+                self.posts = result + self.posts
+            }
+            
+            
+            }.catch{ error in
+                if self.posts.isEmpty {
+                    self.view.showErrorView(error: error, retry: {
+                        self.loadPost()
+                    })
+                } else {
+                    self.toast(error: error)
+                }
+            }.always {
+                self.postLoading = false
+                self.tableView.stopURefresher()
+                self.view.hideLoadingView()
+        }
+    }
+    
+    func handleLoadMore() {
+        loadReason = .more
+        loadPost(beforeId: nil, afterId: posts.last?.id)
     }
     
     func goNext(_ app: DiscoverApplication) {

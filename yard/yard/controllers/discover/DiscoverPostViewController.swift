@@ -80,7 +80,7 @@ class DiscoverPostViewController: InputEditorViewController {
         
         tableFooterView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 44))
         tableView.tableFooterView = tableFooterView
-        tableView.addLoadingView().component.snp.remakeConstraints { (make) in
+        tableView.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalTo(view)
             make.trailing.equalTo(view)
             make.top.equalTo(navigationBar.snp.bottom)
@@ -98,7 +98,7 @@ class DiscoverPostViewController: InputEditorViewController {
                 self.addViewCount()
                 self.loadComments()
                 }.catch { (error) in
-                    self.displayToast(message: error.localizedDescription)
+                    self.toast(error: error)
                 }.always {
                     self.tableView.hideLoadingView()
             }
@@ -329,7 +329,7 @@ class DiscoverPostViewController: InputEditorViewController {
             self.goBack()
         }.catch { (error) in
             self.tableView.hideLoadingView()
-            self.displayToast(message: error.localizedDescription)
+            self.toast(error: error)
         }
     }
     
@@ -427,10 +427,10 @@ class DiscoverPostViewController: InputEditorViewController {
                 reply: replyUser?.id ?? 0
                 ).then{ comment -> Void in
                     self.inputEditor.textView.text = ""
-                    self.displayToast(message: "发送成功")
+                    self.toast(message: "发送成功")
                     self.updateComment(comment: comment)
                 }.catch { (error) in
-                    self.displayToast(message: "发送失败")
+                    self.toast(error: error)
                 }.always {
                     self.inputEditorMaskView.isHidden = true
             }

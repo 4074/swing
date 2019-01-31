@@ -188,7 +188,7 @@ class FeedbackViewController: BaseViewController {
         errorTextLabel.textColor = Theme.textColor.red
         errorTextLabel.text = "发送失败"
         
-        view.addLoadingView().component.snp.remakeConstraints { (make) in
+        view.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(navigationBar.snp.bottom)

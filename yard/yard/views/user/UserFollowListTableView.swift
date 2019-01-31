@@ -63,7 +63,7 @@ class UserFollowListTableView: UITableView {
         }.catch(execute: { (error) in
             self.data[index].followed = !followResult
             self.reloadRows(at: [IndexPath(row: index, section: 0)], with: .none)
-            self.controller?.displayToast(message: error.localizedDescription)
+            self.controller?.toast(error: error)
         })
     }
 }

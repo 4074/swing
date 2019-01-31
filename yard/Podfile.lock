@@ -71,7 +71,6 @@ PODS:
     - PromiseKit/CorePromise
   - PullToRefresher (3.0.2)
   - ReachabilitySwift (4.1.0)
-  - Refresher (0.7.0)
   - SDWebImage (4.4.2):
     - SDWebImage/Core (= 4.4.2)
   - SDWebImage/Core (4.4.2)
@@ -88,6 +87,8 @@ PODS:
   - SwiftyJSON (4.1.0)
   - TextFieldEffects (1.4.0)
   - Toast-Swift (3.0.1)
+  - URefresher (0.1.0)
+  - UToast (0.1.0)
   - VisualEffectView (3.0.2)
   - ZLSwipeableViewSwift (0.0.8)
 
@@ -111,7 +112,6 @@ DEPENDENCIES:
   - PromiseKit (~> 4.5.0)
   - PullToRefresher
   - ReachabilitySwift
-  - Refresher
   - SnapKit
   - Socket.IO-Client-Swift (~> 13.3.0)
   - STRegex
@@ -120,6 +120,8 @@ DEPENDENCIES:
   - SwiftyJSON
   - TextFieldEffects
   - Toast-Swift
+  - URefresher (from `https://github.com/4074/URefresher.git`)
+  - UToast (from `https://github.com/4074/UToast.git`)
   - VisualEffectView
   - ZLSwipeableViewSwift (from `https://github.com/zhxnlai/ZLSwipeableViewSwift`)
 
@@ -143,7 +145,6 @@ SPEC REPOS:
     - PromiseKit
     - PullToRefresher
     - ReachabilitySwift
-    - Refresher
     - SDWebImage
     - SnapKit
     - Socket.IO-Client-Swift
@@ -167,6 +168,10 @@ EXTERNAL SOURCES:
     :git: https://github.com/4074/IoniconsKit.git
   OpenShare:
     :git: https://github.com/100apps/openshare
+  URefresher:
+    :git: https://github.com/4074/URefresher.git
+  UToast:
+    :git: https://github.com/4074/UToast.git
   ZLSwipeableViewSwift:
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
 
@@ -186,6 +191,12 @@ CHECKOUT OPTIONS:
   OpenShare:
     :commit: 5f124c33c715dcc40ac6ccb5d3758c2119627cba
     :git: https://github.com/100apps/openshare
+  URefresher:
+    :commit: 9e9097af4e29fedc3480decadef3ce2bf05a7abb
+    :git: https://github.com/4074/URefresher.git
+  UToast:
+    :commit: 869b3de998d5dd7e63a96cb950c67528adc66985
+    :git: https://github.com/4074/UToast.git
   ZLSwipeableViewSwift:
     :commit: d3fed8fc65d1388ba2e37e8ec4af05028f0473c8
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
@@ -214,7 +225,6 @@ SPEC CHECKSUMS:
   PromiseKit: 743e497a5f505a470d3bbbf4ce0663c1268af0a4
   PullToRefresher: 25a367871a70b1da0b28e8e7cecceb4ef04f5f56
   ReachabilitySwift: 6849231cd4e06559f3b9ef4a97a0a0f96d41e09f
-  Refresher: a72fdd35f0e1854d787eb5eb6853dd3f6d81c1e5
   SDWebImage: 624d6e296c69b244bcede364c72ae0430ac14681
   SnapKit: a42d492c16e80209130a3379f73596c3454b7694
   Socket.IO-Client-Swift: 0afb192a562db90d50e3f7f7421c06925a3f0179
@@ -225,9 +235,11 @@ SPEC CHECKSUMS:
   SwiftyJSON: c29297daf073d2aa016295d5809cdd68045c39b3
   TextFieldEffects: 4ee41b5216e674d55fb6ac25107bf1af7629176f
   Toast-Swift: ba0b01b095aada709d915f9beb1d38184a2721c3
+  URefresher: 0d46857cdcd0ebccde7294a15e40cea727423276
+  UToast: 817d1567554d2e1da291f7673541004a073f8271
   VisualEffectView: 42c25f5a3c643d7c3021a3e50dac9946642225d7
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 98bd2b92d9b5d0ebc44cc6fd86131e00ffa27992
+PODFILE CHECKSUM: 5a60a3fb322d41c52458bf088a42762e5e0533b1
 
-COCOAPODS: 1.5.2
+COCOAPODS: 1.5.3

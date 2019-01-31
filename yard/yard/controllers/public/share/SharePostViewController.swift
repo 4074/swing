@@ -59,7 +59,7 @@ class SharePostViewController: ShareViewController {
         }
         dateLabel.font = Theme.font.text.withSize(12)
         dateLabel.textColor = Theme.textColor.gray
-        dateLabel.text = Utils.getDateText(time: post.date, format: "M/d")
+        dateLabel.text = Utils.getDateText(time: post.date, format: "yyyy/M/d")
         
         let contentLabel = UILabel()
         var attributes = PostTableViewCell.getContentTextAttributes()
@@ -135,36 +135,14 @@ class SharePostViewController: ShareViewController {
     }
     
     func renderFooter() {
-        let logoView = UIView()
+        let logoView = LogoView()
+        logoView.render()
         contentView.addSubview(logoView)
         logoView.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview().offset(-16)
-            make.bottom.equalToSuperview().inset(12)
-            make.width.equalTo(24)
-            make.height.equalTo(24)
-        }
-        logoView.backgroundColor = Theme.color.white.withAlphaComponent(0.2)
-        logoView.layer.cornerRadius = 6
-        logoView.layer.masksToBounds = true
-        
-        let logoLabel = UILabel()
-        logoView.addSubview(logoLabel)
-        logoLabel.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
-            make.centerY.equalToSuperview().offset(1)
+            make.bottom.equalToSuperview().inset(12)
+            make.width.equalTo(logoView.frame.width)
+            make.height.equalTo(logoView.frame.height)
         }
-        logoLabel.font = Theme.font.logo.withSize(9)
-        logoLabel.textColor = Theme.textColor.white.withAlphaComponent(0.8)
-        logoLabel.text = "诗芸"
-        
-        let titleLabel = UILabel()
-        contentView.addSubview(titleLabel)
-        titleLabel.snp.makeConstraints { (make) in
-            make.centerY.equalTo(logoView)
-            make.leading.equalTo(logoView.snp.trailing).offset(6)
-        }
-        titleLabel.font = Theme.font.medium.withSize(12)
-        titleLabel.textColor = Theme.textColor.white
-        titleLabel.text = "诗芸"
     }
 }

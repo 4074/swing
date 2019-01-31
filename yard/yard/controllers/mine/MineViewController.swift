@@ -50,7 +50,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         super.viewDidAppear(animated)
         listen()
         renderHeader()
-        loadData()
+//        loadData()
     }
     
     override func viewDidDisappear(_ animated: Bool) {
@@ -102,7 +102,14 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         
         initTableHeaderView()
         
-        view.addLoadingView().component.snp.remakeConstraints { (make) in
+        view.addLoadingView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.top.equalTo(tableView).offset(188)
+        }
+        
+        view.addErrorView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -212,6 +219,10 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             }
             MineService.loadUserSummary(id: user.id).then{ result -> Void in
                 self.dataSource = result
+                }.catch{ error in
+                    self.view.showErrorView(error: error, retry: {
+                        self.loadData()
+                    })
                 }.always {
                 self.loading = false
                 self.view.hideLoadingView()

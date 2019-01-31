@@ -131,13 +131,17 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     }
     
     func loadData() {
-        view.showLoadingView(cover: scrollView)
+        scrollView.showLoadingView()
         WikiService.loadPoetryDetail(poetry).then{ result -> Void in
             self.dataSource = result
             self.dataDidLoad = true
             self.renderView()
-        }.always {
-            self.view.hideLoadingView()
+            }.catch{ error in
+                self.scrollView.showErrorView(error: error, retry: {
+                    self.loadData()
+                })
+            }.always {
+            self.scrollView.hideLoadingView()
         }
     }
     
@@ -287,6 +291,10 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     }
     
     func share() {
+        let controller = WikiPoetryCardViewController()
+        controller.poetry = dataSource
+        present(controller, animated: true, completion: nil)
+        return
         if shareButtonView == nil {
             shareButtonView = ShareButtonView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height))
             view.addSubview(shareButtonView!)
@@ -320,10 +328,10 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         }
         Share.share(target: data.target, title: poetry.title, image: image, desc: poetry.description) { completed -> Void in
             if completed {
-                self.displayToast(message: "分享成功")
+                self.toast(message: "分享成功")
                 self.shareButtonView!.hide()
             } else {
-                self.displayToast(message: "分享失败")
+                self.toast(message: "分享失败", type: .error)
             }
         }
     }
@@ -331,9 +339,9 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     @objc func imageDidSave(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
         if let error = error {
             print(error)
-            displayToast(message: "保存失败")
+            toast(message: "保存失败", type: .error)
         } else {
-            displayToast(message: "保存成功")
+            toast(message: "保存成功")
             shareButtonView!.hide()
         }
     }
@@ -344,9 +352,9 @@ class WikiPoetryDetailViewController: InputEditorViewController {
             if completed {
                 if let error = error {
                     print(error)
-                    self.displayToast(message: "分享失败")
+                    self.toast(message: "分享失败", type: .error)
                 } else {
-                    self.displayToast(message: "分享成功")
+                    self.toast(message: "分享成功")
                 }
                 self.shareButtonView!.hide()
             }
@@ -464,10 +472,10 @@ class WikiPoetryDetailViewController: InputEditorViewController {
                 content: text
                 ).then{ comment -> Void in
                     self.inputEditor.textView.text = ""
-                    self.displayToast(message: "发送成功")
+                    self.toast(message: "发送成功")
                     self.updateComment(comment: comment)
                 }.catch { (error) in
-                    self.displayToast(message: "发送失败")
+                    self.toast(message: "发送失败")
                 }.always {
                     self.inputEditorMaskView.isHidden = true
             }

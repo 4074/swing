@@ -161,7 +161,7 @@ class ChatDetailViewController: InputEditorViewController {
             self.tableView.data = self.messages
             }.catch { (error) in
                 message.status = .fail
-                self.displayToast(message: error.localizedDescription)
+                self.toast(error: error)
         }
         
         

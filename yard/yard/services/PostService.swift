@@ -65,11 +65,17 @@ class PostService {
         }
     }
     
-    static func loadList(uid: Int? = nil) -> Promise<[PostItem]> {
+    static func loadList(uid: Int? = nil, beforeId: Int? = nil, afterId: Int? = nil) -> Promise<[PostItem]> {
         let url = urls.list.rawValue
         var params = [String: Any]()
         if let u = uid {
             params["uid"] = u
+        }
+        if let b = beforeId {
+            params["beforeId"] = b
+        }
+        if let a = afterId {
+            params["afterId"] = a
         }
         return Request.post(url, params: params).then{ result -> [PostItem] in
             var list = [PostItem]()

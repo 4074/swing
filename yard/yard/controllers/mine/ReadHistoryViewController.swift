@@ -67,12 +67,12 @@ extension ReadHistoryViewController: UITableViewDataSource, UITableViewDelegate 
         
         cell.render(data: item)
         
-        /**
-        let fontName = Theme.fontNames[indexPath.row % Theme.fontNames.count]
-        print(fontName)
-        cell.titleLabel.text = cell.titleLabel.text! + " " + fontName
-        cell.titleLabel.font = UIFont(name: fontName, size: 14)
-        */
+        
+//        let fontName = Theme.fontNames[indexPath.row % Theme.fontNames.count]
+//        print(fontName)
+//        cell.titleLabel.text = cell.titleLabel.text! + " " + fontName
+//        cell.titleLabel.font = UIFont(name: fontName, size: 14)
+//
  
         return cell
     }

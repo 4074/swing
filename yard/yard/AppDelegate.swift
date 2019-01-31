@@ -43,7 +43,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CrashEyeDelegate {
         self.window?.makeKeyAndVisible()
         
         for n in UIFont.familyNames {
-//            print(n)
             Theme.fontNames.append(n)
         }
         

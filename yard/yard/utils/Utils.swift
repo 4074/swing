@@ -58,6 +58,7 @@ class Utils {
      - parameter block:    执行块
      - returns: timer
      */
+    @discardableResult
     static func setTimeout(_ interval: TimeInterval, block:@escaping ()->Void) -> Timer {
         return Timer.scheduledTimer(timeInterval: interval, target: BlockOperation(block: block), selector: #selector(Operation.main), userInfo: nil, repeats: false)
     }

@@ -50,7 +50,7 @@ class ImageSelectViewController: BaseViewController {
             Shaper.setImage(imageView: imageView, url: s)
         }
         
-        view.addLoadingView().component.snp.remakeConstraints { (make) in
+        view.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -93,7 +93,7 @@ extension ImageSelectViewController: UINavigationControllerDelegate, UIImagePick
                 d(image).then{ _ -> Void in
                     self.imageView.image = image
                     }.catch { (error) in
-                    self.displayToast(message: error.localizedDescription)
+                    self.toast(error: error)
                     }.always {
                     self.view.hideLoadingView()
                 }

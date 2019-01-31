@@ -60,7 +60,7 @@ class ChatListViewController: BaseViewController {
             }
             self.renderView()
             }.catch { (error) in
-            self.displayToast(message: error.localizedDescription)
+            self.toast(error: error)
             }.always {
                 self.loading = false
         }

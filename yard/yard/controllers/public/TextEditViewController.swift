@@ -70,7 +70,7 @@ class TextEditViewController: BaseViewController {
         tipsLabel.textColor = Theme.textColor.gray
         tipsLabel.text = tips
         
-        view.addLoadingView().component.snp.remakeConstraints { (make) in
+        view.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
@@ -83,7 +83,7 @@ class TextEditViewController: BaseViewController {
         didChange?(textField.text ?? "").then{ _ -> Void in
             self.navigationController?.popViewController(animated: true)
         }.catch{ error in
-            self.displayToast(message: self.errorMessage)
+            self.toast(error: error)
         }
     }
 }

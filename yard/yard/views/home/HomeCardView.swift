@@ -53,3 +53,19 @@ class HomeCardView: UIView {
         
     }
 }
+
+class HomeCardLoadingView: HomeCardView {
+    
+    override var selectable: Bool {
+        get {
+            return true
+        }
+    }
+   
+    override func initView() {
+        super.initView()
+        contentView.addLoadingView().snp.remakeConstraints { make in
+            make.edges.equalToSuperview().inset(16)
+        }
+    }
+}

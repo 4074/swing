@@ -7,7 +7,7 @@
 //
 
 import UIKit
-import Toast_Swift
+import UToast
 
 class BaseViewController: UIViewController {
 
@@ -54,18 +54,11 @@ class BaseViewController: UIViewController {
         navigationController?.popViewController(animated: true)
     }
     
-    func displayToast(message: String) {
-        var style = ToastStyle()
-        style.backgroundColor = Theme.color.toastBackground
-        self.view.makeToast(
-            message,
-            duration: 2,
-            point: CGPoint(x: self.view.frame.width / 2, y: self.view.frame.height / 2 - 120),
-            title: nil,
-            image: nil,
-            style: style,
-            completion: nil
-        )
+    func toast(message: String, type: UToastViewType = .success) {
+        view.utoast(message: message, y: Consts.height.navigationBar, type: type)
     }
 
+    func toast(error: Error) {
+        toast(message: UError(error: error).message + "，请稍后重试", type: .error)
+    }
 }

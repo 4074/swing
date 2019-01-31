@@ -26,6 +26,7 @@ class Theme {
         
         static let lightGrayBorder = UIColor.groupTableViewBackground
         static let background = UIColor.fromHexString("f4f4f4")
+        static let content: UIColor = .white
         static let lightGrayBackground = UIColor.fromHexString("f4f4f4").withAlphaComponent(0.5)
         static let selected = UIColor.fromHexString("f4f4f4")
         
@@ -217,6 +218,7 @@ class Theme {
         static let poem = UIFont(name: "FZFangSong-Z02T", size: 14)!
         static let logo = UIFont(name: "FZZhengHeiS-DB-GB", size: 14)!
         static let text = UIFont.systemFont(ofSize: 14)
+        static let thin = UIFont.systemFont(ofSize: 14, weight: UIFont.Weight.thin)
         static let medium = UIFont.systemFont(ofSize: 14, weight: UIFont.Weight.medium)
         static let boldText = UIFont.boldSystemFont(ofSize: 14)
     }

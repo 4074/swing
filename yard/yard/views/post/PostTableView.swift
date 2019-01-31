@@ -11,6 +11,9 @@ import UIKit
 class PostTableView: UITableView {
 
     var posts: [PostItem] = []
+    var footerView: TableLoadingFooterView!
+    var hasMore: Bool = true
+    var didLoadMore: (() -> ())?
     
     var controller: UIViewController?
     var didScroll: ((UIScrollView) -> Void)?
@@ -26,7 +29,9 @@ class PostTableView: UITableView {
     
     func initView() {
         backgroundColor = Theme.color.background
-        tableFooterView = UIView()
+        
+        footerView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: frame.width, height: 44))
+        tableFooterView = footerView
         
         rowHeight = UITableViewAutomaticDimension
         estimatedRowHeight = 200
@@ -128,6 +133,19 @@ extension PostTableView: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         goPostViewController(posts[indexPath.row])
+    }
+    
+    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        if posts.count > 0 && indexPath.row == posts.count - 1 {
+            if hasMore {
+                if footerView.status != .loading {
+                    footerView.setStatus(.loading)
+                    didLoadMore?()
+                }
+            } else {
+                footerView.setStatus(.noMore)
+            }
+        }
     }
     
     func scrollViewDidScroll(_ scrollView: UIScrollView) {

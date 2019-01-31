@@ -49,7 +49,7 @@ class MineEditUsernameViewController: TextEditViewController {
             self.didUserChange?(result)
             self.navigationController?.popViewController(animated: true)
             }.catch{ error in
-                self.displayToast(message: error.localizedDescription)
+                self.toast(error: error)
             }.always {
                 self.view.hideLoadingView()
         }

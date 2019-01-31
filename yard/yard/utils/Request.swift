@@ -41,7 +41,7 @@ class Request {
     
     static let requestManager: SessionManager = {
         let config = URLSessionConfiguration.default
-        config.timeoutIntervalForRequest = 20
+        config.timeoutIntervalForRequest = 6
         
         return SessionManager (
             configuration: config,

@@ -280,7 +280,7 @@ class MineEditViewController: BaseViewController {
             AuthServive.user = result
             _ = AuthServive.user?.save()
         }.catch{ error in
-            self.displayToast(message: "保存失败")
+            self.toast(error: error)
         }
     }
 }

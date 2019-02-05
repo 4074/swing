@@ -106,7 +106,7 @@ extension UIView {
     
     func getWrapView() -> UIView {
         if let _ = self as? UITableView {
-            return self.superview!
+            return self //.superview!
         } else if let _ = self as? UICollectionView {
             return self.superview!
         }
@@ -192,6 +192,7 @@ extension UIView {
         }
         
         v.tag = errorViewTag
+        v.hide()
         return v
     }
     

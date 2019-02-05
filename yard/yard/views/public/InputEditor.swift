@@ -110,16 +110,15 @@ extension InputEditor: UITextViewDelegate {
         ]
         
         var height = text.height(width: self.frame.width - 16 - textView.textContainerInset.left - textView.textContainerInset.right, attributes: attributes)
-        if text.isEmpty {
-            height += lineSpacing
-        }
+        let line = Int(ceil(height / CGFloat(22)))
+        height = CGFloat(line) * 22
+//        height += lineSpacing
         
         let inputHeight = height + textView.textContainerInset.top + textView.textContainerInset.bottom
         
         if inputHeight != self.height {
             self.height = inputHeight
             if let d = heightDidChange {
-                let line = Int(ceil(height / CGFloat(22)))
                 d(inputHeight + 16, line)
             }
         }

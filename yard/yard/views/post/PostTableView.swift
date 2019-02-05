@@ -60,31 +60,31 @@ class PostTableView: UITableView {
     }
     
     func actionDidSelect(_ key: String, _ actionView: PostActionView) {
-        print(key)
-        switch key {
-        case "like":
-            likePost(actionView)
-            break
-        case "comment":
-            goPostViewController(actionView.post, true)
-            break
-        case "share":
-            sharePost(actionView.post)
-            break
-        default:
-            break
+        if key == "share" || Shaper.presentLoginViewIfNeed(controller: controller) {
+            switch key {
+            case "like":
+                likePost(actionView)
+                break
+            case "comment":
+                goPostViewController(actionView.post, true)
+                break
+            case "share":
+                sharePost(actionView.post)
+                break
+            default:
+                break
+            }
         }
     }
     
     func sharePost(_ post: PostItem) {
         let next = SharePostViewController()
         next.post = post
-        controller?.navigationController?.pushViewController(next, animated: true)
+        controller?.present(next, animated: true, completion: nil)
     }
     
     func likePost(_ actionView: PostActionView) {
         guard let user = AuthServive.user else {
-            LoginViewController.present()
             return
         }
         UIImpactFeedbackGenerator().impactOccurred()

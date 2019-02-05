@@ -16,7 +16,6 @@ class DiscoverPickupMatchViewController: BaseViewController {
     var backgroundImageView: UIImageView!
     
     var dataSource: PickupMatch?
-    var spinView: (component: UIView, spin: UIActivityIndicatorView)!
     var matchView: PickupMatchView?
     var doneView: PickupMatchDoneView!
     
@@ -44,16 +43,7 @@ class DiscoverPickupMatchViewController: BaseViewController {
         view.bringSubview(toFront: navigationBar)
         
         view.addLoadingView()
-//        spinView.spin.color = Theme.color.pickup.cyan
-//        spinView.component.backgroundColor = .clear
-//        spinView.component.snp.remakeConstraints { (make) in
-//            make.leading.equalToSuperview()
-//            make.trailing.equalToSuperview()
-//            make.bottom.equalToSuperview()
-//            make.top.equalTo(navigationBar.snp.bottom)
-//        }
-//        spinView.spin.color = Theme.color.black.withAlphaComponent(0.8)
-        
+
         doneView = PickupMatchDoneView(frame: view.bounds)
         view.addSubview(doneView)
         doneView.snp.makeConstraints { (make) in
@@ -112,7 +102,6 @@ class DiscoverPickupMatchViewController: BaseViewController {
         }
         
         view.bringSubview(toFront: doneView)
-        view.bringSubview(toFront: spinView.component)
     }
     
     func nextMatch() {

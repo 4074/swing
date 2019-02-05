@@ -23,19 +23,21 @@ class SharePostViewController: ShareViewController {
     }
 
     func renderView() {
-        contentView.backgroundColor = Theme.color.tint
-
-        let cardView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width - 16, height: 600))
+        let cardView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width - 32, height: 600))
         contentView.addSubview(cardView)
         cardView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview().inset(8)
-            make.trailing.equalToSuperview().inset(8)
+            make.leading.equalToSuperview().inset(16)
+            make.trailing.equalToSuperview().inset(16)
             make.top.equalToSuperview().inset(32)
             make.height.equalTo(600)
         }
-        cardView.backgroundColor = Theme.color.white
-        cardView.layer.cornerRadius = 16
-        cardView.layer.masksToBounds = true
+        cardView.backgroundColor = Theme.color.content
+
+        cardView.layer.shadowColor = Theme.color.black.cgColor
+        cardView.layer.shadowRadius = 16
+        cardView.layer.shadowOpacity = 0.1
+        cardView.layer.shadowOffset = .zero
+        cardView.layer.roundCornersWithShadow(radius: 8)
         
         var height: CGFloat = 0
         
@@ -65,7 +67,7 @@ class SharePostViewController: ShareViewController {
         var attributes = PostTableViewCell.getContentTextAttributes()
         attributes[NSAttributedStringKey.font] = Theme.font.medium.withSize(18)
         
-        var contentHeight = post.content.height(width: view.frame.width - 32, attributes: attributes)
+        var contentHeight = post.content.height(width: cardView.frame.width - 32, attributes: attributes)
         contentHeight = post.content.isEmpty ? 0 : contentHeight
         contentLabel.font = Theme.font.text.withSize(16)
         contentLabel.textColor = Theme.textColor.black
@@ -118,9 +120,9 @@ class SharePostViewController: ShareViewController {
             }
             
             height += 16 + poetryView!.frame.height
+            height += 32
         }
         
-        height += 32
         cardView.snp.updateConstraints { (make) in
             make.height.equalTo(height)
         }

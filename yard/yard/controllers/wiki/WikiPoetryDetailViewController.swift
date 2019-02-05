@@ -215,7 +215,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         descriptionView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.top.equalTo(poetryContentView.snp.bottom).offset(0)
+            make.top.equalTo(poetryContentView.snp.bottom).offset(32)
             make.height.equalTo(400)
         }
         descriptionView.backgroundColor = Theme.color.white
@@ -291,75 +291,9 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     }
     
     func share() {
-        let controller = WikiPoetryCardViewController()
+        let controller = SharePoetryViewController()
         controller.poetry = dataSource
         present(controller, animated: true, completion: nil)
-        return
-        if shareButtonView == nil {
-            shareButtonView = ShareButtonView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height))
-            view.addSubview(shareButtonView!)
-            shareButtonView!.snp.makeConstraints { (make) in
-                make.leading.equalToSuperview()
-                make.trailing.equalToSuperview()
-                make.top.equalToSuperview()
-                make.bottom.equalToSuperview()
-            }
-            shareButtonView!.didSelected = shareDidSelected
-        }
-        
-        shareButtonView!.show()
-    }
-    
-    func getShareImage() -> UIImage? {
-        let bounds = poetryContentView.bounds
-        UIGraphicsBeginImageContextWithOptions(bounds.size, true, UIScreen.main.scale)
-        poetryContentView.drawHierarchy(in: bounds, afterScreenUpdates: false)
-        let image = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return image
-    }
-    
-    func shareDidSelected(_ data: ShareButtonDataItem) {
-        let image = getShareImage()
-        if data.target == .More {
-            shareMore(image: image!)
-        } else if data.target == .Download {
-            UIImageWriteToSavedPhotosAlbum(image!, self, #selector(imageDidSave(_:didFinishSavingWithError:contextInfo:)), nil)
-        }
-        Share.share(target: data.target, title: poetry.title, image: image, desc: poetry.description) { completed -> Void in
-            if completed {
-                self.toast(message: "分享成功")
-                self.shareButtonView!.hide()
-            } else {
-                self.toast(message: "分享失败", type: .error)
-            }
-        }
-    }
-    
-    @objc func imageDidSave(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
-        if let error = error {
-            print(error)
-            toast(message: "保存失败", type: .error)
-        } else {
-            toast(message: "保存成功")
-            shareButtonView!.hide()
-        }
-    }
-    
-    func shareMore(image: UIImage) {
-        let activityView = UIActivityViewController(activityItems: [image], applicationActivities: [])
-        activityView.completionWithItemsHandler = { (type: UIActivity.ActivityType?, completed: Bool, returnedItems: [Any]?, error: Error?) -> Void in
-            if completed {
-                if let error = error {
-                    print(error)
-                    self.toast(message: "分享失败", type: .error)
-                } else {
-                    self.toast(message: "分享成功")
-                }
-                self.shareButtonView!.hide()
-            }
-        }
-        present(activityView, animated: true, completion: nil)
     }
     
     func likePoetry() {
@@ -411,7 +345,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     }
     
     func setContentHeight() {
-        var height = poetryContentView.frame.height
+        var height = poetryContentView.frame.height + 32
         var descriptionHeight: CGFloat = 0
         if descriptionTextViews.count > 0 {
             descriptionHeight = descriptionTextViews[descriptionTab.selectedIndex].frame.height + 32 + 8

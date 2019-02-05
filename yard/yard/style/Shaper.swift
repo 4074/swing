@@ -249,6 +249,16 @@ class Shaper {
         return animator
     }
     
+    static func presentLoginViewIfNeed(controller: UIViewController?) -> Bool {
+        if AuthServive.user != nil {
+            return true
+        } else {
+            if let c = controller {
+                c.present(LoginViewController(), animated: true, completion: nil)
+            }
+            return false
+        }
+    }
 }
 
 extension UITableView {

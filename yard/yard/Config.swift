@@ -10,9 +10,9 @@ import UIKit
 
 class Config {
     // 0 for production, 1 for test, 2 for development
-    static let env = 0
+    static let env = 3
     
     static let host: String = {
-        return ["https://yard.4074.name/", "https://yard.4074.name/", "http://169.254.129.121:4080/", "http://169.254.129.121:4080/"][env]
+        return ["https://yard.4074.name/", "https://yard.4074.name/", "http://169.254.241.252:4080/", "http://172.20.10.3:4080/"][env]
     }()
 }

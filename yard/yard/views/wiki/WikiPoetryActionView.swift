@@ -98,13 +98,10 @@ class WikiPoetryActionView: UIView {
     
     @objc
     func handleTap(_ sender: UITapGestureRecognizer) {
-        if AuthServive.user != nil {
-            if let tag = sender.view?.tag, let d = didSelected {
-                d(keys[tag])
-            }
-        } else {
-            if let c = controller {
-                c.present(LoginViewController(), animated: true, completion: nil)
+        if let tag = sender.view?.tag, let d = didSelected {
+            let key = keys[tag]
+            if Shaper.presentLoginViewIfNeed(controller: controller) {
+                d(key)
             }
         }
     }

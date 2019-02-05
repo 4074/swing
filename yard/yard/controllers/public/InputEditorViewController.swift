@@ -22,7 +22,7 @@ class InputEditorViewController: BaseViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        if shouldListenKeyboard && hasListen {
+        if shouldListenKeyboard && !hasListen {
             hasListen = true
             listenKeyboard()
         }

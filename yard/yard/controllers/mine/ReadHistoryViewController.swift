@@ -13,6 +13,7 @@ class ReadHistoryViewController: BaseViewController {
     var tableView: UITableView!
     
     var dataSource: [ReadHistoryItem] = []
+    var color: UIColor = Theme.color.yixinList.purple.dark
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -153,18 +154,19 @@ class ReadHistoryTableViewCell: UITableViewCell {
         
         switch data.type {
         case .poetry:
-            iconLabel.backgroundColor = Theme.color.yixinEditor.cyanLight.dark
             iconLabel.text = String.ionicon(with: .iosBook)
         default:
             break
         }
+        
+        setIconColor()
     }
     
     func setIconColor() {
         if let data = dataSource {
             switch data.type {
             case .poetry:
-                iconLabel.backgroundColor = Theme.color.yixinEditor.cyanLight.dark
+                iconLabel.backgroundColor = Theme.color.yixinList.purple.dark.to(target: .black, ratio: 0.2)
             default:
                 break
             }

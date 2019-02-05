@@ -18,8 +18,8 @@ class LoginViewController: BaseViewController {
     var loginButton: UIButton!
     
     var signupStackView: UIStackView!
-    var signupLabel: UILabel!
-    var forgetLabel: UILabel!
+    var signupButton: UIButton!
+    var forgetButton: UIButton!
     
     var loading = false
     var didDisappear: ((Bool) -> Void)?
@@ -199,25 +199,29 @@ class LoginViewController: BaseViewController {
         }
         splitView.backgroundColor = Theme.color.darkBorder
         
-        signupLabel = UILabel()
-        signupView.addSubview(signupLabel)
-        signupLabel.snp.makeConstraints { make in
+        signupButton = UIButton()
+        signupView.addSubview(signupButton)
+        signupButton.snp.makeConstraints { make in
             make.centerY.equalToSuperview()
             make.trailing.equalToSuperview().inset(16)
+            make.width.equalTo(80)
+            make.height.equalTo(32)
         }
-        signupLabel.setFont(15)
-        signupLabel.setTextColor(Theme.textColor.tint)
-        signupLabel.text = "注册用户"
+        signupButton.titleLabel?.font = Theme.font.text.withSize(15)
+        signupButton.setTextColor(Theme.textColor.tint)
+        signupButton.setTitle("注册用户", for: .normal)
         
-        forgetLabel = UILabel()
-        forgetView.addSubview(forgetLabel)
-        forgetLabel.snp.makeConstraints { make in
+        forgetButton = UIButton()
+        forgetView.addSubview(forgetButton)
+        forgetButton.snp.makeConstraints { make in
             make.centerY.equalToSuperview()
             make.leading.equalToSuperview().inset(16)
+            make.width.equalTo(80)
+            make.height.equalTo(32)
         }
-        forgetLabel.setFont(15)
-        forgetLabel.setTextColor(Theme.textColor.gray)
-        forgetLabel.text = "忘记密码"
+        forgetButton.titleLabel?.font = Theme.font.text.withSize(15)
+        forgetButton.setTextColor(Theme.textColor.gray)
+        forgetButton.setTitle("忘记密码", for: .normal)
     }
     
     func styleTextField(_ textField: UITextField) {

@@ -9,10 +9,10 @@
 import UIKit
 
 class LogoView: UIView {
-
-    var logoColor: UIColor = Theme.color.white.withAlphaComponent(0.2)
-    var logoLabelColor: UIColor = Theme.textColor.white.withAlphaComponent(0.8)
-    var titleColor: UIColor = Theme.textColor.white
+    
+    var logoColor: UIColor = Theme.color.tint
+    var logoLabelColor: UIColor = Theme.textColor.white
+    var titleColor: UIColor = Theme.textColor.black
     
     override init(frame: CGRect) {
         super.init(frame: CGRect(x: frame.minX, y: frame.minY, width: 48, height: 24))

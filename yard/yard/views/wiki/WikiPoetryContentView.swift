@@ -95,11 +95,13 @@ class WikiPoetryContentView: UIView {
         let style = NSMutableParagraphStyle()
         style.paragraphSpacing = 8
         style.lineSpacing = 4
-        style.alignment = .center
+        style.alignment = .left
         
         if dataSource.genre != .诗 {
             style.alignment = .justified
             style.firstLineHeadIndent = 28
+        } else {
+            style.alignment = .center
         }
         let textAttributes: [NSAttributedStringKey : Any] = [
             NSAttributedStringKey.paragraphStyle: style,
@@ -120,11 +122,17 @@ class WikiPoetryContentView: UIView {
         
         textView.frame = CGRect(x: 0, y: 0, width: textViewWidth, height: textViewHeight)
         self.addSubview(textView)
-        
         textView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(dataSource.genre != .诗 ? 16 : 0)
             make.trailing.equalToSuperview().inset(dataSource.genre != .诗 ? 16 : 0)
             make.top.equalTo(authorLabel.snp.bottom).offset(16)
+            make.height.equalTo(textViewHeight)
+        }
+        
+        layoutIfNeeded()
+        textViewHeight = textView.contentSize.height
+        textView.frame = CGRect(x: 0, y: 0, width: textViewWidth, height: textViewHeight)
+        textView.snp.updateConstraints { (make) in
             make.height.equalTo(textViewHeight)
         }
         

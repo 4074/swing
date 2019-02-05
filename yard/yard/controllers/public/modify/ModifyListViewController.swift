@@ -14,15 +14,15 @@ class ModifyListViewController: BaseViewController {
     var tableView: UITableView!
     var dataSource: [PoetryModify] = [] {
         didSet {
-            tableView.tableHeaderView = dataSource.isEmpty ? emptyView : nil
+            if dataSource.isEmpty {
+                tableView.showEmptyView(message: "没有勘误记录")
+            }
             tableView.reloadData()
         }
     }
     var poetry: WikiPoetrySummaryItem?
     var params: [String: Any] = [:]
     var needRefresh: Bool = false
-    
-    var emptyView: EmptyView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -63,8 +63,6 @@ class ModifyListViewController: BaseViewController {
         tableView.register(WikiModifyTableViewCell.self, forCellReuseIdentifier: "Cell")
         tableView.dataSource = self
         tableView.delegate = self
-        
-        emptyView = EmptyView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: EmptyView.height))
     }
 
     func loadData(silent: Bool = false) {

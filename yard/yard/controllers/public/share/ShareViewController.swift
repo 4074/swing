@@ -16,6 +16,8 @@ class ShareViewController: BaseViewController {
     var shareTitle: String = ""
     var shareDescription: String = ""
     
+    var background: UIColor = UIColor.fromHexString("d9d6df").to(target: .white, ratio: 0.4)
+    
     var shareCollectView: ShareButtonCollectionView!
     var shareItems = [
         ShareButtonDataItem(title: "微信", target: .Weixin, color: Theme.textColor.green, image: UIImage(named: "wx_128")),
@@ -37,17 +39,22 @@ class ShareViewController: BaseViewController {
         initView()
     }
     
+    override func goBack() {
+        self.dismiss(animated: true, completion: nil)
+    }
+    
     func initView() {
         title = title ?? "分享"
         initNavigationBar()
-        navigationBar.titleTextAttributes = [
-            NSAttributedStringKey.foregroundColor: Theme.textColor.white,
-            NSAttributedStringKey.font: Theme.font.medium.withSize(17)
-        ]
-        navigationBar.barTintColor = Theme.color.black
-        navigationBar.tintColor = Theme.color.white
-        backButton?.tintColor = Theme.color.white
-        view.backgroundColor = Theme.color.black
+        Shaper.addCloseButton(navigationBar, action: #selector(goBack))
+//        navigationBar.titleTextAttributes = [
+//            NSAttributedStringKey.foregroundColor: Theme.textColor.white,
+//            NSAttributedStringKey.font: Theme.font.medium.withSize(17)
+//        ]
+//        navigationBar.barTintColor = Theme.color.black
+//        navigationBar.tintColor = Theme.color.white
+//        backButton?.tintColor = Theme.color.white
+//        view.backgroundColor = Theme.color.black
         
         shareCollectView = ShareButtonCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 80))
         shareCollectView.contentInset = UIEdgeInsets(top: 24, left: 16, bottom: 0, right: 16)
@@ -58,7 +65,7 @@ class ShareViewController: BaseViewController {
             make.trailing.equalToSuperview()
             make.height.equalTo(shareCollectView.frame.height + 24)
         }
-        shareCollectView.theme = .dark
+//        shareCollectView.theme = .dark
         shareCollectView.data = shareItems
         shareCollectView.didSelected = shareDidSelected
         
@@ -70,6 +77,7 @@ class ShareViewController: BaseViewController {
             make.top.equalTo(navigationBar.snp.bottom)
             make.bottom.equalTo(shareCollectView.snp.top)
         }
+        scrollView.backgroundColor = background
         
         contentView = UIView()
         scrollView.addSubview(contentView)
@@ -78,6 +86,7 @@ class ShareViewController: BaseViewController {
             make.centerX.equalToSuperview()
             make.height.equalTo(view.frame.height - Consts.height.navigationBar)
         }
+        contentView.backgroundColor = background
     }
 
     func showShare(delay: Double = 0) {
@@ -127,6 +136,7 @@ class ShareViewController: BaseViewController {
             toast(message: "保存失败")
         } else {
             toast(message: "保存成功")
+            self.goBack()
         }
     }
     
@@ -139,6 +149,7 @@ class ShareViewController: BaseViewController {
                     self.toast(message: "分享失败", type: .error)
                 } else {
                     self.toast(message: "分享成功")
+                    self.goBack()
                 }
             }
         }

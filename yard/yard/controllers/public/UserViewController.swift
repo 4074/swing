@@ -63,17 +63,16 @@ class UserViewController: BaseViewController {
         Shaper.setNavigationBarClear(navigationBar)
         backButton?.tintColor = Theme.color.white
         
-        
-        userTopView = UserTopView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: Consts.height.navigationBar))
+        let userTopHeight = 296 + offsetYFit
+        userTopView = UserTopView(frame: CGRect(x: 0, y: Consts.height.navigationBar - userTopHeight, width: view.frame.width, height: userTopHeight))
         view.addSubview(userTopView)
         userTopView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.top.equalToSuperview()
             make.bottom.equalTo(navigationBar)
+            make.height.equalTo(userTopView.frame.height)
         }
-        userTopView.layer.opacity = 0
-        userTopView.layer.isHidden = true
+        userTopView.isHidden = true
         
         let moreImage = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
         moreButton = UIBarButtonItem(image: moreImage, style: .plain, target: self, action: #selector(handleMore))
@@ -116,7 +115,7 @@ class UserViewController: BaseViewController {
         
         userBlackView = UIView(frame: userBackgroundView.frame)
         userView.addSubview(userBlackView)
-//        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.3)
+        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.4)
         
         avatarView = UIImageView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
         userView.addSubview(avatarView)
@@ -200,13 +199,6 @@ class UserViewController: BaseViewController {
         
         tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height + 12)
         
-        view.addLoadingView().snp.remakeConstraints { (make) in
-            make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
-            make.bottom.equalToSuperview()
-            make.top.equalTo(tableView).offset(userView.frame.height + 12 + offsetYFit)
-        }
-        
         let selfText = AuthServive.getSelfText(id: user.id)
         tabControl = UTabColorControl()
         tabControl.frame = CGRect(x: 0, y: Consts.height.navigationBar, width: view.frame.width, height: 36)
@@ -223,6 +215,20 @@ class UserViewController: BaseViewController {
         
         view.bringSubview(toFront: userTopView)
         view.bringSubview(toFront: navigationBar)
+        
+        view.addLoadingView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.top.equalTo(tableView).offset(userView.frame.height + 12 + offsetYFit)
+        }
+        
+        tableView.addErrorView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.width.equalTo(view.frame.width)
+            make.top.equalTo(tableView.tableHeaderView!.snp.bottom).offset(tabControl.frame.height)
+            make.height.equalTo(view.frame.height - tableView.tableHeaderView!.frame.height - tabControl.frame.height)
+        }
     }
     
     var scrollY: CGFloat = 0
@@ -341,17 +347,10 @@ class UserViewController: BaseViewController {
         if y >= userView.frame.height - Consts.height.navigationBar {
             if userTopView.isHidden {
                 userTopView.isHidden = false
-                UIView.animate(withDuration: 0.2) {
-                    self.userTopView.layer.opacity = 1
-                }
             }
         } else {
-            if !userTopView.isHidden && userTopView.layer.opacity == 1 {
-                UIView.animate(withDuration: 0.2, animations: {
-                    self.userTopView.layer.opacity = 0
-                }) { (bool) in
-                    self.userTopView.isHidden = true
-                }
+            if !userTopView.isHidden {
+                userTopView.isHidden = true
             }
         }
         
@@ -484,13 +483,22 @@ extension UserViewController {
 extension UserViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        var count = 0
         if modeIndex == 0 {
-            return posts.count
+            count = posts.count
         } else if modeIndex == 1 {
-            return poetry.count
+            count = poetry.count
         } else {
-            return favorite.count
+            count = favorite.count
         }
+        
+        if count == 0 {
+            tableView.showErrorViewMini(type: .empty)
+        } else {
+            tableView.hideErrorView()
+        }
+        
+        return count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {

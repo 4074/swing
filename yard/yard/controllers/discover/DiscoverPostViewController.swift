@@ -58,6 +58,13 @@ class DiscoverPostViewController: InputEditorViewController {
         loadPost()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if id != nil {
+            displayEditorIfNeed()
+        }
+    }
+    
     func initView() {
         initNavigationBar()
         
@@ -158,7 +165,7 @@ class DiscoverPostViewController: InputEditorViewController {
         tableHeaderView.addSubview(contentLabel)
         contentLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
-            make.trailing.equalToSuperview().inset(spacing)
+            make.width.equalTo(view.frame.height - spacing * 2)
             make.top.equalTo(avatarView.snp.bottom).offset(post.content.isEmpty ? 0 : 12)
             if post.content.isEmpty {
                 make.height.equalTo(0)
@@ -198,7 +205,7 @@ class DiscoverPostViewController: InputEditorViewController {
         tableHeaderView.addSubview(poetryView)
         poetryView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
-            make.trailing.equalToSuperview().inset(spacing)
+            make.width.equalTo(view.frame.height - spacing * 2)
             if post.poetry != nil {
                 make.top.equalTo(pictureView.snp.bottom).offset(12)
                 make.height.equalTo(poetryView.frame.height)
@@ -217,7 +224,7 @@ class DiscoverPostViewController: InputEditorViewController {
         tableHeaderView.addSubview(likeListView)
         likeListView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
-            make.trailing.equalToSuperview().inset(spacing)
+            make.width.equalTo(view.frame.height - spacing * 2)
             if !post.likes.isEmpty {
                 make.top.equalTo(poetryView.snp.bottom).offset(8)
                 make.height.equalTo(likeListView.height)
@@ -231,7 +238,7 @@ class DiscoverPostViewController: InputEditorViewController {
         tableHeaderView.addSubview(lineView)
         lineView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
-            make.trailing.equalToSuperview().inset(spacing)
+            make.width.equalTo(view.frame.height - spacing * 2)
             make.bottom.equalToSuperview()
             make.height.equalTo(0.4)
         }
@@ -267,6 +274,14 @@ class DiscoverPostViewController: InputEditorViewController {
         }
         
         initEditor(y: view.frame.height - Consts.height.tabBar)
+        displayEditorIfNeed()
+    }
+    
+    func displayEditorIfNeed() {
+        if fromComment {
+            fromComment = false
+            self.actionDidSelected("comment", self.actionView)
+        }
     }
     
     func setHeaderHeight(animation: Bool = false) {
@@ -334,24 +349,25 @@ class DiscoverPostViewController: InputEditorViewController {
     }
     
     func actionDidSelected(_ key: String, _ actionView: PostActionView) {
-        print(key)
-        switch key {
-        case "like":
-            likePost(actionView)
-        case "comment":
-            inputEditor.setPlaceholder()
-            displayEditor()
-        case "share":
-            sharePost()
-        default:
-            break
+        if key == "share" || Shaper.presentLoginViewIfNeed(controller: self) {
+            switch key {
+            case "like":
+                likePost(actionView)
+            case "comment":
+                inputEditor.setPlaceholder()
+                displayEditor()
+            case "share":
+                sharePost()
+            default:
+                break
+            }
         }
     }
     
     func sharePost() {
         let next = SharePostViewController()
         next.post = post
-        navigationController?.pushViewController(next, animated: true)
+        present(next, animated: true, completion: nil)
     }
     
     func replyDidSelected(_ comment: Comment, _ reply: CommentReply, _ type: CommentReplyLabelSelectType) {
@@ -372,13 +388,12 @@ class DiscoverPostViewController: InputEditorViewController {
     func contentDidSelected(_ comment: Comment) {
         selectedComment = comment
         replyUser = nil
-        inputEditor.setPlaceholder(text: "回复")
+        inputEditor.setPlaceholder(text: "回复评论")
         displayEditor()
     }
     
     func likePost(_ actionView: PostActionView) {
         guard let user = AuthServive.user else {
-            LoginViewController.present()
             return
         }
         UIImpactFeedbackGenerator().impactOccurred()

@@ -378,9 +378,11 @@ struct UError {
             type = .timeout
         } else if desc.lowercased().contains("offline") {
             type = .network
+        } else if desc.count < 20 {
+            type = .custom
         }
         
-        message = UError.getMessage(type: type)
+        message = type == .custom ? desc : UError.getMessage(type: type)
         plate = UError.getPlate(type: type)
     }
     
@@ -434,4 +436,5 @@ enum UErrorType: String {
     case network = "network"
     case forbidden = "forbidden"
     case custom = "custom"
+    case other = "other"
 }

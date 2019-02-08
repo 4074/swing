@@ -59,6 +59,8 @@ class BaseViewController: UIViewController {
     }
 
     func toast(error: Error) {
-        toast(message: UError(error: error).message + "，请稍后重试", type: .error)
+        let e = UError(error: error)
+        let message = e.message + (e.type == .custom ? "" : "，请稍后重试")
+        toast(message: message, type: .error)
     }
 }

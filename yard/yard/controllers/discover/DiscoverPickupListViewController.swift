@@ -68,9 +68,8 @@ class DiscoverPickupListViewController: BaseViewController {
             controller.matchIndex = match.index
             controller.user = user
             present(controller, animated: true, completion: nil)
-//            navigationController?.pushViewController(controller, animated: true)
         } else {
-            present(LoginViewController(), animated: true, completion: nil)
+            Shaper.presentLoginViewIfNeed(controller: self)
         }
     }
 }

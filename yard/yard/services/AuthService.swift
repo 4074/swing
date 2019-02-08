@@ -11,6 +11,7 @@ import PromiseKit
 import SwiftyJSON
 
 fileprivate enum urls: String {
+    case register = "auth/signup"
     case login = "auth/signin"
     case logout = "auth/logout"
     case admin = "auth/admin"
@@ -26,6 +27,16 @@ class AuthServive {
             "password": password
         ]
         return Request.post(urls.login.rawValue, params: params).then { response -> User in
+            return User.parse(json: response)
+        }
+    }
+    
+    static func register(username: String, password: String) -> Promise<User> {
+        let params = [
+            "email": username,
+            "password": password
+        ]
+        return Request.post(urls.register.rawValue, params: params).then { response -> User in
             return User.parse(json: response)
         }
     }

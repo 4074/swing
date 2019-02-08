@@ -128,9 +128,9 @@ class User: NSObject, NSCoding {
     
     func getTags() -> [String] {
         var tags = [String]()
-        tags.append(sex)
-        tags.append(Utils.getDecade(birthday: birthday))
-        tags.append(location)
+        tags.append(sex.isEmpty ? "性别" : sex)
+        tags.append(birthday.isEmpty ? "出生年代" : Utils.getDecade(birthday: birthday))
+        tags.append(location.isEmpty ? "居住地" : location)
         return tags
     }
 }

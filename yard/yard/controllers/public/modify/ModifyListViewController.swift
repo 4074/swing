@@ -14,9 +14,6 @@ class ModifyListViewController: BaseViewController {
     var tableView: UITableView!
     var dataSource: [PoetryModify] = [] {
         didSet {
-            if dataSource.isEmpty {
-                tableView.showEmptyView(message: "没有勘误记录")
-            }
             tableView.reloadData()
         }
     }
@@ -63,6 +60,13 @@ class ModifyListViewController: BaseViewController {
         tableView.register(WikiModifyTableViewCell.self, forCellReuseIdentifier: "Cell")
         tableView.dataSource = self
         tableView.delegate = self
+        
+        view.addErrorView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
     }
 
     func loadData(silent: Bool = false) {
@@ -71,12 +75,18 @@ class ModifyListViewController: BaseViewController {
         }
         WikiService.loadModify(params: params).then{ result -> Void in
             self.dataSource = result
-            }.catch(execute: { (error) in
-            self.dataSource = []
-            }).always {
-            if !silent {
-                self.view.hideLoadingView()
+            if result.isEmpty {
+                self.view.showEmptyView(message: "没有勘误记录")
             }
+            }.catch(execute: { (error) in
+                self.dataSource = []
+                self.view.showErrorView(error: error, retry: {
+                    self.loadData(silent: silent)
+                })
+            }).always {
+                if !silent {
+                    self.view.hideLoadingView()
+                }
         }
     }
     

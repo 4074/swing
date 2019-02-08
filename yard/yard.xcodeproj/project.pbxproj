@@ -24,6 +24,8 @@
 		FB209E1720721BCE0002C476 /* WikiCategoryTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB209E1620721BCE0002C476 /* WikiCategoryTableView.swift */; };
 		FB209E1D207353760002C476 /* WikiCategoryListTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB209E1C207353750002C476 /* WikiCategoryListTableView.swift */; };
 		FB209E1F20766EBF0002C476 /* UTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB209E1E20766EBF0002C476 /* UTitleView.swift */; };
+		FB25F267220C047F0038EA5B /* SettingPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */; };
+		FB25F26A220D71390038EA5B /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F269220D71390038EA5B /* WebViewController.swift */; };
 		FB2FB4A9204900B300764D80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2FB4A8204900B300764D80 /* AppDelegate.swift */; };
 		FB2FB4B0204900B300764D80 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FB2FB4AF204900B300764D80 /* Assets.xcassets */; };
 		FB2FB4B3204900B300764D80 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FB2FB4B1204900B300764D80 /* LaunchScreen.storyboard */; };
@@ -181,6 +183,8 @@
 		FB209E1620721BCE0002C476 /* WikiCategoryTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCategoryTableView.swift; sourceTree = "<group>"; };
 		FB209E1C207353750002C476 /* WikiCategoryListTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiCategoryListTableView.swift; sourceTree = "<group>"; };
 		FB209E1E20766EBF0002C476 /* UTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTitleView.swift; sourceTree = "<group>"; };
+		FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingPasswordViewController.swift; sourceTree = "<group>"; };
+		FB25F269220D71390038EA5B /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		FB2FB4A5204900B300764D80 /* yard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = yard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FB2FB4A8204900B300764D80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FB2FB4AF204900B300764D80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -391,8 +395,21 @@
 				FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */,
 				FBFA20C42164B5DE00741741 /* UserListViewController.swift */,
 				FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */,
+				FB25F269220D71390038EA5B /* WebViewController.swift */,
 			);
 			path = public;
+			sourceTree = "<group>";
+		};
+		FB25F268220C791A0038EA5B /* setting */ = {
+			isa = PBXGroup;
+			children = (
+				FB790F18214A5E1D006872B4 /* MineEditViewController.swift */,
+				FB6C3598214E968B00D69FBF /* MineEditUsernameViewController.swift */,
+				FBFA20B02154DAC600741741 /* MineEditLocationViewController.swift */,
+				FBBDF8E621109B86000CFF3D /* SettingViewController.swift */,
+				FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */,
+			);
+			path = setting;
 			sourceTree = "<group>";
 		};
 		FB2FB49C204900B300764D80 = {
@@ -512,6 +529,7 @@
 				FB458A54204930A4001B769E /* discover */,
 				FB458A55204930AB001B769E /* wiki */,
 				FB458A56204930B2001B769E /* mine */,
+				FB25F268220C791A0038EA5B /* setting */,
 				FB458A612049317B001B769E /* TabViewController.swift */,
 				FBD30A9321129CCD00083838 /* BaseViewController.swift */,
 			);
@@ -554,12 +572,8 @@
 			isa = PBXGroup;
 			children = (
 				FB458A5D204930E3001B769E /* MineViewController.swift */,
-				FB790F18214A5E1D006872B4 /* MineEditViewController.swift */,
-				FB6C3598214E968B00D69FBF /* MineEditUsernameViewController.swift */,
-				FBFA20B02154DAC600741741 /* MineEditLocationViewController.swift */,
 				FBFA20B6215E4CC200741741 /* MineFollowViewController.swift */,
 				FBFA20BC216395D000741741 /* MineNotifyViewController.swift */,
-				FBBDF8E621109B86000CFF3D /* SettingViewController.swift */,
 				FBBEEBAD2126AFF3008A9D0B /* ReadHistoryViewController.swift */,
 				FB0D3A9821D100BC00E38671 /* FeedbackViewController.swift */,
 			);
@@ -1015,6 +1029,7 @@
 				FB0D3AA121D3B95F00E38671 /* ModifyCreateViewController.swift in Sources */,
 				FBA50C5321AD3BDF00E55B98 /* CrashEye.swift in Sources */,
 				FBA04170210DC25700F5DB3B /* HomeService.swift in Sources */,
+				FB25F26A220D71390038EA5B /* WebViewController.swift in Sources */,
 				FB0D3A9921D100BC00E38671 /* FeedbackViewController.swift in Sources */,
 				FBBAFEED2138243600E7362E /* DiscoverPostViewController.swift in Sources */,
 				FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */,
@@ -1065,6 +1080,7 @@
 				FBFA20AD2154CB7F00741741 /* GroupSelectTableView.swift in Sources */,
 				FB35641B20776E6E005FEB0D /* WikiPoetryDescriptionView.swift in Sources */,
 				FB301E7C212E9C0A00A53898 /* PoetrySelectViewController.swift in Sources */,
+				FB25F267220C047F0038EA5B /* SettingPasswordViewController.swift in Sources */,
 				FBFA20C32164B21200741741 /* NotifyService.swift in Sources */,
 				FBB2037E2143E29800112B7B /* CommentReplyLabel.swift in Sources */,
 				FBFA20C92167576200741741 /* App.swift in Sources */,

@@ -382,6 +382,8 @@ class UserViewController: BaseViewController {
                 alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
                 self.present(alert, animated: true, completion: nil)
             }
+        } else {
+            Shaper.presentLoginViewIfNeed(controller: self)
         }
     }
     
@@ -415,6 +417,8 @@ class UserViewController: BaseViewController {
             controller.user = sender
             controller.chat = chat!
             navigationController?.pushViewController(controller, animated: true)
+        } else {
+            Shaper.presentLoginViewIfNeed(controller: self)
         }
     }
 }

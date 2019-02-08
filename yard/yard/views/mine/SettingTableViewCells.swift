@@ -102,7 +102,7 @@ class SettingTableViewSwitchCell: SettingTableViewTipsCell {
     }
 }
 
-class SettingTableViewLogoutCell: TableViewSeparatorCell {
+class SettingTableViewButtonCell: TableViewSeparatorCell {
     var titleLabel: UILabel!
     
     override init(style: UITableViewCellStyle, reuseIdentifier: String?) {

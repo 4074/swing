@@ -8,24 +8,63 @@
 
 import UIKit
 import ExtensionKit
+import SafariServices
 
-class LoginViewController: BaseViewController {
+class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
-    var logoImage: UIImageView!
+    var titleLabel: UILabel!
+    var tipsTextView: UITextView!
     var loginBox: UIView!
     var usernameTextField: UITextField!
     var passwordTextField: UITextField!
+    var passwordAgainTextField: UITextField!
     var loginButton: UIButton!
     
-    var signupStackView: UIStackView!
-    var signupButton: UIButton!
+    var goRegisterButton: UIButton!
     var forgetButton: UIButton!
+    var goLoginButton: UIButton!
     
-    var loading = false
     var didDisappear: ((Bool) -> Void)?
     
     var isChangeFocus: Bool = false
     var loginBoxFrame: (normal: CGRect, focus: CGRect) = (.zero, .zero)
+    
+    var mode = "login" {
+        didSet {
+            if mode == "login" {
+                titleLabel.text = "登录诗芸"
+                loginButton.setTitle("登录", for: .normal)
+                goLoginButton.isHidden = true
+                goRegisterButton.isHidden = false
+                forgetButton.isHidden = false
+                passwordAgainTextField.isHidden = true
+                passwordTextField.returnKeyType = .done
+                passwordTextField.text = ""
+                tipsTextView.snp.updateConstraints { (make) in
+                    make.height.equalTo(0)
+                }
+                loginButton.snp.updateConstraints { (make) in
+                    make.top.equalTo(passwordTextField.snp.bottom).offset(32)
+                }
+            } else if mode == "register" {
+                titleLabel.text = "注册帐号"
+                loginButton.setTitle("注册", for: .normal)
+                goLoginButton.isHidden = false
+                goRegisterButton.isHidden = true
+                forgetButton.isHidden = true
+                passwordAgainTextField.isHidden = false
+                passwordTextField.returnKeyType = .next
+                passwordTextField.text = ""
+                passwordAgainTextField.text = ""
+                tipsTextView.snp.updateConstraints { (make) in
+                    make.height.equalTo(18)
+                }
+                loginButton.snp.updateConstraints { (make) in
+                    make.top.equalTo(passwordTextField.snp.bottom).offset(32 + 36 + 16)
+                }
+            }
+        }
+    }
     
     static func present() {
         if var topController = UIApplication.shared.keyWindow?.rootViewController {
@@ -38,12 +77,20 @@ class LoginViewController: BaseViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.interactivePopGestureRecognizer?.delegate = self
         initView()
         listen()
     }
     
     required public init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+    
+    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        if(navigationController!.viewControllers.count > 1){
+            return true
+        }
+        return false
     }
     
     init() {
@@ -96,15 +143,6 @@ class LoginViewController: BaseViewController {
         let backButton = Shaper.addCloseButton(navigationBar)
         backButton.action = #selector(self.goBack)
         
-        logoImage = UIImageView(frame: CGRect(
-            x: (view.frame.width - 300) / 2,
-            y: Consts.height.navigationBar + 40,
-            width: 300, height: 100)
-        )
-        view.addSubview(logoImage)
-        logoImage.backgroundColor = Theme.color.background
-        logoImage.layer.opacity = 1
-        
         initLoginBox()
         
         view.bringSubview(toFront: navigationBar)
@@ -112,33 +150,67 @@ class LoginViewController: BaseViewController {
     
     func initLoginBox() {
         let boxWidth = min(300, DeviceInfo.resolution.width - 64)
-        loginBoxFrame.normal = CGRect(
-            x: (view.frame.width - boxWidth) / 2,
-            y: logoImage.frame.maxY + 40,
-            width: boxWidth,
-            height: 200
-        )
-        loginBoxFrame.focus = CGRect(
-            x: (view.frame.width - boxWidth) / 2,
-            y: logoImage.frame.maxY - 40,
-            width: boxWidth,
-            height: 200
-        )
-        loginBox = UIView(frame: loginBoxFrame.normal)
+        loginBox = UIView()
         view.addSubview(loginBox)
+        loginBox.snp.makeConstraints { (make) in
+            make.top.equalTo(navigationBar.snp.bottom).offset(20)
+            make.centerX.equalToSuperview()
+            make.width.equalTo(boxWidth)
+            make.bottom.equalToSuperview()
+        }
+        
+        titleLabel = UILabel()
+        loginBox.addSubview(titleLabel)
+        titleLabel.snp.makeConstraints { (make) in
+            make.centerX.equalToSuperview()
+            make.top.equalToSuperview().inset(32)
+        }
+        titleLabel.font = Theme.font.text.withSize(20)
+        titleLabel.textColor = Theme.textColor.black
+        titleLabel.text = "登录诗芸"
+        
+        tipsTextView = UITextView()
+        view.addSubview(tipsTextView)
+        tipsTextView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.height.equalTo(0)
+            make.bottom.equalToSuperview().inset(32 + Consts.height.bottomBar)
+        }
+        tipsTextView.textContainerInset = .zero
+        tipsTextView.isEditable = false
+        tipsTextView.isScrollEnabled = false
+        tipsTextView.clipsToBounds = true
+        tipsTextView.textAlignment = .center
+        tipsTextView.linkTextAttributes = [
+            NSAttributedStringKey.foregroundColor.rawValue: Theme.textColor.link
+        ]
+        tipsTextView.delegate = self
+        
+        let tipsStyle = NSMutableParagraphStyle()
+        tipsStyle.alignment = .center
+        
+        let tips = NSMutableAttributedString(string: "注册即代表同意 诗芸使用协议、隐私政策", attributes: [
+            NSAttributedStringKey.foregroundColor: Theme.textColor.gray,
+            NSAttributedStringKey.font: Theme.font.text.withSize(14),
+            NSAttributedStringKey.paragraphStyle: tipsStyle
+        ])
+        tips.addAttribute(NSAttributedStringKey.link, value: "agreement:login", range: NSRange(location: 8, length: 7))
+        tips.addAttribute(NSAttributedStringKey.link, value: "privacy:login", range: NSRange(location: 15, length: 4))
+        tipsTextView.attributedText = tips
         
         usernameTextField = UITextField(frame: CGRect(origin: CGPoint.zero, size: CGSize(width: DeviceInfo.resolution.width, height: 36)))
         loginBox.addSubview(usernameTextField)
         usernameTextField.snp.makeConstraints { make in
             make.leading.equalToSuperview().inset(4)
             make.trailing.equalToSuperview().inset(4)
-            make.top.equalToSuperview()
+            make.top.equalTo(titleLabel.snp.bottom).offset(48)
             make.height.equalTo(36)
         }
         usernameTextField.keyboardType = .asciiCapable
         usernameTextField.autocapitalizationType = .none
         usernameTextField.autocorrectionType = .no
-        usernameTextField.placeholder = "手机号/邮箱"
+        usernameTextField.placeholder = "邮箱"
         usernameTextField.delegate = self
         usernameTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         usernameTextField.returnKeyType = .next
@@ -159,6 +231,22 @@ class LoginViewController: BaseViewController {
         passwordTextField.returnKeyType = .done
         styleTextField(passwordTextField)
         
+        passwordAgainTextField = UITextField(frame: usernameTextField.frame)
+        passwordAgainTextField.isHidden = true
+        loginBox.addSubview(passwordAgainTextField)
+        passwordAgainTextField.snp.makeConstraints { make in
+            make.leading.equalTo(usernameTextField)
+            make.trailing.equalTo(usernameTextField)
+            make.top.equalTo(passwordTextField.snp.bottom).offset(16)
+            make.height.equalTo(36)
+        }
+        passwordAgainTextField.isSecureTextEntry = true
+        passwordAgainTextField.placeholder = "再次输入密码"
+        passwordAgainTextField.delegate = self
+        passwordAgainTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        passwordAgainTextField.returnKeyType = .done
+        styleTextField(passwordAgainTextField)
+        
         loginButton = UIButton()
         loginBox.addSubview(loginButton)
         loginButton.snp.makeConstraints { make in
@@ -175,53 +263,44 @@ class LoginViewController: BaseViewController {
         loginButton.setTextColor(Theme.textColor.whiteButton)
         loginButton.addTarget(self, action: #selector(self.handleLoginButton), for: .touchUpInside)
         
-        let signupView = UIView()
-        let forgetView = UIView()
-        
-        signupStackView = UIStackView(arrangedSubviews: [signupView, forgetView])
-        loginBox.addSubview(signupStackView)
-        signupStackView.snp.makeConstraints { make in
+        goRegisterButton = UIButton()
+        loginBox.addSubview(goRegisterButton)
+        goRegisterButton.snp.makeConstraints { make in
             make.leading.equalToSuperview()
-            make.trailing.equalToSuperview()
             make.top.equalTo(loginButton.snp.bottom).offset(16)
+            make.width.equalTo(64)
             make.height.equalTo(32)
         }
-        signupStackView.axis = .horizontal
-        signupStackView.distribution = .fillEqually
-        signupStackView.spacing = 0
-        
-        let splitView = UIView()
-        loginBox.addSubview(splitView)
-        splitView.snp.makeConstraints { make in
-            make.center.equalTo(signupStackView)
-            make.width.equalTo(1)
-            make.height.equalTo(12)
-        }
-        splitView.backgroundColor = Theme.color.darkBorder
-        
-        signupButton = UIButton()
-        signupView.addSubview(signupButton)
-        signupButton.snp.makeConstraints { make in
-            make.centerY.equalToSuperview()
-            make.trailing.equalToSuperview().inset(16)
-            make.width.equalTo(80)
-            make.height.equalTo(32)
-        }
-        signupButton.titleLabel?.font = Theme.font.text.withSize(15)
-        signupButton.setTextColor(Theme.textColor.tint)
-        signupButton.setTitle("注册用户", for: .normal)
+        goRegisterButton.titleLabel?.font = Theme.font.text.withSize(15)
+        goRegisterButton.setTextColor(Theme.textColor.tint)
+        goRegisterButton.setTitle("立即注册", for: .normal)
+        goRegisterButton.addTarget(self, action: #selector(handleGoRegisterButton), for: .touchUpInside)
         
         forgetButton = UIButton()
-        forgetView.addSubview(forgetButton)
+        loginBox.addSubview(forgetButton)
         forgetButton.snp.makeConstraints { make in
-            make.centerY.equalToSuperview()
-            make.leading.equalToSuperview().inset(16)
-            make.width.equalTo(80)
+            make.trailing.equalToSuperview()
+            make.top.equalTo(loginButton.snp.bottom).offset(16)
+            make.width.equalTo(64)
             make.height.equalTo(32)
         }
         forgetButton.titleLabel?.font = Theme.font.text.withSize(15)
         forgetButton.setTextColor(Theme.textColor.gray)
         forgetButton.setTitle("忘记密码", for: .normal)
+        
+        goLoginButton = UIButton()
+        goLoginButton.isHidden = true
+        loginBox.addSubview(goLoginButton)
+        goLoginButton.snp.makeConstraints { make in
+            make.trailing.equalToSuperview()
+            make.top.equalTo(loginButton.snp.bottom).offset(16)
+            make.width.equalTo(96)
+            make.height.equalTo(32)
+        }
+        goLoginButton.titleLabel?.font = Theme.font.text.withSize(15)
+        goLoginButton.setTextColor(Theme.textColor.tint)
+        goLoginButton.setTitle("帐号密码登录", for: .normal)
+        goLoginButton.addTarget(self, action: #selector(handleGoLoginButton), for: .touchUpInside)
     }
     
     func styleTextField(_ textField: UITextField) {
@@ -229,7 +308,7 @@ class LoginViewController: BaseViewController {
         textField.clipsToBounds = true
         textField.setFont(14)
         textField.setTextColor(Theme.textColor.black)
-        textField.tintColor = Theme.color.green
+//        textField.tintColor = Theme.color.green
     }
     
     @objc override func goBack() {
@@ -247,19 +326,26 @@ class LoginViewController: BaseViewController {
     
     @objc
     func handleKeyboardWillShow() {
-        logoImage.layer.opacity = 0
-        loginBox.frame = loginBoxFrame.focus
+//        loginBox.frame = loginBoxFrame.focus
     }
     
     @objc
     func handleKeyboardWillHide() {
-        logoImage.layer.opacity = 1
-        loginBox.frame = loginBoxFrame.normal
+//        loginBox.frame = loginBoxFrame.normal
     }
     
     @objc func handleLoginButton() {
         if verifyTextField() {
-            login(username: usernameTextField.text!, password: passwordTextField.text!)
+            if mode == "login" {
+                login(username: usernameTextField.text!, password: passwordTextField.text!)
+            } else if mode == "register" {
+                if passwordTextField.text == passwordAgainTextField.text {
+                    register(username: usernameTextField.text!, password: passwordTextField.text!)
+                } else {
+                    toast(message: "两次密码输入不一致", type: .error)
+                }
+            }
+            
             return
         }
     }
@@ -270,13 +356,27 @@ class LoginViewController: BaseViewController {
             if username.contains("@") && password.count >= 6 {
                 verified = true
             }
+            
+            if mode == "register" {
+                verified = verified && !(passwordAgainTextField.text ?? "").isEmpty
+            }
         }
+        
         return verified
     }
     
+    @objc
+    func handleGoRegisterButton() {
+        mode = "register"
+    }
+    
+    @objc
+    func handleGoLoginButton() {
+        mode = "login"
+    }
+    
     func login(username: String, password: String) {
-        if loading { return }
-        loading = true
+        view.showLoadingView()
         _ = AuthServive.login(username: username, password: password).then { user -> Void in
             AuthServive.user = user
             _ = user.save()
@@ -285,7 +385,20 @@ class LoginViewController: BaseViewController {
         }.catch(execute: { (error) in
             self.toast(message: error.localizedDescription, type: .error)
         }).always {
-            self.loading = false
+            self.view.hideLoadingView()
+        }
+    }
+    
+    func register(username: String, password: String) {
+        view.showLoadingView()
+        _ = AuthServive.register(username: username, password: password).then { user -> Void in
+                self.toast(message: "注册成功，请直接登录", type: .success)
+                self.mode = "login"
+//                self.usernameTextField.text = user.email
+            }.catch(execute: { (error) in
+                self.toast(message: error.localizedDescription, type: .error)
+            }).always {
+                self.view.hideLoadingView()
         }
     }
     
@@ -326,5 +439,30 @@ extension LoginViewController: UITextFieldDelegate {
         }
         
         return true
+    }
+}
+
+extension LoginViewController: UITextViewDelegate {
+    
+    func textView(_ textView: UITextView, shouldInteractWith URL: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool {
+        
+        switch URL.scheme {
+        case "agreement":
+            openPage(type: "agreement")
+        case "privacy":
+            openPage(type: "privacy")
+        default:
+            break
+        }
+        
+        return true
+    }
+    
+    func openPage(type: String) {
+//        Utils.setTimeout(0) {
+            let controller = WebViewController()
+            controller.url = Config.host + "page/" + type
+            self.navigationController?.pushViewController(controller, animated: true)
+//        }
     }
 }

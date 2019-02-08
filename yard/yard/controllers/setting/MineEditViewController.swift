@@ -42,7 +42,7 @@ class MineEditViewController: BaseViewController {
     }
     
     func initView() {
-        title = "编辑个人资料"
+        title = "个人信息"
         initNavigationBar()
         
         tableView = TouchThroughTableView()

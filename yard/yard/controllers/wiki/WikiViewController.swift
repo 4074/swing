@@ -82,6 +82,7 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         scrollView.isPagingEnabled = true
         scrollView.showsHorizontalScrollIndicator = false
         scrollView.delegate = self
+        scrollView.backgroundColor = Theme.color.background
         
         contentView = UIView()
         scrollView.addSubview(contentView)

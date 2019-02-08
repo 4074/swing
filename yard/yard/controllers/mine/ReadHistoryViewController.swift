@@ -25,7 +25,6 @@ class ReadHistoryViewController: BaseViewController {
     
     func initView() {
         initNavigationBar()
-//        addNavigationBarShadow()
         
         tableView = UITableView()
         view.addSubview(tableView)
@@ -40,18 +39,40 @@ class ReadHistoryViewController: BaseViewController {
         tableView.dataSource = self
         tableView.delegate = self
         
-//        view.bringSubview(toFront: navigationMockView)
-        view.bringSubview(toFront: navigationBar)
+        view.addLoadingView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
+        
+        view.addErrorView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
     }
 
     func loadData() {
         guard let user = AuthServive.user else {
             return
         }
-        
+        view.showLoadingView()
         MineService.loadReadHistory(uid: user.id).then{ result -> Void in
             self.dataSource = result
             self.tableView.reloadData()
+            
+            if result.isEmpty {
+                self.view.showEmptyView()
+            }
+            
+            }.catch{ error in
+                self.view.showErrorView(error: error, retry: {
+                    self.loadData()
+                })
+            }.always {
+                self.view.hideLoadingView()
         }
     }
 }
@@ -166,7 +187,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
         if let data = dataSource {
             switch data.type {
             case .poetry:
-                iconLabel.backgroundColor = Theme.color.yixinList.purple.dark.to(target: .black, ratio: 0.2)
+                iconLabel.backgroundColor = Theme.color.yixinList.purple.dark.to(target: .black, ratio: 0.4)
             default:
                 break
             }

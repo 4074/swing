@@ -178,8 +178,8 @@ class MineService {
         }
     }
     
-    static func saveUserInfo(id: Int, key: String, value: String) -> Promise<User> {
-        return Request.post(urls.saveUserInfo.rawValue, params: ["id": id, "key": key, "value": value]).then{ result -> User in
+    static func saveUserInfo(id: Int, key: String, value: String, old: String = "") -> Promise<User> {
+        return Request.post(urls.saveUserInfo.rawValue, params: ["id": id, "key": key, "value": value, "old": old]).then{ result -> User in
             return User.parse(json: result["user"])
         }
     }

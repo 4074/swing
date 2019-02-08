@@ -27,7 +27,6 @@ class MineFollowViewController: BaseViewController {
     
     func initView() {
         initNavigationBar()
-//        addNavigationBarShadow()
         
         let selfText = AuthServive.getSelfText(u: user)
         tabControl = UTabColorControl()
@@ -58,8 +57,12 @@ class MineFollowViewController: BaseViewController {
             return MineService.followUser(uid: AuthServive.user!.id, id: data.user.id, follow: bool)
         }
         
-//        view.bringSubview(toFront: navigationMockView)
-//        view.bringSubview(toFront: navigationBar)
+        view.addErrorView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
     }
 
     func loadData() {
@@ -67,6 +70,10 @@ class MineFollowViewController: BaseViewController {
         MineService.loadFollowList(uid: user.id).then{ result -> Void in
             self.dataSource = [result.from, result.to]
             self.renderView()
+            }.catch{ error in
+                self.view.showErrorView(error: error, retry: {
+                    self.loadData()
+                })
             }.always {
             self.view.hideLoadingView()
         }
@@ -75,6 +82,11 @@ class MineFollowViewController: BaseViewController {
     func renderView() {
         if tabControl.selectedIndex < dataSource.count {
             tableView.data = dataSource[tabControl.selectedIndex]
+            if tableView.data.isEmpty {
+                view.showEmptyView()
+            } else {
+                view.hideErrorView()
+            }
         }
     }
     

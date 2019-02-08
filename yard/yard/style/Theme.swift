@@ -188,7 +188,7 @@ class Theme {
     struct textColor {
         static let navigation = UIColor.fromHexString("242424")
         
-        static let tint = UIColor.fromHexString("e02829")
+        static let tint = UIColor.fromHexString("e02829") //fa605c
         
         static let black = UIColor.fromHexString("333333")
         static let dark = UIColor.fromHexString("484848")
@@ -200,7 +200,7 @@ class Theme {
         
         static let green = UIColor.fromHexString("46BC5A")
         
-        static let red = UIColor.fromHexString("fa605c")
+        static let red = UIColor.fromHexString("e02829")
 //        static let darkRed = UIColor.fromHexString("fa605c")
         static let darkRed = UIColor.fromHexString("860b1f")
         

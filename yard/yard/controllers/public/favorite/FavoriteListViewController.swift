@@ -91,6 +91,20 @@ class FavoriteListViewController: BaseViewController {
         focusTableView.didSelected = handleDidSelected
         
         view.bringSubview(toFront: tabControl)
+        
+        view.addLoadingView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(tabControl.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
+        
+        view.addErrorView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(tabControl.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
     }
     
     func loadData(index: Int, force: Bool = false) {
@@ -101,12 +115,19 @@ class FavoriteListViewController: BaseViewController {
             return
         }
         
+        view.showLoadingView()
         if index == 0 {
             
             _ = MineService.loadPoetryFavoriteList(uid: user.id).then{ result -> Void in
                 self.mineFavorite = result
                 self.mineTableView.data = result
                 self.dataStatus[index] = true
+                }.catch{ error in
+                    self.view.showErrorView(error: error, retry: {
+                        self.loadData(index: index, force: force)
+                    })
+                }.always {
+                    self.view.hideLoadingView()
             }
             
         } else {
@@ -115,6 +136,12 @@ class FavoriteListViewController: BaseViewController {
                 self.focusFavorite = result
                 self.focusTableView.data = result
                 self.dataStatus[index] = true
+                }.catch{ error in
+                    self.view.showErrorView(error: error, retry: {
+                        self.loadData(index: index, force: force)
+                    })
+                }.always {
+                    self.view.hideLoadingView()
             }
             
         }

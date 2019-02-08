@@ -15,7 +15,7 @@ class SettingViewController: UIViewController {
     var tableView: UITableView!
     
     var cellTypes = [
-        ["account", "notification"],
+        ["info", "account"],
         ["feedback", "about"],
         ["logout"]
     ]
@@ -58,17 +58,16 @@ class SettingViewController: UIViewController {
     }
     
     func logout() {
-        let alertController = Utils.alert("退出登录", message: "真的要退出登录吗？", controller: self, sure: {
+        let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+        alert.view.tintColor = UIView().tintColor
+        
+        alert.addAction(UIAlertAction(title: "退出帐号", style: .destructive, handler: { (_) in
             AuthServive.logout()
             UIApplication.shared.keyWindow?.rootViewController = MainService.getRootViewController()
-        }, cancel: {
-            
-        })
-        for action in alertController.actions {
-            if action.title == "取消" {
-                
-            }
-        }
+        }))
+        
+        alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
+        self.present(alert, animated: true, completion: nil)
     }
 }
 
@@ -99,10 +98,15 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
 //            cell.titleLabel.text = "清除缓存"
 //            cell.tipsLabel.text = "包括图片、文字缓存（共5.00MB）"
 //            return cell
+        case "info":
+            let cell = SettingTableViewDefaultCell()
+            cell.hasTopSeparator = false
+            cell.titleLabel.text = "个人信息"
+            return cell
         case "account":
             let cell = SettingTableViewDefaultCell()
             cell.hasTopSeparator = false
-            cell.titleLabel.text = "帐号与安全"
+            cell.titleLabel.text = "修改密码"
             return cell
         case "notification":
             let cell = SettingTableViewDefaultCell()
@@ -120,7 +124,7 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
             cell.titleLabel.text = "关于诗芸"
             return cell
         case "logout":
-            let cell = SettingTableViewLogoutCell()
+            let cell = SettingTableViewButtonCell()
             cell.hasTopSeparator = false
             cell.hasBottomSeparator = false
             cell.hasBottomSeparator = false
@@ -148,8 +152,22 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
         let type = cellTypes[indexPath.section][indexPath.row]
         tableView.deselectRow(at: indexPath, animated: true)
         switch type {
+        case "info":
+            if let user = AuthServive.user {
+                let controller = MineEditViewController()
+                controller.user = user.clone()
+                navigationController?.pushViewController(controller, animated: true)
+            }
+        case "account":
+            let controller = SettingPasswordViewController()
+            controller.parentController = self
+            navigationController?.pushViewController(controller, animated: true)
         case "feedback":
             feedback()
+        case "about":
+            let controller = WebViewController()
+            controller.url = Config.host + "page/about"
+            navigationController?.pushViewController(controller, animated: true)
         case "logout":
             logout()
         default:

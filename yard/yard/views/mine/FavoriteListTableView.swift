@@ -8,18 +8,25 @@
 
 import UIKit
 
-class FavoriteListTableView: UITableView {
+class FavoriteListTableView: UIView {
 
     var data: [FavoriteItem] = [] {
         didSet {
-            reloadData()
+            tableView.reloadData()
+            if data.isEmpty {
+                showEmptyView()
+            } else {
+                hideErrorView()
+            }
         }
     }
     
+    var tableView: UITableView!
+    
     var didSelected: ((_ data: FavoriteItem) -> Void)?
     
-    override init(frame: CGRect, style: UITableViewStyle) {
-        super.init(frame: frame, style: style)
+    override init(frame: CGRect) {
+        super.init(frame: frame)
         
         initView()
     }
@@ -29,11 +36,16 @@ class FavoriteListTableView: UITableView {
     }
     
     func initView() {
-        tableFooterView = UIView()
-        separatorStyle = .none
-        register(FavoriteListTableViewCell.self, forCellReuseIdentifier: "Cell")
-        dataSource = self
-        delegate = self
+        tableView = UITableView()
+        addSubview(tableView)
+        tableView.snp.makeConstraints { (make) in
+            make.edges.equalToSuperview()
+        }
+        tableView.tableFooterView = UIView()
+        tableView.separatorStyle = .none
+        tableView.register(FavoriteListTableViewCell.self, forCellReuseIdentifier: "Cell")
+        tableView.dataSource = self
+        tableView.delegate = self
     }
 }
 

@@ -50,7 +50,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         super.viewDidAppear(animated)
         listen()
         renderHeader()
-//        loadData()
+        loadData()
     }
     
     override func viewDidDisappear(_ animated: Bool) {
@@ -193,6 +193,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func renderHeader() {
         if let user = AuthServive.user {
+            nameLabel.setTextColor(Theme.textColor.black)
             nameLabel.text = user.username
             signatureLabel.text = user.signature
             tagsView.render(data: user.getTags())
@@ -207,11 +208,6 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func loadData() {
         if let user = AuthServive.user {
-            let editImage = UIImage.init(icon: .ionicons(.iosComposeOutline), size: CGSize(width: 34, height: 34))
-            editButton = UIBarButtonItem(image: editImage, style: .plain, target: self, action: #selector(self.handleEdit))
-            editButton.tintColor = Theme.textColor.darkGray
-            navigationBar.topItem?.leftBarButtonItem = editButton
-            
             if loading { return }
             loading = true
             if dataSource == nil {
@@ -220,9 +216,11 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             MineService.loadUserSummary(id: user.id).then{ result -> Void in
                 self.dataSource = result
                 }.catch{ error in
-                    self.view.showErrorView(error: error, retry: {
-                        self.loadData()
-                    })
+                    if self.dataSource == nil {
+                        self.view.showErrorView(error: error, retry: {
+                            self.loadData()
+                        })
+                    }
                 }.always {
                 self.loading = false
                 self.view.hideLoadingView()
@@ -230,6 +228,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         } else {
             // TODO: Default User Summary
             nameLabel.text = "未登录"
+            nameLabel.textColor = Theme.textColor.gray
         }
     }
     
@@ -253,13 +252,19 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
                 self.loadData()
             }
         }
-        present(controller, animated: true, completion: nil)
+        let na = UINavigationController(rootViewController: controller)
+        na.isNavigationBarHidden = true
+        present(na, animated: true, completion: nil)
     }
     
     @objc
     func handleSetting() {
-        let controler = SettingViewController()
-        navigationController?.pushViewController(controler, animated: true)
+        if let _ = AuthServive.user {
+            let controler = SettingViewController()
+            navigationController?.pushViewController(controler, animated: true)
+        } else {
+            presentLoginView()
+        }
     }
     
     @objc

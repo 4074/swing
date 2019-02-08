@@ -249,12 +249,15 @@ class Shaper {
         return animator
     }
     
+    @discardableResult
     static func presentLoginViewIfNeed(controller: UIViewController?) -> Bool {
         if AuthServive.user != nil {
             return true
         } else {
             if let c = controller {
-                c.present(LoginViewController(), animated: true, completion: nil)
+                let na = UINavigationController(rootViewController: LoginViewController())
+                na.isNavigationBarHidden = true
+                c.present(na, animated: true, completion: nil)
             }
             return false
         }

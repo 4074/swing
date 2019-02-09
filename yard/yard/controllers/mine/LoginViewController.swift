@@ -8,7 +8,6 @@
 
 import UIKit
 import ExtensionKit
-import SafariServices
 
 class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
@@ -29,57 +28,33 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     var isChangeFocus: Bool = false
     var loginBoxFrame: (normal: CGRect, focus: CGRect) = (.zero, .zero)
     
-    var mode = "login" {
-        didSet {
-            if mode == "login" {
-                titleLabel.text = "登录诗芸"
-                loginButton.setTitle("登录", for: .normal)
-                goLoginButton.isHidden = true
-                goRegisterButton.isHidden = false
-                forgetButton.isHidden = false
-                passwordAgainTextField.isHidden = true
-                passwordTextField.returnKeyType = .done
-                passwordTextField.text = ""
-                tipsTextView.snp.updateConstraints { (make) in
-                    make.height.equalTo(0)
+    var mode = "login"
+    var didRegister: ((User) -> Void)?
+    var didBack: (() -> Void)?
+    
+    static func present(parent: UIViewController? = nil, controller: LoginViewController? = nil) {
+        var parent = parent
+        if parent == nil {
+            if var topController = UIApplication.shared.keyWindow?.rootViewController {
+                while let presentedViewController = topController.presentedViewController {
+                    topController = presentedViewController
                 }
-                loginButton.snp.updateConstraints { (make) in
-                    make.top.equalTo(passwordTextField.snp.bottom).offset(32)
-                }
-            } else if mode == "register" {
-                titleLabel.text = "注册帐号"
-                loginButton.setTitle("注册", for: .normal)
-                goLoginButton.isHidden = false
-                goRegisterButton.isHidden = true
-                forgetButton.isHidden = true
-                passwordAgainTextField.isHidden = false
-                passwordTextField.returnKeyType = .next
-                passwordTextField.text = ""
-                passwordAgainTextField.text = ""
-                tipsTextView.snp.updateConstraints { (make) in
-                    make.height.equalTo(18)
-                }
-                loginButton.snp.updateConstraints { (make) in
-                    make.top.equalTo(passwordTextField.snp.bottom).offset(32 + 36 + 16)
-                }
+                parent = topController
             }
         }
+        let c = controller ?? LoginViewController()
+        let na = UINavigationController(rootViewController: c)
+        na.isNavigationBarHidden = true
+        na.modalTransitionStyle = .coverVertical
+        
+        parent?.present(na, animated: true, completion: nil)
     }
     
-    static func present() {
-        if var topController = UIApplication.shared.keyWindow?.rootViewController {
-            while let presentedViewController = topController.presentedViewController {
-                topController = presentedViewController
-            }
-            topController.present(LoginViewController(), animated: true, completion: nil)
-        }
-    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.interactivePopGestureRecognizer?.delegate = self
         initView()
-        listen()
     }
     
     required public init?(coder aDecoder: NSCoder) {
@@ -117,35 +92,18 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         } else {
             didDisappear?(false)
         }
-        
-        unlisten()
-    }
-    
-    func listen() {
-        NotificationCenter.default.addObserver(self, selector: #selector(self.handleKeyboardWillShow), name: .UIKeyboardWillShow, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(self.handleKeyboardWillHide), name: .UIKeyboardWillHide, object: nil)
-    }
-    
-    override func unlisten() {
-        NotificationCenter.default.removeObserver(self, name: .UIKeyboardWillShow, object: nil)
-        NotificationCenter.default.removeObserver(self, name: .UIKeyboardWillHide, object: nil)
     }
     
     func initView() {
-        
-        view.backgroundColor = Theme.color.whiteBackgroundAlpha
-        view.frame = CGRect(origin: CGPoint.zero, size: DeviceInfo.resolution)
-        
-        navigationBar = Shaper.addDefaultNavigationBar(view: view)
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.shadowImage = UIImage()
+        initNavigationBar()
+        view.backgroundColor = Theme.color.white
+        Shaper.setNavigationBarClear(navigationBar)
         
         let backButton = Shaper.addCloseButton(navigationBar)
         backButton.action = #selector(self.goBack)
         
         initLoginBox()
-        
-        view.bringSubview(toFront: navigationBar)
+        renderForMode()
     }
     
     func initLoginBox() {
@@ -287,6 +245,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         forgetButton.titleLabel?.font = Theme.font.text.withSize(15)
         forgetButton.setTextColor(Theme.textColor.gray)
         forgetButton.setTitle("忘记密码", for: .normal)
+        forgetButton.addTarget(self, action: #selector(handleForgetButton), for: .touchUpInside)
         
         goLoginButton = UIButton()
         goLoginButton.isHidden = true
@@ -303,16 +262,54 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         goLoginButton.addTarget(self, action: #selector(handleGoLoginButton), for: .touchUpInside)
     }
     
+    func renderForMode() {
+        if mode == "login" {
+            titleLabel.text = "登录诗芸"
+            loginButton.setTitle("登录", for: .normal)
+            goLoginButton.isHidden = true
+            goRegisterButton.isHidden = false
+            forgetButton.isHidden = false
+            passwordAgainTextField.isHidden = true
+            passwordTextField.returnKeyType = .done
+            passwordTextField.text = ""
+            tipsTextView.snp.updateConstraints { (make) in
+                make.height.equalTo(0)
+            }
+            loginButton.snp.updateConstraints { (make) in
+                make.top.equalTo(passwordTextField.snp.bottom).offset(32)
+            }
+        } else if mode == "register" {
+            titleLabel.text = "注册帐号"
+            loginButton.setTitle("注册", for: .normal)
+            goLoginButton.isHidden = false
+            goRegisterButton.isHidden = true
+            forgetButton.isHidden = true
+            passwordAgainTextField.isHidden = false
+            passwordTextField.returnKeyType = .next
+            passwordTextField.text = ""
+            passwordAgainTextField.text = ""
+            tipsTextView.snp.updateConstraints { (make) in
+                make.height.equalTo(18)
+            }
+            loginButton.snp.updateConstraints { (make) in
+                make.top.equalTo(passwordTextField.snp.bottom).offset(32 + 36 + 16)
+            }
+        }
+    }
+    
     func styleTextField(_ textField: UITextField) {
         textField.layer.addBorder(Theme.color.lightGrayBorder, edge: .bottom)
         textField.clipsToBounds = true
         textField.setFont(14)
         textField.setTextColor(Theme.textColor.black)
-//        textField.tintColor = Theme.color.green
     }
     
     @objc override func goBack() {
-        self.dismiss(animated: true, completion: nil)
+        if let d = didBack {
+            d()
+        } else {
+            dismiss(animated: true, completion: nil)
+        }
     }
     
     func resignTextFieldsFirstResponder() {
@@ -322,16 +319,9 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         if passwordTextField.isFirstResponder {
             passwordTextField.resignFirstResponder()
         }
-    }
-    
-    @objc
-    func handleKeyboardWillShow() {
-//        loginBox.frame = loginBoxFrame.focus
-    }
-    
-    @objc
-    func handleKeyboardWillHide() {
-//        loginBox.frame = loginBoxFrame.normal
+        if passwordAgainTextField.isFirstResponder {
+            passwordAgainTextField.resignFirstResponder()
+        }
     }
     
     @objc func handleLoginButton() {
@@ -348,6 +338,12 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             
             return
         }
+    }
+    
+    @objc
+    func handleForgetButton() {
+        let controller = ForgetViewController()
+        navigationController?.pushViewController(controller, animated: true)
     }
     
     func verifyTextField() -> Bool {
@@ -367,12 +363,27 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     @objc
     func handleGoRegisterButton() {
-        mode = "register"
+        let controller = LoginViewController()
+        controller.mode = "register"
+        controller.didRegister = { u in
+            self.usernameTextField.text = u.email
+        }
+        controller.didBack = {
+            controller.presentingViewController?.presentingViewController?.dismiss(animated: true, completion: nil)
+        }
+        let na = UINavigationController(rootViewController: controller)
+        na.isNavigationBarHidden = true
+        na.modalTransitionStyle = .flipHorizontal
+        present(na, animated: true, completion: nil)
     }
     
     @objc
     func handleGoLoginButton() {
-        mode = "login"
+        self.goParentController()
+    }
+    
+    func goParentController() {
+        self.dismiss(animated: true, completion: nil)
     }
     
     func login(username: String, password: String) {
@@ -393,8 +404,10 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         view.showLoadingView()
         _ = AuthServive.register(username: username, password: password).then { user -> Void in
                 self.toast(message: "注册成功，请直接登录", type: .success)
-                self.mode = "login"
-//                self.usernameTextField.text = user.email
+                self.didRegister?(user)
+                Utils.setTimeout(1, block: {
+                    self.goParentController()
+                })
             }.catch(execute: { (error) in
                 self.toast(message: error.localizedDescription, type: .error)
             }).always {

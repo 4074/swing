@@ -28,6 +28,7 @@ class PoetryDetailAuthorView: UIView {
     }
     
     func initView() {
+        clipsToBounds = true
         titleLabel = UILabel()
         addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
@@ -67,11 +68,13 @@ class PoetryDetailAuthorView: UIView {
     }
     
     func render(data: WikiAuthorGroupItem) {
-        self.data = data
-        textView.attributedText = NSAttributedString(string: data.description, attributes: attributes)
-        let textHeight = data.description.height(width: frame.width, attributes: attributes)
-        
-        frame = CGRect(x: 0, y: 0, width: frame.width, height: textHeight + 36)
+        if !data.name.isEmpty {
+            self.data = data
+            textView.attributedText = NSAttributedString(string: data.description, attributes: attributes)
+            let textHeight = data.description.height(width: frame.width, attributes: attributes)
+            
+            frame = CGRect(x: 0, y: 0, width: frame.width, height: textHeight + 36)
+        }
     }
     
     @objc

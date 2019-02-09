@@ -254,11 +254,7 @@ class Shaper {
         if AuthServive.user != nil {
             return true
         } else {
-            if let c = controller {
-                let na = UINavigationController(rootViewController: LoginViewController())
-                na.isNavigationBarHidden = true
-                c.present(na, animated: true, completion: nil)
-            }
+            LoginViewController.present()
             return false
         }
     }

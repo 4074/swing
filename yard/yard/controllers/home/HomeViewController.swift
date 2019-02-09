@@ -233,7 +233,6 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
 extension HomeViewController: UIScrollViewDelegate {
     
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
-        print((view.frame.width - cardInset * 2 - cardSpace) * CGFloat(cardViews.count))
         if hasMore && scrollView.contentOffset.x == (view.frame.width - cardInset * 2 - cardSpace) * CGFloat(cardViews.count) {
             loadingView?.contentView.showLoadingView()
             if let last = dataSource.last {

@@ -21,6 +21,23 @@ class SettingPasswordViewController: BaseViewController {
         initView()
     }
     
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesBegan(touches, with: event)
+        resignTextFieldsFirstResponder()
+    }
+    
+    func resignTextFieldsFirstResponder() {
+        if oldTextField.isFirstResponder {
+            oldTextField.resignFirstResponder()
+        }
+        if passwordTextField.isFirstResponder {
+            passwordTextField.resignFirstResponder()
+        }
+        if againTextField.isFirstResponder {
+            againTextField.resignFirstResponder()
+        }
+    }
+    
     func initView() {
         title = "修改密码"
         initNavigationBar()
@@ -117,7 +134,9 @@ class SettingPasswordViewController: BaseViewController {
         }
         
         view.showLoadingView()
-        MineService.saveUserInfo(id: user.id, key: "password", value: passwordTextField.text ?? "", old: oldTextField.text ?? "").then{ _ -> Void in
+        let v = (passwordTextField.text ?? "").md5()
+        let o = (oldTextField.text ?? "").md5()
+        MineService.saveUserInfo(id: user.id, key: "password", value: v, old: o).then{ _ -> Void in
             self.toast(message: "保存成功", type: .success)
             Utils.setTimeout(1, block: {
                 self.navigationController?.popToViewController(self.parentController, animated: true)

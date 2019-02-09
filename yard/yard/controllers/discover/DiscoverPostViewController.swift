@@ -205,7 +205,7 @@ class DiscoverPostViewController: InputEditorViewController {
         tableHeaderView.addSubview(poetryView)
         poetryView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
-            make.width.equalTo(view.frame.height - spacing * 2)
+            make.width.equalTo(poetryView.frame.width)
             if post.poetry != nil {
                 make.top.equalTo(pictureView.snp.bottom).offset(12)
                 make.height.equalTo(poetryView.frame.height)

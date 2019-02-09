@@ -65,6 +65,20 @@ class WikiPoetryViewController: UIViewController {
         descriptionLabel.text = collection.description
         
         tableView.tableHeaderView = tableHeaderView
+        
+        view.addLoadingView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
+        
+        view.addErrorView().snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
     }
     
     func loadData() {
@@ -72,6 +86,10 @@ class WikiPoetryViewController: UIViewController {
         WikiService.loadCollectionPoetry(collection: collection).then{ result -> Void in
             self.dataSource = result
             self.renderView()
+            }.catch{ error in
+                self.view.showErrorView(error: error, retry: {
+                    self.loadData()
+                })
             }.always {
                 self.view.hideLoadingView()
         }

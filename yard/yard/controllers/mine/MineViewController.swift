@@ -227,7 +227,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             }
         } else {
             // TODO: Default User Summary
-            nameLabel.text = "未登录"
+            nameLabel.text = "点击登录"
             nameLabel.textColor = Theme.textColor.gray
         }
     }
@@ -249,12 +249,10 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         controller.didDisappear = { success -> Void in
             if success {
                 self.renderHeader()
-                self.loadData()
+//                self.loadData()
             }
         }
-        let na = UINavigationController(rootViewController: controller)
-        na.isNavigationBarHidden = true
-        present(na, animated: true, completion: nil)
+        LoginViewController.present(parent: self, controller: controller)
     }
     
     @objc

@@ -26,6 +26,7 @@
 		FB209E1F20766EBF0002C476 /* UTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB209E1E20766EBF0002C476 /* UTitleView.swift */; };
 		FB25F267220C047F0038EA5B /* SettingPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */; };
 		FB25F26A220D71390038EA5B /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F269220D71390038EA5B /* WebViewController.swift */; };
+		FB25F26C220F15210038EA5B /* ForgetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F26B220F15210038EA5B /* ForgetViewController.swift */; };
 		FB2FB4A9204900B300764D80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2FB4A8204900B300764D80 /* AppDelegate.swift */; };
 		FB2FB4B0204900B300764D80 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FB2FB4AF204900B300764D80 /* Assets.xcassets */; };
 		FB2FB4B3204900B300764D80 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FB2FB4B1204900B300764D80 /* LaunchScreen.storyboard */; };
@@ -185,6 +186,7 @@
 		FB209E1E20766EBF0002C476 /* UTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTitleView.swift; sourceTree = "<group>"; };
 		FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingPasswordViewController.swift; sourceTree = "<group>"; };
 		FB25F269220D71390038EA5B /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
+		FB25F26B220F15210038EA5B /* ForgetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgetViewController.swift; sourceTree = "<group>"; };
 		FB2FB4A5204900B300764D80 /* yard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = yard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FB2FB4A8204900B300764D80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FB2FB4AF204900B300764D80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -394,7 +396,6 @@
 				FBFA20AA2154CB1D00741741 /* GroupSelectViewController.swift */,
 				FBFA20B4215B21C500741741 /* ImageSelectViewController.swift */,
 				FBFA20C42164B5DE00741741 /* UserListViewController.swift */,
-				FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */,
 				FB25F269220D71390038EA5B /* WebViewController.swift */,
 			);
 			path = public;
@@ -576,6 +577,8 @@
 				FBFA20BC216395D000741741 /* MineNotifyViewController.swift */,
 				FBBEEBAD2126AFF3008A9D0B /* ReadHistoryViewController.swift */,
 				FB0D3A9821D100BC00E38671 /* FeedbackViewController.swift */,
+				FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */,
+				FB25F26B220F15210038EA5B /* ForgetViewController.swift */,
 			);
 			path = mine;
 			sourceTree = "<group>";
@@ -1042,6 +1045,7 @@
 				FBBAFEEF2138E75900E7362E /* PictureView.swift in Sources */,
 				FB458A3220492D6B001B769E /* Consts.swift in Sources */,
 				FB46CAD921414DCD00042B89 /* InputEditorViewController.swift in Sources */,
+				FB25F26C220F15210038EA5B /* ForgetViewController.swift in Sources */,
 				FB15DA5B212AF76E00DD1101 /* PostTableViewCell.swift in Sources */,
 				FBFA20BF21639C3B00741741 /* Notify.swift in Sources */,
 				FB6B2B932146168A0029EC4C /* IndicatorView.swift in Sources */,

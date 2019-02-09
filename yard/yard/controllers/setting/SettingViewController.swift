@@ -166,7 +166,7 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
             feedback()
         case "about":
             let controller = WebViewController()
-            controller.url = Config.host + "page/about"
+            controller.url = Config.host + "page/about?version=" + Config.version
             navigationController?.pushViewController(controller, animated: true)
         case "logout":
             logout()
@@ -176,6 +176,18 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func feedback() {
+        if let _ = AuthServive.user {
+            if let _ = AuthServive.admin {
+                goFeedback()
+            } else {
+                AuthServive.loadAdmin().then{ _ -> Void in
+                    self.goFeedback()
+                }
+            }
+        }
+    }
+    
+    func goFeedback() {
         if let sender = AuthServive.user, let admin = AuthServive.admin {
             var chat: Chat?
             for (_, c) in ChatService.chats {

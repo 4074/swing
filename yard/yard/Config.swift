@@ -13,6 +13,8 @@ class Config {
     static let env = 3
     
     static let host: String = {
-        return ["https://yard.4074.name/", "https://yard.4074.name/", "http://169.254.241.252:4080/", "http://172.20.10.3:4080/"][env]
+        return ["https://yard.4074.name/", "https://yard.4074.name/", "http://169.254.241.252:4080/", "http://172.20.10.4:4080/"][env]
     }()
+    
+    static let version: String = (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? ""
 }

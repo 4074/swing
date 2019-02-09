@@ -9,12 +9,14 @@
 import Foundation
 import PromiseKit
 import SwiftyJSON
+import CryptoSwift
 
 fileprivate enum urls: String {
     case register = "auth/signup"
     case login = "auth/signin"
     case logout = "auth/logout"
     case admin = "auth/admin"
+    case forget = "auth/forget"
 }
 
 class AuthServive {
@@ -24,7 +26,7 @@ class AuthServive {
     static func login(username: String, password: String) -> Promise<User> {
         let params = [
             "email": username,
-            "password": password
+            "password": password.md5()
         ]
         return Request.post(urls.login.rawValue, params: params).then { response -> User in
             return User.parse(json: response)
@@ -34,15 +36,16 @@ class AuthServive {
     static func register(username: String, password: String) -> Promise<User> {
         let params = [
             "email": username,
-            "password": password
+            "password": password.md5()
         ]
         return Request.post(urls.register.rawValue, params: params).then { response -> User in
             return User.parse(json: response)
         }
     }
     
-    static func loadAdmin() {
-        Request.post(urls.admin.rawValue).then{ response -> Void in
+    @discardableResult
+    static func loadAdmin() -> Promise<Void> {
+        return Request.post(urls.admin.rawValue).then{ response -> Void in
             let admin = UserLite.parse(json: response)
             if admin.id > 0 {
                 self.admin = admin
@@ -68,6 +71,10 @@ class AuthServive {
                 print(response["status"].boolValue ? "logout success" : "logout fail")
             }
         }
+    }
+    
+    static func forget(email: String) -> Promise<Void> {
+        return Request.post(urls.forget.rawValue, params: ["email": email]).then{ response -> Void in }
     }
     
     static func getUserLite() -> UserLite? {

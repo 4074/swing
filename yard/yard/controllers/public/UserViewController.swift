@@ -77,7 +77,7 @@ class UserViewController: BaseViewController {
         let moreImage = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
         moreButton = UIBarButtonItem(image: moreImage, style: .plain, target: self, action: #selector(handleMore))
         moreButton.tintColor = Theme.color.white
-        navigationBar.topItem?.rightBarButtonItem = moreButton
+//        navigationBar.topItem?.rightBarButtonItem = moreButton
         
         tableView = UITableView()
         view.addSubview(tableView)
@@ -285,7 +285,7 @@ class UserViewController: BaseViewController {
             make.height.equalTo(tagsView.frame.height)
         }
         indicatorView.render(data: [
-            ("提交编辑", "0", nil),
+            ("提交勘误", "0", nil),
             ("收到的喜欢", String(dataSource.like), nil),
             ("\(selfText)的关注", String(dataSource.follow.from), goFollowList),
             ("关注\(selfText)的", String(dataSource.follow.to), goFollowList)

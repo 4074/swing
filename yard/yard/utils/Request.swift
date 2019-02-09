@@ -61,6 +61,7 @@ class Request {
             params["userid"] = user.id
         }
         params["date"] = Utils.getTimestamp()
+        params["version"] = Config.version
         
         return params
     }

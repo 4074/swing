@@ -54,12 +54,14 @@ struct HomeReadRankItem {
     let user: UserLite
     let score: Int
     let minute: Int
+    let count: Int
     
     static func parse(json: JSON) -> HomeReadRankItem {
         return HomeReadRankItem(
             user: UserLite.parse(json: json["user"]),
             score: json["score"].intValue,
-            minute: json["minute"].intValue
+            minute: json["minute"].intValue,
+            count: json["count"].intValue
         )
     }
 }

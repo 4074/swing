@@ -220,7 +220,7 @@ class Theme {
         static let text = UIFont.systemFont(ofSize: 14)
         static let thin = UIFont.systemFont(ofSize: 14, weight: UIFont.Weight.thin)
         static let medium = UIFont.systemFont(ofSize: 14, weight: UIFont.Weight.medium)
-        static let boldText = UIFont.boldSystemFont(ofSize: 14)
+        static let bold = UIFont.boldSystemFont(ofSize: 14)
     }
     
     static var fontNames: [String] = []

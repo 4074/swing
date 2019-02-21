@@ -10,6 +10,7 @@ import Foundation
 import Alamofire
 import PromiseKit
 import SwiftyJSON
+import DeviceKit
 
 struct RequestUploadFileItem {
     let fileName: String
@@ -62,6 +63,16 @@ class Request {
         }
         params["date"] = Utils.getTimestamp()
         params["version"] = Config.version
+        params["buildVersion"] = Config.buildVersion
+        
+        let device: [String: String] = [
+            "id": UIDevice.current.identifierForVendor?.uuidString ?? "",
+            "type": DeviceInfo.device.description,
+            "name": DeviceInfo.device.name,
+            "systemName": DeviceInfo.device.systemName,
+            "systemVersion": DeviceInfo.device.systemVersion,
+        ]
+        params["device"] = device
         
         return params
     }

@@ -30,7 +30,7 @@ class TabViewController: UITabBarController {
     
     func initView() {
         self.viewControllers = [HomeViewController(), DiscoverViewController(), WikiViewController(), MineViewController()]
-        let titles = ["今日", "发现", "文库", "我的"]
+        let titles = ["今日", "发现", "文库", "我"]
         let icons: [[String: Ionicons]] = [
             ["default": .iosBrowsersOutline, "selected": .iosBrowsersOutline],
             ["default": .iosCompassOutline, "selected": .iosCompassOutline],

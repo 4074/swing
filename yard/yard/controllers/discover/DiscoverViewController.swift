@@ -198,6 +198,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
             navigationController?.pushViewController(controller, animated: true)
         case "pickup":
             let controller = DiscoverPickupListViewController()
+            controller.title = app.name
             navigationController?.pushViewController(controller, animated: true)
         default:
             return

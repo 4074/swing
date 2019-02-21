@@ -56,11 +56,11 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>上传图片发表动态</string>
+	<string>拍摄头像或者图片</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>保存分享图片</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>上传图片发表动态</string>
+	<string>上传头像或者图片</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>fz_song_fan.ttf</string>

@@ -15,7 +15,6 @@ class DiscoverPickupListViewController: BaseViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "诗词消消消"
         initView()
         loadData()
     }

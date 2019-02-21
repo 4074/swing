@@ -27,6 +27,7 @@
 		FB25F267220C047F0038EA5B /* SettingPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */; };
 		FB25F26A220D71390038EA5B /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F269220D71390038EA5B /* WebViewController.swift */; };
 		FB25F26C220F15210038EA5B /* ForgetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F26B220F15210038EA5B /* ForgetViewController.swift */; };
+		FB25F270221404680038EA5B /* logo_round.png in Resources */ = {isa = PBXBuildFile; fileRef = FB25F26F221404680038EA5B /* logo_round.png */; };
 		FB2FB4A9204900B300764D80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2FB4A8204900B300764D80 /* AppDelegate.swift */; };
 		FB2FB4B0204900B300764D80 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FB2FB4AF204900B300764D80 /* Assets.xcassets */; };
 		FB2FB4B3204900B300764D80 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FB2FB4B1204900B300764D80 /* LaunchScreen.storyboard */; };
@@ -70,6 +71,7 @@
 		FB4E1937217DED2100A7DDBF /* PickupGameSence.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E1936217DED2100A7DDBF /* PickupGameSence.swift */; };
 		FB4E1939217DFAC200A7DDBF /* PickupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E1938217DFAC200A7DDBF /* PickupService.swift */; };
 		FB4E193C217F4C0300A7DDBF /* PickupMatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4E193B217F4C0200A7DDBF /* PickupMatchView.swift */; };
+		FB4EFA38221D543400E29B10 /* LoginMobileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4EFA37221D543400E29B10 /* LoginMobileViewController.swift */; };
 		FB55591C2202EF1600B98111 /* LogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB55591B2202EF1600B98111 /* LogoView.swift */; };
 		FB55591E2203F42E00B98111 /* SharePoetryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB55591D2203F42D00B98111 /* SharePoetryViewController.swift */; };
 		FB56E1E6207CDDF600B1D7D2 /* WikiPoetryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB56E1E5207CDDF600B1D7D2 /* WikiPoetryViewController.swift */; };
@@ -187,6 +189,7 @@
 		FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingPasswordViewController.swift; sourceTree = "<group>"; };
 		FB25F269220D71390038EA5B /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		FB25F26B220F15210038EA5B /* ForgetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgetViewController.swift; sourceTree = "<group>"; };
+		FB25F26F221404680038EA5B /* logo_round.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo_round.png; sourceTree = "<group>"; };
 		FB2FB4A5204900B300764D80 /* yard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = yard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FB2FB4A8204900B300764D80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FB2FB4AF204900B300764D80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -232,6 +235,7 @@
 		FB4E1936217DED2100A7DDBF /* PickupGameSence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupGameSence.swift; sourceTree = "<group>"; };
 		FB4E1938217DFAC200A7DDBF /* PickupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupService.swift; sourceTree = "<group>"; };
 		FB4E193B217F4C0200A7DDBF /* PickupMatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupMatchView.swift; sourceTree = "<group>"; };
+		FB4EFA37221D543400E29B10 /* LoginMobileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginMobileViewController.swift; sourceTree = "<group>"; };
 		FB55591B2202EF1600B98111 /* LogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoView.swift; sourceTree = "<group>"; };
 		FB55591D2203F42D00B98111 /* SharePoetryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharePoetryViewController.swift; sourceTree = "<group>"; };
 		FB55591F2204285F00B98111 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
@@ -434,6 +438,7 @@
 		FB2FB4A7204900B300764D80 /* yard */ = {
 			isa = PBXGroup;
 			children = (
+				FB25F26F221404680038EA5B /* logo_round.png */,
 				FB4E1930217DEA7100A7DDBF /* games */,
 				FB458A2520492C72001B769E /* utils */,
 				FB458A2820492C8A001B769E /* style */,
@@ -579,6 +584,7 @@
 				FB0D3A9821D100BC00E38671 /* FeedbackViewController.swift */,
 				FBEA0FE92085E5E5002E4F6A /* LoginViewController.swift */,
 				FB25F26B220F15210038EA5B /* ForgetViewController.swift */,
+				FB4EFA37221D543400E29B10 /* LoginMobileViewController.swift */,
 			);
 			path = mine;
 			sourceTree = "<group>";
@@ -846,6 +852,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FB2FB4B3204900B300764D80 /* LaunchScreen.storyboard in Resources */,
+				FB25F270221404680038EA5B /* logo_round.png in Resources */,
 				FB2FB4B0204900B300764D80 /* Assets.xcassets in Resources */,
 				FB458A6A20494C70001B769E /* fz_song_fan.ttf in Resources */,
 				FB19A20D21E4DE4C0011FE99 /* fz_zzh_jian.ttf in Resources */,
@@ -976,6 +983,7 @@
 				FB458A3520492D6B001B769E /* Request.swift in Sources */,
 				FBBDF8E721109B86000CFF3D /* SettingViewController.swift in Sources */,
 				FB6B2B8C21460FE90029EC4C /* HistoryTableViewCell.swift in Sources */,
+				FB4EFA38221D543400E29B10 /* LoginMobileViewController.swift in Sources */,
 				FBB203802143E2F000112B7B /* WikiCommentTableViewCell.swift in Sources */,
 				FBFA20C72166166800741741 /* SocketService.swift in Sources */,
 				FB1BDFA7211ABDD4008A063E /* Mine.swift in Sources */,

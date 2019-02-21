@@ -285,7 +285,7 @@ class UserViewController: BaseViewController {
             make.height.equalTo(tagsView.frame.height)
         }
         indicatorView.render(data: [
-            ("提交勘误", "0", nil),
+            ("提交勘误", String(dataSource.modify.total), nil),
             ("收到的喜欢", String(dataSource.like), nil),
             ("\(selfText)的关注", String(dataSource.follow.from), goFollowList),
             ("关注\(selfText)的", String(dataSource.follow.to), goFollowList)
@@ -459,7 +459,7 @@ extension UserViewController {
     
     func likePost(_ actionView: PostActionView) {
         guard let user = AuthServive.user else {
-            LoginViewController.present()
+            LoginMobileViewController.present()
             return
         }
         UIImpactFeedbackGenerator().impactOccurred()

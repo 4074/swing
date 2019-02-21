@@ -99,6 +99,7 @@ struct UserIndicator {
     var like: Int
     var follow: (from: Int, to: Int)
     var followed: Bool
+    var modify: (success: Int, total: Int)
     
     var history: [ReadHistoryItem]
     var favorite: [FavoriteItem]
@@ -120,6 +121,7 @@ struct UserIndicator {
             like: json["like"].intValue,
             follow: (from: json["follow"]["from"].intValue, to: json["follow"]["to"].intValue),
             followed: json["followed"].boolValue,
+            modify: (json["modify"]["success"].intValue, json["modify"]["total"].intValue),
             
             history: history,
             favorite: favorite

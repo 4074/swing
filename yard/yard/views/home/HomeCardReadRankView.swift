@@ -193,21 +193,32 @@ class ReadRankTableViewCell: UITableViewCell {
     func render(data: HomeReadRankItem) {
         scoreLabel.text = String(data.score)
         scoreLabel.textColor = data.score > 3 ? Theme.textColor.darkGray : Theme.color.yixinEditor.yellow.dark
+        if data.score > 3 {
+            scoreLabel.font = Theme.font.text.withSize(14)
+        } else {
+            scoreLabel.font = Theme.font.medium.withSize([18, 20, 18, 16][data.score])
+        }
+        
         avatarView.render(data: data.user)
         nameLabel.text = data.user.username
         
-        let hour = data.minute / 60
-        let minu = data.minute % 60
+        let count = String(data.count)
+        let attributedText = NSMutableAttributedString(string: "\(count) 首")
+        attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(count).count))
+        timeLabel.attributedText = attributedText
         
-        if hour > 0 {
-            let attributedText = NSMutableAttributedString(string: "\(hour)小时\(minu)分钟")
-            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(hour).count))
-            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: String(hour).count + 2, length: String(minu).count))
-            timeLabel.attributedText = attributedText
-        } else {
-            let attributedText = NSMutableAttributedString(string: "\(minu)分钟")
-            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(minu).count))
-            timeLabel.attributedText = attributedText
-        }
+//        let hour = data.minute / 60
+//        let minu = data.minute % 60
+//
+//        if hour > 0 {
+//            let attributedText = NSMutableAttributedString(string: "\(hour)小时\(minu)分钟")
+//            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(hour).count))
+//            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: String(hour).count + 2, length: String(minu).count))
+//            timeLabel.attributedText = attributedText
+//        } else {
+//            let attributedText = NSMutableAttributedString(string: "\(minu)分钟")
+//            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(minu).count))
+//            timeLabel.attributedText = attributedText
+//        }
     }
 }

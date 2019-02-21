@@ -104,7 +104,7 @@ class FavoriteEditorViewController: BaseViewController {
             make.height.equalTo(24)
         }
         nameTextField.attributedPlaceholder = NSAttributedString(string: "诗单标题", attributes: [NSAttributedStringKey.foregroundColor: UIColor.lightGray])
-        nameTextField.font = Theme.font.boldText.withSize(18)
+        nameTextField.font = Theme.font.bold.withSize(18)
         nameTextField.addTarget(self, action: #selector(handleNameChange), for: .editingChanged)
         
         let line = UIView()

@@ -8,10 +8,9 @@
 
 import UIKit
 
-class DiscoverHeadPoetryViewController: UIViewController {
+class DiscoverHeadPoetryViewController: BaseViewController {
 
     var application: DiscoverApplication!
-    var navigationBar: UINavigationBar!
     var scrollView: TouchThroughScrollView!
     var contentView: UIView!
     
@@ -73,9 +72,9 @@ class DiscoverHeadPoetryViewController: UIViewController {
     }
     
     func initView() {
+        title = application.name
+        initNavigationBar()
         view.backgroundColor = Theme.color.white
-        navigationBar = Shaper.addDefaultNavigationBar(view: view, title: application.name)
-        _ = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
         
         scrollView = TouchThroughScrollView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar))
         view.addSubview(scrollView)
@@ -309,7 +308,9 @@ class DiscoverHeadPoetryViewController: UIViewController {
                 self.changeButton.isHidden = result.count <= 1
                 self.renderView()
             }
-        }.always {
+            }.catch{ error in
+                self.toast(error: error)
+            }.always {
             self.view.hideLoadingView()
         }
     }
@@ -325,7 +326,7 @@ class DiscoverHeadPoetryViewController: UIViewController {
         editorView.snp.updateConstraints({ (make) in
             make.top.equalToSuperview().offset(height)
         })
-        UIView.animate(withDuration: 0.4, animations: {
+        UIView.animate(withDuration: 0.3, animations: {
             self.view.layoutIfNeeded()
         })
     }
@@ -346,10 +347,6 @@ class DiscoverHeadPoetryViewController: UIViewController {
     @objc func handleDone() {
         hideKeyboard()
         loadData()
-    }
-    
-    @objc func goBack() {
-        navigationController?.popViewController(animated: true)
     }
 }
 

@@ -17,6 +17,7 @@ fileprivate enum urls: String {
     case logout = "auth/logout"
     case admin = "auth/admin"
     case forget = "auth/forget"
+    case code = "auth/code"
 }
 
 class AuthServive {
@@ -40,6 +41,16 @@ class AuthServive {
         ]
         return Request.post(urls.register.rawValue, params: params).then { response -> User in
             return User.parse(json: response)
+        }
+    }
+    
+    @discardableResult
+    static func sendCode(mobile: String) -> Promise<Void> {
+        let params = [
+            "mobile": mobile,
+        ]
+        return Request.post(urls.code.rawValue, params: params).then { response -> Void in
+            print(response)
         }
     }
     

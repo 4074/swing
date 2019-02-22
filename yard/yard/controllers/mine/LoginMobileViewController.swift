@@ -9,6 +9,7 @@
 import UIKit
 import ExtensionKit
 import OpenShare
+import Regex
 
 class LoginMobileViewController: BaseViewController, UIGestureRecognizerDelegate {
     
@@ -270,6 +271,7 @@ class LoginMobileViewController: BaseViewController, UIGestureRecognizerDelegate
             make.top.equalTo(mobileView.snp.bottom).offset(16)
             make.height.equalTo(48)
         }
+        codeView.button.addTarget(self, action: #selector(handleCodeButton), for: .touchUpInside)
     }
     
     func renderForMode() {
@@ -357,6 +359,16 @@ class LoginMobileViewController: BaseViewController, UIGestureRecognizerDelegate
         return verified
     }
     
+    func getMobile() -> String? {
+        var result: String?
+        if let mobile = mobileView.textField.text, !mobile.isEmpty {
+            if Regex("^\\d{11}$").matches(mobile) {
+                result = mobile
+            }
+        }
+        return result
+    }
+    
     @objc
     func handleGoRegisterButton() {
         let controller = LoginMobileViewController()
@@ -378,6 +390,15 @@ class LoginMobileViewController: BaseViewController, UIGestureRecognizerDelegate
         self.goParentController()
     }
     
+    @objc
+    func handleCodeButton() {
+        if let mobile = getMobile() {
+            sendCode(mobile: mobile)
+        } else {
+            toast(message: "请输入正确的手机号码", type: .error)
+        }
+    }
+    
     func goParentController() {
         self.dismiss(animated: true, completion: nil)
     }
@@ -393,6 +414,13 @@ class LoginMobileViewController: BaseViewController, UIGestureRecognizerDelegate
                 self.toast(message: error.localizedDescription, type: .error)
             }).always {
                 self.view.hideLoadingView()
+        }
+    }
+    
+    func sendCode(mobile: String) {
+        AuthServive.sendCode(mobile: mobile).then { _ -> Void in
+            }.catch{ error in
+                self.toast(error: error)
         }
     }
     

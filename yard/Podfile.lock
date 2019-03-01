@@ -195,7 +195,7 @@ CHECKOUT OPTIONS:
     :commit: 9e9097af4e29fedc3480decadef3ce2bf05a7abb
     :git: https://github.com/4074/URefresher.git
   UToast:
-    :commit: 869b3de998d5dd7e63a96cb950c67528adc66985
+    :commit: 5ff91867e0c9f22497476aafb62df8d42966597d
     :git: https://github.com/4074/UToast.git
   ZLSwipeableViewSwift:
     :commit: d3fed8fc65d1388ba2e37e8ec4af05028f0473c8

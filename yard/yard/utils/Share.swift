@@ -9,14 +9,14 @@
 import Foundation
 import OpenShare
 
-enum ShareTarget {
-    case Weixin
-    case WeixinTimeline
-    case QQ
-    case QQZone
-    case Weibo
-    case Download
-    case More
+enum ShareTarget: String {
+    case Weixin = "Weixin"
+    case WeixinTimeline = "WeixinTimeline"
+    case QQ = "QQ"
+    case QQZone = "QQZone"
+    case Weibo = "Weibo"
+    case Download = "Download"
+    case More = "More"
 }
 
 class Share {

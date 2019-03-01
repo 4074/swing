@@ -8,6 +8,7 @@
 
 import UIKit
 import SwiftyJSON
+import StoreKit
 
 class MainService {
     static var defaultSetting: Setting = Setting(withoutImageOnWifi: true)
@@ -33,5 +34,16 @@ class MainService {
         let controller = UserViewController()
         controller.user = user
         navigation?.pushViewController(controller, animated: true)
+    }
+    
+    static func gotoAppStore() {
+        let url = "itms-apps://itunes.apple.com/app/id1424887123"
+        UIApplication.shared.open(URL(string: url)!, options: [:], completionHandler: nil)
+    }
+    
+    static func evaluateApp() {
+        if #available(iOS 10.3, *) {
+            SKStoreReviewController.requestReview()
+        }
     }
 }

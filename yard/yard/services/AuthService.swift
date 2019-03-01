@@ -14,6 +14,7 @@ import CryptoSwift
 fileprivate enum urls: String {
     case register = "auth/signup"
     case login = "auth/signin"
+    case loginWithSocial = "auth/signinWithSocial"
     case logout = "auth/logout"
     case admin = "auth/admin"
     case forget = "auth/forget"
@@ -34,10 +35,20 @@ class AuthServive {
         }
     }
     
-    static func register(username: String, password: String) -> Promise<User> {
+    static func loginWithSocial(type: String, data: [String: String]) -> Promise<User> {
+        let params: [String: Any] = [
+            "type": type,
+            "data": data
+        ]
+        return Request.post(urls.loginWithSocial.rawValue, params: params).then { response -> User in
+            return User.parse(json: response)
+        }
+    }
+    
+    static func register(mobile: String, code: String) -> Promise<User> {
         let params = [
-            "email": username,
-            "password": password.md5()
+            "mobile": mobile,
+            "code": code
         ]
         return Request.post(urls.register.rawValue, params: params).then { response -> User in
             return User.parse(json: response)

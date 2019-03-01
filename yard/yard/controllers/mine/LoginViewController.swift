@@ -401,18 +401,18 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func register(username: String, password: String) {
-        view.showLoadingView()
-        _ = AuthServive.register(username: username, password: password).then { user -> Void in
-                self.toast(message: "注册成功，请直接登录", type: .success)
-                self.didRegister?(user)
-                Utils.setTimeout(1, block: {
-                    self.goParentController()
-                })
-            }.catch(execute: { (error) in
-                self.toast(message: error.localizedDescription, type: .error)
-            }).always {
-                self.view.hideLoadingView()
-        }
+//        view.showLoadingView()
+//        _ = AuthServive.register(username: username, password: password).then { user -> Void in
+//                self.toast(message: "注册成功，请直接登录", type: .success)
+//                self.didRegister?(user)
+//                Utils.setTimeout(1, block: {
+//                    self.goParentController()
+//                })
+//            }.catch(execute: { (error) in
+//                self.toast(message: error.localizedDescription, type: .error)
+//            }).always {
+//                self.view.hideLoadingView()
+//        }
     }
     
     @objc

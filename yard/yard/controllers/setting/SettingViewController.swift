@@ -17,6 +17,7 @@ class SettingViewController: UIViewController {
     var cellTypes = [
         ["info", "account"],
         ["feedback", "about"],
+        ["evaluate"],
         ["logout"]
     ]
     
@@ -123,6 +124,11 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
             cell.hasBottomSeparator = false
             cell.titleLabel.text = "关于诗芸"
             return cell
+        case "evaluate":
+            let cell = SettingTableViewDefaultCell()
+            cell.hasBottomSeparator = false
+            cell.titleLabel.text = "评价诗芸"
+            return cell
         case "logout":
             let cell = SettingTableViewButtonCell()
             cell.hasTopSeparator = false
@@ -136,16 +142,7 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        let type = cellTypes[indexPath.section][indexPath.row]
-        var height: CGFloat = 44
-        switch type {
-        case "wifi", "feedback", "clear", "upgrate":
-            height = 60
-        default:
-            break
-        }
-        
-        return height
+        return 44
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -168,6 +165,8 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
             let controller = WebViewController()
             controller.url = Config.host + "page/about?version=" + Config.version
             navigationController?.pushViewController(controller, animated: true)
+        case "evaluate":
+            MainService.gotoAppStore()
         case "logout":
             logout()
         default:

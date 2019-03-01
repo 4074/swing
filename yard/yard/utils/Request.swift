@@ -100,6 +100,10 @@ class Request {
                     let json = JSON(source)
                     if json["status"].boolValue {
                         fulfill(json["data"])
+                        
+                        if json["evaluate"].boolValue {
+                            MainService.evaluateApp()
+                        }
                     } else {
                         let error = NSError(domain: url, code: 601, userInfo: [
                             NSLocalizedDescriptionKey: json["message"].stringValue

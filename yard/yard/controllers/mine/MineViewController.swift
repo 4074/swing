@@ -245,24 +245,24 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func presentLoginView() {
-        let controller = LoginMobileViewController()
+        let controller = LoginViewController()
         controller.didDisappear = { success -> Void in
             if success {
                 self.renderHeader()
 //                self.loadData()
             }
         }
-        LoginMobileViewController.present(parent: self, controller: controller)
+        LoginViewController.present(parent: self, controller: controller)
     }
     
     @objc
     func handleSetting() {
-        if let _ = AuthServive.user {
+//        if let _ = AuthServive.user {
             let controler = SettingViewController()
             navigationController?.pushViewController(controler, animated: true)
-        } else {
-            presentLoginView()
-        }
+//        } else {
+//            presentLoginView()
+//        }
     }
     
     @objc

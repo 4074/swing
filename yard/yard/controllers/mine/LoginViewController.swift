@@ -8,6 +8,7 @@
 
 import UIKit
 import ExtensionKit
+import OpenShare
 
 class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
@@ -16,12 +17,16 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     var loginBox: UIView!
     var usernameTextField: UITextField!
     var passwordTextField: UITextField!
-    var passwordAgainTextField: UITextField!
     var loginButton: UIButton!
+    
+    var mobileView: MobileView!
+    var codeView: VerifyCodeView!
     
     var goRegisterButton: UIButton!
     var forgetButton: UIButton!
     var goLoginButton: UIButton!
+    
+    var socialLoginView: SocialLoginView!
     
     var didDisappear: ((Bool) -> Void)?
     
@@ -31,6 +36,8 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     var mode = "login"
     var didRegister: ((User) -> Void)?
     var didBack: (() -> Void)?
+    
+    var timer: Timer?
     
     static func present(parent: UIViewController? = nil, controller: LoginViewController? = nil) {
         var parent = parent
@@ -121,9 +128,9 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         loginBox.addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
-            make.top.equalToSuperview().inset(32)
+            make.top.equalToSuperview().inset(8)
         }
-        titleLabel.font = Theme.font.text.withSize(20)
+        titleLabel.font = Theme.font.bold.withSize(20)
         titleLabel.textColor = Theme.textColor.black
         titleLabel.text = "登录诗芸"
         
@@ -132,8 +139,8 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         tipsTextView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.height.equalTo(0)
-            make.bottom.equalToSuperview().inset(32 + Consts.height.bottomBar)
+            make.height.equalTo(18)
+            make.top.equalTo(titleLabel.snp.bottom).offset(12)
         }
         tipsTextView.textContainerInset = .zero
         tipsTextView.isEditable = false
@@ -152,7 +159,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             NSAttributedStringKey.foregroundColor: Theme.textColor.gray,
             NSAttributedStringKey.font: Theme.font.text.withSize(14),
             NSAttributedStringKey.paragraphStyle: tipsStyle
-        ])
+            ])
         tips.addAttribute(NSAttributedStringKey.link, value: "agreement:login", range: NSRange(location: 8, length: 7))
         tips.addAttribute(NSAttributedStringKey.link, value: "privacy:login", range: NSRange(location: 15, length: 4))
         tipsTextView.attributedText = tips
@@ -162,8 +169,8 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         usernameTextField.snp.makeConstraints { make in
             make.leading.equalToSuperview().inset(4)
             make.trailing.equalToSuperview().inset(4)
-            make.top.equalTo(titleLabel.snp.bottom).offset(48)
-            make.height.equalTo(36)
+            make.top.equalTo(titleLabel.snp.bottom).offset(60)
+            make.height.equalTo(48)
         }
         usernameTextField.keyboardType = .asciiCapable
         usernameTextField.autocapitalizationType = .none
@@ -180,7 +187,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.leading.equalTo(usernameTextField)
             make.trailing.equalTo(usernameTextField)
             make.top.equalTo(usernameTextField.snp.bottom).offset(16)
-            make.height.equalTo(36)
+            make.height.equalTo(48)
         }
         passwordTextField.isSecureTextEntry = true
         passwordTextField.placeholder = "密码"
@@ -188,22 +195,6 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         passwordTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         passwordTextField.returnKeyType = .done
         styleTextField(passwordTextField)
-        
-        passwordAgainTextField = UITextField(frame: usernameTextField.frame)
-        passwordAgainTextField.isHidden = true
-        loginBox.addSubview(passwordAgainTextField)
-        passwordAgainTextField.snp.makeConstraints { make in
-            make.leading.equalTo(usernameTextField)
-            make.trailing.equalTo(usernameTextField)
-            make.top.equalTo(passwordTextField.snp.bottom).offset(16)
-            make.height.equalTo(36)
-        }
-        passwordAgainTextField.isSecureTextEntry = true
-        passwordAgainTextField.placeholder = "再次输入密码"
-        passwordAgainTextField.delegate = self
-        passwordAgainTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
-        passwordAgainTextField.returnKeyType = .done
-        styleTextField(passwordAgainTextField)
         
         loginButton = UIButton()
         loginBox.addSubview(loginButton)
@@ -226,12 +217,12 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         goRegisterButton.snp.makeConstraints { make in
             make.leading.equalToSuperview()
             make.top.equalTo(loginButton.snp.bottom).offset(16)
-            make.width.equalTo(64)
+            make.width.equalTo(96)
             make.height.equalTo(32)
         }
         goRegisterButton.titleLabel?.font = Theme.font.text.withSize(15)
         goRegisterButton.setTextColor(Theme.textColor.tint)
-        goRegisterButton.setTitle("立即注册", for: .normal)
+        goRegisterButton.setTitle("帐号密码登录", for: .normal)
         goRegisterButton.addTarget(self, action: #selector(handleGoRegisterButton), for: .touchUpInside)
         
         forgetButton = UIButton()
@@ -248,52 +239,70 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         forgetButton.addTarget(self, action: #selector(handleForgetButton), for: .touchUpInside)
         
         goLoginButton = UIButton()
-        goLoginButton.isHidden = true
         loginBox.addSubview(goLoginButton)
         goLoginButton.snp.makeConstraints { make in
-            make.trailing.equalToSuperview()
+            make.leading.equalToSuperview()
             make.top.equalTo(loginButton.snp.bottom).offset(16)
             make.width.equalTo(96)
             make.height.equalTo(32)
         }
         goLoginButton.titleLabel?.font = Theme.font.text.withSize(15)
         goLoginButton.setTextColor(Theme.textColor.tint)
-        goLoginButton.setTitle("帐号密码登录", for: .normal)
+        goLoginButton.setTitle("验证码登录", for: .normal)
         goLoginButton.addTarget(self, action: #selector(handleGoLoginButton), for: .touchUpInside)
+        
+        mobileView = MobileView()
+        loginBox.addSubview(mobileView)
+        mobileView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(titleLabel.snp.bottom).offset(60)
+            make.height.equalTo(48)
+        }
+        mobileView.textField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        
+        codeView = VerifyCodeView()
+        loginBox.addSubview(codeView)
+        codeView.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(mobileView.snp.bottom).offset(16)
+            make.height.equalTo(48)
+        }
+        codeView.button.addTarget(self, action: #selector(handleCodeButton), for: .touchUpInside)
+        codeView.textField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        
+        socialLoginView = SocialLoginView()
+        view.addSubview(socialLoginView)
+        socialLoginView.snp.makeConstraints { (make) in
+            make.bottom.equalToSuperview().inset(Consts.height.bottomBar + 40)
+            make.centerX.equalToSuperview()
+            make.width.equalTo(
+                socialLoginView.buttonSize.width * CGFloat(socialLoginView.items.count)
+                + CGFloat(socialLoginView.items.count - 1) * 32
+            )
+            make.height.equalTo(60)
+        }
+        socialLoginView.didSelect = handleSocialLogin
     }
     
     func renderForMode() {
         if mode == "login" {
-            titleLabel.text = "登录诗芸"
-            loginButton.setTitle("登录", for: .normal)
+            titleLabel.text = "验证码登录"
             goLoginButton.isHidden = true
-            goRegisterButton.isHidden = false
-            forgetButton.isHidden = false
-            passwordAgainTextField.isHidden = true
-            passwordTextField.returnKeyType = .done
-            passwordTextField.text = ""
-            tipsTextView.snp.updateConstraints { (make) in
-                make.height.equalTo(0)
-            }
-            loginButton.snp.updateConstraints { (make) in
-                make.top.equalTo(passwordTextField.snp.bottom).offset(32)
-            }
-        } else if mode == "register" {
-            titleLabel.text = "注册帐号"
-            loginButton.setTitle("注册", for: .normal)
-            goLoginButton.isHidden = false
-            goRegisterButton.isHidden = true
+            
+            usernameTextField.isHidden = true
+            passwordTextField.isHidden = true
             forgetButton.isHidden = true
-            passwordAgainTextField.isHidden = false
-            passwordTextField.returnKeyType = .next
-            passwordTextField.text = ""
-            passwordAgainTextField.text = ""
-            tipsTextView.snp.updateConstraints { (make) in
-                make.height.equalTo(18)
-            }
-            loginButton.snp.updateConstraints { (make) in
-                make.top.equalTo(passwordTextField.snp.bottom).offset(32 + 36 + 16)
-            }
+            
+        } else if mode == "register" {
+            titleLabel.text = "帐号密码登录"
+            goRegisterButton.isHidden = true
+            tipsTextView.isHidden = true
+            
+            mobileView.isHidden = true
+            codeView.isHidden = true
+            socialLoginView.isHidden = true
         }
     }
     
@@ -319,21 +328,21 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         if passwordTextField.isFirstResponder {
             passwordTextField.resignFirstResponder()
         }
-        if passwordAgainTextField.isFirstResponder {
-            passwordAgainTextField.resignFirstResponder()
+        
+        if mobileView.textField.isFirstResponder {
+            mobileView.textField.resignFirstResponder()
+        }
+        if codeView.textField.isFirstResponder {
+            codeView.textField.resignFirstResponder()
         }
     }
     
     @objc func handleLoginButton() {
         if verifyTextField() {
             if mode == "login" {
-                login(username: usernameTextField.text!, password: passwordTextField.text!)
+                register(mobile: mobileView.textField.text ?? "", code: codeView.textField.text ?? "")
             } else if mode == "register" {
-                if passwordTextField.text == passwordAgainTextField.text {
-                    register(username: usernameTextField.text!, password: passwordTextField.text!)
-                } else {
-                    toast(message: "两次密码输入不一致", type: .error)
-                }
+                login(username: usernameTextField.text!, password: passwordTextField.text!)
             }
             
             return
@@ -348,17 +357,30 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func verifyTextField() -> Bool {
         var verified = false
-        if let username = usernameTextField.text, let password = passwordTextField.text {
-            if username.contains("@") && password.count >= 6 {
+        if mode == "login" {
+            if let mobile = mobileView.textField.text, let code = codeView.textField.text, !mobile.isEmpty, !code.isEmpty {
                 verified = true
             }
-            
-            if mode == "register" {
-                verified = verified && !(passwordAgainTextField.text ?? "").isEmpty
+        } else {
+            if let username = usernameTextField.text, let password = passwordTextField.text {
+                if username.contains("@") && password.count >= 6 {
+                    verified = true
+                }
             }
         }
         
+        
         return verified
+    }
+    
+    func getMobile() -> String? {
+        var result: String?
+        if let mobile = mobileView.textField.text, !mobile.isEmpty {
+            if Utils.isMobile(mobile) {
+                result = mobile
+            }
+        }
+        return result
     }
     
     @objc
@@ -382,6 +404,15 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         self.goParentController()
     }
     
+    @objc
+    func handleCodeButton() {
+        if let mobile = getMobile() {
+            sendCode(mobile: mobile)
+        } else {
+            toast(message: "请输入正确的手机号码", type: .error)
+        }
+    }
+    
     func goParentController() {
         self.dismiss(animated: true, completion: nil)
     }
@@ -389,30 +420,87 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     func login(username: String, password: String) {
         view.showLoadingView()
         _ = AuthServive.login(username: username, password: password).then { user -> Void in
-            AuthServive.user = user
-            _ = user.save()
-            NotificationCenter.default.post(name: NotificationName.auth.loginSuccess, object: nil)
-            self.goBack()
-        }.catch(execute: { (error) in
-            self.toast(message: error.localizedDescription, type: .error)
-        }).always {
-            self.view.hideLoadingView()
+            self.handleLoginSuccess(user: user)
+            }.catch(execute: { (error) in
+                self.toast(message: error.localizedDescription, type: .error)
+            }).always {
+                self.view.hideLoadingView()
         }
     }
     
-    func register(username: String, password: String) {
-//        view.showLoadingView()
-//        _ = AuthServive.register(username: username, password: password).then { user -> Void in
-//                self.toast(message: "注册成功，请直接登录", type: .success)
-//                self.didRegister?(user)
-//                Utils.setTimeout(1, block: {
-//                    self.goParentController()
-//                })
-//            }.catch(execute: { (error) in
-//                self.toast(message: error.localizedDescription, type: .error)
-//            }).always {
-//                self.view.hideLoadingView()
-//        }
+    func handleLoginSuccess(user: User) {
+        AuthServive.user = user
+        _ = user.save()
+        NotificationCenter.default.post(name: NotificationName.auth.loginSuccess, object: nil)
+        goBack()
+    }
+    
+    func handleSocialLogin(target: ShareTarget) {
+        if target == .QQ {
+            OpenShare.qqAuth("诗芸", success: { (result) in
+                if let r = result {
+                    var data = [String: String]()
+                    for (k, v) in r {
+                        if let s = v as? String {
+                            data[k.description] = s
+                        }
+                    }
+                    self.loginWithSocial(type: target.rawValue, data: data)
+                }
+                
+            }) { (result, error) in
+                print("fail")
+            }
+        }
+    }
+    
+    func loginWithSocial(type: String, data: [String: String]) {
+        view.showLoadingView()
+        _ = AuthServive.loginWithSocial(type: type, data: data).then { user -> Void in
+            self.handleLoginSuccess(user: user)
+            }.catch(execute: { (error) in
+                self.toast(message: error.localizedDescription, type: .error)
+            }).always {
+                self.view.hideLoadingView()
+        }
+    }
+    
+    func sendCode(mobile: String) {
+        codeView.textField.becomeFirstResponder()
+        AuthServive.sendCode(mobile: mobile, type: "login").then { _ -> Void in
+            self.renderCodeButton()
+            }.catch{ error in
+                self.toast(error: error)
+        }
+    }
+    
+    func renderCodeButton() {
+        var second = 60
+        
+        codeView.button.setTitle("\(second)s后重新获取", for: .disabled)
+        codeView.button.isEnabled = false
+        
+        timer?.invalidate()
+        timer = Utils.setInterval(1) {
+            second -= 1
+            if second == 0 {
+                self.timer?.invalidate()
+                self.codeView.button.isEnabled = true
+            } else {
+                self.codeView.button.setTitle("\(second)s后重新获取", for: .disabled)
+            }
+        }
+    }
+    
+    func register(mobile: String, code: String) {
+        view.showLoadingView()
+        _ = AuthServive.register(mobile: mobile, code: code).then { user -> Void in
+            self.handleLoginSuccess(user: user)
+            }.catch(execute: { (error) in
+                self.toast(message: error.localizedDescription, type: .error)
+            }).always {
+                self.view.hideLoadingView()
+        }
     }
     
     @objc
@@ -472,10 +560,195 @@ extension LoginViewController: UITextViewDelegate {
     }
     
     func openPage(type: String) {
-//        Utils.setTimeout(0) {
-            let controller = WebViewController()
-            controller.url = Config.host + "page/" + type
-            self.navigationController?.pushViewController(controller, animated: true)
-//        }
+        //        Utils.setTimeout(0) {
+        let controller = WebViewController()
+        controller.url = Config.host + "page/" + type
+        self.navigationController?.pushViewController(controller, animated: true)
+        //        }
     }
+}
+
+class MobileView: UIView {
+    
+    var label: UILabel!
+    var textField: UITextField!
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        let line = UIView()
+        line.backgroundColor = Theme.color.lightGrayBorder
+        addSubview(line)
+        line.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.height.equalTo(1)
+        }
+        
+        label = UILabel()
+        addSubview(label)
+        label.snp.makeConstraints { (make) in
+            make.centerY.equalToSuperview()
+            make.leading.equalToSuperview()
+            make.width.equalTo(80)
+        }
+        label.font = UIFont.ionicon(of: 16)
+        label.textColor = Theme.textColor.black
+        setCode(code: "+86")
+        
+        textField = UITextField()
+        addSubview(textField)
+        textField.snp.makeConstraints { (make) in
+            make.leading.equalTo(label.snp.trailing)
+            make.trailing.equalToSuperview()
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+        }
+        textField.clipsToBounds = true
+        textField.setFont(16)
+        textField.setTextColor(Theme.textColor.black)
+        textField.placeholder = "请输入手机号"
+        textField.keyboardType = .numberPad
+    }
+    
+    func setCode(code: String) {
+        label.text = code + " " + String.ionicon(with: .iosArrowDown)
+    }
+    
+}
+
+class VerifyCodeView: UIView {
+    
+    var textField: UITextField!
+    var button: UIButton!
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        let line = UIView()
+        line.backgroundColor = Theme.color.lightGrayBorder
+        addSubview(line)
+        line.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.height.equalTo(1)
+        }
+        
+        button = UIButton()
+        addSubview(button)
+        button.snp.makeConstraints { (make) in
+            make.trailing.equalToSuperview()
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+            make.width.equalTo(140)
+        }
+        button.setTitle("获取验证码", for: .normal)
+        button.setTitleColor(Theme.textColor.black, for: .normal)
+        button.setTitleColor(Theme.textColor.gray, for: .disabled)
+        button.setTitleColor(Theme.textColor.gray, for: .highlighted)
+        button.contentHorizontalAlignment = .right
+        button.titleLabel?.font = Theme.font.text.withSize(14)
+        
+        textField = UITextField()
+        addSubview(textField)
+        textField.snp.makeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalTo(button.snp.leading)
+            make.top.equalToSuperview()
+            make.bottom.equalToSuperview()
+        }
+        textField.clipsToBounds = true
+        textField.setFont(16)
+        textField.setTextColor(Theme.textColor.black)
+        textField.placeholder = "请输入验证码"
+        textField.keyboardType = .numberPad
+    }
+    
+}
+
+
+class SocialLoginView: UIView {
+    
+    var items = [
+        ShareButtonDataItem(title: "微博", target: .Weibo, color: Theme.color.red, image: UIImage(named: "weibo_128")),
+        ShareButtonDataItem(title: "QQ", target: .QQ, color: Theme.color.blue, image: UIImage(named: "qq_128"))
+    ]
+    var buttons: [UIButton] = []
+    var titleLabel: UILabel!
+    
+    let buttonSize: CGSize = CGSize(width: 36, height: 36)
+    var didSelect: ((ShareTarget) -> Void)?
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        initView()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    func initView() {
+        for (index, item) in items.enumerated() {
+            let button = UIButton()
+            addSubview(button)
+            button.snp.makeConstraints { (make) in
+                make.bottom.equalToSuperview()
+                make.width.equalTo(buttonSize.width)
+                make.height.equalTo(buttonSize.height)
+                if index == 0 {
+                    make.leading.equalToSuperview()
+                } else if index == items.count - 1 {
+                    make.trailing.equalToSuperview()
+                } else {
+                    make.centerX.equalToSuperview().multipliedBy(Double(index) / Double(items.count - 1))
+                }
+            }
+            
+            button.layer.opacity = 0.8
+            button.backgroundColor = item.color
+            button.setImage(item.image?.resize(to: CGSize(width: buttonSize.width * 0.6, height: buttonSize.height * 0.6)), for: .normal)
+            button.setCornerRadius(buttonSize.width / 2)
+            button.tag = index
+            button.addTarget(self, action: #selector(handle(sender:)), for: .touchUpInside)
+            
+            buttons.append(button)
+        }
+        
+        if let first = buttons.first {
+            titleLabel = UILabel()
+            addSubview(titleLabel)
+            titleLabel.snp.makeConstraints { (make) in
+                make.centerX.equalToSuperview()
+                make.bottom.equalTo(first.snp.top).offset(-24)
+            }
+            titleLabel.font = Theme.font.text.withSize(14)
+            titleLabel.textColor = Theme.textColor.darkGray
+            titleLabel.text = "其他方式登录"
+        }
+    }
+    
+    @objc
+    func handle(sender: UIButton) {
+        if sender.tag < items.count {
+            didSelect?(items[sender.tag].target)
+        }
+    }
+    
 }

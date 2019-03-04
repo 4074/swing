@@ -28,7 +28,8 @@ class MineEditViewController: BaseViewController {
     
     var user: User!
     var fields: [[(key: String, title: String, tips: String, textField: UITextField?)]] = [
-        [("username", "昵称", "4-14个字符，30天内限修改一次", nil),
+        [("account", "帐号", "绑定后可使用验证码快速登录", nil),
+        ("username", "昵称", "2-14个字符，30天内限修改一次", nil),
         ("signature", "签名", "", nil)],
         [("sex", "性别", "", nil),
         ("birthday", "生日", "为你保密，只展示80后、85后、90后等", nil),
@@ -37,8 +38,21 @@ class MineEditViewController: BaseViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        if user.mobile > 0 {
+            fields[0][0].tips = ""
+        }
         initView()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if let u = AuthServive.user {
+            user = u
+        }
+        if user.mobile > 0 {
+            fields[0][0].tips = ""
+        }
+        tableView.reloadData()
     }
     
     func initView() {
@@ -190,6 +204,13 @@ class MineEditViewController: BaseViewController {
         navigationController?.pushViewController(controller, animated: true)
     }
     
+    func editMobile() {
+        let controller = MineEditMobileViewController()
+        controller.title = "绑定手机"
+        controller.user = user
+        navigationController?.pushViewController(controller, animated: true)
+    }
+    
     func editSex() {
         let controller = SelectViewController()
         controller.title = "修改性别"
@@ -308,6 +329,13 @@ extension MineEditViewController: UITableViewDataSource, UITableViewDelegate {
         cell.textField.isEnabled = false
         
         switch item.key {
+        case "account":
+            if user.mobile > 0 {
+                cell.textField.text = String(user.mobile)
+            } else {
+                cell.textField.placeholder = "点击绑定手机"
+            }
+            
         case "username":
             cell.textField.text = user.username
         case "signature":
@@ -346,6 +374,10 @@ extension MineEditViewController: UITableViewDataSource, UITableViewDelegate {
         let item = fields[indexPath.section][indexPath.row]
         
         switch item.key {
+        case "account":
+            if user.mobile <= 0 {
+                editMobile()
+            }
         case "username":
             editUsername()
         case "signature":

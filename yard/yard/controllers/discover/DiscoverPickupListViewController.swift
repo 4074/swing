@@ -46,12 +46,36 @@ class DiscoverPickupListViewController: BaseViewController {
         }
         collectionView.backgroundColor = .clear
         collectionView.didChange = matchDidSelected
+        
+        let l = view.addLoadingView()
+        l.backgroundColor = nil
+        l.snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
+        
+        let e = view.addErrorView()
+        e.backgroundColor = nil
+        e.snp.remakeConstraints { (make) in
+            make.leading.equalToSuperview()
+            make.trailing.equalToSuperview()
+            make.top.equalTo(navigationBar.snp.bottom)
+            make.bottom.equalToSuperview()
+        }
+        e.plate.isHidden = true
+        e.label.textColor = Theme.textColor.black
     }
     
     func loadData() {
-        view.showLoadingView(cover: collectionView)
+        view.showLoadingView()
         PickupService.loadPickupMatchList().then{ result -> Void in
             self.renderView()
+            }.catch{ error in
+                self.view.showErrorView(error: error, retry: {
+                    self.loadData()
+                })
             }.always {
                 self.view.hideLoadingView()
         }

@@ -56,8 +56,9 @@ class AuthServive {
     }
     
     @discardableResult
-    static func sendCode(mobile: String) -> Promise<Void> {
+    static func sendCode(mobile: String, type: String = "") -> Promise<Void> {
         let params = [
+            "type": type,
             "mobile": mobile,
         ]
         return Request.post(urls.code.rawValue, params: params).then { response -> Void in

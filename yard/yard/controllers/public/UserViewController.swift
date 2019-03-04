@@ -459,7 +459,7 @@ extension UserViewController {
     
     func likePost(_ actionView: PostActionView) {
         guard let user = AuthServive.user else {
-            LoginMobileViewController.present()
+            LoginViewController.present()
             return
         }
         UIImpactFeedbackGenerator().impactOccurred()

@@ -254,7 +254,7 @@ class Shaper {
         if AuthServive.user != nil {
             return true
         } else {
-            LoginMobileViewController.present()
+            LoginViewController.present()
             return false
         }
     }

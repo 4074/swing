@@ -26,6 +26,7 @@ fileprivate enum urls: String {
     case userSummary = "mine/user-summary"
     
     case saveUserInfo = "auth/save-user-info"
+    case saveUserMobile = "auth/save-user-mobile"
     case usernameEditable = "auth/username-editable"
     
     case locations = "mine/province"

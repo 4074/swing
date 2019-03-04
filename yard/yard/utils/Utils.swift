@@ -9,6 +9,7 @@
 import UIKit
 import SwiftyJSON
 import SwiftDate
+import Regex
 
 class Utils {
     /**
@@ -144,6 +145,10 @@ class Utils {
             }
         }
         return ""
+    }
+    
+    static func isMobile(_ mobile: String) -> Bool {
+        return Regex("^\\d{11}$").matches(mobile)
     }
 }
 

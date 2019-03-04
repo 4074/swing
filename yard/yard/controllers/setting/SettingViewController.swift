@@ -15,7 +15,7 @@ class SettingViewController: UIViewController {
     var tableView: UITableView!
     
     var cellTypes = [
-        ["info", "account"],
+        ["info"],
         ["feedback", "about"],
         ["evaluate"],
         ["logout"]
@@ -27,6 +27,15 @@ class SettingViewController: UIViewController {
     }
     
     func initView() {
+        
+        if let user = AuthServive.user {
+            if !user.email.isEmpty {
+                cellTypes[0].append("account")
+            }
+        } else {
+            cellTypes.removeLast()
+        }
+        
         view.backgroundColor = UIColor.white
         navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "设置")
         backButton = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
@@ -154,13 +163,23 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
                 let controller = MineEditViewController()
                 controller.user = user.clone()
                 navigationController?.pushViewController(controller, animated: true)
+            } else {
+                LoginViewController.present(parent: self)
             }
         case "account":
-            let controller = SettingPasswordViewController()
-            controller.parentController = self
-            navigationController?.pushViewController(controller, animated: true)
+            if let _ = AuthServive.user {
+                let controller = SettingPasswordViewController()
+                controller.parentController = self
+                navigationController?.pushViewController(controller, animated: true)
+            } else {
+                LoginViewController.present(parent: self)
+            }
         case "feedback":
-            feedback()
+            if let _ = AuthServive.user {
+                feedback()
+            } else {
+                LoginViewController.present(parent: self)
+            }
         case "about":
             let controller = WebViewController()
             controller.url = Config.host + "page/about?version=" + Config.version

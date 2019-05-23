@@ -272,6 +272,10 @@ class DiscoverHeadPoetryViewController: BaseViewController {
     
     @objc
     func handleShare() {
+        if AuthServive.user == nil {
+            LoginViewController.present()
+            return
+        }
         if poetryIndex < poetrys.count {
             let content = WikiPoetryContent(
                 id: "",

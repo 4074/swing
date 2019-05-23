@@ -8,9 +8,13 @@
 
 import UIKit
 
+struct PostPoetryViewConfig {
+    let titleSpacing: CGFloat
+}
+
 class PostPoetryView: UIView {
     static let minHeight: CGFloat = 60
-    static let maxTextHeight: CGFloat = 80
+    static let maxTextHeight: CGFloat = 90
     
     var titleLabel: UILabel!
     var contentLabel: UILabel!
@@ -19,6 +23,7 @@ class PostPoetryView: UIView {
     var didSelected: ((WikiPoetryContent?) -> Void)?
     var controller: UIViewController?
     
+    var config: PostPoetryViewConfig?
     var titleSpacing: CGFloat = 4
     var insets: UIEdgeInsets = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16)
     
@@ -52,6 +57,13 @@ class PostPoetryView: UIView {
         initView()
     }
     
+    init(frame: CGRect, config: PostPoetryViewConfig) {
+        super.init(frame: frame)
+        self.config = config
+        titleSpacing = config.titleSpacing
+        initView()
+    }
+    
     required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
@@ -72,8 +84,8 @@ class PostPoetryView: UIView {
     
     func initView() {
         isUserInteractionEnabled = true
-        backgroundColor = Theme.color.selected
-        setCornerRadius(8)
+        backgroundColor = Theme.color.selected.to(target: .white, ratio: 0.4)
+        setCornerRadius(6)
         
         lineView = UIView()
         addSubview(lineView)
@@ -81,9 +93,9 @@ class PostPoetryView: UIView {
             make.leading.equalToSuperview()
             make.top.equalToSuperview()
             make.bottom.equalToSuperview()
-            make.width.equalTo(3)
+            make.width.equalTo(2)
         }
-//        lineView.backgroundColor = Theme.textColor.tint
+        lineView.backgroundColor = Theme.textColor.tint.to(target: .white, ratio: 0.3)
         
         titleLabel = UILabel()
         addSubview(titleLabel)
@@ -93,8 +105,8 @@ class PostPoetryView: UIView {
             make.top.equalToSuperview().inset(insets.top)
             make.height.equalTo(20)
         }
-        titleLabel.font = Theme.font.text.withSize(16)
-        titleLabel.textColor = Theme.textColor.dark
+        titleLabel.font = Theme.font.medium.withSize(16)
+        titleLabel.textColor = Theme.textColor.black
         
         contentLabel = UILabel()
         addSubview(contentLabel)
@@ -116,8 +128,8 @@ class PostPoetryView: UIView {
         
         let textAttributes: [NSAttributedString.Key : Any] = [
             NSAttributedString.Key.paragraphStyle: style,
-            NSAttributedString.Key.font: Theme.font.text.withSize(14),
-            NSAttributedString.Key.foregroundColor: Theme.textColor.dark
+            NSAttributedString.Key.font: Theme.font.text.withSize(15),
+            NSAttributedString.Key.foregroundColor: Theme.textColor.black
         ]
         
         return textAttributes
@@ -126,7 +138,7 @@ class PostPoetryView: UIView {
     func render(data: WikiPoetryContent?, attributes: [NSAttributedString.Key : Any] = [:], maxHeight: CGFloat? = nil) {
         dataSource = data
         let attributes = attributes.isEmpty ? PostPoetryView.getContentTextAttributes() : attributes
-        let height = PostPoetryView.computeHeight(width: frame.width, data: data, attributes: attributes, maxHeight: maxHeight)
+        let height = PostPoetryView.computeHeight(width: frame.width, data: data, attributes: attributes, maxHeight: maxHeight, config: config)
         if let p = data {
             titleLabel.text = p.title
             contentLabel.snp.updateConstraints { (make) in
@@ -152,10 +164,16 @@ class PostPoetryView: UIView {
 //        lineView.backgroundColor = Theme.color.tint
     }
     
-    static func computeHeight(width: CGFloat, data: WikiPoetryContent?, minHeight: CGFloat = minHeight, attributes: [NSAttributedString.Key : Any] = [:], maxHeight: CGFloat? = nil) -> (view: CGFloat, content: CGFloat) {
+    static func computeHeight(width: CGFloat, data: WikiPoetryContent?, minHeight: CGFloat = minHeight, attributes: [NSAttributedString.Key : Any] = [:], maxHeight: CGFloat? = nil, config: PostPoetryViewConfig? = nil) -> (view: CGFloat, content: CGFloat) {
         var height = minHeight
         var textHeight: CGFloat = 0
         let attributes = attributes.isEmpty ? PostPoetryView.getContentTextAttributes() : attributes
+        
+        var titleSpacing: CGFloat = 4
+        if let config = config {
+            titleSpacing = config.titleSpacing
+        }
+        
         if let p = data {
             let maxHeight = maxHeight ?? maxTextHeight
             textHeight = maxHeight
@@ -163,7 +181,7 @@ class PostPoetryView: UIView {
             textHeight = text.height(width: width - 32, attributes: attributes)
             textHeight = min(textHeight, maxHeight)
             
-            height = textHeight + 16 + 20 + 12
+            height = textHeight + 12 + 20 + titleSpacing + 12
         }
         return (height, textHeight)
     }

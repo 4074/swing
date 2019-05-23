@@ -190,7 +190,7 @@ class Theme {
         
         static let tint = UIColor.fromHexString("e02829") //fa605c
         
-        static let black = UIColor.fromHexString("333333")
+        static let black = UIColor.fromHexString("232323")
         static let dark = UIColor.fromHexString("484848")
         static let white = UIColor.white
         static let extraLightGray = UIColor.fromHexString("d8d8d8")

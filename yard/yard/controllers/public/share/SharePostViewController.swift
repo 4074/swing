@@ -65,7 +65,7 @@ class SharePostViewController: ShareViewController {
         
         let contentLabel = UILabel()
         var attributes = PostTableViewCell.getContentTextAttributes()
-        attributes[NSAttributedString.Key.font] = Theme.font.medium.withSize(18)
+        attributes[NSAttributedString.Key.font] = Theme.font.text.withSize(16)
         
         var contentHeight = post.content.height(width: cardView.frame.width - 32, attributes: attributes)
         contentHeight = post.content.isEmpty ? 0 : contentHeight
@@ -113,14 +113,18 @@ class SharePostViewController: ShareViewController {
         
         var poetryView: PostPoetryView?
         if let poetry = post.poetry {
-            poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: cardView.frame.width - 32, height: PostPoetryView.minHeight))
+            let config = PostPoetryViewConfig(titleSpacing: 8)
+            poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: cardView.frame.width - 32, height: PostPoetryView.minHeight), config: config)
             
-            poetryView?.titleLabel.font = Theme.font.medium.withSize(18)
+            poetryView?.backgroundColor = Theme.color.selected
+            poetryView?.titleLabel.font = Theme.font.medium.withSize(17)
             poetryView?.titleLabel.textColor = Theme.textColor.black
             poetryView?.contentLabel.numberOfLines = 0
+            
             var attributes = PostPoetryView.getContentTextAttributes()
-            attributes[NSAttributedString.Key.font] = Theme.font.medium.withSize(16)
+            attributes[NSAttributedString.Key.font] = Theme.font.text.withSize(16)
             poetryView?.contentLabel.textColor = Theme.textColor.black
+            poetryView?.lineView.isHidden = true
             poetryView?.render(data: poetry, attributes: attributes, maxHeight: 10000)
             
             cardView.addSubview(poetryView!)

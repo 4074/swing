@@ -26,7 +26,7 @@ class ImageSelectViewController: BaseViewController {
 
     func initView() {
         initNavigationBar()
-        navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.color.white.withAlphaComponent(0.8)]
+        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.color.white.withAlphaComponent(0.8)]
         backButton?.tintColor = Theme.color.white.withAlphaComponent(0.8)
         navigationBar.barTintColor = .clear
         navigationBar.setBackgroundImage(UIImage(), for: .default)
@@ -84,17 +84,17 @@ class ImageSelectViewController: BaseViewController {
 }
 
 extension ImageSelectViewController: UINavigationControllerDelegate, UIImagePickerControllerDelegate {
-    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
+    private func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
         self.dismiss(animated: true, completion: nil)
         
-        if let image = info[UIImagePickerControllerEditedImage] as? UIImage {
+        if let image = info[UIImagePickerController.InfoKey.editedImage.rawValue] as? UIImage {
             if let d = didSave {
                 view.showLoadingView()
-                d(image).then{ _ -> Void in
+                d(image).map{ _ -> Void in
                     self.imageView.image = image
                     }.catch { (error) in
                     self.toast(error: error)
-                    }.always {
+                    }.finally {
                     self.view.hideLoadingView()
                 }
             } else {

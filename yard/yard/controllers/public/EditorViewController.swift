@@ -124,7 +124,7 @@ class EditorViewController: BaseViewController {
             make.bottom.equalToSuperview()
         }
         
-        view.bringSubview(toFront: navigationBar)
+        view.bringSubviewToFront(navigationBar)
     }
     
     @objc func handleBackButton() {
@@ -148,7 +148,7 @@ class EditorViewController: BaseViewController {
     
     func handlePoetrySelected(_ data: WikiPoetrySummaryItem) {
         poetryButton.isHidden = true
-        WikiService.loadPoetryContent(data).then{ result -> Void in
+        WikiService.loadPoetryContent(data).map{ result -> Void in
             self.poetry = result
             self.poetryView.render(data: result)
             self.poetryView.snp.updateConstraints({ (make) in
@@ -163,16 +163,11 @@ class EditorViewController: BaseViewController {
         }
         
         view.showLoadingView()
-        _ = PostService.createPost(uid: user.id, content: content, images: images, imageSizes: imageSizes, poetry: poetry).then{ result -> Void in
-            self.dismiss(animated: true, completion: nil)
-            if let d = self.didCreate {
-                d(result)
-                self.uploadImage(id: result.id, urls: self.imageUrls)
-            }
+        _ = PostService.createPost(uid: user.id, content: content, images: images, imageSizes: imageSizes, poetry: poetry).map{ result -> Void in
+            self.uploadImage(id: result.id, urls: self.imageUrls)
         }.catch{ error in
-            self.toast(error: error)
-        }.always {
             self.view.hideLoadingView()
+            self.toast(error: error)
         }
     }
     
@@ -189,12 +184,21 @@ class EditorViewController: BaseViewController {
                     }
                 } catch {
                     print(error)
+                    self.toast(message: "找不到图片，换一张试试", type: .error)
+                    self.view.hideLoadingView()
                 }
             }
             
             // upload
             DispatchQueue.main.async {
-                _ = PostService.uploadImage(id: id, images: images)
+                PostService.uploadImage(id: id, images: images).map{ result -> Void in
+                    self.didCreate?(result)
+                    self.dismiss(animated: true, completion: nil)
+                    }.catch{ error in
+                        self.toast(error: error)
+                    }.finally {
+                        self.view.hideLoadingView()
+                }
             }
         }
     }
@@ -230,8 +234,8 @@ class EditorViewController: BaseViewController {
     }
     
     func presentImageBrowser(index: Int) {
-        let browser = PhotoBrowser()
-        let removePlugin = PhotoBrowserRemovePlugin()
+        let browser = JXPhotoBrowser()
+        let removePlugin = JXPhotoBrowserRemovePlugin()
         weak var weakBrowser = browser
         removePlugin.didSelected = { index in
             self.imageUrls.remove(at: index)
@@ -241,37 +245,37 @@ class EditorViewController: BaseViewController {
         }
         browser.animationType = .scale
         browser.photoBrowserDelegate = self
-        browser.plugins.append(NumberPageControlPlugin())
+//        browser.plugins.append(NumberPageControlPlugin())
         browser.plugins.append(removePlugin)
         browser.originPageIndex = index
         browser.show(from: self)
     }
 }
 
-extension EditorViewController: PhotoBrowserDelegate {
+extension EditorViewController: JXPhotoBrowserDelegate {
     
-    func numberOfPhotos(in photoBrowser: PhotoBrowser) -> Int {
+    func numberOfPhotos(in photoBrowser: JXPhotoBrowser) -> Int {
         return imageUrls.count
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, highQualityUrlForIndex index: Int) -> URL? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, highQualityUrlForIndex index: Int) -> URL? {
         return imageUrls[index]
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, rawUrlForIndex index: Int) -> URL? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, rawUrlForIndex index: Int) -> URL? {
         return nil
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, localImageForIndex index: Int) -> UIImage? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, localImageForIndex index: Int) -> UIImage? {
         return nil
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, thumbnailImageForIndex index: Int) -> UIImage? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, thumbnailImageForIndex index: Int) -> UIImage? {
         let cell = collectionView?.cellForItem(at: IndexPath(item: index, section: 0)) as? EditorCollectionViewImageCell
         return cell?.imageView.image
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, thumbnailViewForIndex index: Int) -> UIView? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, thumbnailViewForIndex index: Int) -> UIView? {
         return collectionView?.cellForItem(at: IndexPath(item: index, section: 0))
     }
 }

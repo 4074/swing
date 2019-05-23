@@ -43,7 +43,7 @@ class LogoView: UIView {
         }
         logoLabel.font = Theme.font.logo.withSize(10)
         logoLabel.textColor = logoLabelColor
-        logoLabel.text = "芸"
+        logoLabel.text = "诗"
         
         let titleLabel = UILabel()
         addSubview(titleLabel)

@@ -79,14 +79,14 @@ class ForgetViewController: BaseViewController {
     func handleSave() {
         if let email = textField.text, email.contains("@") {
             view.showLoadingView()
-            AuthServive.forget(email: email).then{ _ -> Void in
+            AuthServive.forget(email: email).map{ _ -> Void in
                 self.toast(message: "发送成功，请查收邮件", type: .success)
                 Utils.setTimeout(1, block: {
                     self.goBack()
                 })
                 }.catch{ error in
                     self.toast(error: error)
-                }.always {
+                }.finally {
                     self.view.hideLoadingView()
             }
         } else {

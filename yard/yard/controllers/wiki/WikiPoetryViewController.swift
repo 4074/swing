@@ -83,14 +83,14 @@ class WikiPoetryViewController: UIViewController {
     
     func loadData() {
         view.showLoadingView(cover: tableView)
-        WikiService.loadCollectionPoetry(collection: collection).then{ result -> Void in
+        WikiService.loadCollectionPoetry(collection: collection).map{ result -> Void in
             self.dataSource = result
             self.renderView()
             }.catch{ error in
                 self.view.showErrorView(error: error, retry: {
                     self.loadData()
                 })
-            }.always {
+            }.finally {
                 self.view.hideLoadingView()
         }
     }

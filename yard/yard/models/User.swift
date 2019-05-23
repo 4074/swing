@@ -39,6 +39,7 @@ class User: NSObject, NSCoding {
     func toLite() -> UserLite {
         return UserLite(
             id: id,
+            type: "user",
             username: username,
             avatar: avatar
         )

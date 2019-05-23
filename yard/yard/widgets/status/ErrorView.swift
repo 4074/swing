@@ -143,7 +143,7 @@ extension UIView {
         }
         
         if let widget = loadingView {
-            bringSubview(toFront: widget)
+            bringSubviewToFront(widget)
             widget.toggle(true, duration: duration)
         } else {
             let widget = addLoadingView(cover: cover)
@@ -217,7 +217,7 @@ extension UIView {
     
     private func showErrorView(error: UError, retry: (()->())? = nil, tapToHide: Bool = false) {
         if let v = uerrorView {
-            bringSubview(toFront: v)
+            bringSubviewToFront(v)
             v.show(error: error, retry: retry, tapToHide: tapToHide)
         } else {
             let v = addErrorView()
@@ -228,7 +228,7 @@ extension UIView {
     func showErrorViewMini(type: UErrorType, message: String? = nil) {
         let error = UError(type: .empty, message: message)
         if let v = uerrorView {
-            bringSubview(toFront: v)
+            bringSubviewToFront(v)
             v.showMini(error: error)
         } else {
             let v = addErrorView()
@@ -239,7 +239,7 @@ extension UIView {
     func showErrorViewMini(error: Error) {
         let error = UError(error: error)
         if let v = uerrorView {
-            bringSubview(toFront: v)
+            bringSubviewToFront(v)
             v.showMini(error: error)
         } else {
             let v = addErrorView()

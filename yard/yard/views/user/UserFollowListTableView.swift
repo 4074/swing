@@ -19,7 +19,7 @@ class UserFollowListTableView: UITableView {
     var controller: BaseViewController?
     var didFollow: ((UserForFollow, Bool) -> Promise<Void>)?
     
-    override init(frame: CGRect, style: UITableViewStyle) {
+    override init(frame: CGRect, style: UITableView.Style) {
         super.init(frame: frame, style: style)
         initView()
     }
@@ -58,9 +58,9 @@ class UserFollowListTableView: UITableView {
         self.data[index].followed = followResult
         self.reloadRows(at: [IndexPath(row: index, section: 0)], with: .none)
         
-        self.didFollow?(self.data[index], followResult).then{ _ -> Void in
+        self.didFollow?(self.data[index], followResult).map{ _ -> Void in
             
-        }.catch(execute: { (error) in
+        }.catch({ (error) in
             self.data[index].followed = !followResult
             self.reloadRows(at: [IndexPath(row: index, section: 0)], with: .none)
             self.controller?.toast(error: error)
@@ -108,7 +108,7 @@ class UserFollowListTableViewCell: TableViewSeparatorCell {
     var signatureLabel: UILabel!
     var followButton: FollowButton!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

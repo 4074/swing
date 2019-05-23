@@ -51,7 +51,7 @@ class SelectTableView: UITableView {
     var selected: String?
     var didSelect: ((String) -> Void)?
     
-    override init(frame: CGRect, style: UITableViewStyle) {
+    override init(frame: CGRect, style: UITableView.Style) {
         super.init(frame: frame, style: style)
         initView()
     }
@@ -114,7 +114,7 @@ class SelectTableViewCell: TableViewSeparatorCell {
     var titleLabel: UILabel!
     var checkLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

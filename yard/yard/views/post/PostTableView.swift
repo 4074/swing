@@ -18,7 +18,7 @@ class PostTableView: UITableView {
     var controller: UIViewController?
     var didScroll: ((UIScrollView) -> Void)?
     
-    override init(frame: CGRect, style: UITableViewStyle) {
+    override init(frame: CGRect, style: UITableView.Style) {
         super.init(frame: frame, style: style)
         initView()
     }
@@ -33,7 +33,7 @@ class PostTableView: UITableView {
         footerView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: frame.width, height: 44))
         tableFooterView = footerView
         
-        rowHeight = UITableViewAutomaticDimension
+        rowHeight = UITableView.automaticDimension
         estimatedRowHeight = 200
         separatorStyle = .none
         
@@ -95,7 +95,7 @@ class PostTableView: UITableView {
             return item.id == actionView.post.id
         }) {
             if actionView.like {
-                posts[index].likes.append(UserLite(id: user.id, username: user.username, avatar: user.avatar))
+                posts[index].likes.append(UserLite(id: user.id, type: "user", username: user.username, avatar: user.avatar))
             } else {
                 if let i = posts[index].likes.firstIndex(where: { (u) -> Bool in
                     u.id == user.id

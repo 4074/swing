@@ -47,12 +47,14 @@ struct FavoriteItem {
 
 struct UserLite {
     var id: Int
+    var type: String
     var username: String
     var avatar: String
     
     static func parse(json: JSON) -> UserLite {
         return UserLite(
             id: json["id"].intValue,
+            type: json["type"].stringValue,
             username: json["username"].stringValue,
             avatar: json["avatar"].stringValue
         )

@@ -33,23 +33,23 @@ class USegmentedControl: UISegmentedControl {
     func setStyle(_ colors: (normal: UIColor, selected: UIColor)) {
         self.clipsToBounds = true
         
-        self.setBackgroundImage(self.getBackgroundImage(UIControlState(), colors: colors), for: UIControlState(), barMetrics: .default)
+        self.setBackgroundImage(self.getBackgroundImage(UIControl.State(), colors: colors), for: UIControl.State(), barMetrics: .default)
         self.setBackgroundImage(self.getBackgroundImage(.selected, colors: colors), for: .selected, barMetrics: .default)
         
-        self.setDividerImage(UIImage(), forLeftSegmentState: UIControlState(), rightSegmentState: UIControlState(), barMetrics: .default)
+        self.setDividerImage(UIImage(), forLeftSegmentState: UIControl.State(), rightSegmentState: UIControl.State(), barMetrics: .default)
         
-        self.setTitleTextAttributes([NSAttributedStringKey.foregroundColor: Theme.textColor.gray], for: UIControlState())
+        self.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.gray], for: UIControl.State())
         
-        self.setTitleTextAttributes([NSAttributedStringKey.foregroundColor: Theme.textColor.black], for: .selected)
+        self.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.black], for: .selected)
     }
     
-    func getBackgroundImage(_ state: UIControlState, colors: (normal: UIColor, selected: UIColor)) -> UIImage {
+    func getBackgroundImage(_ state: UIControl.State, colors: (normal: UIColor, selected: UIColor)) -> UIImage {
         let height = self.frame.height == 0 ? 32 : self.frame.height
         let lineHeight: CGFloat = 0.4
         
         var color = colors.selected.cgColor
             
-        if state == UIControlState() {
+        if state == UIControl.State() {
             color = colors.normal.cgColor
         }
         

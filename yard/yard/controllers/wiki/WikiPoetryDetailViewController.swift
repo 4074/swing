@@ -70,18 +70,18 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     }
     
     func listen() {
-        NotificationCenter.default.addObserver(self, selector: #selector(handleNotification(sender:)), name: NSNotification.Name.UIApplicationDidEnterBackground, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(handleNotification(sender:)), name: NSNotification.Name.UIApplicationWillEnterForeground, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(handleNotification(sender:)), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(handleNotification(sender:)), name: UIApplication.willEnterForegroundNotification, object: nil)
     }
     
     @objc
     func handleNotification(sender: Notification) {
-        if sender.name == NSNotification.Name.UIApplicationDidEnterBackground {
+        if sender.name == UIApplication.didEnterBackgroundNotification {
             if let d = readStartAt {
                 readDuration += Int(Date().timeIntervalSince(d))
                 readStartAt = nil
             }
-        } else if sender.name == NSNotification.Name.UIApplicationWillEnterForeground {
+        } else if sender.name == UIApplication.willEnterForegroundNotification {
             if dataDidLoad {
                 readStartAt = Date()
             }
@@ -132,7 +132,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     
     func loadData() {
         scrollView.showLoadingView()
-        WikiService.loadPoetryDetail(poetry).then{ result -> Void in
+        WikiService.loadPoetryDetail(poetry).map{ result -> Void in
             self.dataSource = result
             self.dataDidLoad = true
             self.renderView()
@@ -140,7 +140,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
                 self.scrollView.showErrorView(error: error, retry: {
                     self.loadData()
                 })
-            }.always {
+            }.finally {
             self.scrollView.hideLoadingView()
         }
     }
@@ -193,9 +193,9 @@ class WikiPoetryDetailViewController: InputEditorViewController {
             make.height.equalTo(commentListView.frame.height)
         }
         
-        view.bringSubview(toFront: inputEditorMaskView)
-        view.bringSubview(toFront: inputEditor)
-        view.bringSubview(toFront: actionView)
+        view.bringSubviewToFront(inputEditorMaskView)
+        view.bringSubviewToFront(inputEditor)
+        view.bringSubviewToFront(actionView)
         toggleDescriptionTextView()
     }
     
@@ -307,6 +307,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
                 dataSource.info.likes.append(
                     UserLite(
                         id: user.id,
+                        type: "user",
                         username: user.username,
                         avatar: user.avatar
                     )
@@ -331,16 +332,16 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         self.present(controller, animated: true, completion: nil)
     }
     
-    func getTextAttributes(textView: UITextView) -> [NSAttributedStringKey : Any] {
+    func getTextAttributes(textView: UITextView) -> [NSAttributedString.Key : Any] {
         let style = NSMutableParagraphStyle()
         style.paragraphSpacing = 8
         style.lineSpacing = 4
         style.alignment = .justified
         
         return [
-            NSAttributedStringKey.paragraphStyle: style,
-            NSAttributedStringKey.font: textView.font!,
-            NSAttributedStringKey.foregroundColor: textView.textColor!
+            NSAttributedString.Key.paragraphStyle: style,
+            NSAttributedString.Key.font: textView.font!,
+            NSAttributedString.Key.foregroundColor: textView.textColor!
         ]
     }
     
@@ -404,13 +405,13 @@ class WikiPoetryDetailViewController: InputEditorViewController {
                 uid: user.id,
                 pid: dataSource.content.id,
                 content: text
-                ).then{ comment -> Void in
+                ).map{ comment -> Void in
                     self.inputEditor.textView.text = ""
                     self.toast(message: "发送成功")
                     self.updateComment(comment: comment)
                 }.catch { (error) in
                     self.toast(message: "发送失败")
-                }.always {
+                }.finally {
                     self.inputEditorMaskView.isHidden = true
             }
         }

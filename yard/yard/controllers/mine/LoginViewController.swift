@@ -148,7 +148,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         tipsTextView.clipsToBounds = true
         tipsTextView.textAlignment = .center
         tipsTextView.linkTextAttributes = [
-            NSAttributedStringKey.foregroundColor.rawValue: Theme.textColor.link
+            NSAttributedString.Key.foregroundColor: Theme.textColor.link
         ]
         tipsTextView.delegate = self
         
@@ -156,12 +156,12 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         tipsStyle.alignment = .center
         
         let tips = NSMutableAttributedString(string: "注册即代表同意 诗芸使用协议、隐私政策", attributes: [
-            NSAttributedStringKey.foregroundColor: Theme.textColor.gray,
-            NSAttributedStringKey.font: Theme.font.text.withSize(14),
-            NSAttributedStringKey.paragraphStyle: tipsStyle
+            NSAttributedString.Key.foregroundColor: Theme.textColor.gray,
+            NSAttributedString.Key.font: Theme.font.text.withSize(14),
+            NSAttributedString.Key.paragraphStyle: tipsStyle
             ])
-        tips.addAttribute(NSAttributedStringKey.link, value: "agreement:login", range: NSRange(location: 8, length: 7))
-        tips.addAttribute(NSAttributedStringKey.link, value: "privacy:login", range: NSRange(location: 15, length: 4))
+        tips.addAttribute(NSAttributedString.Key.link, value: "agreement:login", range: NSRange(location: 8, length: 7))
+        tips.addAttribute(NSAttributedString.Key.link, value: "privacy:login", range: NSRange(location: 15, length: 4))
         tipsTextView.attributedText = tips
         
         usernameTextField = UITextField(frame: CGRect(origin: CGPoint.zero, size: CGSize(width: DeviceInfo.resolution.width, height: 36)))
@@ -419,11 +419,11 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func login(username: String, password: String) {
         view.showLoadingView()
-        _ = AuthServive.login(username: username, password: password).then { user -> Void in
+        _ = AuthServive.login(username: username, password: password).map{ user -> Void in
             self.handleLoginSuccess(user: user)
-            }.catch(execute: { (error) in
+            }.catch({ (error) in
                 self.toast(message: error.localizedDescription, type: .error)
-            }).always {
+            }).finally {
                 self.view.hideLoadingView()
         }
     }
@@ -449,6 +449,22 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
                 }
                 
             }) { (result, error) in
+                self.toast(message: "QQ登录失败，试试其他方式", type: .error)
+                print("fail")
+            }
+        } else if target == .Weibo {
+            OpenShare.weiboAuth("诗芸", redirectURI: Share.WeiboRedirectURI, success: { (result) in
+                if let r = result {
+                    var data = [String: String]()
+                    for (k, v) in r {
+                        if let s = v as? String {
+                            data[k.description] = s
+                        }
+                    }
+                    self.loginWithSocial(type: target.rawValue, data: data)
+                }
+            }) { (result, error) in
+                self.toast(message: "微博登录失败，试试其他方式", type: .error)
                 print("fail")
             }
         }
@@ -456,18 +472,18 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func loginWithSocial(type: String, data: [String: String]) {
         view.showLoadingView()
-        _ = AuthServive.loginWithSocial(type: type, data: data).then { user -> Void in
+        _ = AuthServive.loginWithSocial(type: type, data: data).map{ user -> Void in
             self.handleLoginSuccess(user: user)
-            }.catch(execute: { (error) in
+            }.catch({ (error) in
                 self.toast(message: error.localizedDescription, type: .error)
-            }).always {
+            }).finally {
                 self.view.hideLoadingView()
         }
     }
     
     func sendCode(mobile: String) {
         codeView.textField.becomeFirstResponder()
-        AuthServive.sendCode(mobile: mobile, type: "login").then { _ -> Void in
+        AuthServive.sendCode(mobile: mobile, type: "login").map{ _ -> Void in
             self.renderCodeButton()
             }.catch{ error in
                 self.toast(error: error)
@@ -494,11 +510,11 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func register(mobile: String, code: String) {
         view.showLoadingView()
-        _ = AuthServive.register(mobile: mobile, code: code).then { user -> Void in
+        _ = AuthServive.register(mobile: mobile, code: code).map{ user -> Void in
             self.handleLoginSuccess(user: user)
-            }.catch(execute: { (error) in
+            }.catch({ (error) in
                 self.toast(message: error.localizedDescription, type: .error)
-            }).always {
+            }).finally {
                 self.view.hideLoadingView()
         }
     }
@@ -723,7 +739,9 @@ class SocialLoginView: UIView {
             
             button.layer.opacity = 0.8
             button.backgroundColor = item.color
-            button.setImage(item.image?.resize(to: CGSize(width: buttonSize.width * 0.6, height: buttonSize.height * 0.6)), for: .normal)
+            let buttonImage = item.image?.resize(to: CGSize(width: buttonSize.width * 0.6, height: buttonSize.height * 0.6))
+            button.setImage(buttonImage, for: .normal)
+            button.setImage(Shaper.setImageColor(image: buttonImage, color: UIColor.white.withAlphaComponent(0.8)), for: .highlighted)
             button.setCornerRadius(buttonSize.width / 2)
             button.tag = index
             button.addTarget(self, action: #selector(handle(sender:)), for: .touchUpInside)

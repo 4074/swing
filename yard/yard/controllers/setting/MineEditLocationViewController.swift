@@ -21,9 +21,11 @@ class MineEditLocationViewController: GroupSelectViewController {
     
     func loadData() {
         view.showLoadingView(cover: tableView)
-        MineService.loadProvince().then{ result -> Void in
+        MineService.loadProvince().map{ result -> Void in
             self.tableView.data = result
-            }.always {
+            }.catch{ error in
+                
+            }.finally {
             self.view.hideLoadingView()
         }
     }

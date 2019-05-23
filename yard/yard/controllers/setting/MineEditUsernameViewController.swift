@@ -23,11 +23,11 @@ class MineEditUsernameViewController: TextEditViewController {
     }
     
     func loadEditable() {
-        MineService.loadUsernameEditable(id: user.id).then{ result -> Void in
+        MineService.loadUsernameEditable(id: user.id).map{ result -> Void in
             self.editable = result.editable
             if !result.editable {
                 let attributedText = NSMutableAttributedString(string: self.tips + "，" + result.message, attributes: [:])
-                attributedText.addAttributes([NSAttributedStringKey.foregroundColor: Theme.textColor.red], range: NSRange(location: self.tips.count + 1, length: result.message.count))
+                attributedText.addAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.red], range: NSRange(location: self.tips.count + 1, length: result.message.count))
                 self.tipsLabel.attributedText = attributedText
                 
                 self.doneButton.isEnabled = false
@@ -45,12 +45,12 @@ class MineEditUsernameViewController: TextEditViewController {
     
     func saveUser(key: String, value: String) {
         view.showLoadingView()
-        MineService.saveUserInfo(id: user.id, key: key, value: value).then{ result -> Void in
+        MineService.saveUserInfo(id: user.id, key: key, value: value).map{ result -> Void in
             self.didUserChange?(result)
             self.navigationController?.popViewController(animated: true)
             }.catch{ error in
                 self.toast(error: error)
-            }.always {
+            }.finally {
                 self.view.hideLoadingView()
         }
     }

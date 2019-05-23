@@ -28,7 +28,7 @@ class WikiService {
     ]
     
     static func loadMeta() -> Promise<WikiMeta> {
-        return Request.post(urls["meta"]!).then{ response -> WikiMeta in
+        return Request.post(urls["meta"]!).map{ response -> WikiMeta in
             var group: [(key: String, title: String)] = []
             for (_, item) in response["group"] {
                 group.append((item["key"].stringValue, item["title"].stringValue))
@@ -39,7 +39,7 @@ class WikiService {
     }
     
     static func loadAuthorGroup() -> Promise<[WikiAuthorGroup]> {
-        return Request.post(urls["group"]!, params: ["type": "author"]).then{ response -> [WikiAuthorGroup] in
+        return Request.post(urls["group"]!, params: ["type": "author"]).map{ response -> [WikiAuthorGroup] in
             var author = [WikiAuthorGroup]()
             for (_, item) in response["group"] {
                 if let letter = item["letter"].string {
@@ -64,7 +64,7 @@ class WikiService {
     }
     
     static func loadGroup(type: String) -> Promise<[WikiCollectionGroup]> {
-        return Request.post(urls["group"]!, params: ["type": type]).then{ response -> [WikiCollectionGroup] in
+        return Request.post(urls["group"]!, params: ["type": type]).map{ response -> [WikiCollectionGroup] in
             var collection = [WikiCollectionGroup]()
             
             for (_, item) in response["group"] {
@@ -91,7 +91,7 @@ class WikiService {
     }
     
     static func loadCollectionPoetry(collection: WikiCollectionItem) -> Promise<[WikiCollectionPoetryGroup]> {
-        return Request.post(urls["poetry_by_collection"]!, params: ["id": collection.id]).then{ response -> [WikiCollectionPoetryGroup] in
+        return Request.post(urls["poetry_by_collection"]!, params: ["id": collection.id]).map{ response -> [WikiCollectionPoetryGroup] in
             var result = [WikiCollectionPoetryGroup]()
             
             for (_, group) in response {
@@ -119,12 +119,12 @@ class WikiService {
         }
     }
     
-    static func loadAuthorPoetry(_ author: WikiAuthorGroupItem) -> Promise<[WikiPoetrySummaryItem]> {
-        return Request.post(urls["poetry"]!, params: ["author": author.name]).then{ response -> [WikiPoetrySummaryItem] in
-            var result = [WikiPoetrySummaryItem]()
+    static func loadAuthorPoetry(_ author: WikiAuthorGroupItem) -> Promise<(list: [WikiPoetrySummaryItem], author: WikiAuthorGroupItem)> {
+        return Request.post(urls["poetry"]!, params: ["author": author.name]).map{ response -> (list: [WikiPoetrySummaryItem], author: WikiAuthorGroupItem) in
+            var list = [WikiPoetrySummaryItem]()
             
-            for (_, item) in response {
-                result.append(
+            for (_, item) in response["list"] {
+                list.append(
                     WikiPoetrySummaryItem(
                         id: item["_id"].stringValue,
                         title: item["title"].stringValue,
@@ -135,12 +135,14 @@ class WikiService {
                 )
             }
             
-            return result
+            let author = WikiAuthorGroupItem.parse(json: response["author"])
+            
+            return (list, author)
         }
     }
     
     static func loadPoetryDetail(_ poetry: WikiPoetrySummaryItem) -> Promise<WikiPoetry> {
-        return Request.post(urls["poetry_detail"]!, params: ["id": poetry.id]).then{ response -> WikiPoetry in
+        return Request.post(urls["poetry_detail"]!, params: ["id": poetry.id]).map{ response -> WikiPoetry in
             let content = response["content"]
             var paragraghs = [String]()
             
@@ -190,7 +192,7 @@ class WikiService {
     }
     
     static func loadPoetryContent(_ poetry: WikiPoetrySummaryItem) -> Promise<WikiPoetryContent> {
-        return Request.post(urls["poetry_content"]!, params: ["id": poetry.id]).then{ response -> WikiPoetryContent in
+        return Request.post(urls["poetry_content"]!, params: ["id": poetry.id]).map{ response -> WikiPoetryContent in
             let content = response["content"]
             return WikiPoetryContent.parse(json: content)
         }
@@ -209,7 +211,7 @@ class WikiService {
     }
     
     static func search(keyword: String) -> Promise<(authors: [WikiAuthorGroupItem], poetrys: [WikiPoetrySummaryItem])> {
-        return Request.post(urls["search"]!, params: ["keyword": keyword]).then{ response -> (authors: [WikiAuthorGroupItem], poetrys: [WikiPoetrySummaryItem]) in
+        return Request.post(urls["search"]!, params: ["keyword": keyword]).map{ response -> (authors: [WikiAuthorGroupItem], poetrys: [WikiPoetrySummaryItem]) in
             var authors = [WikiAuthorGroupItem]()
             var poetrys = [WikiPoetrySummaryItem]()
             
@@ -243,7 +245,7 @@ class WikiService {
     }
     
     static func likePoetry(uid: Int, pid: String, like: Bool) -> Promise<Bool> {
-        return Request.post(urls["like"]!, params: ["uid": uid, "pid": pid, "like": like, "time": Utils.getTimestamp()]).then{ response -> Bool in
+        return Request.post(urls["like"]!, params: ["uid": uid, "pid": pid, "like": like, "time": Utils.getTimestamp()]).map{ response -> Bool in
             print(response)
             return true
         }
@@ -251,14 +253,14 @@ class WikiService {
     
     static func commentPoetry(uid: Int, pid: String, content: String) -> Promise<Comment> {
         let time = Utils.getTimestamp()
-        return Request.post(urls["comment"]!, params: ["uid": uid, "pid": pid, "content": content, "time": time]).then{ response -> Comment in
+        return Request.post(urls["comment"]!, params: ["uid": uid, "pid": pid, "content": content, "time": time]).map{ response -> Comment in
             let comment = response["comment"]
             return Comment.parse(json: comment)
         }
     }
     
     static func loadModify(params: [String: Any]) -> Promise<[PoetryModify]> {
-        return Request.post(urls["modifyList"]!, params: params).then{ response -> [PoetryModify] in
+        return Request.post(urls["modifyList"]!, params: params).map{ response -> [PoetryModify] in
             var list = [PoetryModify]()
             for (_, item) in response["list"] {
                 list.append(PoetryModify.parse(json: item))
@@ -270,7 +272,7 @@ class WikiService {
     
     static func createModify(uid: Int, pid: String, content: String) -> Promise<Void> {
         let date = Utils.getTimestamp()
-        return Request.post(urls["modify"]!, params: ["uid": uid, "pid": pid, "content": content, "date": date]).then{ response -> Void in }
+        return Request.post(urls["modify"]!, params: ["uid": uid, "pid": pid, "content": content, "date": date]).map{ response -> Void in }
     }
     
     static func getIconColorForCollection(collection: WikiCollectionItem) -> ((light: UIColor, dark: UIColor)?) {

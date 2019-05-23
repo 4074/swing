@@ -78,7 +78,7 @@ class MineEditMobileViewController: TextEditViewController {
     func sendCode(mobile: String) {
         codeTextField.text = ""
         codeTextField.becomeFirstResponder()
-        AuthServive.sendCode(mobile: mobile, type: "bind").then { _ -> Void in
+        AuthServive.sendCode(mobile: mobile, type: "bind").map{ _ -> Void in
             self.renderCodeButton()
             }.catch{ error in
                 self.toast(error: error)
@@ -128,14 +128,14 @@ class MineEditMobileViewController: TextEditViewController {
             
             view.showLoadingView()
             doneButton.isEnabled = false
-            MineService.saveUserInfo(id: user.id, key: "mobile", value: mobile, old: code).then{ result -> Void in
+            MineService.saveUserInfo(id: user.id, key: "mobile", value: mobile, old: code).map{ result -> Void in
                 AuthServive.user = result
                 _ = AuthServive.user?.save()
                 self.navigationController?.popViewController(animated: true)
                 }.catch{ error in
                     self.toast(error: error)
                     self.doneButton.isEnabled = true
-                }.always{
+                }.finally {
                     self.view.hideLoadingView()
             }
             

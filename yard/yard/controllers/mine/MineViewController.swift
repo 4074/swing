@@ -116,7 +116,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.top.equalTo(tableView).offset(188)
         }
         
-        view.bringSubview(toFront: navigationBar)
+        view.bringSubviewToFront(navigationBar)
     }
     
     func initTableHeaderView() {
@@ -213,7 +213,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             if dataSource == nil {
                 view.showLoadingView()
             }
-            MineService.loadUserSummary(id: user.id).then{ result -> Void in
+            MineService.loadUserSummary(id: user.id).map{ result -> Void in
                 self.dataSource = result
                 }.catch{ error in
                     if self.dataSource == nil {
@@ -221,7 +221,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
                             self.loadData()
                         })
                     }
-                }.always {
+                }.finally {
                 self.loading = false
                 self.view.hideLoadingView()
             }
@@ -319,7 +319,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
                 let from = summary.follow.from
                 let to = summary.follow.to
                 let upText = NSMutableAttributedString(string: "\(to) 人关注我", attributes: [:])
-                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 0, length: String(to).count))
+                upText.addAttribute(NSAttributedString.Key.font, value: Theme.font.text.withSize(18), range: NSRange(location: 0, length: String(to).count))
                 cell.upLabel.attributedText = upText
                 cell.downLabel.text = "已关注\(from)人"
             }
@@ -337,7 +337,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
                 let list = summary.favorite.list
                 let poetry = summary.favorite.poetry
                 let upText = NSMutableAttributedString(string: "创建 \(list) 个诗单", attributes: [:])
-                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 3, length: String(list).count))
+                upText.addAttribute(NSAttributedString.Key.font, value: Theme.font.text.withSize(18), range: NSRange(location: 3, length: String(list).count))
                 cell.upLabel.attributedText = upText
                 cell.downLabel.text = "收录\(poetry)首诗词"
             }
@@ -355,7 +355,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
                 let success = summary.modify.success
                 let total = summary.modify.total
                 let upText = NSMutableAttributedString(string: "\(success) 次被采纳", attributes: [:])
-                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 0, length: String(success).count))
+                upText.addAttribute(NSAttributedString.Key.font, value: Theme.font.text.withSize(18), range: NSRange(location: 0, length: String(success).count))
                 cell.upLabel.attributedText = upText
                 cell.downLabel.text = "共提交\(total)次勘误"
             }
@@ -372,7 +372,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             if let summary = dataSource {
                 let history = summary.history
                 let upText = NSMutableAttributedString(string: "本周 \(history) 首诗词", attributes: [:])
-                upText.addAttribute(NSAttributedStringKey.font, value: Theme.font.text.withSize(18), range: NSRange(location: 3, length: String(history).count))
+                upText.addAttribute(NSAttributedString.Key.font, value: Theme.font.text.withSize(18), range: NSRange(location: 3, length: String(history).count))
                 cell.centerLabel.attributedText = upText
             }
             

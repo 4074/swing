@@ -80,7 +80,7 @@ class TextEditViewController: BaseViewController {
     
     @objc
     func handleDoneButton() {
-        didChange?(textField.text ?? "").then{ _ -> Void in
+        didChange?(textField.text ?? "").map{ _ -> Void in
             self.navigationController?.popViewController(animated: true)
         }.catch{ error in
             self.toast(error: error)

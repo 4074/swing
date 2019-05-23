@@ -10,6 +10,7 @@ import UIKit
 import SwiftyJSON
 import SwiftDate
 import Regex
+import CommonCrypto
 
 class Utils {
     /**
@@ -31,20 +32,21 @@ class Utils {
      - returns: alert
      */
     @discardableResult
-    static func alert(_ title: String, message: String?, controller: UIViewController, sure: (()->Void)? = nil, cancel: (()->Void)? = nil, style: UIAlertController.Style = .alert) -> UIAlertController {
+    static func alert(_ title: String, message: String?, controller: UIViewController, sure: (()->Void)? = nil, cancel: (()->Void)? = nil, text: (done: String, cancel: String) = ("确定", "取消"), style: UIAlertController.Style = .actionSheet) -> UIAlertController {
         let alertController = UIAlertController(title: title, message: message, preferredStyle: style)
         
-        let OKAction = UIAlertAction(title: "确定", style: .destructive) {
+        let OKAction = UIAlertAction(title: text.done, style: .destructive) {
             action in
             if sure != nil {
                 sure!()
             }
         }
         if let ca = cancel {
-            let cancelAction = UIAlertAction(title: "取消", style: .default) {
+            let cancelAction = UIAlertAction(title: text.cancel, style: .cancel) {
                 action in
                 ca()
             }
+            alertController.view.tintColor = UIView().tintColor
             alertController.addAction(cancelAction)
         }
         
@@ -201,6 +203,21 @@ public class TouchThroughTableView: UITableView {
 //    }
 }
 
+extension String {
+    func md5() -> String {
+        let messageData = self.data(using:.utf8)!
+        var digestData = Data(count: Int(CC_MD5_DIGEST_LENGTH))
+        
+        _ = digestData.withUnsafeMutableBytes {digestBytes in
+            messageData.withUnsafeBytes {messageBytes in
+                CC_MD5(messageBytes, CC_LONG(messageData.count), digestBytes)
+            }
+        }
+        
+        return digestData.map { String(format: "%02hhx", $0) }.joined()
+    }
+}
+
 extension UIColor {
     func change(ratio: CGFloat) -> UIColor {
         var s_red: CGFloat = 0, s_green: CGFloat = 0, s_blue: CGFloat = 0, s_alpha: CGFloat = 0
@@ -217,7 +234,7 @@ extension UIColor {
 
 
 extension String {
-    public func height(width: CGFloat, attributes: [NSAttributedStringKey: Any]) -> CGFloat {
+    public func height(width: CGFloat, attributes: [NSAttributedString.Key: Any]) -> CGFloat {
         let constraintRect = CGSize(width: width, height: .greatestFiniteMagnitude)
         let boundingBox = self.boundingRect(with: constraintRect, options: .usesLineFragmentOrigin, attributes: attributes, context: nil)
         
@@ -263,9 +280,17 @@ enum WidthType {
         case .small(let minV, let maxV):
             return (minV: minV, maxV: maxV, size: max(60, minV * maxV / pow(1664, 2) * 150))
         case .middle(let minV, let maxV):
-            return (minV: minV / 2, maxV: maxV / 2, size: max(60, ((minV / 2) * (maxV / 2)) / pow(4990 / 2, 2) * 300))
+            let a = (minV / 2) * (maxV / 2)
+            let b: CGFloat = pow(4990 / 2, 2)
+            let c = a / b * 300
+            let d = max(60, c)
+            return (minV/2, maxV/2, d)
         case .large(let minV, let maxV):
-            return (minV: minV / 4, maxV: maxV / 4, size: max(100, ((minV / 4) * (maxV / 4)) / pow(10240 / 4, 2) * 300))
+            let a = (minV / 4) * (maxV / 4)
+            let b: CGFloat = pow(10240 / 4, 2)
+            let c = a / b * 300
+            let d = max(100, c)
+            return (minV: minV / 4, maxV: maxV / 4, size: d)
         case .giant(let minV, let maxV):
             let multiple = ((maxV / 1280) == 0) ? 1 : (maxV / 1280)
             return (minV: minV / multiple, maxV: maxV / multiple, size: max(100, ((minV / multiple) * (maxV / multiple)) / pow(2560, 2) * 300))
@@ -318,7 +343,7 @@ enum SizeType {
 
 extension UIImage {
     public func compressedImage() -> UIImage {
-        if let imgData = UIImageJPEGRepresentation(self, 1) {
+        if let imgData = self.jpegData(compressionQuality: 1) {
             let imgFileSize = imgData.count
             print("origin file size: \(imgFileSize)")
             
@@ -335,7 +360,7 @@ extension UIImage {
     }
     
     public func compressedData() -> Data? {
-        if let imgData = UIImageJPEGRepresentation(self, 1) {
+        if let imgData = self.jpegData(compressionQuality: 1) {
             let imgFileSize = imgData.count
             print("origin file size: \(imgFileSize)")
             
@@ -374,12 +399,12 @@ extension UIImage {
     public func compressTo(size: CGFloat) -> Data? {
         var compression: CGFloat = 1.0
         let maxCompression: CGFloat = 0.1
-        guard var data = UIImageJPEGRepresentation(self, compression) else {
+        guard var data = self.jpegData(compressionQuality: compression) else {
             return nil
         }
         while CGFloat(data.count) > size && compression > maxCompression {
             compression -= 0.1
-            if let temp = UIImageJPEGRepresentation(self, compression) {
+            if let temp = self.jpegData(compressionQuality: compression) {
                 data = temp
             } else {
                 return data

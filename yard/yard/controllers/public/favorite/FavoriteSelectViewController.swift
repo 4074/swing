@@ -39,9 +39,9 @@ class FavoriteSelectViewController: BaseViewController {
         _ = Shaper.addCloseButton(navigationBar, action: #selector(close))
         doneButton = UIBarButtonItem(title: "完成", style: .plain, target: self, action: #selector(done))
         doneButton.tintColor = Theme.textColor.lightGray
-        doneButton.setTitleTextAttributes([NSAttributedStringKey.font : Theme.font.text.withSize(16)], for: .normal)
-        doneButton.setTitleTextAttributes([NSAttributedStringKey.font : Theme.font.text.withSize(16)], for: .selected)
-        doneButton.setTitleTextAttributes([NSAttributedStringKey.font : Theme.font.text.withSize(16)], for: .focused)
+        doneButton.setTitleTextAttributes([NSAttributedString.Key.font : Theme.font.text.withSize(16)], for: .normal)
+        doneButton.setTitleTextAttributes([NSAttributedString.Key.font : Theme.font.text.withSize(16)], for: .selected)
+        doneButton.setTitleTextAttributes([NSAttributedString.Key.font : Theme.font.text.withSize(16)], for: .focused)
         navigationBar.topItem?.rightBarButtonItem = doneButton
         
         tableView = UITableView()
@@ -111,7 +111,7 @@ class FavoriteSelectViewController: BaseViewController {
             return
         }
         
-        MineService.loadPoetryFavoriteList(uid: user.id).then{ result -> Void in
+        MineService.loadPoetryFavoriteList(uid: user.id).map{ result -> Void in
             self.favoriteList = result
             for (index, item) in result.enumerated() {
                 if item.pids.contains(self.pid) {
@@ -194,7 +194,7 @@ class FavoriteSelectTableViewCell: TableViewSeparatorCell {
     var lockLabel: UILabel!
     var selectLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

@@ -18,7 +18,7 @@ class WikiAuthorTableView: UITableView {
     
     var didSelected: ((_ data: WikiAuthorGroupItem, _ cell: WikiAuthorTableViewCell) -> Void)?
     
-    override init(frame: CGRect, style: UITableViewStyle) {
+    override init(frame: CGRect, style: UITableView.Style) {
         super.init(frame: frame, style: style)
         initView()
     }
@@ -102,7 +102,7 @@ class WikiAuthorTableViewCell: UITableViewCell {
         }
     }
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

@@ -67,9 +67,9 @@ class FavoriteEditorViewController: BaseViewController {
         _ = Shaper.addCloseButton(navigationBar, action: #selector(close))
         doneButton = UIBarButtonItem(title: "完成", style: .plain, target: self, action: #selector(done))
         doneButton.tintColor = Theme.textColor.lightGray
-        doneButton.setTitleTextAttributes([NSAttributedStringKey.font : Theme.font.text.withSize(16)], for: .normal)
-        doneButton.setTitleTextAttributes([NSAttributedStringKey.font : Theme.font.text.withSize(16)], for: .selected)
-        doneButton.setTitleTextAttributes([NSAttributedStringKey.font : Theme.font.text.withSize(16)], for: .focused)
+        doneButton.setTitleTextAttributes([NSAttributedString.Key.font : Theme.font.text.withSize(16)], for: .normal)
+        doneButton.setTitleTextAttributes([NSAttributedString.Key.font : Theme.font.text.withSize(16)], for: .selected)
+        doneButton.setTitleTextAttributes([NSAttributedString.Key.font : Theme.font.text.withSize(16)], for: .focused)
         navigationBar.topItem?.rightBarButtonItem = doneButton
         
         tableView = TouchThroughTableView()
@@ -103,7 +103,7 @@ class FavoriteEditorViewController: BaseViewController {
             make.top.equalToSuperview().inset(16)
             make.height.equalTo(24)
         }
-        nameTextField.attributedPlaceholder = NSAttributedString(string: "诗单标题", attributes: [NSAttributedStringKey.foregroundColor: UIColor.lightGray])
+        nameTextField.attributedPlaceholder = NSAttributedString(string: "诗单标题", attributes: [NSAttributedString.Key.foregroundColor: UIColor.lightGray])
         nameTextField.font = Theme.font.bold.withSize(18)
         nameTextField.addTarget(self, action: #selector(handleNameChange), for: .editingChanged)
         
@@ -245,12 +245,14 @@ class FavoriteEditorViewController: BaseViewController {
             return
         }
         view.showLoadingView(cover: tableView)
-        MineService.removePoetryFavorite(source: item).then{ _ -> Void in
+        MineService.removePoetryFavorite(source: item).map{ _ -> Void in
             if let d = self.didSave {
                 d(item, true)
             }
             self.close()
-        }.always {
+            }.catch{ error in
+                
+            }.finally {
             self.view.hideLoadingView()
         }
     }
@@ -261,13 +263,15 @@ class FavoriteEditorViewController: BaseViewController {
             return
         }
         view.showLoadingView(cover: tableView)
-        MineService.savePoetryFavorite(source: item).then{ result -> Void in
+        MineService.savePoetryFavorite(source: item).map{ result -> Void in
             self.dataSource = result
             if let d = self.didSave {
                 d(result, false)
             }
             self.close()
-        }.always {
+            }.catch{ error in
+                
+            }.finally {
             self.view.hideLoadingView()
         }
     }

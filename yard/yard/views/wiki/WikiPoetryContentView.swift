@@ -14,6 +14,7 @@ class WikiPoetryContentView: UIView {
     var authorLabel: UILabel!
     var textView: UITextView!
     var dataSource: WikiPoetryContent!
+    var contentFont: UIFont = Theme.font.text.withSize(16)
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -86,7 +87,7 @@ class WikiPoetryContentView: UIView {
         
         textView = UITextView()
         textView.isEditable = false
-        textView.setFont(Theme.font.text.withSize(16))
+        textView.setFont(contentFont)
         textView.setTextColor(Theme.textColor.black)
         textView.textContainerInset = .zero
         textView.contentInset = .zero
@@ -103,10 +104,10 @@ class WikiPoetryContentView: UIView {
         } else {
             style.alignment = .center
         }
-        let textAttributes: [NSAttributedStringKey : Any] = [
-            NSAttributedStringKey.paragraphStyle: style,
-            NSAttributedStringKey.font: textView.font!,
-            NSAttributedStringKey.foregroundColor: textView.textColor!
+        let textAttributes: [NSAttributedString.Key : Any] = [
+            NSAttributedString.Key.paragraphStyle: style,
+            NSAttributedString.Key.font: textView.font!,
+            NSAttributedString.Key.foregroundColor: textView.textColor!
         ]
         let text = dataSource.paragraghs.joined(separator: "\n")
         textView.attributedText = NSAttributedString(string: text, attributes: textAttributes)

@@ -54,7 +54,7 @@ class WikiCommentListView: UIView {
         tableView.separatorColor = Theme.color.grayBorder
         tableView.isScrollEnabled = false
         
-        self.bringSubview(toFront: lineView)
+        self.bringSubviewToFront(lineView)
     }
 
     func getHeight() -> CGFloat {

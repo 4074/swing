@@ -26,7 +26,9 @@ class WikiAuthorViewController: BaseViewController {
         super.viewDidLoad()
 
         initView()
-        renderView()
+        if let a = author {
+            loadData(a)
+        }
     }
     
     func initView() {
@@ -138,13 +140,13 @@ class WikiAuthorViewController: BaseViewController {
         height += author.description.height(withConstrainedWidth: w, font: descriptionLabel.font)
         height += 16 + 24 + 4
         tableView.tableHeaderView?.frame = CGRect(x: 0, y: 0, width: DeviceInfo.resolution.width, height: height)
-        
-        loadData(author)
     }
     
     func loadData(_ author: WikiAuthorGroupItem) {
-        WikiService.loadAuthorPoetry(author).then{ result -> Void in
-            self.dataSource = [WikiCollectionPoetryGroup(title: "", data: result)]
+        WikiService.loadAuthorPoetry(author).map{ result -> Void in
+            self.dataSource = [WikiCollectionPoetryGroup(title: "", data: result.list)]
+            self.author = result.author
+            self.renderView()
             self.tableView.data = self.dataSource
         }
     }

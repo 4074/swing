@@ -20,7 +20,7 @@ class HistoryTableView: UITableView {
     var didDeleted: ((_ keyword: String) -> Void)?
     var didScroll: ((_ scrollView: UIScrollView) -> Void)?
     
-    override init(frame: CGRect, style: UITableViewStyle) {
+    override init(frame: CGRect, style: UITableView.Style) {
         super.init(frame: frame, style: style)
         initView()
     }

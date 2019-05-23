@@ -19,25 +19,33 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="诗芸" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rw7-Vb-7Pc">
-                                <rect key="frame" x="169" y="732.33333333333337" width="37" height="21.666666666666629"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                <rect key="frame" x="193.66666666666666" y="732" width="41" height="24"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                 <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo_round.png" translatesAutoresizingMaskIntoConstraints="NO" id="HRR-qg-XlY">
-                                <rect key="frame" x="157.66666666666666" y="664.33333333333337" width="60" height="60"/>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo_round_20190318.png" translatesAutoresizingMaskIntoConstraints="NO" id="HRR-qg-XlY">
+                                <rect key="frame" x="131.66666666666666" y="730" width="52" height="52"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="60" id="XjE-Za-yts"/>
-                                    <constraint firstAttribute="width" constant="60" id="hpI-zh-MHa"/>
+                                    <constraint firstAttribute="height" constant="52" id="XjE-Za-yts"/>
+                                    <constraint firstAttribute="width" constant="52" id="hpI-zh-MHa"/>
                                 </constraints>
                             </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="读诗词 · 见众生" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TQv-kH-J3H">
+                                <rect key="frame" x="193.66666666666666" y="762" width="104.33333333333334" height="18"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <color key="textColor" red="0.47058823529411764" green="0.47058823529411764" blue="0.47058823529411764" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="rw7-Vb-7Pc" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="1ca-KW-KZh"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="rw7-Vb-7Pc" secondAttribute="bottom" constant="24" id="3Jk-Dv-eTL"/>
-                            <constraint firstItem="rw7-Vb-7Pc" firstAttribute="top" secondItem="HRR-qg-XlY" secondAttribute="bottom" constant="8" id="TKd-EL-N3b"/>
-                            <constraint firstItem="HRR-qg-XlY" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="eGy-8Y-W8b"/>
+                            <constraint firstItem="rw7-Vb-7Pc" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="centerX" constant="6" id="1ca-KW-KZh"/>
+                            <constraint firstAttribute="bottom" secondItem="rw7-Vb-7Pc" secondAttribute="bottom" constant="56" id="3Jk-Dv-eTL"/>
+                            <constraint firstItem="TQv-kH-J3H" firstAttribute="leading" secondItem="rw7-Vb-7Pc" secondAttribute="leading" id="6Lh-Sp-heS"/>
+                            <constraint firstItem="rw7-Vb-7Pc" firstAttribute="top" secondItem="HRR-qg-XlY" secondAttribute="top" constant="2" id="TKd-EL-N3b"/>
+                            <constraint firstItem="HRR-qg-XlY" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="centerX" constant="-4" id="eGy-8Y-W8b"/>
+                            <constraint firstItem="TQv-kH-J3H" firstAttribute="bottom" secondItem="HRR-qg-XlY" secondAttribute="bottom" constant="-2" id="wCY-4e-uD0"/>
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                     </view>
@@ -48,6 +56,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="logo_round.png" width="1024" height="1024"/>
+        <image name="logo_round_20190318.png" width="1024" height="1024"/>
     </resources>
 </document>

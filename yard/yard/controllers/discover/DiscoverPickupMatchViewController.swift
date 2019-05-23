@@ -38,9 +38,9 @@ class DiscoverPickupMatchViewController: BaseViewController {
         navigationBar.barTintColor = .clear
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.isTranslucent = true
-        navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.textColor.black]
+        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.textColor.black]
         backButton?.tintColor = Theme.textColor.black
-        view.bringSubview(toFront: navigationBar)
+        view.bringSubviewToFront(navigationBar)
         
         view.addLoadingView()
 
@@ -59,11 +59,13 @@ class DiscoverPickupMatchViewController: BaseViewController {
     
     func loadData() {
         view.showLoadingView()
-        PickupService.loadPickupMatch(uid: user.id, index: matchIndex).then{ result -> Void in
+        PickupService.loadPickupMatch(uid: user.id, index: matchIndex).map{ result -> Void in
             self.dataSource = result
             self.render()
             PickupService.startTime[result.index] = Int(Date().timeIntervalSince1970)
-            }.always {
+            }.catch{ error in
+                
+            }.finally {
                 self.view.hideLoadingView()
         }
     }
@@ -101,7 +103,7 @@ class DiscoverPickupMatchViewController: BaseViewController {
             self.doneView.toggle(visible: true, second: second)
         }
         
-        view.bringSubview(toFront: doneView)
+        view.bringSubviewToFront(doneView)
     }
     
     func nextMatch() {

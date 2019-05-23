@@ -108,10 +108,12 @@ class WikiSearchViewController: UIViewController {
         pushHistory(keyword)
         
         view.showLoadingView(cover: tableView)
-        WikiService.search(keyword: keyword).then{result -> Void in
+        WikiService.search(keyword: keyword).map{result -> Void in
             self.dataSource = result
             self.renderView()
-        }.always {
+            }.catch{ error in
+                
+            }.finally {
             self.view.hideLoadingView()
         }
     }

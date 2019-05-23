@@ -108,22 +108,22 @@ class PostPoetryView: UIView {
         contentLabel.lineBreakMode = .byTruncatingTail
     }
     
-    static func getContentTextAttributes() -> [NSAttributedStringKey : Any] {
+    static func getContentTextAttributes() -> [NSAttributedString.Key : Any] {
         let style = NSMutableParagraphStyle()
         style.paragraphSpacing = 2
         style.lineSpacing = 2
         style.alignment = .justified
         
-        let textAttributes: [NSAttributedStringKey : Any] = [
-            NSAttributedStringKey.paragraphStyle: style,
-            NSAttributedStringKey.font: Theme.font.text.withSize(14),
-            NSAttributedStringKey.foregroundColor: Theme.textColor.dark
+        let textAttributes: [NSAttributedString.Key : Any] = [
+            NSAttributedString.Key.paragraphStyle: style,
+            NSAttributedString.Key.font: Theme.font.text.withSize(14),
+            NSAttributedString.Key.foregroundColor: Theme.textColor.dark
         ]
         
         return textAttributes
     }
     
-    func render(data: WikiPoetryContent?, attributes: [NSAttributedStringKey : Any] = [:], maxHeight: CGFloat? = nil) {
+    func render(data: WikiPoetryContent?, attributes: [NSAttributedString.Key : Any] = [:], maxHeight: CGFloat? = nil) {
         dataSource = data
         let attributes = attributes.isEmpty ? PostPoetryView.getContentTextAttributes() : attributes
         let height = PostPoetryView.computeHeight(width: frame.width, data: data, attributes: attributes, maxHeight: maxHeight)
@@ -152,7 +152,7 @@ class PostPoetryView: UIView {
 //        lineView.backgroundColor = Theme.color.tint
     }
     
-    static func computeHeight(width: CGFloat, data: WikiPoetryContent?, minHeight: CGFloat = minHeight, attributes: [NSAttributedStringKey : Any] = [:], maxHeight: CGFloat? = nil) -> (view: CGFloat, content: CGFloat) {
+    static func computeHeight(width: CGFloat, data: WikiPoetryContent?, minHeight: CGFloat = minHeight, attributes: [NSAttributedString.Key : Any] = [:], maxHeight: CGFloat? = nil) -> (view: CGFloat, content: CGFloat) {
         var height = minHeight
         var textHeight: CGFloat = 0
         let attributes = attributes.isEmpty ? PostPoetryView.getContentTextAttributes() : attributes

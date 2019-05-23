@@ -10,10 +10,10 @@ import UIKit
 import URefresher
 import PromiseKit
 
-enum LoadReason {
-    case load
-    case more
-    case refresh
+enum LoadReason: String {
+    case load = "load"
+    case more = "more"
+    case refresh = "refresh"
 }
 
 class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
@@ -119,7 +119,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
 //        }, animator: animator)
         tableView.addURefresher(launcher: { () -> (Any) in
             self.loadReason = .refresh
-            return self.loadPostPromise(beforeId: self.posts.first?.id)
+            return self.loadPostPromise(beforeDate: self.posts.last?.date)
         }, recycler: { (promise) in
             if let promise = promise as? Promise<[PostItem]> {
                 self.handlePostPromise(promise: promise)
@@ -141,20 +141,20 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
     }
     
-    func loadPost(beforeId: Int? = nil, afterId: Int? = nil) {
+    func loadPost(beforeDate: Int? = nil, afterDate: Int? = nil) {
         if loadReason == .load {
             view.showLoadingView()
         }
-        handlePostPromise(promise: loadPostPromise(beforeId: beforeId, afterId: afterId))
+        handlePostPromise(promise: loadPostPromise(beforeDate: beforeDate, afterDate: afterDate))
     }
     
-    func loadPostPromise(beforeId: Int? = nil, afterId: Int? = nil) -> Promise<[PostItem]> {
+    func loadPostPromise(beforeDate: Int? = nil, afterDate: Int? = nil) -> Promise<[PostItem]> {
         postLoading = true
-        return PostService.loadList(uid: nil, beforeId: beforeId, afterId: afterId)
+        return PostService.loadList(uid: nil, reason: loadReason.rawValue, beforeDate: beforeDate, afterDate: afterDate)
     }
     
     func handlePostPromise(promise: Promise<[PostItem]>) {
-        promise.then{ result -> Void in
+        promise.map{ result -> Void in
             if self.loadReason == .load {
                 self.tableView.hasMore = true
                 self.posts = result
@@ -166,7 +166,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
                 }
                 self.posts += result
             } else if self.loadReason == .refresh {
-                self.posts = result + self.posts
+                self.posts = result
             }
             
             
@@ -178,7 +178,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
                 } else {
                     self.toast(error: error)
                 }
-            }.always {
+            }.finally {
                 self.postLoading = false
                 self.tableView.stopURefresher()
                 self.view.hideLoadingView()
@@ -187,7 +187,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func handleLoadMore() {
         loadReason = .more
-        loadPost(beforeId: nil, afterId: posts.last?.id)
+        loadPost(beforeDate: nil, afterDate: posts.last?.date)
     }
     
     func goNext(_ app: DiscoverApplication) {

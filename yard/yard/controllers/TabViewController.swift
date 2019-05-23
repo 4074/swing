@@ -49,11 +49,12 @@ class TabViewController: UITabBarController {
             let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.darkGray, size: imageSize).withRenderingMode(.alwaysOriginal)
             let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: Theme.color.barTint, size: imageSize).withRenderingMode(.alwaysOriginal)
             item.title = title
+            item.titlePositionAdjustment = UIOffset(horizontal: 0, vertical: -4)
             item.image = image
             item.selectedImage = imageSelected
             item.tag = index
-            item.setTitleTextAttributes([NSAttributedStringKey.foregroundColor: Theme.textColor.darkGray], for: .normal)
-            item.setTitleTextAttributes([NSAttributedStringKey.foregroundColor: Theme.color.barTint], for: .highlighted)
+            item.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.darkGray], for: .normal)
+            item.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.color.barTint], for: .highlighted)
         }
         
         let shadowView = Shaper.createShadowView()
@@ -65,7 +66,7 @@ class TabViewController: UITabBarController {
             make.top.equalTo(tabBar).offset(0)
         }
         
-        view.bringSubview(toFront: tabBar)
+        view.bringSubviewToFront(tabBar)
     }
 }
 

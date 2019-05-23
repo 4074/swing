@@ -11,6 +11,7 @@ import UIKit
 class SharePoetryViewController: ShareViewController {
 
     var poetry: WikiPoetry!
+    var isHead: Bool = false
     
     var contentHeight: CGFloat = 0
     var styleView: UIView!
@@ -24,7 +25,7 @@ class SharePoetryViewController: ShareViewController {
     var slonganLabel: UILabel!
     
     override func initView() {
-        title = "分享诗词"
+        title = isHead ? "分享藏头诗" : "分享诗词"
         super.initView()
         renderView()
     }
@@ -61,7 +62,11 @@ class SharePoetryViewController: ShareViewController {
         }
         descLabel.font = Theme.font.thin.withSize(14)
         descLabel.textColor = Theme.textColor.gray.withAlphaComponent(0.6)
-        descLabel.text = "觉得这" + (poetry.content.genre == .文 ? "篇" : "首") + poetry.content.genre.rawValue + "值得分享"
+        if isHead {
+            descLabel.text = "生成了一首藏头诗"
+        } else {
+            descLabel.text = "觉得这" + (poetry.content.genre == .文 ? "篇" : "首") + poetry.content.genre.rawValue + "值得分享"
+        }
         
         contentHeight += 16 + 20
         
@@ -83,16 +88,19 @@ class SharePoetryViewController: ShareViewController {
         cardView.layer.roundCornersWithShadow(radius: 8)
         
         poetryContentView = WikiPoetryContentView(frame: CGRect(x: 0, y: 0, width: view.frame.width - 64, height: 0))
+        if isHead {
+            poetryContentView.contentFont = Theme.font.text.withSize(18)
+        }
         poetryContentView.dataSource = poetry.content
         poetryContentView.renderView()
         cardView.addSubview(poetryContentView)
         poetryContentView.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
-            make.top.equalToSuperview().inset(32)
+            make.top.equalToSuperview().offset(isHead ? -16 : 32)
             make.width.equalTo(poetryContentView.frame.width)
             make.height.equalTo(poetryContentView.frame.height)
         }
-        cardHeight += 32 + poetryContentView.frame.height + 64
+        cardHeight += 32 + poetryContentView.frame.height + (isHead ? 0 : 64)
         
         logoView = LogoView()
         logoView.render()

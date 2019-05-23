@@ -101,10 +101,12 @@ class ModifyDetailViewController: BaseViewController {
     
     func loadData() {
         view.showLoadingView(cover: scrollView)
-        WikiService.loadPoetryContent(id: modify.pid).then { poetry -> Void in
+        WikiService.loadPoetryContent(id: modify.pid).map{ poetry -> Void in
             self.poetry = poetry
             self.renderView()
-            }.always {
+            }.catch{error in
+                
+            }.finally {
                 self.view.hideLoadingView()
         }
     }
@@ -167,7 +169,7 @@ class ModifyDetailItemView: UIView {
             make.bottom.equalToSuperview()
         }
         lineView.backgroundColor = Theme.color.darkBorder
-        sendSubview(toBack: lineView)
+        sendSubviewToBack(lineView)
         
         avatarView = AvatarNameView(avatar: author.avatar, name: author.username)
         addSubview(avatarView)

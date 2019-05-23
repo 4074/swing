@@ -54,8 +54,20 @@ class BaseViewController: UIViewController {
         navigationController?.popViewController(animated: true)
     }
     
-    func toast(message: String, type: UToastViewType = .success) {
-        view.utoast(message: message, y: Consts.height.navigationBar, type: type)
+    @discardableResult
+    func toast(message: String, type: UToastViewType = .success) -> UToastView {
+        let toast = UToastView(frame: CGRect(x: 0, y: Consts.height.navigationBar, width: view.frame.width, height: 0))
+        
+        for t in [UToastViewType.warn, .success, .info, .error] {
+            if let g = toast.colors[t] {
+                toast.colors[t]?.background = g.background.withAlphaComponent(0.94)
+            }
+        }
+        
+        view.addSubview(toast)
+        toast.render(message: message, type: type, duration: nil)
+        
+        return toast
     }
 
     func toast(error: Error) {

@@ -32,9 +32,9 @@ class DiscoverPickupListViewController: BaseViewController {
         navigationBar.barTintColor = .clear
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.isTranslucent = true
-        navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: Theme.textColor.black]
+        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.textColor.black]
         backButton?.tintColor = Theme.textColor.black
-        view.bringSubview(toFront: navigationBar)
+        view.bringSubviewToFront(navigationBar)
         
         collectionView = DiscoverPickupListCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar))
         view.addSubview(collectionView)
@@ -70,13 +70,13 @@ class DiscoverPickupListViewController: BaseViewController {
     
     func loadData() {
         view.showLoadingView()
-        PickupService.loadPickupMatchList().then{ result -> Void in
+        PickupService.loadPickupMatchList().map{ result -> Void in
             self.renderView()
             }.catch{ error in
                 self.view.showErrorView(error: error, retry: {
                     self.loadData()
                 })
-            }.always {
+            }.finally {
                 self.view.hideLoadingView()
         }
     }
@@ -92,7 +92,13 @@ class DiscoverPickupListViewController: BaseViewController {
             controller.user = user
             present(controller, animated: true, completion: nil)
         } else {
-            Shaper.presentLoginViewIfNeed(controller: self)
+            let controller = LoginViewController()
+            controller.didDisappear = { b in
+                if b {
+                    self.loadData()
+                }
+            }
+            LoginViewController.present(parent: self, controller: controller)
         }
     }
 }

@@ -67,14 +67,14 @@ class MineFollowViewController: BaseViewController {
 
     func loadData() {
         view.showLoadingView(cover: tableView)
-        MineService.loadFollowList(uid: user.id).then{ result -> Void in
+        MineService.loadFollowList(uid: user.id).map{ result -> Void in
             self.dataSource = [result.from, result.to]
             self.renderView()
             }.catch{ error in
                 self.view.showErrorView(error: error, retry: {
                     self.loadData()
                 })
-            }.always {
+            }.finally {
             self.view.hideLoadingView()
         }
     }

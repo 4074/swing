@@ -60,8 +60,8 @@ class InputEditor: UIView {
         style.lineSpacing = lineSpacing
         style.alignment = .justified
         textView.typingAttributes = [
-            NSAttributedStringKey.paragraphStyle.rawValue: style,
-            NSAttributedStringKey.font.rawValue: textView.font!
+            NSAttributedString.Key.paragraphStyle: style,
+            NSAttributedString.Key.font: textView.font!
         ]
     }
     
@@ -105,8 +105,8 @@ extension InputEditor: UITextViewDelegate {
         style.lineSpacing = lineSpacing
         style.alignment = .justified
         let attributes = [
-            NSAttributedStringKey.paragraphStyle: style,
-            NSAttributedStringKey.font: textView.font!
+            NSAttributedString.Key.paragraphStyle: style,
+            NSAttributedString.Key.font: textView.font!
         ]
         
         var height = text.height(width: self.frame.width - 16 - textView.textContainerInset.left - textView.textContainerInset.right, attributes: attributes)

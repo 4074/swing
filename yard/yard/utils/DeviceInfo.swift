@@ -12,7 +12,7 @@ import DeviceKit
 class DeviceInfo {
     static var resolution = CGSize(width: 375, height: 667)
     static var isIphoneX = false
-    static var device = Device.init()
+    static var device = Device.current
     
     static func setup() {
         resolution = UIScreen.main.bounds.size

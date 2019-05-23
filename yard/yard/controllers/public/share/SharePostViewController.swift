@@ -65,7 +65,7 @@ class SharePostViewController: ShareViewController {
         
         let contentLabel = UILabel()
         var attributes = PostTableViewCell.getContentTextAttributes()
-        attributes[NSAttributedStringKey.font] = Theme.font.medium.withSize(18)
+        attributes[NSAttributedString.Key.font] = Theme.font.medium.withSize(18)
         
         var contentHeight = post.content.height(width: cardView.frame.width - 32, attributes: attributes)
         contentHeight = post.content.isEmpty ? 0 : contentHeight
@@ -85,14 +85,25 @@ class SharePostViewController: ShareViewController {
             height += 16 + contentHeight
         }
         
+        var imageWrapView: UIView!
         var imageView: UIImageView?
         if let image = post.images.first, let imageSize = post.imageSizes.first {
             imageView = UIImageView(frame: CGRect(x: 0, y: 0, width: cardView.frame.width, height: (cardView.frame.width / imageSize.width) * imageSize.height))
-            cardView.addSubview(imageView!)
+            imageWrapView = UIView()
+            
+            cardView.addSubview(imageWrapView)
+            imageWrapView!.snp.makeConstraints { (make) in
+                make.leading.equalToSuperview()
+                make.trailing.equalToSuperview()
+                make.top.equalTo(contentLabel.snp.bottom).offset(8)
+                make.height.equalTo(imageView!.frame.height + 8)
+            }
+            
+            imageWrapView.addSubview(imageView!)
             imageView!.snp.makeConstraints { (make) in
                 make.leading.equalToSuperview()
                 make.trailing.equalToSuperview()
-                make.top.equalTo(contentLabel.snp.bottom).offset(16)
+                make.top.equalToSuperview().offset(8)
                 make.height.equalTo(imageView!.frame.height)
             }
             Shaper.setImage(imageView: imageView!, url: image)
@@ -106,10 +117,11 @@ class SharePostViewController: ShareViewController {
             
             poetryView?.titleLabel.font = Theme.font.medium.withSize(18)
             poetryView?.titleLabel.textColor = Theme.textColor.black
+            poetryView?.contentLabel.numberOfLines = 0
             var attributes = PostPoetryView.getContentTextAttributes()
-            attributes[NSAttributedStringKey.font] = Theme.font.medium.withSize(16)
+            attributes[NSAttributedString.Key.font] = Theme.font.medium.withSize(16)
             poetryView?.contentLabel.textColor = Theme.textColor.black
-            poetryView?.render(data: poetry, attributes: attributes, maxHeight: 100)
+            poetryView?.render(data: poetry, attributes: attributes, maxHeight: 10000)
             
             cardView.addSubview(poetryView!)
             poetryView!.snp.makeConstraints { (make) in
@@ -121,6 +133,9 @@ class SharePostViewController: ShareViewController {
             
             height += 16 + poetryView!.frame.height
             height += 32
+        } else {
+            imageWrapView.layer.cornerRadius = 8
+            imageWrapView.layer.masksToBounds = true
         }
         
         cardView.snp.updateConstraints { (make) in

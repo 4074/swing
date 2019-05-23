@@ -22,13 +22,13 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
     
     var avatarWidth: CGFloat = 36
     static let replyLabelMaximum: Int = 2
-    static var attributes: [NSAttributedStringKey: Any] {
+    static var attributes: [NSAttributedString.Key: Any] {
         let style = NSMutableParagraphStyle()
         style.lineSpacing = 6
         style.alignment = .justified
         return [
-            NSAttributedStringKey.font: Theme.font.text.withSize(14),
-            NSAttributedStringKey.paragraphStyle: style
+            NSAttributedString.Key.font: Theme.font.text.withSize(14),
+            NSAttributedString.Key.paragraphStyle: style
         ]
     }
     
@@ -36,7 +36,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
     var didReplySelect: ((Comment, CommentReply, CommentReplyLabelSelectType) -> Void)?
     var controller: UIViewController?
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

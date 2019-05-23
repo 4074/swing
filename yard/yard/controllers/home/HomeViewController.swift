@@ -23,8 +23,8 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     var refreshDate: Date = Date()
     var needRefresh: Bool {
         get {
-            // 60分钟刷新
-            return Date().timeIntervalSince(refreshDate) > 60 * 60
+            // 10分钟刷新
+            return Date().timeIntervalSince(refreshDate) > 10 * 60
         }
     }
     
@@ -110,20 +110,36 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
         if beforeId == nil && afterId == nil {
             view.showLoadingView()
         }
-        HomeServive.loadList(beforeId: beforeId, afterId: afterId).then{ result -> Void in
+        HomeServive.loadList(beforeId: beforeId, afterId: afterId).map{ result -> Void in
             self.refreshDate = Date()
             if afterId != nil {
                 if !result.isEmpty {
-                    self.dataSource += result
-                    self.renderCardView(cards: result, direction: .right)
+                    var needAdd = [HomeCard]()
+                    for item in result {
+                        if self.dataSource.first(where: { (d) -> Bool in
+                            d.id == item.id
+                        }) == nil {
+                            needAdd.append(item)
+                        }
+                    }
+                    self.dataSource += needAdd
+                    self.renderCardView(cards: needAdd, direction: .right)
                 } else {
                     self.hasMore = false
                     self.loadingView?.contentView.showEmptyView(message: "没有更多了")
                 }
             } else if beforeId != nil {
                 if !result.isEmpty {
-                    self.dataSource = result + self.dataSource
-                    self.renderCardView(cards: result, direction: .left)
+                    var needAdd = [HomeCard]()
+                    for item in result {
+                        if self.dataSource.first(where: { (d) -> Bool in
+                            d.id == item.id
+                        }) == nil {
+                            needAdd.append(item)
+                        }
+                    }
+                    self.dataSource = needAdd + self.dataSource
+                    self.renderCardView(cards: needAdd, direction: .left)
                 }
             } else {
                 self.dataSource = result
@@ -133,7 +149,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
                 self.view.showErrorView(error: error, retry: {
                     self.loadData()
                 })
-            }.always {
+            }.finally {
                 if beforeId == nil && afterId == nil {
                     self.view.hideLoadingView()
                 }

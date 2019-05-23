@@ -56,7 +56,7 @@ class DateEditViewController: BaseViewController {
     
     @objc
     func handleDoneButton() {
-        didChange?(datePicker.date).then{ _ -> Void in
+        didChange?(datePicker.date).map{ _ -> Void in
             self.navigationController?.popViewController(animated: true)
             }.catch{ error in
                 self.toast(error: error)

@@ -85,7 +85,7 @@ class FavoriteFollowViewController: BaseViewController, UIGestureRecognizerDeleg
         }
         isLoading = true
         dataKeyword = searchBar.text ?? ""
-        MineService.loadFavoriteFollowList(uid: user.id, keyword: dataKeyword, offset: offset).then{ result -> Void in
+        MineService.loadFavoriteFollowList(uid: user.id, keyword: dataKeyword, offset: offset).map{ result -> Void in
             self.isLoading = false
             if offset != 0 {
                 self.noMore = result.isEmpty
@@ -95,7 +95,9 @@ class FavoriteFollowViewController: BaseViewController, UIGestureRecognizerDeleg
             }
             
             self.tableView.reloadData()
-        }.always {
+            }.catch{ error in
+                
+            }.finally {
             self.isLoading = false
             if offset == 0 {
                 self.view.hideLoadingView()
@@ -121,11 +123,13 @@ class FavoriteFollowViewController: BaseViewController, UIGestureRecognizerDeleg
         let favorite = dataSource[index]
         
         sender.loading = true
-        MineService.followFavorite(uid: user.id, id: favorite.id, follow: !isFollow(favorite: favorite)).then { result -> Void in
+        MineService.followFavorite(uid: user.id, id: favorite.id, follow: !isFollow(favorite: favorite)).map{ result -> Void in
             self.dataSource[index] = result
             sender.loading = false
             self.tableView.reloadRows(at: [IndexPath(row: index, section: 0)], with: .none)
-        }.always {
+            }.catch{ error in
+                
+            }.finally {
             
         }
     }

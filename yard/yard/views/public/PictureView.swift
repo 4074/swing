@@ -56,7 +56,7 @@ class PictureView: UIView {
     }
     
     static func computeSize(width: CGFloat, data: [String], size: [CGSize]) -> (view: CGSize, item: CGSize) {
-        var itemWidth = (width - 2 * spacing) / 3
+        var itemWidth = floor((width - 2 * spacing) / 3)
         var itemHeight = itemWidth
         var cols: Int = min(data.count, 3)
         var rows: Int = 0
@@ -86,10 +86,10 @@ class PictureView: UIView {
     }
     
     func displayImages(index: Int) {
-        let browser = PhotoBrowser()
+        let browser = JXPhotoBrowser()
         browser.animationType = .scale
         browser.photoBrowserDelegate = self
-        browser.plugins.append(DefaultPageControlPlugin())
+//        browser.plugins.append(DefaultPageControlPlugin())
         browser.originPageIndex = index
         browser.show(from: controller)
     }
@@ -99,30 +99,30 @@ class PictureView: UIView {
     }
 }
 
-extension PictureView: PhotoBrowserDelegate {
+extension PictureView: JXPhotoBrowserDelegate {
     
-    func numberOfPhotos(in photoBrowser: PhotoBrowser) -> Int {
+    func numberOfPhotos(in photoBrowser: JXPhotoBrowser) -> Int {
         return data.count
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, highQualityUrlForIndex index: Int) -> URL? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, highQualityUrlForIndex index: Int) -> URL? {
         return URL(string: data[index])
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, rawUrlForIndex index: Int) -> URL? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, rawUrlForIndex index: Int) -> URL? {
         return nil
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, localImageForIndex index: Int) -> UIImage? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, localImageForIndex index: Int) -> UIImage? {
         return nil
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, thumbnailImageForIndex index: Int) -> UIImage? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, thumbnailImageForIndex index: Int) -> UIImage? {
         let cell = collectionView?.cellForItem(at: IndexPath(item: index, section: 0)) as? PictureCollectionViewCell
         return cell?.imageView.image
     }
     
-    func photoBrowser(_ photoBrowser: PhotoBrowser, thumbnailViewForIndex index: Int) -> UIView? {
+    func photoBrowser(_ photoBrowser: JXPhotoBrowser, thumbnailViewForIndex index: Int) -> UIView? {
         return collectionView?.cellForItem(at: IndexPath(item: index, section: 0))
     }
 }

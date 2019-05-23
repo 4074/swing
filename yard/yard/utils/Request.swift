@@ -20,7 +20,8 @@ struct RequestUploadFileItem {
     static func fromImage(image: UIImage) -> RequestUploadFileItem {
         let size = image.asData()?.count ?? 0
         let s: CGFloat = size > 2024000 ? (size > 4048000 ? 0.6 : 0.7) : 0.8
-        let data = UIImageJPEGRepresentation(image, s) ?? Data()
+        
+        let data = image.jpegData(compressionQuality: s) ?? Data()
 
         return RequestUploadFileItem(
             fileName: UUID().uuidString,
@@ -83,7 +84,7 @@ class Request {
         
         print("Request: \(url)")
         print(params["data"] ?? [])
-        return Promise{ fulfill, reject in
+        return Promise<JSON>{ seal in
             requestManager.request(url, method: method, parameters: params, encoding: JSONEncoding.default).responseJSON { response in
                 let result = response.result
                 if result.isFailure || result.value == nil {
@@ -92,14 +93,14 @@ class Request {
                     print((String.init(data: response.data!, encoding: String.Encoding.utf8) ?? "")!)
                     print("\n===============================================")
                     
-                    reject(result.error!)
+                    seal.reject(result.error!)
                     
                     return
                 }
                 if let source = response.result.value {
                     let json = JSON(source)
                     if json["status"].boolValue {
-                        fulfill(json["data"])
+                        seal.fulfill(json["data"])
                         
                         if json["evaluate"].boolValue {
                             MainService.evaluateApp()
@@ -108,7 +109,7 @@ class Request {
                         let error = NSError(domain: url, code: 601, userInfo: [
                             NSLocalizedDescriptionKey: json["message"].stringValue
                         ])
-                        reject(error)
+                        seal.reject(error)
                         return
                     }
                 }
@@ -120,7 +121,7 @@ class Request {
         let url = host + url
         let params = createParams(source: params)
         
-        return Promise{ fulfill, reject in
+        return Promise<JSON>{ seal in
             Alamofire.upload(
                 multipartFormData: { (multipartFormData) in
                     
@@ -160,26 +161,26 @@ class Request {
                                 print((String.init(data: response.data!, encoding: String.Encoding.utf8) ?? "")!)
                                 print("\n===============================================")
                                 
-                                reject(result.error!)
+                                seal.reject(result.error!)
                                 
                                 return
                             }
                             if let source = response.result.value {
                                 let json = JSON(source)
                                 if json["status"].boolValue {
-                                    fulfill(json["data"])
+                                    seal.fulfill(json["data"])
                                 } else {
                                     let error = NSError(domain: url, code: 601, userInfo: [
                                         NSLocalizedDescriptionKey: json["message"].stringValue
                                         ])
-                                    reject(error)
+                                    seal.reject(error)
                                     return
                                 }
                             }
                         }
                     case .failure(let encodingError):
                         print(encodingError)
-                        reject(encodingError)
+                        seal.reject(encodingError)
                     }
                 }
             )

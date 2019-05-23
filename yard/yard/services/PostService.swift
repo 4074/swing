@@ -47,37 +47,37 @@ class PostService {
             params["pid"] = p.id
         }
         
-        return Request.post(url, params: params).then{ result -> PostItem in
+        return Request.post(url, params: params).map{ result -> PostItem in
             return PostItem.parse(json: result["post"])
         }
     }
     
     static func removePost(uid: Int, id: Int) -> Promise<Void> {
-        return Request.post(urls.remove.rawValue, params: ["uid": uid, "id": id]).then{ _ -> Void in }
+        return Request.post(urls.remove.rawValue, params: ["uid": uid, "id": id]).map{ _ -> Void in }
     }
     
     static func uploadImage(id: Int, images: [RequestUploadFileItem] = []) -> Promise<PostItem> {
         let url = urls.upload.rawValue
         let params: [String: Any] = ["id": id]
 
-        return Request.upload(url, params: params, files: images).then{ result -> PostItem in
+        return Request.upload(url, params: params, files: images).map{ result -> PostItem in
             return PostItem.parse(json: result["post"])
         }
     }
     
-    static func loadList(uid: Int? = nil, beforeId: Int? = nil, afterId: Int? = nil) -> Promise<[PostItem]> {
+    static func loadList(uid: Int? = nil, reason: String, beforeDate: Int? = nil, afterDate: Int? = nil) -> Promise<[PostItem]> {
         let url = urls.list.rawValue
-        var params = [String: Any]()
+        var params: [String: Any] = ["reason": reason]
         if let u = uid {
             params["uid"] = u
         }
-        if let b = beforeId {
-            params["beforeId"] = b
+        if let b = beforeDate {
+            params["beforeDate"] = b
         }
-        if let a = afterId {
-            params["afterId"] = a
+        if let a = afterDate {
+            params["afterDate"] = a
         }
-        return Request.post(url, params: params).then{ result -> [PostItem] in
+        return Request.post(url, params: params).map{ result -> [PostItem] in
             var list = [PostItem]()
             
             for (_, item) in result["list"] {
@@ -92,13 +92,13 @@ class PostService {
     static func loadDetail(id: Int) -> Promise<PostItem> {
         let url = urls.detail.rawValue
         let params: [String: Any] = ["id": id]
-        return Request.post(url, params: params).then{ result -> PostItem in
+        return Request.post(url, params: params).map{ result -> PostItem in
             return PostItem.parse(json: result["post"])
         }
     }
     
     static func likePost(uid: Int, id: Int, like: Bool) -> Promise<Bool> {
-        return Request.post(urls.like.rawValue, params: ["uid": uid, "id": id, "like": like, "time": Utils.getTimestamp()]).then{ response -> Bool in
+        return Request.post(urls.like.rawValue, params: ["uid": uid, "id": id, "like": like, "time": Utils.getTimestamp()]).map{ response -> Bool in
             return true
         }
     }
@@ -112,14 +112,14 @@ class PostService {
             "time": time,
             "cid": cid,
             "reply": reply
-        ]).then{ response -> Comment in
+        ]).map{ response -> Comment in
             let comment = response["comment"]
             return Comment.parse(json: comment)
         }
     }
     
     static func loadComments(id: Int, lastId: Int) -> Promise<(comments: [Comment], lastId: Int, hasMore: Bool)> {
-        return Request.post(urls.comments.rawValue, params: ["id": id, "lastId": lastId]).then{ response -> (comments: [Comment], lastId: Int, hasMore: Bool) in
+        return Request.post(urls.comments.rawValue, params: ["id": id, "lastId": lastId]).map{ response -> (comments: [Comment], lastId: Int, hasMore: Bool) in
             var comments = [Comment]()
             
             for (_, item) in response["comments"] {

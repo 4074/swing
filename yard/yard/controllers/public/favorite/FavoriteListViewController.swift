@@ -51,7 +51,7 @@ class FavoriteListViewController: BaseViewController {
         
         addButton = UIBarButtonItem(title: "添加", style: .plain, target: self, action: #selector(create))
         addButton.tintColor = Theme.textColor.tint
-        addButton.setTitleTextAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(16)], for: .normal)
+        addButton.setTitleTextAttributes([NSAttributedString.Key.font: Theme.font.text.withSize(16)], for: .normal)
         navigationBar.topItem?.rightBarButtonItem = addButton
         
         tabControl = UTabColorControl()
@@ -90,7 +90,7 @@ class FavoriteListViewController: BaseViewController {
         focusTableView.isHidden = true
         focusTableView.didSelected = handleDidSelected
         
-        view.bringSubview(toFront: tabControl)
+        view.bringSubviewToFront(tabControl)
         
         view.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -118,7 +118,7 @@ class FavoriteListViewController: BaseViewController {
         view.showLoadingView()
         if index == 0 {
             
-            _ = MineService.loadPoetryFavoriteList(uid: user.id).then{ result -> Void in
+            _ = MineService.loadPoetryFavoriteList(uid: user.id).map{ result -> Void in
                 self.mineFavorite = result
                 self.mineTableView.data = result
                 self.dataStatus[index] = true
@@ -126,13 +126,13 @@ class FavoriteListViewController: BaseViewController {
                     self.view.showErrorView(error: error, retry: {
                         self.loadData(index: index, force: force)
                     })
-                }.always {
+                }.finally {
                     self.view.hideLoadingView()
             }
             
         } else {
             
-            _ = MineService.loadFollowFavoriteList(uid: user.id).then{ result -> Void in
+            _ = MineService.loadFollowFavoriteList(uid: user.id).map{ result -> Void in
                 self.focusFavorite = result
                 self.focusTableView.data = result
                 self.dataStatus[index] = true
@@ -140,7 +140,7 @@ class FavoriteListViewController: BaseViewController {
                     self.view.showErrorView(error: error, retry: {
                         self.loadData(index: index, force: force)
                     })
-                }.always {
+                }.finally {
                     self.view.hideLoadingView()
             }
             

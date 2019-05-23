@@ -20,8 +20,8 @@ class Shaper {
     static func setDefaultNavigationBar(bar: DefaultNavigationBar, title: String = "") {
         bar.pushItem(UINavigationItem(title: title), animated: false)
         bar.titleTextAttributes = [
-            NSAttributedStringKey.foregroundColor: Theme.textColor.navigation,
-            NSAttributedStringKey.font: Theme.font.medium.withSize(17)
+            NSAttributedString.Key.foregroundColor: Theme.textColor.navigation,
+            NSAttributedString.Key.font: Theme.font.medium.withSize(17)
         ]
         bar.barTintColor = Theme.color.white
         bar.tintColor = Theme.color.tint
@@ -228,7 +228,7 @@ class Shaper {
         }
         shadowView.layer.shadowOffset = CGSize(width: 0, height: 2)
         
-        view.sendSubview(toBack: shadowView)
+        view.sendSubviewToBack(shadowView)
     }
     
     static func createShadowView() -> UIView {

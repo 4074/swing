@@ -29,6 +29,7 @@ class AvatarView: UIView {
         addSubview(imageView)
         imageView.layer.cornerRadius = imageView.frame.width / 2
         imageView.layer.masksToBounds = true
+        imageView.image = UIImage.ionicon(with: .iosPerson, textColor: Theme.color.darkBorder, size: frame.size)
         
         button = UIButton(frame: self.bounds)
         addSubview(button)
@@ -39,7 +40,11 @@ class AvatarView: UIView {
     func handle() {
         if let user = dataSource {
             if enableToUserView {
-                MainService.pushUserViewController(navigation: controller?.navigationController, user: user)
+                if user.type == "user" {
+                    MainService.pushUserViewController(navigation: controller?.navigationController, user: user)
+                } else {
+                    MainService.pushUserViewController(navigation: controller?.navigationController, user: user)
+                }
             }
             didSelect?(user)
         }

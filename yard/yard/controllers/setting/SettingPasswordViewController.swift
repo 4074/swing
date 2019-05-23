@@ -136,14 +136,14 @@ class SettingPasswordViewController: BaseViewController {
         view.showLoadingView()
         let v = (passwordTextField.text ?? "").md5()
         let o = (oldTextField.text ?? "").md5()
-        MineService.saveUserInfo(id: user.id, key: "password", value: v, old: o).then{ _ -> Void in
+        MineService.saveUserInfo(id: user.id, key: "password", value: v, old: o).map{ _ -> Void in
             self.toast(message: "保存成功", type: .success)
             Utils.setTimeout(1, block: {
                 self.navigationController?.popToViewController(self.parentController, animated: true)
             })
             }.catch{ error in
                 self.toast(error: error)
-            }.always {
+            }.finally {
                 self.view.hideLoadingView()
         }
     }

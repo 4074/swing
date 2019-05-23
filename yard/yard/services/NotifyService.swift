@@ -19,7 +19,7 @@ class NotifyService {
     
     static func loadNotify(uid: Int) -> Promise<(notify: [Notify], chat: Int)> {
         let url = urls.notify.rawValue
-        return Request.post(url, params: ["uid": uid]).then{ result -> (notify: [Notify], chat: Int) in
+        return Request.post(url, params: ["uid": uid]).map{ result -> (notify: [Notify], chat: Int) in
             var list = [Notify]()
             for (_, item) in result["notify"] {
                 list.append(Notify.parse(json: item))
@@ -30,7 +30,7 @@ class NotifyService {
     
     static func readNotify(uid: Int, ids: [Int]) -> Promise<Bool> {
         let url = urls.readNotify.rawValue
-        return Request.post(url, params: ["uid": uid, "ids": ids]).then{ result -> Bool in
+        return Request.post(url, params: ["uid": uid, "ids": ids]).map{ result -> Bool in
             return true
         }
     }
@@ -55,8 +55,8 @@ class NotifyService {
                 actionText = "等\(data.senders.count)人" + actionText
             }
             
-            let text = NSMutableAttributedString(string: senderText + " " + actionText, attributes: [NSAttributedStringKey.paragraphStyle: style])
-            text.addAttributes([NSAttributedStringKey.foregroundColor: Theme.textColor.black], range: NSRange(location: 0, length: senderText.count))
+            let text = NSMutableAttributedString(string: senderText + " " + actionText, attributes: [NSAttributedString.Key.paragraphStyle: style])
+            text.addAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.black], range: NSRange(location: 0, length: senderText.count))
             
             return text
         } else if data.targetType == "user" {
@@ -65,8 +65,8 @@ class NotifyService {
                 let senderText = data.senders[0].username
                 let actionText = "关注了你"
                 
-                let text = NSMutableAttributedString(string: senderText + " " + actionText, attributes: [NSAttributedStringKey.paragraphStyle: style])
-                text.addAttributes([NSAttributedStringKey.foregroundColor: Theme.textColor.black], range: NSRange(location: 0, length: senderText.count))
+                let text = NSMutableAttributedString(string: senderText + " " + actionText, attributes: [NSAttributedString.Key.paragraphStyle: style])
+                text.addAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.black], range: NSRange(location: 0, length: senderText.count))
                 
                 return text
             }

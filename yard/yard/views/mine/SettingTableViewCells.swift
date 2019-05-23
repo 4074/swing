@@ -13,7 +13,7 @@ class SettingTableViewDefaultCell: TableViewSeparatorCell {
     var titleLabel: UILabel!
     var arrowLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }
@@ -51,7 +51,7 @@ class SettingTableViewTipsCell: TableViewSeparatorCell {
     var titleLabel: UILabel!
     var tipsLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }
@@ -105,7 +105,7 @@ class SettingTableViewSwitchCell: SettingTableViewTipsCell {
 class SettingTableViewButtonCell: TableViewSeparatorCell {
     var titleLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

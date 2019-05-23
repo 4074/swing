@@ -61,7 +61,7 @@ class ChatDetailViewController: InputEditorViewController {
     }
     
     func loadChat() {
-        ChatService.loadChat(id: chat.id, uid: user.id, partner: chat.partner.id).then { result -> Void in
+        ChatService.loadChat(id: chat.id, uid: user.id, partner: chat.partner.id).map{ result -> Void in
             if result.id > 0 {
                 self.chat = result
                 self.setMessages()
@@ -156,7 +156,7 @@ class ChatDetailViewController: InputEditorViewController {
         tableView.data = messages
         scrollToBottom()
         
-        ChatService.send(message: message).then{ result -> Void in
+        ChatService.send(message: message).map{ result -> Void in
             self.messages[index] = result
             self.tableView.data = self.messages
             }.catch { (error) in
@@ -183,7 +183,7 @@ class ChatMessageTableView: UITableView {
     }
     var controller: BaseViewController?
     
-    override init(frame: CGRect, style: UITableViewStyle) {
+    override init(frame: CGRect, style: UITableView.Style) {
         super.init(frame: frame, style: style)
         initView()
     }
@@ -198,7 +198,7 @@ class ChatMessageTableView: UITableView {
         register(ChatMessageRightTableViewCell.self, forCellReuseIdentifier: "Right")
         register(ChatDateTableViewCell.self, forCellReuseIdentifier: "Date")
         
-        rowHeight = UITableViewAutomaticDimension
+        rowHeight = UITableView.automaticDimension
         separatorStyle = .none
         estimatedRowHeight = 60
         tableFooterView = UIView(frame: CGRect(x: 0, y: 0, width: 100, height: 16))
@@ -249,7 +249,7 @@ class ChatDateTableViewCell: UITableViewCell {
     
     var dateLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }
@@ -285,7 +285,7 @@ class ChatMessageTableViewCell: UITableViewCell {
     let textView = UITextView()
     var direction: String = "left"
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

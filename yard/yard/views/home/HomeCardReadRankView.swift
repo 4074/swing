@@ -57,7 +57,7 @@ class HomeCardReadRankView: HomeCardView {
         tableView.tableFooterView = UIView()
         tableView.separatorStyle = .none
         tableView.isScrollEnabled = false
-        tableView.rowHeight = UITableViewAutomaticDimension
+        tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 64
         tableView.register(ReadRankTableViewCell.self, forCellReuseIdentifier: "Cell")
         tableView.dataSource = self
@@ -113,7 +113,7 @@ class ReadRankTableViewSeparatorCell: UITableViewCell {
     
     var titleLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
@@ -141,7 +141,7 @@ class ReadRankTableViewCell: UITableViewCell {
     var nameLabel: UILabel!
     var timeLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }
@@ -204,7 +204,7 @@ class ReadRankTableViewCell: UITableViewCell {
         
         let count = String(data.count)
         let attributedText = NSMutableAttributedString(string: "\(count) 首")
-        attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(count).count))
+        attributedText.addAttributes([NSAttributedString.Key.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(count).count))
         timeLabel.attributedText = attributedText
         
 //        let hour = data.minute / 60
@@ -212,12 +212,12 @@ class ReadRankTableViewCell: UITableViewCell {
 //
 //        if hour > 0 {
 //            let attributedText = NSMutableAttributedString(string: "\(hour)小时\(minu)分钟")
-//            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(hour).count))
-//            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: String(hour).count + 2, length: String(minu).count))
+//            attributedText.addAttributes([NSAttributedString.Key.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(hour).count))
+//            attributedText.addAttributes([NSAttributedString.Key.font: Theme.font.text.withSize(14)], range: NSRange(location: String(hour).count + 2, length: String(minu).count))
 //            timeLabel.attributedText = attributedText
 //        } else {
 //            let attributedText = NSMutableAttributedString(string: "\(minu)分钟")
-//            attributedText.addAttributes([NSAttributedStringKey.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(minu).count))
+//            attributedText.addAttributes([NSAttributedString.Key.font: Theme.font.text.withSize(14)], range: NSRange(location: 0, length: String(minu).count))
 //            timeLabel.attributedText = attributedText
 //        }
     }

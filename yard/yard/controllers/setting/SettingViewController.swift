@@ -8,10 +8,8 @@
 
 import UIKit
 
-class SettingViewController: UIViewController {
+class SettingViewController: BaseViewController {
     
-    var navigationBar: UINavigationBar!
-    var backButton: UIBarButtonItem!
     var tableView: UITableView!
     
     var cellTypes = [
@@ -27,12 +25,9 @@ class SettingViewController: UIViewController {
     }
     
     func initView() {
+        initNavigationBar()
         
-        if let user = AuthServive.user {
-            if !user.email.isEmpty {
-                cellTypes[0].append("account")
-            }
-        } else {
+        if AuthServive.user == nil {
             cellTypes.removeLast()
         }
         
@@ -59,25 +54,15 @@ class SettingViewController: UIViewController {
         tableView.delegate = self
     }
     
-    @objc func goBack() {
-        _ = self.navigationController?.popViewController(animated: true)
-    }
-    
     @objc func handleImageDownloadSetting(sender: UISwitch) {
         MainService.setting.withoutImageOnWifi = sender.isOn
     }
     
     func logout() {
-        let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
-        alert.view.tintColor = UIView().tintColor
-        
-        alert.addAction(UIAlertAction(title: "退出帐号", style: .destructive, handler: { (_) in
+        Utils.alert("确定退出帐号吗？", message: nil, controller: self, sure: {
             AuthServive.logout()
             UIApplication.shared.keyWindow?.rootViewController = MainService.getRootViewController()
-        }))
-        
-        alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
-        self.present(alert, animated: true, completion: nil)
+        }, cancel: {}, text: ("退出", "取消"))
     }
 }
 
@@ -198,7 +183,7 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
             if let _ = AuthServive.admin {
                 goFeedback()
             } else {
-                AuthServive.loadAdmin().then{ _ -> Void in
+                AuthServive.loadAdmin().map{ _ -> Void in
                     self.goFeedback()
                 }
             }

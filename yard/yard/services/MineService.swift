@@ -45,7 +45,7 @@ class MineService {
     static func loadPoetryFavoriteList(uid: Int) -> Promise<[FavoriteItem]> {
         let url = urls.favorite_list.rawValue
         
-        return Request.post(url, params: ["uid": uid]).then{ result -> [FavoriteItem] in
+        return Request.post(url, params: ["uid": uid]).map{ result -> [FavoriteItem] in
             var list = [FavoriteItem]()
             
             for (_, item) in result {
@@ -61,7 +61,7 @@ class MineService {
     static func loadFollowFavoriteList(uid: Int) -> Promise<[FavoriteItem]> {
         let url = urls.follow_favorite_list.rawValue
         
-        return Request.post(url, params: ["uid": uid]).then{ result -> [FavoriteItem] in
+        return Request.post(url, params: ["uid": uid]).map{ result -> [FavoriteItem] in
             var list = [FavoriteItem]()
             
             for (_, item) in result {
@@ -77,7 +77,7 @@ class MineService {
     static func loadFavoriteFollowList(uid: Int, keyword: String, offset: Int) -> Promise<[FavoriteItem]> {
         let url = urls.favorite_follow_list.rawValue
         
-        return Request.post(url, params: ["uid": uid, "keyword": keyword, "offset": offset]).then{ result -> [FavoriteItem] in
+        return Request.post(url, params: ["uid": uid, "keyword": keyword, "offset": offset]).map{ result -> [FavoriteItem] in
             var list = [FavoriteItem]()
             
             for (_, item) in result {
@@ -93,7 +93,7 @@ class MineService {
     static func loadFavoritePoetry(id: Int) -> Promise<[WikiPoetrySummaryItem]> {
         let url = urls.favorite_poetry_list.rawValue
         
-        return Request.post(url, params: ["id": id]).then{ result -> [WikiPoetrySummaryItem] in
+        return Request.post(url, params: ["id": id]).map{ result -> [WikiPoetrySummaryItem] in
             var list = [WikiPoetrySummaryItem]()
             
             for (_, item) in result {
@@ -122,7 +122,7 @@ class MineService {
             "name": source.name,
             "description": source.description,
             "privacy": source.privacy
-        ]).then{ result -> FavoriteItem in
+        ]).map{ result -> FavoriteItem in
             return FavoriteItem.parse(json: result)
         }
     }
@@ -130,19 +130,19 @@ class MineService {
     static func removePoetryFavorite(source: FavoriteItem) -> Promise<Void> {
         let url = urls.remove_favorite.rawValue
         
-        return Request.post(url, params: ["id": source.id]).then{ result -> Void in}
+        return Request.post(url, params: ["id": source.id]).map{ result -> Void in}
     }
     
     static func setFavoritePoetry(pid: String, addIds: [Int], removeIds: [Int]) -> Promise<Void> {
         let url = urls.favorite_poetry.rawValue
         
-        return Request.post(url, params: ["pid": pid, "addIds": addIds, "removeIds": removeIds]).then{ result -> Void in}
+        return Request.post(url, params: ["pid": pid, "addIds": addIds, "removeIds": removeIds]).map{ result -> Void in}
     }
     
     static func followFavorite(uid: Int, id: Int, follow: Bool) -> Promise<FavoriteItem> {
         let url = urls.follow_favorite.rawValue
         
-        return Request.post(url, params: ["uid": uid, "id": id, "follow": follow]).then{ result -> FavoriteItem in
+        return Request.post(url, params: ["uid": uid, "id": id, "follow": follow]).map{ result -> FavoriteItem in
             return FavoriteItem.parse(json: result)
         }
     }
@@ -150,7 +150,7 @@ class MineService {
     static func loadReadHistory(uid: Int, type: String = "", limit: Int = 100) -> Promise<[ReadHistoryItem]> {
         let url = urls.read_history_list.rawValue
         
-        return Request.post(url, params: ["uid": uid, "type": type, "limit": limit]).then{ result -> [ReadHistoryItem] in
+        return Request.post(url, params: ["uid": uid, "type": type, "limit": limit]).map{ result -> [ReadHistoryItem] in
             var list = [ReadHistoryItem]()
             
             for (_, item) in result {
@@ -162,31 +162,31 @@ class MineService {
     }
     
     static func loadUser(id: Int) -> Promise<User> {
-        return Request.post(urls.user.rawValue, params: ["id": id]).then{ result -> User in
+        return Request.post(urls.user.rawValue, params: ["id": id]).map{ result -> User in
             return User.parse(json: result["user"])
         }
     }
     
     static func loadUserIndicator(id: Int) -> Promise<UserIndicator> {
-        return Request.post(urls.userIndicator.rawValue, params: ["id": id]).then{ result -> UserIndicator in
+        return Request.post(urls.userIndicator.rawValue, params: ["id": id]).map{ result -> UserIndicator in
             return UserIndicator.parse(json: result)
         }
     }
     
     static func loadUserSummary(id: Int) -> Promise<UserSummary> {
-        return Request.post(urls.userSummary.rawValue, params: ["id": id]).then{ result -> UserSummary in
+        return Request.post(urls.userSummary.rawValue, params: ["id": id]).map{ result -> UserSummary in
             return UserSummary.parse(json: result)
         }
     }
     
     static func saveUserInfo(id: Int, key: String, value: String, old: String = "") -> Promise<User> {
-        return Request.post(urls.saveUserInfo.rawValue, params: ["id": id, "key": key, "value": value, "old": old]).then{ result -> User in
+        return Request.post(urls.saveUserInfo.rawValue, params: ["id": id, "key": key, "value": value, "old": old]).map{ result -> User in
             return User.parse(json: result["user"])
         }
     }
     
     static func loadUsernameEditable(id: Int) -> Promise<(editable: Bool, message: String)> {
-        return Request.post(urls.usernameEditable.rawValue, params: ["id": id]).then{ result -> (editable: Bool, message: String) in
+        return Request.post(urls.usernameEditable.rawValue, params: ["id": id]).map{ result -> (editable: Bool, message: String) in
             return (
                 result["editable"].boolValue,
                 result["message"].stringValue
@@ -195,7 +195,7 @@ class MineService {
     }
     
     static func loadProvince() -> Promise<[LocationGroup]> {
-        return Request.post(urls.locations.rawValue).then{ result -> [LocationGroup] in
+        return Request.post(urls.locations.rawValue).map{ result -> [LocationGroup] in
             var list = [LocationGroup]()
             for (_, item) in result["province"] {
                 list.append(LocationGroup.parse(json: item))
@@ -208,14 +208,14 @@ class MineService {
         let url = urls.upload.rawValue
         let params: [String: Any] = ["id": id, "type": type]
         
-        return Request.upload(url, params: params, files: [image]).then{ result -> String in
+        return Request.upload(url, params: params, files: [image]).map{ result -> String in
             return result["url"].stringValue
         }
     }
     
     static func followUser(uid: Int, id: Int, follow: Bool) -> Promise<Void> {
         let params: [String: Any] = ["uid": uid, "id": id, "follow": follow]
-        return Request.post(urls.followUser.rawValue, params: params).then{_ -> Void in }
+        return Request.post(urls.followUser.rawValue, params: params).map{_ -> Void in }
     }
     
     static func loadFollowList(uid: Int, users: [UserLite] = []) -> Promise<(from: [UserForFollow], to: [UserForFollow])> {
@@ -223,7 +223,7 @@ class MineService {
         let params: [String: Any] = ["uid": uid, "users": users.map({ (u) -> Int in
             return u.id
         })]
-        return Request.post(url, params: params).then{ result -> (from: [UserForFollow], to: [UserForFollow]) in
+        return Request.post(url, params: params).map{ result -> (from: [UserForFollow], to: [UserForFollow]) in
             var from = [UserForFollow]()
             var to = [UserForFollow]()
             
@@ -240,7 +240,7 @@ class MineService {
     
     static func hasBadge(uid: Int) -> Promise<Bool> {
         let params: [String: Any] = ["uid": uid]
-        return Request.post(urls.hasBadge.rawValue, params: params).then{ result -> Bool in
+        return Request.post(urls.hasBadge.rawValue, params: params).map{ result -> Bool in
             return result["has"].boolValue
         }
     }

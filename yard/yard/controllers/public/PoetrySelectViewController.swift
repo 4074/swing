@@ -83,7 +83,7 @@ class PoetrySelectViewController: BaseViewController {
         }
         
         view.showLoadingView(cover: tableView)
-        MineService.loadReadHistory(uid: user.id, type: "poetry", limit: 20).then{ result -> Void in
+        MineService.loadReadHistory(uid: user.id, type: "poetry", limit: 20).map{ result -> Void in
             var list = [WikiPoetrySummaryItem]()
             
             for item in result {
@@ -96,7 +96,9 @@ class PoetrySelectViewController: BaseViewController {
                 self.dataSourceHistory = self.dataSource
                 self.renderView(isHistory: true)
             }
-            }.always {
+            }.catch{ error in
+                
+            }.finally {
                 self.view.hideLoadingView()
         }
     }
@@ -107,10 +109,12 @@ class PoetrySelectViewController: BaseViewController {
         }
         
         view.showLoadingView(cover: tableView)
-        WikiService.search(keyword: keyword).then{result -> Void in
+        WikiService.search(keyword: keyword).map{result -> Void in
             self.dataSource = result.poetrys.isEmpty ? [] : [WikiCollectionPoetryGroup(title: "", data: result.poetrys)]
             self.renderView()
-            }.always {
+            }.catch{ error in
+                
+            }.finally {
                 self.view.hideLoadingView()
         }
     }

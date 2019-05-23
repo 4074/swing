@@ -25,7 +25,7 @@ class PostTableViewCell: TableViewSeparatorCell {
     let width: CGFloat = DeviceInfo.resolution.width
     var dataSource: PostItem!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }
@@ -187,15 +187,15 @@ class PostTableViewCell: TableViewSeparatorCell {
         poetryView.setLineColor()
     }
     
-    static func getContentTextAttributes() -> [NSAttributedStringKey: Any] {
+    static func getContentTextAttributes() -> [NSAttributedString.Key: Any] {
         let style = NSMutableParagraphStyle()
 //        style.lineSpacing = 4
         style.lineHeightMultiple = 1.2
         style.alignment = .justified
         
         return [
-            NSAttributedStringKey.font: Theme.font.text.withSize(16),
-            NSAttributedStringKey.paragraphStyle: style
+            NSAttributedString.Key.font: Theme.font.text.withSize(16),
+            NSAttributedString.Key.paragraphStyle: style
         ]
     }
     

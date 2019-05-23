@@ -48,20 +48,20 @@ class ChatListViewController: BaseViewController {
         tableView.dataSource = self
         tableView.delegate = self
         
-        view.bringSubview(toFront: navigationMockView)
-        view.bringSubview(toFront: navigationBar)
+        view.bringSubviewToFront(navigationMockView)
+        view.bringSubviewToFront(navigationBar)
     }
     
     func loadData() {
         loading = true
-        ChatService.loadChats(uid: user.id).then{ result -> Void in
+        ChatService.loadChats(uid: user.id).map{ result -> Void in
             for item in result {
                 ChatService.chats[item.id] = item
             }
             self.renderView()
             }.catch { (error) in
             self.toast(error: error)
-            }.always {
+            }.finally {
                 self.loading = false
         }
     }
@@ -107,7 +107,7 @@ class ChatTableViewCell: TableViewSeparatorCell {
     var dateLabel: UILabel!
     var badgeLabel: BadgeLabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

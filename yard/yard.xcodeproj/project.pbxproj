@@ -27,7 +27,6 @@
 		FB25F267220C047F0038EA5B /* SettingPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */; };
 		FB25F26A220D71390038EA5B /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F269220D71390038EA5B /* WebViewController.swift */; };
 		FB25F26C220F15210038EA5B /* ForgetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25F26B220F15210038EA5B /* ForgetViewController.swift */; };
-		FB25F270221404680038EA5B /* logo_round.png in Resources */ = {isa = PBXBuildFile; fileRef = FB25F26F221404680038EA5B /* logo_round.png */; };
 		FB2FB4A9204900B300764D80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2FB4A8204900B300764D80 /* AppDelegate.swift */; };
 		FB2FB4B0204900B300764D80 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FB2FB4AF204900B300764D80 /* Assets.xcassets */; };
 		FB2FB4B3204900B300764D80 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FB2FB4B1204900B300764D80 /* LaunchScreen.storyboard */; };
@@ -126,6 +125,7 @@
 		FBBDF8E721109B86000CFF3D /* SettingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBDF8E621109B86000CFF3D /* SettingViewController.swift */; };
 		FBBDF8E921109BF6000CFF3D /* SettingTableViewCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBDF8E821109BF6000CFF3D /* SettingTableViewCells.swift */; };
 		FBBEEBAE2126AFF3008A9D0B /* ReadHistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBEEBAD2126AFF3008A9D0B /* ReadHistoryViewController.swift */; };
+		FBC4EB9A223F86C7005A6797 /* logo_round_20190318.png in Resources */ = {isa = PBXBuildFile; fileRef = FBC4EB99223F86C7005A6797 /* logo_round_20190318.png */; };
 		FBC75A54212304CA0088AA49 /* ShareButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBC75A53212304CA0088AA49 /* ShareButtonView.swift */; };
 		FBD14E23222BBC810031B589 /* MineEditMobileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD14E22222BBC810031B589 /* MineEditMobileViewController.swift */; };
 		FBD30A9421129CCD00083838 /* BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD30A9321129CCD00083838 /* BaseViewController.swift */; };
@@ -189,7 +189,6 @@
 		FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingPasswordViewController.swift; sourceTree = "<group>"; };
 		FB25F269220D71390038EA5B /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		FB25F26B220F15210038EA5B /* ForgetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgetViewController.swift; sourceTree = "<group>"; };
-		FB25F26F221404680038EA5B /* logo_round.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo_round.png; sourceTree = "<group>"; };
 		FB2FB4A5204900B300764D80 /* yard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = yard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FB2FB4A8204900B300764D80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FB2FB4AF204900B300764D80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -291,6 +290,7 @@
 		FBBDF8E621109B86000CFF3D /* SettingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingViewController.swift; sourceTree = "<group>"; };
 		FBBDF8E821109BF6000CFF3D /* SettingTableViewCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingTableViewCells.swift; sourceTree = "<group>"; };
 		FBBEEBAD2126AFF3008A9D0B /* ReadHistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadHistoryViewController.swift; sourceTree = "<group>"; };
+		FBC4EB99223F86C7005A6797 /* logo_round_20190318.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo_round_20190318.png; sourceTree = "<group>"; };
 		FBC75A53212304CA0088AA49 /* ShareButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareButtonView.swift; sourceTree = "<group>"; };
 		FBD14E22222BBC810031B589 /* MineEditMobileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineEditMobileViewController.swift; sourceTree = "<group>"; };
 		FBD30A9321129CCD00083838 /* BaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseViewController.swift; sourceTree = "<group>"; };
@@ -439,7 +439,7 @@
 		FB2FB4A7204900B300764D80 /* yard */ = {
 			isa = PBXGroup;
 			children = (
-				FB25F26F221404680038EA5B /* logo_round.png */,
+				FBC4EB99223F86C7005A6797 /* logo_round_20190318.png */,
 				FB4E1930217DEA7100A7DDBF /* games */,
 				FB458A2520492C72001B769E /* utils */,
 				FB458A2820492C8A001B769E /* style */,
@@ -835,6 +835,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
 			);
 			mainGroup = FB2FB49C204900B300764D80;
 			productRefGroup = FB2FB4A6204900B300764D80 /* Products */;
@@ -852,7 +853,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FB2FB4B3204900B300764D80 /* LaunchScreen.storyboard in Resources */,
-				FB25F270221404680038EA5B /* logo_round.png in Resources */,
+				FBC4EB9A223F86C7005A6797 /* logo_round_20190318.png in Resources */,
 				FB2FB4B0204900B300764D80 /* Assets.xcassets in Resources */,
 				FB458A6A20494C70001B769E /* fz_song_fan.ttf in Resources */,
 				FB19A20D21E4DE4C0011FE99 /* fz_zzh_jian.ttf in Resources */,
@@ -886,11 +887,10 @@
 			files = (
 			);
 			inputPaths = (
-				"${SRCROOT}/Pods/Target Support Files/Pods-yard/Pods-yard-frameworks.sh",
+				"${PODS_ROOT}/Target Support Files/Pods-yard/Pods-yard-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/ActiveLabel/ActiveLabel.framework",
 				"${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework",
-				"${BUILT_PRODUCTS_DIR}/CLImageEditor/CLImageEditor.framework",
-				"${BUILT_PRODUCTS_DIR}/CryptoSwift/CryptoSwift.framework",
+				"${BUILT_PRODUCTS_DIR}/CropViewController/CropViewController.framework",
 				"${BUILT_PRODUCTS_DIR}/DKCamera/DKCamera.framework",
 				"${BUILT_PRODUCTS_DIR}/DKImagePickerController/DKImagePickerController.framework",
 				"${BUILT_PRODUCTS_DIR}/DKPhotoGallery/DKPhotoGallery.framework",
@@ -918,18 +918,19 @@
 				"${BUILT_PRODUCTS_DIR}/SwiftIcons/SwiftIcons.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftyJSON/SwiftyJSON.framework",
 				"${BUILT_PRODUCTS_DIR}/TextFieldEffects/TextFieldEffects.framework",
-				"${BUILT_PRODUCTS_DIR}/Toast-Swift/Toast_Swift.framework",
 				"${BUILT_PRODUCTS_DIR}/URefresher/URefresher.framework",
 				"${BUILT_PRODUCTS_DIR}/UToast/UToast.framework",
 				"${BUILT_PRODUCTS_DIR}/VisualEffectView/VisualEffectView.framework",
+				"${BUILT_PRODUCTS_DIR}/YYCache/YYCache.framework",
+				"${BUILT_PRODUCTS_DIR}/YYImage/YYImage.framework",
+				"${BUILT_PRODUCTS_DIR}/YYWebImage/YYWebImage.framework",
 				"${BUILT_PRODUCTS_DIR}/ZLSwipeableViewSwift/ZLSwipeableViewSwift.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ActiveLabel.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Alamofire.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CLImageEditor.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CryptoSwift.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CropViewController.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/DKCamera.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/DKImagePickerController.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/DKPhotoGallery.framework",
@@ -957,15 +958,17 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftIcons.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftyJSON.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TextFieldEffects.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Toast_Swift.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/URefresher.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/UToast.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/VisualEffectView.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYCache.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYImage.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYWebImage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ZLSwipeableViewSwift.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-yard/Pods-yard-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-yard/Pods-yard-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -1266,13 +1269,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = A7SERSCQNW;
 				INFOPLIST_FILE = yard/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.3;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = name.4074.poetry;
+				PRODUCT_BUNDLE_IDENTIFIER = name.4074.develop.poetry;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 4.2;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -1286,13 +1289,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = A7SERSCQNW;
 				INFOPLIST_FILE = yard/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.3;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				ONLY_ACTIVE_ARCH = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = name.4074.poetry;
+				PRODUCT_BUNDLE_IDENTIFIER = name.4074.develop.poetry;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 4.2;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;

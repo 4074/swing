@@ -8,6 +8,7 @@
 
 import UIKit
 import LCActionSheet
+import SafariServices
 
 class DiscoverPostViewController: InputEditorViewController {
 
@@ -28,6 +29,7 @@ class DiscoverPostViewController: InputEditorViewController {
     var avatarView: AvatarView!
     var nameButton: NameButton!
     var dateLabel: UILabel!
+    var linkButton: UIButton!
     var contentLabel: UILabel!
     var fromComment: Bool = false
     
@@ -99,14 +101,14 @@ class DiscoverPostViewController: InputEditorViewController {
     func loadPost() {
         if let id = self.id {
             tableView.showLoadingView()
-            PostService.loadDetail(id: id).then{ result -> Void in
+            PostService.loadDetail(id: id).map{ result -> Void in
                 self.post = result
                 self.renderPost()
                 self.addViewCount()
                 self.loadComments()
                 }.catch { (error) in
                     self.toast(error: error)
-                }.always {
+                }.finally {
                     self.tableView.hideLoadingView()
             }
         } else {
@@ -155,17 +157,34 @@ class DiscoverPostViewController: InputEditorViewController {
         tableHeaderView.addSubview(dateLabel)
         dateLabel.snp.makeConstraints { (make) in
             make.trailing.equalToSuperview().inset(spacing)
-            make.centerY.equalTo(nameButton)
+            if post.author.type == "publisher" {
+                make.top.equalTo(nameButton)
+            } else {
+                make.centerY.equalTo(nameButton)
+            }
         }
         dateLabel.font = Theme.font.text.withSize(12)
         dateLabel.textColor = Theme.textColor.gray
         dateLabel.text = Utils.getDateTextSinceNow(time: post.date)
         
+        linkButton = UIButton()
+        tableHeaderView.addSubview(linkButton)
+        linkButton.snp.makeConstraints { (make) in
+            make.trailing.equalToSuperview().inset(spacing)
+            make.bottom.equalTo(nameButton).offset(4)
+            make.height.equalTo(20)
+        }
+        linkButton.titleLabel?.font = UIFont.ionicon(of: 12)
+        linkButton.setTitleColor(Theme.textColor.link, for: .normal)
+        linkButton.setTitle(String.ionicon(with: .iosLink) + " 原文", for: .normal)
+        linkButton.isHidden = post.author.type != "publisher"
+        linkButton.addTarget(self, action: #selector(handleLink), for: .touchUpInside)
+        
         contentLabel = UILabel()
         tableHeaderView.addSubview(contentLabel)
         contentLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
-            make.width.equalTo(view.frame.height - spacing * 2)
+            make.width.equalTo(view.frame.width - spacing * 2)
             make.top.equalTo(avatarView.snp.bottom).offset(post.content.isEmpty ? 0 : 12)
             if post.content.isEmpty {
                 make.height.equalTo(0)
@@ -224,7 +243,7 @@ class DiscoverPostViewController: InputEditorViewController {
         tableHeaderView.addSubview(likeListView)
         likeListView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
-            make.width.equalTo(view.frame.height - spacing * 2)
+            make.width.equalTo(view.frame.width - spacing * 2)
             if !post.likes.isEmpty {
                 make.top.equalTo(poetryView.snp.bottom).offset(8)
                 make.height.equalTo(likeListView.height)
@@ -321,13 +340,23 @@ class DiscoverPostViewController: InputEditorViewController {
     }
     
     @objc
+    func handleLink() {
+        if !post.link.isEmpty, let url = URL(string: post.link) {
+            let controller = SFSafariViewController(url: url, entersReaderIfAvailable: false)
+            present(controller, animated: true, completion: nil)
+        } else {
+            toast(message: "无法跳转到原文", type: .error)
+        }
+    }
+    
+    @objc
     func handleMore() {
         if actionSheet == nil {
             actionSheet = Shaper.createActionSheet(title: "", buttons: ["删除动态"], didSelected: {index in
                 if index == 1 {
-                    Utils.alert("确定删除吗？", message: nil, controller: self, sure: {
+                    Utils.alert("确定删除动态吗？", message: nil, controller: self, sure: {
                        self.delete()
-                    }, cancel: {}, style: .actionSheet)
+                    }, cancel: {}, text: ("删除", "取消"))
                 }
 
             }, color: Theme.textColor.red)
@@ -338,7 +367,7 @@ class DiscoverPostViewController: InputEditorViewController {
     
     func delete() {
         tableView.showLoadingView()
-        PostService.removePost(uid: post.author.id, id: post.id).then{ _ -> Void in
+        PostService.removePost(uid: post.author.id, id: post.id).map{ _ -> Void in
             self.tableView.hideLoadingView()
             NotificationCenter.default.post(name: NotificationName.post.remove, object: self.post.id)
             self.goBack()
@@ -401,7 +430,7 @@ class DiscoverPostViewController: InputEditorViewController {
         actionView.likeCount += actionView.like ? 1 : -1
         
         if actionView.like {
-            post.likes.append(UserLite(id: user.id, username: user.username, avatar: user.avatar))
+            post.likes.append(UserLite(id: user.id, type: "user", username: user.username, avatar: user.avatar))
         } else {
             if let i = post.likes.firstIndex(where: { (u) -> Bool in
                 u.id == user.id
@@ -440,13 +469,13 @@ class DiscoverPostViewController: InputEditorViewController {
                 content: text,
                 cid: selectedComment?.id ?? 0,
                 reply: replyUser?.id ?? 0
-                ).then{ comment -> Void in
+                ).map{ comment -> Void in
                     self.inputEditor.textView.text = ""
                     self.toast(message: "发送成功")
                     self.updateComment(comment: comment)
                 }.catch { (error) in
                     self.toast(error: error)
-                }.always {
+                }.finally {
                     self.inputEditorMaskView.isHidden = true
             }
         }
@@ -470,7 +499,7 @@ class DiscoverPostViewController: InputEditorViewController {
             moreThanOnePage = false
             tableFooterView.setStatus(.loading)
         }
-        PostService.loadComments(id: post.id, lastId: lastId).then{ result -> Void in
+        PostService.loadComments(id: post.id, lastId: lastId).map{ result -> Void in
             self.lastId = result.lastId
             self.hasMore = result.hasMore
             if offset != 0 {
@@ -480,7 +509,9 @@ class DiscoverPostViewController: InputEditorViewController {
                 self.comments = result.comments
             }
             self.tableView.reloadData()
-        }.always {
+            }.catch{ error in
+                
+            }.finally {
             if offset == 0 {
                 self.tableFooterView.setStatus(.hidden)
             }

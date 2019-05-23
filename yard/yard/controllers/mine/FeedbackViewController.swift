@@ -37,14 +37,14 @@ class FeedbackViewController: BaseViewController {
         
         initView()
         
-        NotificationCenter.default.addObserver(self, selector: #selector(self.keyBoardWillShow(notification:)), name: NSNotification.Name.UIKeyboardWillShow, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(self.keyBoardDidHide(notification:)), name: NSNotification.Name.UIKeyboardDidHide, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.keyBoardWillShow(notification:)), name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.keyBoardDidHide(notification:)), name: UIResponder.keyboardDidHideNotification, object: nil)
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        NotificationCenter.default.removeObserver(self, name: NSNotification.Name.UIKeyboardWillShow, object: nil)
-        NotificationCenter.default.removeObserver(self, name: NSNotification.Name.UIKeyboardDidHide, object: nil)
+        NotificationCenter.default.removeObserver(self, name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.removeObserver(self, name: UIResponder.keyboardDidHideNotification, object: nil)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -229,7 +229,7 @@ class FeedbackViewController: BaseViewController {
         }
         keyboardVisible = true
         if let info = notification.userInfo {
-            let keyboardFrame: CGRect = (info[UIKeyboardFrameEndUserInfoKey] as! NSValue).cgRectValue
+            let keyboardFrame: CGRect = (info[UIResponder.keyboardFrameEndUserInfoKey] as! NSValue).cgRectValue
             imageView?.snp.updateConstraints({ (make) in
                 make.bottom.equalToSuperview().inset(16 + keyboardFrame.height)
             })
@@ -279,7 +279,7 @@ class FeedbackViewController: BaseViewController {
 //            "type": type
 //        ]
 //        loadingView.toggle(true)
-//        MineService.sendFeedbackData(params: params, image: imageView.image).then{ result -> Void in
+//        MineService.sendFeedbackData(params: params, image: imageView.image).map{ result -> Void in
 //            if (result) {
 //                self.goBack()
 //            } else {
@@ -287,7 +287,7 @@ class FeedbackViewController: BaseViewController {
 //            }
 //            }.catch{err in
 //                self.renderErrorView()
-//            }.always {
+//            }.finally {
 //                self.sending = false
 //                self.loadingView.toggle(false)
 //        }

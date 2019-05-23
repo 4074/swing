@@ -9,7 +9,6 @@
 import Foundation
 import PromiseKit
 import SwiftyJSON
-import CryptoSwift
 
 fileprivate enum urls: String {
     case register = "auth/signup"
@@ -30,7 +29,7 @@ class AuthServive {
             "email": username,
             "password": password.md5()
         ]
-        return Request.post(urls.login.rawValue, params: params).then { response -> User in
+        return Request.post(urls.login.rawValue, params: params).map{ response -> User in
             return User.parse(json: response)
         }
     }
@@ -40,7 +39,7 @@ class AuthServive {
             "type": type,
             "data": data
         ]
-        return Request.post(urls.loginWithSocial.rawValue, params: params).then { response -> User in
+        return Request.post(urls.loginWithSocial.rawValue, params: params).map{ response -> User in
             return User.parse(json: response)
         }
     }
@@ -50,7 +49,7 @@ class AuthServive {
             "mobile": mobile,
             "code": code
         ]
-        return Request.post(urls.register.rawValue, params: params).then { response -> User in
+        return Request.post(urls.register.rawValue, params: params).map{ response -> User in
             return User.parse(json: response)
         }
     }
@@ -61,14 +60,14 @@ class AuthServive {
             "type": type,
             "mobile": mobile,
         ]
-        return Request.post(urls.code.rawValue, params: params).then { response -> Void in
+        return Request.post(urls.code.rawValue, params: params).map{ response -> Void in
             print(response)
         }
     }
     
     @discardableResult
     static func loadAdmin() -> Promise<Void> {
-        return Request.post(urls.admin.rawValue).then{ response -> Void in
+        return Request.post(urls.admin.rawValue).map{ response -> Void in
             let admin = UserLite.parse(json: response)
             if admin.id > 0 {
                 self.admin = admin
@@ -90,14 +89,14 @@ class AuthServive {
             MainService.setting = MainService.defaultSetting
             _ = MainService.setting.save()
             
-            _ = Request.post(urls.logout.rawValue, params: params).then{ response -> Void in
+            _ = Request.post(urls.logout.rawValue, params: params).map{ response -> Void in
                 print(response["status"].boolValue ? "logout success" : "logout fail")
             }
         }
     }
     
     static func forget(email: String) -> Promise<Void> {
-        return Request.post(urls.forget.rawValue, params: ["email": email]).then{ response -> Void in }
+        return Request.post(urls.forget.rawValue, params: ["email": email]).map{ response -> Void in }
     }
     
     static func getUserLite() -> UserLite? {
@@ -105,7 +104,7 @@ class AuthServive {
             return nil
         }
         
-        return UserLite(id: user.id, username: user.username, avatar: user.avatar)
+        return UserLite(id: user.id, type: "user", username: user.username, avatar: user.avatar)
     }
     
     static func loadUser() {
@@ -129,7 +128,7 @@ class AuthServive {
     
     static func refreshUser() {
         if let u = user {
-            MineService.loadUser(id: u.id).then{ result -> Void in
+            MineService.loadUser(id: u.id).map{ result -> Void in
                 user = result
                 _ = user?.save()
             }

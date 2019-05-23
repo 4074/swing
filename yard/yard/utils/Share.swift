@@ -22,12 +22,15 @@ enum ShareTarget: String {
 class Share {
     static let WXAppID = "wx8fe4d27caabf2c86"
     static let WeiboAppID = "3179435101"
+    static let WeiboAppSecret = "5e944b49c65415d37e596ff47307b3be"
+    static let WeiboRedirectURI = "https://api.weibo.com/oauth2/default.html"
     static let QQAppID = "101491799"
     
     static func setup() {
-        print(OpenShare.isWeixinInstalled())
+//        print(OpenShare.isWeixinInstalled())
         OpenShare.connectWeixin(withAppId: WXAppID, miniAppId: "")
         OpenShare.connectWeibo(withAppKey: WeiboAppID)
+        OpenShare.connectWeibo(withAppKey: WeiboAppID, appSecret: WeiboAppSecret, redirectURI: WeiboRedirectURI)
         OpenShare.connectQQ(withAppId: QQAppID)
     }
     

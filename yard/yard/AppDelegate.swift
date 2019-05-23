@@ -20,7 +20,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CrashEyeDelegate {
         print(model)
     }
     
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    private func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 
         CrashEye.add(delegate: self)
         
@@ -49,7 +49,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CrashEyeDelegate {
         return true
     }
 
-    func application(_ app: UIApplication, open url: URL, options: [UIApplicationOpenURLOptionsKey : Any] = [:]) -> Bool {
+    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
         if OpenShare.handleOpen(url) {
             return true
         }

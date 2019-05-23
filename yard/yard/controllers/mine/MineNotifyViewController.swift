@@ -52,7 +52,7 @@ class MineNotifyViewController: BaseViewController {
     }
     
     func loadData(isUpdate: Bool = false) {
-        NotifyService.loadNotify(uid: user.id).then{ result -> Void in
+        NotifyService.loadNotify(uid: user.id).map{ result -> Void in
             self.notify = []
 //            self.notifyForChat = []
             
@@ -112,10 +112,10 @@ class MineNotifyViewController: BaseViewController {
             let followResult = !button.followed
             
             button.loading = true
-            MineService.followUser(uid: user.id, id: userForFollow.user.id, follow: followResult).then{ _ -> Void in
+            MineService.followUser(uid: user.id, id: userForFollow.user.id, follow: followResult).map{ _ -> Void in
                 button.loading = false
                 button.followed = followResult
-            }.catch(execute: { (error) in
+            }.catch({ (error) in
                 button.loading = false
                 button.followed = !followResult
                 self.toast(error: error)
@@ -198,7 +198,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
     var arrowLabel: UILabel!
     var badgeLabel: BadgeLabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }
@@ -291,7 +291,7 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
     var dateLabel: UILabel!
     var followButton: FollowButton!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }
@@ -379,7 +379,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
     var dateLabel: UILabel!
     var postImageView: UIImageView!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

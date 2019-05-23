@@ -148,7 +148,7 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
     func loadMeta() {
         metaLoading = true
         view.showLoadingView()
-        WikiService.loadMeta().then{ result -> Void in
+        WikiService.loadMeta().map{ result -> Void in
             self.meta = result
             self.initView()
             self.loadData()
@@ -156,7 +156,7 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
                 self.view.showErrorView(error: error, retry: {
                     self.loadMeta()
                 })
-            }.always {
+            }.finally {
                 self.metaLoading = false
                 self.view.hideLoadingView()
         }
@@ -170,9 +170,11 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         if key == "author" {
             if authorTableView.data.isEmpty {
                 toggleSpin(visible: true)
-                WikiService.loadAuthorGroup().then{ result -> Void in
+                WikiService.loadAuthorGroup().map{ result -> Void in
                     self.authorTableView.data = result
-                    }.always {
+                    }.catch{ error in
+                        
+                    }.finally {
                         self.toggleSpin(visible: false)
                 }
             }
@@ -180,18 +182,22 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         } else if key == "collection" {
             if collectionTableView.data.isEmpty {
                 toggleSpin(visible: true)
-                WikiService.loadGroup(type: key).then{ result -> Void in
+                WikiService.loadGroup(type: key).map{ result -> Void in
                     self.collectionTableView.data = result
-                }.always {
+                    }.catch{ error in
+                        
+                    }.finally {
                    self.toggleSpin(visible: false)
                 }
             }
         } else if key == "category" {
             if categoryTableView.data.isEmpty {
                 toggleSpin(visible: true)
-                WikiService.loadGroup(type: key).then{ result -> Void in
+                WikiService.loadGroup(type: key).map{ result -> Void in
                     self.categoryTableView.data = result
-                }.always {
+                    }.catch{ error in
+                        
+                    }.finally {
                     self.toggleSpin(visible: false)
                 }
             }

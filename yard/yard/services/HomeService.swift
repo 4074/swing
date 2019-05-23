@@ -29,7 +29,7 @@ class HomeServive {
             params["afterId"] = a
         }
         
-        return Request.post(url, params: params).then { data -> [HomeCard] in
+        return Request.post(url, params: params).map{ data -> [HomeCard] in
             var result = [HomeCard]()
             
             for (_, item) in data["list"] {

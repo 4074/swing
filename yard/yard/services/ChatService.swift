@@ -29,7 +29,7 @@ class ChatService {
     
     static func loadChats(uid: Int) -> Promise<[Chat]> {
         let url = urls.list.rawValue
-        return Request.post(url, params: ["uid": uid]).then{ result -> [Chat] in
+        return Request.post(url, params: ["uid": uid]).map{ result -> [Chat] in
             var list = [Chat]()
             for (_, item) in result["chats"] {
                 list.append(Chat.parse(json: item))
@@ -40,7 +40,7 @@ class ChatService {
     
     static func loadChat(id: Int, uid: Int, partner: Int) -> Promise<Chat> {
         let url = urls.detail.rawValue
-        return Request.post(url, params: ["uid": uid, "partner": partner]).then{ result -> Chat in
+        return Request.post(url, params: ["uid": uid, "partner": partner]).map{ result -> Chat in
             let chat = Chat.parse(json: result)
             
             if chat.id > 0 {
@@ -60,7 +60,7 @@ class ChatService {
             "content": message.content,
             "date": message.date
         ]
-        return Request.post(url, params: params).then{ result -> ChatMessage in
+        return Request.post(url, params: params).map{ result -> ChatMessage in
             return ChatMessage.parse(json: result["message"])
         }
     }
@@ -69,6 +69,6 @@ class ChatService {
         let url = urls.read.rawValue
         let params: [String: Any] = ["uid": uid, "cid": chat.id, "ids": ids]
         
-        return Request.post(url, params: params).then{ result -> Void in}
+        return Request.post(url, params: params).map{ result -> Void in}
     }
 }

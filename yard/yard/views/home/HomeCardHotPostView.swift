@@ -87,7 +87,7 @@ class HomeCardHotPostView: HomeCardView {
             poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: contentView.frame.width, height: 0))
             poetryView.titleLabel.font = Theme.font.text.withSize(18)
             var attributes = PostPoetryView.getContentTextAttributes()
-            attributes[NSAttributedStringKey.font] = Theme.font.text.withSize(16)
+            attributes[NSAttributedString.Key.font] = Theme.font.text.withSize(16)
             poetryView.render(data: poetry, attributes: attributes, maxHeight: 100)
             let visualEffectView = VisualEffectView(frame: CGRect(x: 0, y: 0, width: contentView.frame.width, height: poetryView.frame.height + 4))
             visualEffectView.colorTint = Theme.color.black

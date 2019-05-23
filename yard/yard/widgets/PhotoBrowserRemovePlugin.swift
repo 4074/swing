@@ -1,5 +1,5 @@
 //
-//  PhotoBrowserRemovePlugin.swift
+//  JXPhotoBrowserRemovePlugin.swift
 //  yard
 //
 //  Created by wen on 2018/9/6.
@@ -11,7 +11,8 @@ import JXPhotoBrowser
 import LCActionSheet
 
 /// 数字型页码指示器
-open class PhotoBrowserRemovePlugin: PhotoBrowserPlugin {
+
+open class JXPhotoBrowserRemovePlugin: JXPhotoBrowserPlugin {
     /// 字体
     open var font = UIFont.ionicon(of: 28)
     
@@ -41,11 +42,11 @@ open class PhotoBrowserRemovePlugin: PhotoBrowserPlugin {
     
     public init() {}
     
-    open func photoBrowser(_ photoBrowser: PhotoBrowser, didChangedPageIndex index: Int) {
+    open func photoBrowser(_ photoBrowser: JXPhotoBrowser, didChangedPageIndex index: Int) {
         currentPage = index
     }
     
-    open func photoBrowser(_ photoBrowser: PhotoBrowser, viewDidAppear view: UIView, animated: Bool) {
+    open func photoBrowser(_ photoBrowser: JXPhotoBrowser, viewDidAppear view: UIView, animated: Bool) {
         // 页面出来后，再显示页码指示器
         view.addSubview(removeButton)
         layout()

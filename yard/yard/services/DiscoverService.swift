@@ -18,7 +18,7 @@ fileprivate enum urls: String {
 class DiscoverService {
     
     static func loadHeadPoetry(params: [String: Any]) -> Promise<[[String]]> {
-        return Request.post(urls.headPoetry.rawValue, params: params).then{ response -> [[String]] in
+        return Request.post(urls.headPoetry.rawValue, params: params).map{ response -> [[String]] in
             var result = [[String]]()
             for (_, item) in response["poetry"] {
                 var paragraghs = [String]()

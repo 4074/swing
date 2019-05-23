@@ -73,7 +73,7 @@ struct ChatMessage {
     func getDateMessage() -> ChatMessage {
         return ChatMessage(
             id: 0,
-            sender: UserLite(id: -1, username: "", avatar: ""),
+            sender: UserLite(id: -1, type: "user", username: "", avatar: ""),
             receiver: receiver,
             content: Utils.getChatDateTextSinceNow(time: date),
             date: date,

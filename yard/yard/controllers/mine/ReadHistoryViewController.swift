@@ -59,7 +59,7 @@ class ReadHistoryViewController: BaseViewController {
             return
         }
         view.showLoadingView()
-        MineService.loadReadHistory(uid: user.id).then{ result -> Void in
+        MineService.loadReadHistory(uid: user.id).map{ result -> Void in
             self.dataSource = result
             self.tableView.reloadData()
             
@@ -71,7 +71,7 @@ class ReadHistoryViewController: BaseViewController {
                 self.view.showErrorView(error: error, retry: {
                     self.loadData()
                 })
-            }.always {
+            }.finally {
                 self.view.hideLoadingView()
         }
     }
@@ -121,7 +121,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
     var descriptionLabel: UILabel!
     var dataSource: ReadHistoryItem?
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

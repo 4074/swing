@@ -30,11 +30,11 @@ class ModifyCreateViewController: FeedbackViewController {
         
         if let user = AuthServive.user, let content = contentTextView.text, !content.isEmpty {
             view.showLoadingView()
-            WikiService.createModify(uid: user.id, pid: poetry.id, content: content).then{ result -> Void in
+            WikiService.createModify(uid: user.id, pid: poetry.id, content: content).map{ result -> Void in
                     self.close()
                 }.catch{err in
                     self.renderErrorView()
-                }.always {
+                }.finally {
                     self.sending = false
                     self.view.hideLoadingView()
             }

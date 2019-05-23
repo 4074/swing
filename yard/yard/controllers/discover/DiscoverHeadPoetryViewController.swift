@@ -14,6 +14,8 @@ class DiscoverHeadPoetryViewController: BaseViewController {
     var scrollView: TouchThroughScrollView!
     var contentView: UIView!
     
+    var shareButton: UIBarButtonItem!
+    
     var poetryView: UIView!
     var poetryTextView: UITextView!
     var poetryErrorView: UIView!
@@ -75,6 +77,9 @@ class DiscoverHeadPoetryViewController: BaseViewController {
         title = application.name
         initNavigationBar()
         view.backgroundColor = Theme.color.white
+        shareButton = UIBarButtonItem(image: UIImage.ionicon(with: .iosOpenOutline, textColor: Theme.textColor.darkGray, size: CGSize(width: 24, height: 24)), style: .plain, target: self, action: #selector(handleShare))
+        shareButton.tintColor = Theme.textColor.darkGray
+        navigationBar.topItem?.rightBarButtonItem = shareButton
         
         scrollView = TouchThroughScrollView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar))
         view.addSubview(scrollView)
@@ -127,7 +132,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
         changeButton.addTarget(self, action: #selector(self.handleChangePoetry), for: .touchUpInside)
         changeButton.isHidden = true
         
-        poetryView.bringSubview(toFront: poetryErrorView)
+        poetryView.bringSubviewToFront(poetryErrorView)
         
         keywordField = UITextField(frame: CGRect(x: 0, y: 0, width: width, height: 32))
         keywordField.layer.addBorder(Theme.color.lightGrayBorder, thickness: 1, edge: .bottom)
@@ -238,9 +243,9 @@ class DiscoverHeadPoetryViewController: BaseViewController {
         style.alignment = .center
         
         poetryTextView.attributedText = NSAttributedString(string: poetry.joined(separator: "\n"), attributes: [
-            NSAttributedStringKey.paragraphStyle: style,
-            NSAttributedStringKey.font: poetryTextView.font!,
-            NSAttributedStringKey.foregroundColor: poetryTextView.textColor!
+            NSAttributedString.Key.paragraphStyle: style,
+            NSAttributedString.Key.font: poetryTextView.font!,
+            NSAttributedString.Key.foregroundColor: poetryTextView.textColor!
             ])
         
         var poetryTextViewHeight: CGFloat = 24
@@ -263,6 +268,54 @@ class DiscoverHeadPoetryViewController: BaseViewController {
         })
         
         setContentHeight()
+    }
+    
+    @objc
+    func handleShare() {
+        if poetryIndex < poetrys.count {
+            let content = WikiPoetryContent(
+                id: "",
+                title: "",
+                author: "",
+                dynasty: "",
+                genre: .诗,
+                description: "",
+                paragraghs: poetrys[poetryIndex],
+                translate: [],
+                annotate: [],
+                appreciation: [],
+                background: [],
+                tags: []
+            )
+            let poetry = WikiPoetry(
+                author: WikiAuthorGroupItem(
+                    name: "",
+                    sentence: "",
+                    description: "",
+                    dynasty: "",
+                    count: 0
+                ),
+                content: content,
+                action: WikiPoetryAction(
+                    uid: 0,
+                    pid: "",
+                    like: false
+                ),
+                info: WikiPoetryInfo(
+                    likes: [],
+                    comments: []
+                ),
+                readHistoryId: nil
+            )
+            
+            let controller = SharePoetryViewController()
+            controller.poetry = poetry
+            controller.isHead = true
+            present(controller, animated: true, completion: nil)
+            
+        } else {
+            toast(message: "没有可分享的诗", type: .warn)
+        }
     }
     
     func setContentHeight() {
@@ -299,7 +352,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
         params["start"] = keyword
         poetryErrorView.isHidden = true
         view.showLoadingView(cover: scrollView)
-        DiscoverService.loadHeadPoetry(params: params).then{ result -> Void in
+        DiscoverService.loadHeadPoetry(params: params).map{ result -> Void in
             if result.isEmpty {
                 self.poetryErrorView.isHidden = false
             } else {
@@ -310,7 +363,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
             }
             }.catch{ error in
                 self.toast(error: error)
-            }.always {
+            }.finally {
             self.view.hideLoadingView()
         }
     }

@@ -45,6 +45,7 @@ struct PostItem {
     var likes: [UserLite]
     var comments: [Comment]
     var local: Bool
+    var link: String
     
     static func parse(json: JSON) -> PostItem {
         var thumbnails = [String]()
@@ -86,7 +87,8 @@ struct PostItem {
             date: json["date"].intValue,
             likes: likes,
             comments: comments,
-            local: json["local"].boolValue
+            local: json["local"].boolValue,
+            link: json["link"].stringValue
         )
     }
 }

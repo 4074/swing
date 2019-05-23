@@ -59,7 +59,7 @@ class TagsView: UIView {
                 blurEffectView.snp.makeConstraints { (make) in
                     make.edges.equalTo(label)
                 }
-                self.sendSubview(toBack: blurEffectView)
+                self.sendSubviewToBack(blurEffectView)
                 blurViews.append(blurEffectView)
             }
             

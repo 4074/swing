@@ -30,7 +30,7 @@ class PickupService {
     }
     
     static func loadPickupMatchList() -> Promise<[PickupMatch]> {
-        return Request.post(urls.pickupList.rawValue, params: ["uid": AuthServive.user?.id ?? -1]).then{ response -> [PickupMatch] in
+        return Request.post(urls.pickupList.rawValue, params: ["uid": AuthServive.user?.id ?? -1]).map{ response -> [PickupMatch] in
             print(response)
             var result = [PickupMatch]()
             
@@ -52,7 +52,7 @@ class PickupService {
     }
     
     static func loadPickupMatch(uid: Int, index: Int) -> Promise<PickupMatch> {
-        return Request.post(urls.pickupMatch.rawValue, params: ["uid": uid, "index": index]).then{ response -> PickupMatch in
+        return Request.post(urls.pickupMatch.rawValue, params: ["uid": uid, "index": index]).map{ response -> PickupMatch in
             var questions = [PickupQuestion]()
             var words = [PickupWord]()
             
@@ -82,7 +82,7 @@ class PickupService {
     }
     
     static func passPickupMatch(uid: Int, index: Int) -> Promise<Bool> {
-        return Request.post(urls.pickupPass.rawValue, params: ["uid": uid, "index": index]).then{ response -> Bool in
+        return Request.post(urls.pickupPass.rawValue, params: ["uid": uid, "index": index]).map{ response -> Bool in
             return true
         }
     }

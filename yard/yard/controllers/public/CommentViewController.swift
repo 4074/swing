@@ -50,7 +50,7 @@ class CommentViewController: InputEditorViewController {
         tableView.delegate = self
         tableView.separatorInset = UIEdgeInsets(top: 0, left: 52, bottom: 0, right: 16)
         tableView.separatorColor = Theme.color.darkBorder
-        tableView.rowHeight = UITableViewAutomaticDimension
+        tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 120
         
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 200))
@@ -145,14 +145,14 @@ class CommentViewController: InputEditorViewController {
                 content: text,
                 cid: comment.id,
                 reply: replyUser?.id ?? 0
-                ).then{ comment -> Void in
+                ).map{ comment -> Void in
                     self.inputEditor.textView.text = ""
                     self.toast(message: "发送成功")
                     self.comment.reply = comment.reply
                     self.renderView()
                 }.catch { (error) in
                     self.toast(error: error)
-                }.always {
+                }.finally {
                     self.inputEditorMaskView.isHidden = true
             }
         }
@@ -195,7 +195,7 @@ class CommentReplyTableViewCell: TableViewSeparatorCell {
     var dateLabel: UILabel!
     var contentLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

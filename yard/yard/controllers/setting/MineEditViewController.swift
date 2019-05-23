@@ -173,7 +173,7 @@ class MineEditViewController: BaseViewController {
         controller.title = "个人头像"
         
         controller.didSave = { (image) -> Promise<String> in
-            return MineService.upload(id: self.user.id, type: "avatar", image: RequestUploadFileItem.fromImage(image: image)).then{ result -> String in
+            return MineService.upload(id: self.user.id, type: "avatar", image: RequestUploadFileItem.fromImage(image: image)).map{ result -> String in
                 self.user.avatar = result
                 Shaper.setImage(imageView: self.avatarView, url: self.user.avatar)
                 AuthServive.user?.avatar = result
@@ -189,10 +189,10 @@ class MineEditViewController: BaseViewController {
     func editCover() {
         let controller = ImageSelectViewController()
         controller.image = userBackgroundView.image
-        controller.title = "背景图片"
+        controller.title = "封面图片"
         
         controller.didSave = { (image) -> Promise<String> in
-            return MineService.upload(id: self.user.id, type: "cover", image: RequestUploadFileItem.fromImage(image: image)).then{ result -> String in
+            return MineService.upload(id: self.user.id, type: "cover", image: RequestUploadFileItem.fromImage(image: image)).map{ result -> String in
                 self.user.cover = result
                 Shaper.setImage(imageView: self.userBackgroundView, url: self.user.cover)
                 AuthServive.user?.cover = result
@@ -243,18 +243,18 @@ class MineEditViewController: BaseViewController {
         controller.text = user.signature
         controller.placeholder = "请填写签名"
         controller.didChange = { signature -> Promise<Any> in
-            return Promise{ (fulfill, reject) in
+            return Promise<Any>{ seal in
                 if signature.isEmpty {
-                    reject(NSError(domain: "", code: 1001, userInfo: [
+                    seal.reject(NSError(domain: "", code: 1001, userInfo: [
                         NSLocalizedDescriptionKey: "签名不能为空"
                     ]))
                 }
                 self.user.signature = signature
                 self.tableView.reloadData()
-                self.saveUser(key: "signature", value: signature).then{_ -> Void in
-                    fulfill("")
+                self.saveUser(key: "signature", value: signature).map{_ -> Void in
+                    seal.fulfill("")
                 }.catch{error in
-                    reject(error)
+                    seal.reject(error)
                 }
             }
         }
@@ -266,13 +266,13 @@ class MineEditViewController: BaseViewController {
         controller.title = "修改生日"
         controller.didChange = { date -> Promise<Any> in
             let birthday = date.toString(.custom("yyyy-MM-dd"))
-            return Promise{ (fulfill, reject) in
+            return Promise<Any>{ seal in
                 self.user.birthday = birthday
                 self.tableView.reloadData()
-                self.saveUser(key: "birthday", value: birthday).then{_ -> Void in
-                    fulfill("")
+                self.saveUser(key: "birthday", value: birthday).map{_ -> Void in
+                    seal.fulfill("")
                     }.catch{error in
-                        reject(error)
+                        seal.reject(error)
                 }
             }
         }
@@ -297,11 +297,15 @@ class MineEditViewController: BaseViewController {
     }
     
     func saveUser(key: String, value: String) -> Promise<Void> {
-        return MineService.saveUserInfo(id: user.id, key: key, value: value).then{ result -> Void in
-            AuthServive.user = result
-            _ = AuthServive.user?.save()
-        }.catch{ error in
-            self.toast(error: error)
+        return Promise<Void> { seal in
+            MineService.saveUserInfo(id: user.id, key: key, value: value).map{ result -> Void in
+                AuthServive.user = result
+                _ = AuthServive.user?.save()
+                seal.fulfill(())
+                }.catch{ error in
+                self.toast(error: error)
+                seal.reject(error)
+            }
         }
     }
 }
@@ -417,7 +421,7 @@ class MineEditTableViewCell: TableViewSeparatorCell {
     var textField: UITextField!
     var tipsLabel: UILabel!
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }

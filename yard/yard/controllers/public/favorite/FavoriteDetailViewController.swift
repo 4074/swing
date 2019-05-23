@@ -180,7 +180,7 @@ class FavoriteDetailViewController: BaseViewController {
     }
 
     func loadData() {
-        MineService.loadFavoritePoetry(id: favorite.id).then{ result -> Void in
+        MineService.loadFavoritePoetry(id: favorite.id).map{ result -> Void in
             self.dataSource = result
             self.tableView.data = [WikiCollectionPoetryGroup(title: "", data: result)]
         }
@@ -232,14 +232,16 @@ class FavoriteDetailViewController: BaseViewController {
             return
         }
         followButton.loading = true
-        MineService.followFavorite(uid: user.id, id: favorite.id, follow: !followButton.followed).then { result -> Void in
+        MineService.followFavorite(uid: user.id, id: favorite.id, follow: !followButton.followed).map{ result -> Void in
             self.favorite = result
             self.followButton.followed = !self.followButton.followed
             self.followButton.loading = false
             if let d = self.didChange {
                 d(result, !self.followButton.followed)
             }
-            }.always {
+            }.catch{ error in
+                
+            }.finally {
                 
         }
     }

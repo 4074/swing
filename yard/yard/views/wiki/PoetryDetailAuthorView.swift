@@ -14,7 +14,7 @@ class PoetryDetailAuthorView: UIView {
     var textView: UITextView!
     var moreButton: UIButton!
     
-    var attributes: [NSAttributedStringKey: Any] = [:]
+    var attributes: [NSAttributedString.Key: Any] = [:]
     var controller: BaseViewController?
     var data: WikiAuthorGroupItem?
     

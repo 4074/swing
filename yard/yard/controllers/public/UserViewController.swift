@@ -63,7 +63,8 @@ class UserViewController: BaseViewController {
         Shaper.setNavigationBarClear(navigationBar)
         backButton?.tintColor = Theme.color.white
         
-        let userTopHeight = 296 + offsetYFit
+        var userHeight: CGFloat = user.type == "publisher" ? 220 : 296
+        let userTopHeight = userHeight + offsetYFit
         userTopView = UserTopView(frame: CGRect(x: 0, y: Consts.height.navigationBar - userTopHeight, width: view.frame.width, height: userTopHeight))
         view.addSubview(userTopView)
         userTopView.snp.makeConstraints { (make) in
@@ -95,11 +96,11 @@ class UserViewController: BaseViewController {
         tableView.delegate = self
         tableView.tableFooterView = UIView()
         
-        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 296))
+        tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: userHeight))
         tableHeaderView.backgroundColor = .white
         tableView.tableHeaderView = tableHeaderView
         
-        userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 296))
+        userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: userHeight))
         tableHeaderView.addSubview(userView)
         userView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -120,7 +121,11 @@ class UserViewController: BaseViewController {
         avatarView = UIImageView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
         userView.addSubview(avatarView)
         avatarView.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview().inset(16)
+            if user.type == "publisher" {
+                make.centerX.equalToSuperview()
+            } else {
+                make.leading.equalToSuperview().inset(16)
+            }
             make.top.equalToSuperview().inset(60)
             make.width.equalTo(80)
             make.height.equalTo(80)
@@ -132,7 +137,11 @@ class UserViewController: BaseViewController {
         nameLabel = UILabel()
         userView.addSubview(nameLabel)
         nameLabel.snp.makeConstraints { (make) in
-            make.leading.equalToSuperview().inset(16)
+            if user.type == "publisher" {
+                make.centerX.equalToSuperview()
+            } else {
+                make.leading.equalToSuperview().inset(16)
+            }
             make.top.equalTo(avatarView.snp.bottom).offset(16)
         }
         nameLabel.setFont(Theme.font.medium.withSize(16))
@@ -213,8 +222,13 @@ class UserViewController: BaseViewController {
         tabControl.setFont(Theme.font.text.withSize(14))
         tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange(sender:)), for: .valueChanged)
         
-        view.bringSubview(toFront: userTopView)
-        view.bringSubview(toFront: navigationBar)
+        if user.type == "publisher" {
+            tabControl.frame = CGRect(x: tabControl.frame.minX, y: tabControl.frame.minY, width: tabControl.frame.width, height: 0)
+            tabControl.isHidden = true
+        }
+        
+        view.bringSubviewToFront(userTopView)
+        view.bringSubviewToFront(navigationBar)
         
         view.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -257,24 +271,49 @@ class UserViewController: BaseViewController {
     }
     
     func loadData() {
-        view.showLoadingView()
-        MineService.loadUserIndicator(id: user.id).then{ result -> Void in
-            self.dataSource = result
-            self.renderView()
-        }.always {
-            self.view.hideLoadingView()
+        if user.type == "publisher" {
+            dataSource = UserIndicator(
+                user: User(id: user.id, username: user.username, signature: "", avatar: user.avatar, cover: user.avatar, email: "", mobile: 0, role: 0, level: 0, sex: "", birthday: "", location: "", token: ""),
+                level: 0,
+                like: 0,
+                follow: (from: 0, to: 0),
+                followed: false,
+                modify: (0, 0),
+                history: [],
+                favorite: []
+            )
+            renderView()
+        } else {
+            view.showLoadingView()
+            MineService.loadUserIndicator(id: user.id).map{ result -> Void in
+                self.dataSource = result
+                self.renderView()
+                }.catch{ error in
+                    
+                }.finally {
+                    self.view.hideLoadingView()
+            }
         }
     }
     
     func loadPost() {
-        PostService.loadList(uid: user.id).then{ result -> Void in
+        PostService.loadList(uid: user.id, reason: "load").map{ result -> Void in
             self.posts = result
-        }.always {
+            }.catch{ error in
+                
+            }.finally {
             
         }
     }
 
     func renderView() {
+        if user.type == "publisher" {
+            followButton.isHidden = true
+            chatButton.isHidden = true
+            indicatorView.isHidden = true
+            tagsView.isHidden = true
+        }
+        
         let selfText = AuthServive.getSelfText(u: dataSource.user)
         
         Shaper.setImage(imageView: userBackgroundView, url: dataSource.user.cover, setNilBefore: false)
@@ -298,8 +337,8 @@ class UserViewController: BaseViewController {
         
         userTopView.render(user: dataSource.user)
         
-        view.bringSubview(toFront: userTopView)
-        view.bringSubview(toFront: navigationBar)
+        view.bringSubviewToFront(userTopView)
+        view.bringSubviewToFront(navigationBar)
         
         var poetry = [WikiPoetrySummaryItem]()
         for item in dataSource.history {
@@ -354,13 +393,15 @@ class UserViewController: BaseViewController {
             }
         }
         
-        if y > tableHeaderView.frame.height - Consts.height.navigationBar {
-            if tabControl.isHidden {
-                tabControl.isHidden = false
-            }
-        } else {
-            if !tabControl.isHidden {
-                tabControl.isHidden = true
+        if user.type != "publisher" {
+            if y > tableHeaderView.frame.height - Consts.height.navigationBar {
+                if tabControl.isHidden {
+                    tabControl.isHidden = false
+                }
+            } else {
+                if !tabControl.isHidden {
+                    tabControl.isHidden = true
+                }
             }
         }
     }
@@ -390,7 +431,7 @@ class UserViewController: BaseViewController {
     func follow(user: User, follow: Bool) {
         self.dataSource.followed = follow
         self.renderFollowButton()
-        MineService.followUser(uid: user.id, id: dataSource.user.id, follow: follow).then{ _ -> Void in
+        MineService.followUser(uid: user.id, id: dataSource.user.id, follow: follow).map{ _ -> Void in
         }.catch { error in
             self.dataSource.followed = !follow
             self.renderFollowButton()
@@ -470,7 +511,7 @@ extension UserViewController {
             return item.id == actionView.post.id
         }) {
             if actionView.like {
-                posts[index].likes.append(UserLite(id: user.id, username: user.username, avatar: user.avatar))
+                posts[index].likes.append(UserLite(id: user.id, type: "user", username: user.username, avatar: user.avatar))
             } else {
                 if let i = posts[index].likes.firstIndex(where: { (u) -> Bool in
                     u.id == user.id
@@ -555,6 +596,10 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        if user.type == "publisher" {
+            return nil
+        }
+        
         let tabControl = UTabColorControl()
         tabControl.spacing = self.tabControl.spacing
         tabControl.itemWidth = self.tabControl.itemWidth
@@ -574,7 +619,7 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        return 36
+        return user.type == "publisher" ? 0 : 36
     }
     
     func scrollViewDidScroll(_ scrollView: UIScrollView) {

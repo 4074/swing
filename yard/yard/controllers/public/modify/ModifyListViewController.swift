@@ -73,17 +73,19 @@ class ModifyListViewController: BaseViewController {
         if !silent {
             view.showLoadingView(cover: tableView)
         }
-        WikiService.loadModify(params: params).then{ result -> Void in
+        WikiService.loadModify(params: params).map{ result -> Void in
             self.dataSource = result
             if result.isEmpty {
-                self.view.showEmptyView(message: "没有勘误记录")
+                self.view.showEmptyView(message: "发现了啥问题呢？")
+            } else {
+                self.view.hideErrorView()
             }
-            }.catch(execute: { (error) in
+            }.catch({ (error) in
                 self.dataSource = []
                 self.view.showErrorView(error: error, retry: {
                     self.loadData(silent: silent)
                 })
-            }).always {
+            }).finally {
                 if !silent {
                     self.view.hideLoadingView()
                 }
@@ -143,7 +145,7 @@ class WikiModifyTableViewCell: UITableViewCell {
         "待处理": Theme.textColor.darkGray
     ]
     
-    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         initView()
     }
@@ -225,7 +227,7 @@ class WikiModifyTableViewCell: UITableViewCell {
         style.lineSpacing = 4
         style.lineBreakMode = .byTruncatingTail
         style.alignment = .justified
-        contentLabel.attributedText = NSAttributedString(string: data.content, attributes: [NSAttributedStringKey.paragraphStyle: style])
+        contentLabel.attributedText = NSAttributedString(string: data.content, attributes: [NSAttributedString.Key.paragraphStyle: style])
         dateLabel.text = Utils.getDateTextSinceNow(time: data.date, withTime: false)
         avatarView.renderView(avatar: data.author.avatar, name: data.author.username)
         avatarView.snp.updateConstraints { (make) in

@@ -44,15 +44,17 @@ class UserListViewController: BaseViewController {
         }
         
 //        view.bringSubview(toFront: navigationMockView)
-        view.bringSubview(toFront: navigationBar)
+        view.bringSubviewToFront(navigationBar)
     }
     
     func loadData() {
         view.showLoadingView(cover: tableView)
-        MineService.loadFollowList(uid: user.id, users: users).then{ result -> Void in
+        MineService.loadFollowList(uid: user.id, users: users).map{ result -> Void in
             self.dataSource = result.from
             self.renderView()
-            }.always {
+            }.catch{error in
+                
+            }.finally {
                 self.view.hideLoadingView()
         }
     }

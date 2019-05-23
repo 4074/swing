@@ -86,44 +86,32 @@ class PictureView: UIView {
     }
     
     func displayImages(index: Int) {
-        let browser = JXPhotoBrowser()
-        browser.animationType = .scale
-        browser.photoBrowserDelegate = self
-//        browser.plugins.append(DefaultPageControlPlugin())
-        browser.originPageIndex = index
-        browser.show(from: controller)
+        let loader = JXKingfisherLoader()
+        let dataSource = JXNetworkingDataSource(photoLoader: loader, numberOfItems: { () -> Int in
+            return self.data.count
+        }, placeholder: { (_) -> UIImage? in
+            let cell = self.collectionView?.cellForItem(at: IndexPath(item: index, section: 0)) as? PictureCollectionViewCell
+            return cell?.imageView.image
+        }) { (index) -> String? in
+            return self.data[index]
+        }
+        
+        let trans = JXPhotoBrowserZoomTransitioning { (browser, index, view) -> CGRect? in
+            let indexPath = IndexPath(item: index, section: 0)
+            guard let cell = self.collectionView.cellForItem(at: indexPath) as? PictureCollectionViewCell else {
+                return nil
+            }
+            let r = JXPhotoBrowserZoomTransitioning.resRect(oriRes: cell.imageView!, to: view)
+            return CGRect(x: r.minX, y: r.minY, width: r.width, height: r.width)
+        }
+        
+        dataSource.registerCell(for: collectionView)
+        let browser = JXPhotoBrowser(dataSource: dataSource, delegate: JXDefaultPageControlDelegate(), transDelegate: trans)
+        browser.show(pageIndex: index)
     }
     
     required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
-    }
-}
-
-extension PictureView: JXPhotoBrowserDelegate {
-    
-    func numberOfPhotos(in photoBrowser: JXPhotoBrowser) -> Int {
-        return data.count
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, highQualityUrlForIndex index: Int) -> URL? {
-        return URL(string: data[index])
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, rawUrlForIndex index: Int) -> URL? {
-        return nil
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, localImageForIndex index: Int) -> UIImage? {
-        return nil
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, thumbnailImageForIndex index: Int) -> UIImage? {
-        let cell = collectionView?.cellForItem(at: IndexPath(item: index, section: 0)) as? PictureCollectionViewCell
-        return cell?.imageView.image
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, thumbnailViewForIndex index: Int) -> UIView? {
-        return collectionView?.cellForItem(at: IndexPath(item: index, section: 0))
     }
 }
 

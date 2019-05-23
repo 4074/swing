@@ -27,6 +27,7 @@ class EditorViewController: BaseViewController {
     var poetryView: PostPoetryView!
     
     var imageUrls = [URL]()
+    var images = [UIImage]()
     var imageSizes = [CGSize]()
     var imageMaximum: Int = 9
     var poetry: WikiPoetryContent?
@@ -213,6 +214,7 @@ class EditorViewController: BaseViewController {
                 for a in assets {
                     a.fetchOriginalImage(completeBlock: { (image, info) in
                         if let im = image {
+                            self.images.append(im)
                             self.imageSizes.append(im.size)
                         }
                     })
@@ -234,49 +236,24 @@ class EditorViewController: BaseViewController {
     }
     
     func presentImageBrowser(index: Int) {
-        let browser = JXPhotoBrowser()
-        let removePlugin = JXPhotoBrowserRemovePlugin()
-        weak var weakBrowser = browser
-        removePlugin.didSelected = { index in
-            self.imageUrls.remove(at: index)
-            self.imageSizes.remove(at: index)
-            self.collectionView.reloadData()
-            weakBrowser?.deleteItem(at: index)
+        let dataSource = JXLocalDataSource(numberOfItems: {
+            return self.images.count
+        }, localImage: { index -> UIImage? in
+            return self.images[index]
+        })
+        
+        let trans = JXPhotoBrowserZoomTransitioning { (browser, index, view) -> CGRect? in
+            let indexPath = IndexPath(item: index, section: 0)
+            guard let cell = self.collectionView.cellForItem(at: indexPath) as? EditorCollectionViewImageCell else {
+                return nil
+            }
+            let r = JXPhotoBrowserZoomTransitioning.resRect(oriRes: cell.imageView!, to: view)
+            return CGRect(x: r.minX, y: r.minY, width: r.width, height: r.width)
         }
-        browser.animationType = .scale
-        browser.photoBrowserDelegate = self
-//        browser.plugins.append(NumberPageControlPlugin())
-        browser.plugins.append(removePlugin)
-        browser.originPageIndex = index
-        browser.show(from: self)
-    }
-}
-
-extension EditorViewController: JXPhotoBrowserDelegate {
-    
-    func numberOfPhotos(in photoBrowser: JXPhotoBrowser) -> Int {
-        return imageUrls.count
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, highQualityUrlForIndex index: Int) -> URL? {
-        return imageUrls[index]
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, rawUrlForIndex index: Int) -> URL? {
-        return nil
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, localImageForIndex index: Int) -> UIImage? {
-        return nil
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, thumbnailImageForIndex index: Int) -> UIImage? {
-        let cell = collectionView?.cellForItem(at: IndexPath(item: index, section: 0)) as? EditorCollectionViewImageCell
-        return cell?.imageView.image
-    }
-    
-    func photoBrowser(_ photoBrowser: JXPhotoBrowser, thumbnailViewForIndex index: Int) -> UIView? {
-        return collectionView?.cellForItem(at: IndexPath(item: index, section: 0))
+        
+        dataSource.registerCell(for: collectionView)
+        let browser = JXPhotoBrowser(dataSource: dataSource, delegate: JXNumberPageControlDelegate(), transDelegate: trans)
+        browser.show(pageIndex: index)
     }
 }
 

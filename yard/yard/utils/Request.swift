@@ -69,9 +69,9 @@ class Request {
         let device: [String: String] = [
             "id": UIDevice.current.identifierForVendor?.uuidString ?? "",
             "type": DeviceInfo.device.description,
-            "name": DeviceInfo.device.name,
-            "systemName": DeviceInfo.device.systemName,
-            "systemVersion": DeviceInfo.device.systemVersion,
+            "name": DeviceInfo.device.name ?? "",
+            "systemName": DeviceInfo.device.systemName ?? "",
+            "systemVersion": DeviceInfo.device.systemVersion ?? "",
         ]
         params["device"] = device
         

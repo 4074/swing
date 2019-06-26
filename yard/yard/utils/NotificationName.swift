@@ -16,5 +16,6 @@ struct NotificationName {
     
     struct post {
         static let remove = NSNotification.Name("post.remove")
+        static let like = NSNotification.Name("post.like")
     }
 }

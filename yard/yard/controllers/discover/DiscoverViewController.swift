@@ -56,6 +56,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func listen() {
         NotificationCenter.default.addObserver(self, selector: #selector(handleRemove), name: NotificationName.post.remove, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(handleLike), name: NotificationName.post.like, object: nil)
     }
     
     @objc
@@ -64,6 +65,17 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
             posts = posts.filter({ (item) -> Bool in
                 return item.id != id
             })
+        }
+    }
+    
+    @objc
+    func handleLike(_ sender: Notification) {
+        if let data = sender.object as? (id: Int, likes: [UserLite]) {
+            if let index = posts.firstIndex(where: { (item) -> Bool in
+                item.id == data.id
+            }) {
+                posts[index].likes = data.likes
+            }
         }
     }
     

@@ -452,7 +452,14 @@ class DiscoverPostViewController: InputEditorViewController {
         
         setHeaderHeight(animation: true)
         
-        _ = PostService.likePost(uid: user.id, id: actionView.post.id, like: actionView.like)
+        PostService.likePost(
+            uid: user.id, id: actionView.post.id, like: actionView.like
+            ).map { bool -> Void in
+                NotificationCenter.default.post(name: NotificationName.post.like, object: (id: self.post.id, likes: self.post.likes))
+            }.catch { (error) in
+                self.toast(error: error)
+            }.finally {
+        }
     }
     
     @objc override func handleKeyboardWillHide(notification: NSNotification) {

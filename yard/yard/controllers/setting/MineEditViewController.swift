@@ -137,8 +137,8 @@ class MineEditViewController: BaseViewController {
         avatarButton.backgroundColor = Theme.color.black.withAlphaComponent(0.4)
         avatarButton.titleLabel?.font = Theme.font.text.withSize(14)
         avatarButton.setTitle("更换", for: .normal)
-        avatarButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.9), for: .normal)
-        avatarButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.4), for: .highlighted)
+        avatarButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.9), for: .normal)
+        avatarButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.4), for: .highlighted)
         avatarButton.addTarget(self, action: #selector(editAvatar), for: .touchUpInside)
         
         backgroundButton = UIButton()
@@ -152,9 +152,9 @@ class MineEditViewController: BaseViewController {
         backgroundButton.backgroundColor = Theme.color.black.withAlphaComponent(0.4)
         backgroundButton.titleLabel?.font = Theme.font.text.withSize(14)
         backgroundButton.setTitle(" 更换封面", for: .normal)
-        backgroundButton.setImage(UIImage.ionicon(with: .iosCameraOutline, textColor: Theme.textColor.white.withAlphaComponent(0.9), size: CGSize(width: 24, height: 24)), for: .normal)
-        backgroundButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.9), for: .normal)
-        backgroundButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.4), for: .highlighted)
+        backgroundButton.setImage(UIImage.ionicon(with: .iosCameraOutline, textColor: Theme.textColor.w1.withAlphaComponent(0.9), size: CGSize(width: 24, height: 24)), for: .normal)
+        backgroundButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.9), for: .normal)
+        backgroundButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.4), for: .highlighted)
         backgroundButton.setCornerRadius(4)
         backgroundButton.addTarget(self, action: #selector(editCover), for: .touchUpInside)
     }
@@ -441,7 +441,7 @@ class MineEditTableViewCell: TableViewSeparatorCell {
             make.height.equalTo(20)
         }
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         
         textField = UITextField()
         contentView.addSubview(textField)
@@ -452,7 +452,7 @@ class MineEditTableViewCell: TableViewSeparatorCell {
             make.height.equalTo(20)
         }
         textField.font = Theme.font.text.withSize(14)
-        textField.textColor = Theme.textColor.black
+        textField.textColor = Theme.textColor.b1
         
         tipsLabel = UILabel()
         contentView.addSubview(tipsLabel)
@@ -461,6 +461,6 @@ class MineEditTableViewCell: TableViewSeparatorCell {
             make.leading.equalTo(textField)
         }
         tipsLabel.font = Theme.font.text.withSize(12)
-        tipsLabel.textColor = Theme.textColor.gray
+        tipsLabel.textColor = Theme.textColor.b3
     }
 }

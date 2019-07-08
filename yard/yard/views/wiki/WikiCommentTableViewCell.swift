@@ -71,7 +71,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
             make.top.equalTo(avatarView)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
         dateLabel.textAlignment = .right
         
         contentLabel = TouchEventLabel()
@@ -82,7 +82,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         contentLabel.font = Theme.font.text.withSize(14)
-        contentLabel.textColor = Theme.textColor.black
+        contentLabel.textColor = Theme.textColor.b1
         contentLabel.numberOfLines = 0
         contentLabel.didSelect = {
             if let d = self.didContentSelect {

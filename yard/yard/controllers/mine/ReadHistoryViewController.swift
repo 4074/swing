@@ -142,7 +142,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
             make.height.equalTo(30)
         }
         iconLabel.font = UIFont.ionicon(of: 18)
-        iconLabel.textColor = Theme.textColor.white
+        iconLabel.textColor = Theme.textColor.w1
         iconLabel.layer.cornerRadius = 4
         iconLabel.layer.masksToBounds = true
         iconLabel.textAlignment = .center
@@ -155,7 +155,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
             make.trailing.equalToSuperview().inset(16)
         }
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         
         descriptionLabel = UILabel()
         contentView.addSubview(descriptionLabel)
@@ -165,7 +165,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
             make.trailing.equalToSuperview().inset(16)
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
-        descriptionLabel.textColor = Theme.textColor.gray
+        descriptionLabel.textColor = Theme.textColor.b3
     }
     
     func render(data: ReadHistoryItem) {

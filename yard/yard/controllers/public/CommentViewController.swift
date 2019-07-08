@@ -84,7 +84,7 @@ class CommentViewController: InputEditorViewController {
             make.centerY.equalTo(nameButton)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
         dateLabel.text = Utils.getDateTextSinceNow(time: comment.time)
         
         contentLabel = UILabel()
@@ -98,7 +98,7 @@ class CommentViewController: InputEditorViewController {
             }
         }
         contentLabel.font = Theme.font.text.withSize(16)
-        contentLabel.textColor = Theme.textColor.black
+        contentLabel.textColor = Theme.textColor.b1
         contentLabel.numberOfLines = 0
         if !comment.content.isEmpty {
             contentLabel.attributedText = NSAttributedString(string: comment.content, attributes: PostTableViewCell.getContentTextAttributes())
@@ -234,7 +234,7 @@ class CommentReplyTableViewCell: TableViewSeparatorCell {
             make.centerY.equalTo(nameButton)
         }
         replyLabel.font = Theme.font.text.withSize(14)
-        replyLabel.textColor = Theme.textColor.black
+        replyLabel.textColor = Theme.textColor.b1
         replyLabel.text = "回复"
         
         replyButton = NameButton()
@@ -254,7 +254,7 @@ class CommentReplyTableViewCell: TableViewSeparatorCell {
             make.top.equalTo(avatarView)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
         dateLabel.textAlignment = .right
         
         contentLabel = UILabel()
@@ -266,7 +266,7 @@ class CommentReplyTableViewCell: TableViewSeparatorCell {
             make.bottom.equalToSuperview().inset(12)
         }
         contentLabel.font = Theme.font.text.withSize(14)
-        contentLabel.textColor = Theme.textColor.black
+        contentLabel.textColor = Theme.textColor.b1
         contentLabel.numberOfLines = 0
     }
     

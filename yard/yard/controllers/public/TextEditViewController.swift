@@ -56,7 +56,7 @@ class TextEditViewController: BaseViewController {
             make.height.equalTo(24)
         }
         textField.font = Theme.font.text.withSize(16)
-        textField.textColor = Theme.textColor.black
+        textField.textColor = Theme.textColor.b1
         textField.placeholder = placeholder
         textField.text = text
         
@@ -67,7 +67,7 @@ class TextEditViewController: BaseViewController {
             make.top.equalTo(textWrapView.snp.bottom).offset(8)
         }
         tipsLabel.font = Theme.font.text.withSize(12)
-        tipsLabel.textColor = Theme.textColor.gray
+        tipsLabel.textColor = Theme.textColor.b3
         tipsLabel.text = tips
         
         view.addLoadingView().snp.remakeConstraints { (make) in

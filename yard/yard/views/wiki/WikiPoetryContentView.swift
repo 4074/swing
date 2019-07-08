@@ -56,7 +56,7 @@ class WikiPoetryContentView: UIView {
         
         titleLabel = UILabel()
         titleLabel.setFont(Theme.font.text.withSize(20))
-        titleLabel.setTextColor(Theme.textColor.black)
+        titleLabel.setTextColor(Theme.textColor.b1)
         titleLabel.numberOfLines = 0
         titleLabel.textAlignment = .center
         titleLabel.text = dataSource.title
@@ -72,7 +72,7 @@ class WikiPoetryContentView: UIView {
         
         authorLabel = UILabel()
         authorLabel.setFont(Theme.font.text.withSize(14))
-        authorLabel.setTextColor(Theme.textColor.black)
+        authorLabel.setTextColor(Theme.textColor.b1)
         authorLabel.text = dataSource.author
         authorLabel.textAlignment = .center
         
@@ -88,7 +88,7 @@ class WikiPoetryContentView: UIView {
         textView = UITextView()
         textView.isEditable = false
         textView.setFont(contentFont)
-        textView.setTextColor(Theme.textColor.black)
+        textView.setTextColor(Theme.textColor.b1)
         textView.textContainerInset = .zero
         textView.contentInset = .zero
         textView.textContainer.lineFragmentPadding = 0

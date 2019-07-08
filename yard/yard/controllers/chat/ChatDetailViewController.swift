@@ -269,8 +269,8 @@ class ChatDateTableViewCell: UITableViewCell {
             make.height.equalTo(20)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.white
-        dateLabel.backgroundColor = Theme.textColor.extraLightGray
+        dateLabel.textColor = Theme.textColor.w1
+        dateLabel.backgroundColor = Theme.textColor.w3
         dateLabel.setCornerRadius(4)
     }
     
@@ -311,7 +311,7 @@ class ChatMessageTableViewCell: UITableViewCell {
         }
         avatarView.layer.cornerRadius = 18
         avatarView.layer.masksToBounds = true
-        avatarView.backgroundColor = Theme.textColor.lightGray
+        avatarView.backgroundColor = Theme.textColor.w2
         
         contentView.addSubview(textView)
         textView.snp.makeConstraints { (make) in

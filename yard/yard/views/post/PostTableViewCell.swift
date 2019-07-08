@@ -81,7 +81,7 @@ class PostTableViewCell: TableViewSeparatorCell {
             make.centerY.equalTo(nameButton)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
         
         contentLabel = UILabel()
         wrapView.addSubview(contentLabel)
@@ -91,7 +91,7 @@ class PostTableViewCell: TableViewSeparatorCell {
             make.top.equalTo(avatarView.snp.bottom)
         }
         contentLabel.font = Theme.font.text.withSize(16)
-        contentLabel.textColor = Theme.textColor.black
+        contentLabel.textColor = Theme.textColor.b1
         contentLabel.numberOfLines = 0
         
         pictureView = PictureView(width: width - (8 + 28) - spacing * 2, data: [])

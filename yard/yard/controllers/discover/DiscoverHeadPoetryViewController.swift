@@ -77,8 +77,8 @@ class DiscoverHeadPoetryViewController: BaseViewController {
         title = application.name
         initNavigationBar()
         view.backgroundColor = Theme.color.white
-        shareButton = UIBarButtonItem(image: UIImage.ionicon(with: .iosOpenOutline, textColor: Theme.textColor.darkGray, size: CGSize(width: 24, height: 24)), style: .plain, target: self, action: #selector(handleShare))
-        shareButton.tintColor = Theme.textColor.darkGray
+        shareButton = UIBarButtonItem(image: UIImage.ionicon(with: .iosOpenOutline, textColor: Theme.textColor.b2, size: CGSize(width: 24, height: 24)), style: .plain, target: self, action: #selector(handleShare))
+        shareButton.tintColor = Theme.textColor.b2
         navigationBar.topItem?.rightBarButtonItem = shareButton
         
         scrollView = TouchThroughScrollView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar))
@@ -200,7 +200,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
     func initPoetryView() {
         poetryTextView = UITextView()
         poetryTextView.setFont(Theme.font.text.withSize(16))
-        poetryTextView.setTextColor(Theme.textColor.black)
+        poetryTextView.setTextColor(Theme.textColor.b1)
         poetryTextView.isEditable = false
         poetryTextView.isScrollEnabled = false
         
@@ -226,7 +226,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
             make.center.equalToSuperview()
         }
         errorLabel.setFont(Theme.font.text.withSize(14))
-        errorLabel.setTextColor(Theme.textColor.darkGray)
+        errorLabel.setTextColor(Theme.textColor.b2)
         errorLabel.text = "写不出来了，换个句子试试～"
     }
     

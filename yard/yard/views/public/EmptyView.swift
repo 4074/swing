@@ -30,7 +30,7 @@ class EmptyView: UIView {
             make.center.equalToSuperview()
         }
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.darkGray
+        titleLabel.textColor = Theme.textColor.b2
         titleLabel.text = "无数据～"
     }
 

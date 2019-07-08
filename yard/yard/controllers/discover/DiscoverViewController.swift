@@ -83,7 +83,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         initNavigationBar(title: "发现", withBack: false)
         let image = UIImage.ionicon(with: .iosAdd, textColor: .black, size: CGSize(width: 36, height: 36))
         addButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(create))
-        addButton.tintColor = Theme.textColor.darkGray
+        addButton.tintColor = Theme.textColor.b2
         navigationBar.topItem?.rightBarButtonItem = addButton
         
         apps = [

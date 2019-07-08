@@ -51,7 +51,7 @@ class HomeCardHotPostView: HomeCardView {
             make.centerY.equalTo(nameButton)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
         
         contentLabel = UILabel()
         contentView.addSubview(contentLabel)
@@ -64,7 +64,7 @@ class HomeCardHotPostView: HomeCardView {
             }
         }
         contentLabel.font = Theme.font.text.withSize(16)
-        contentLabel.textColor = Theme.textColor.black
+        contentLabel.textColor = Theme.textColor.b1
         contentLabel.numberOfLines = 0
         if !dataSource.content.isEmpty {
             contentLabel.attributedText = NSAttributedString(string: dataSource.content, attributes: PostTableViewCell.getContentTextAttributes())

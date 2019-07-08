@@ -244,6 +244,13 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.width.equalTo(CGFloat(cardViews.count + 1) * (cardWidth + cardSpace))
         }
     }
+    
+    override func renderTheme() {
+        super.renderTheme()
+        for v in cardViews {
+            v.renderTheme()
+        }
+    }
 }
 
 extension HomeViewController: UIScrollViewDelegate {

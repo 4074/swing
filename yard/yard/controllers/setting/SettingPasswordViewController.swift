@@ -120,7 +120,7 @@ class SettingPasswordViewController: BaseViewController {
 
     func style(textField: UITextField) {
         textField.font = Theme.font.text.withSize(14)
-        textField.textColor = Theme.textColor.black
+        textField.textColor = Theme.textColor.b1
         textField.isSecureTextEntry = true
     }
     

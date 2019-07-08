@@ -13,6 +13,16 @@ class TabViewController: UITabBarController {
     
     var currentIndex: Int = 0
     
+    let titles = ["今日", "发现", "文库", "我"]
+    let icons: [[String: Ionicons]] = [
+        ["default": .iosBrowsersOutline, "selected": .iosBrowsersOutline],
+        ["default": .iosCompassOutline, "selected": .iosCompassOutline],
+        ["default": .iosBookOutline, "selected": .iosBookOutline],
+        ["default": .iosPersonOutline, "selected": .iosPersonOutline]
+    ]
+    let imageSize = CGSize(width: 24, height: 24)
+    var shadowView: UIView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
@@ -28,36 +38,72 @@ class TabViewController: UITabBarController {
         }
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        for s in tabBar.subviews {
+            let d = s.description
+            if d.contains("_UIBarBackground") {
+                s.isHidden = true
+                break
+            }
+        }
+    }
+    
     func initView() {
         self.viewControllers = [HomeViewController(), DiscoverViewController(), WikiViewController(), MineViewController()]
-        let titles = ["今日", "发现", "文库", "我"]
-        let icons: [[String: Ionicons]] = [
-            ["default": .iosBrowsersOutline, "selected": .iosBrowsersOutline],
-            ["default": .iosCompassOutline, "selected": .iosCompassOutline],
-            ["default": .iosBookOutline, "selected": .iosBookOutline],
-            ["default": .iosPersonOutline, "selected": .iosPersonOutline]
-        ]
-        let imageSize = CGSize(width: 24, height: 24)
         
         tabBar.tintColor = Theme.color.barTint
         tabBar.layer.borderWidth = 0
         tabBar.layer.masksToBounds = true
         tabBar.isTranslucent = false
-        tabBar.backgroundColor = Theme.color.white
+        tabBar.backgroundColor = Theme.color.content
+        
         for (index, item) in tabBar.items!.enumerated() {
             let title = titles[index]
-            let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.darkGray, size: imageSize).withRenderingMode(.alwaysOriginal)
+            let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.b2, size: imageSize).withRenderingMode(.alwaysOriginal)
             let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: Theme.color.barTint, size: imageSize).withRenderingMode(.alwaysOriginal)
             item.title = title
             item.titlePositionAdjustment = UIOffset(horizontal: 0, vertical: -4)
             item.image = image
             item.selectedImage = imageSelected
             item.tag = index
-            item.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.darkGray], for: .normal)
+            item.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.b2], for: .normal)
             item.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.color.barTint], for: .highlighted)
         }
         
-        let shadowView = Shaper.createShadowView()
+        shadowView = Shaper.createShadowView()
+        view.addSubview(shadowView)
+        shadowView.snp.makeConstraints { (make) in
+            make.leading.equalTo(tabBar)
+            make.trailing.equalTo(tabBar)
+            make.bottom.equalTo(tabBar)
+            make.top.equalTo(tabBar).offset(0)
+        }
+        
+        view.bringSubviewToFront(tabBar)
+    }
+    
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        if #available(iOS 12.0, *) {
+            if let prev = previousTraitCollection?.userInterfaceStyle, prev != traitCollection.userInterfaceStyle {
+                renderTheme()
+            }
+        } else {
+            // Fallback on earlier versions
+        }
+    }
+    
+    func renderTheme() {
+        for (index, item) in tabBar.items!.enumerated() {
+            let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.b2, size: imageSize).withRenderingMode(.alwaysOriginal)
+            let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: Theme.color.barTint, size: imageSize).withRenderingMode(.alwaysOriginal)
+            item.image = image
+            item.selectedImage = imageSelected
+        }
+        
+        shadowView.removeFromSuperview()
+        shadowView = Shaper.createShadowView()
         view.addSubview(shadowView)
         shadowView.snp.makeConstraints { (make) in
             make.leading.equalTo(tabBar)

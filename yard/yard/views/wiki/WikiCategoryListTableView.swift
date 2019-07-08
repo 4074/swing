@@ -112,7 +112,7 @@ class WikiCategoryListTableViewCell: UITableViewCell {
             make.trailing.equalToSuperview().inset(16)
         }
         titleLabel.setFont(Theme.font.text.withSize(16))
-        titleLabel.setTextColor(Theme.textColor.black)
+        titleLabel.setTextColor(Theme.textColor.b1)
         
         descriptionLabel = UILabel()
         contentView.addSubview(descriptionLabel)
@@ -122,7 +122,7 @@ class WikiCategoryListTableViewCell: UITableViewCell {
             make.bottom.equalTo(iconLabel).offset(2)
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
-        descriptionLabel.setTextColor(Theme.textColor.darkGray)
+        descriptionLabel.setTextColor(Theme.textColor.b2)
     }
     
     func renderView() {

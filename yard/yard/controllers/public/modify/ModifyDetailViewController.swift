@@ -155,7 +155,7 @@ class ModifyDetailItemView: UIView {
         default:
             iconLabel.font = UIFont.ionicon(of: 24)
             iconLabel.text = String.ionicon(with: .iosBulbOutline)
-            iconLabel.textColor = Theme.textColor.darkGray
+            iconLabel.textColor = Theme.textColor.b2
             iconLabel.layer.backgroundColor = Theme.color.background.cgColor
             break
         }
@@ -188,7 +188,7 @@ class ModifyDetailItemView: UIView {
             make.centerY.equalTo(avatarView)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
         dateLabel.text = Utils.getDateTextSinceNow(time: date)
         
         contentLabel = UILabel()
@@ -199,7 +199,7 @@ class ModifyDetailItemView: UIView {
             make.top.equalTo(avatarView.snp.bottom).offset(12)
         }
         contentLabel.font = Theme.font.text.withSize(16)
-        contentLabel.textColor = Theme.textColor.black
+        contentLabel.textColor = Theme.textColor.b1
         contentLabel.numberOfLines = 0
         contentLabel.attributedText = NSAttributedString(string: content, attributes: PostTableViewCell.getContentTextAttributes())
         contentLabel.textAlignment = .justified

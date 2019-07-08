@@ -30,7 +30,7 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         initNavigationBar(title: "", withBack: false)
         
         searchButton = UIBarButtonItem(barButtonSystemItem: .search, target: self, action: #selector(self.handleSearch(sender:)))
-        searchButton.tintColor = Theme.textColor.darkGray
+        searchButton.tintColor = Theme.textColor.b2
         navigationBar.topItem?.rightBarButtonItem = searchButton
         
         loadMeta()

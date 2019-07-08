@@ -32,53 +32,48 @@ class HomeCardKrView: HomeCardView {
     override func initView() {
         super.initView()
         
-        headerView = UIView(frame: CGRect(x: 0, y: 0, width: 600, height: 94))
+        headerView = UIView(frame: CGRect(x: 0, y: 0, width: 600, height: 64))
         contentView.addSubview(headerView)
         headerView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalToSuperview()
-            make.height.equalTo(94)
+            make.height.equalTo(64)
         }
         
-        shadowLayer = CALayer()
-        shadowLayer.frame = CGRect(x: 0, y: -200, width: 600, height: 294)
-        shadowLayer.backgroundColor = UIColor.white.cgColor
-        shadowLayer.shadowColor = UIColor.black.cgColor
-        shadowLayer.isHidden = true
+//        shadowLayer = CALayer()
+//        shadowLayer.frame = CGRect(x: 0, y: -200, width: 600, height: 264)
+//        shadowLayer.backgroundColor = UIColor.white.cgColor
+//        shadowLayer.shadowColor = UIColor.black.cgColor
+//        shadowLayer.isHidden = true
 //        shadowLayer.shadowRadius = 8
 //        shadowLayer.shadowOpacity = 0.4
-        headerView.layer.insertSublayer(shadowLayer, at: 0)
+//        headerView.layer.insertSublayer(shadowLayer, at: 0)
         
+        contentView.backgroundColor = Theme.color.content
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(24)
-            make.top.equalToSuperview().inset(24)
+            make.top.equalToSuperview().inset(16)
         }
-        titleLabel.font = Theme.font.text.withSize(24)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.font = Theme.font.text.withSize(16)
+        titleLabel.textColor = Theme.textColor.b1
         
         descriptionLabel = UILabel()
         contentView.addSubview(descriptionLabel)
         descriptionLabel.snp.makeConstraints { (make) in
             make.leading.equalTo(titleLabel)
-            make.top.equalTo(titleLabel.snp.bottom).offset(8)
+            make.top.equalTo(titleLabel.snp.bottom).offset(6)
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
-        descriptionLabel.textColor = Theme.textColor.lightGray
     }
     
     func render() {
-        let color = colors[dataSource.mode == .m ? "blue" : "yellow"]!
-        headerView.backgroundColor = UIColor.fromHexString(color.head)
-
-        let textColor = UIColor.fromHexString(color.text)
         titleLabel.text = dataSource.title
-        titleLabel.textColor = textColor
+        titleLabel.textColor = Theme.textColor.b2
         descriptionLabel.text = dataSource.description
-        descriptionLabel.textColor = UIColor.fromHexString(color.description)
-        backgroundColor = UIColor.fromHexString(color.background)
+        descriptionLabel.textColor =  Theme.textColor.b2
         
         for c in dataSource.content {
             let label = UILabel()
@@ -93,7 +88,7 @@ class HomeCardKrView: HomeCardView {
             }
             
             label.font = Theme.font.poem.withSize(28)
-            label.textColor = textColor
+            label.textColor = Theme.textColor.b1
             label.numberOfLines = 0
             label.text = c.map { "\($0)\n" }.joined()
             contentLabels.append(label)
@@ -107,7 +102,7 @@ class HomeCardKrView: HomeCardView {
         }
         authorLabel.font = Theme.font.poem.withSize(20)
         authorLabel.textAlignment = .center
-        authorLabel.textColor = textColor
+        authorLabel.textColor = Theme.textColor.b1
         authorLabel.numberOfLines = 0
         authorLabel.text = dataSource.author.map { "\($0)\n" }.joined()
         

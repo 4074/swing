@@ -325,7 +325,7 @@ class ErrorView: UIView {
     
     func renderWithTheme() {
         backgroundColor = Theme.color.content.withAlphaComponent(0.96)
-        label.textColor = Theme.textColor.gray
+        label.textColor = Theme.textColor.b3
         
         button.setTitleColor(Theme.textColor.tint, for: .normal)
         button.setTitleColor(Theme.textColor.tint.withAlphaComponent(0.9), for: .highlighted)

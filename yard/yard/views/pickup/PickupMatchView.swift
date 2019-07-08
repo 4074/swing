@@ -158,7 +158,7 @@ class PickupMatchView: UIView {
                 }
             }
         } else {
-            poetryViews[questionIndex].answerView.textColor = Theme.textColor.black
+            poetryViews[questionIndex].answerView.textColor = Theme.textColor.b1
         }
     }
     
@@ -226,7 +226,7 @@ class PickupMatchPoetryView: UIView {
         }
         checkLabel.setFont(UIFont.ionicon(of: 24))
         checkLabel.text = String.ionicon(with: .iosCheckmarkCircleOutline)
-        checkLabel.textColor = Theme.textColor.black
+        checkLabel.textColor = Theme.textColor.b1
         checkLabel.isHidden = true
         
         answerView = DiscoverPickupAnswerCollectionView(frame: CGRect(x: 0, y: 0, width: frame.width - 64, height: 32))
@@ -331,7 +331,7 @@ class PickupMatchDoneView: UIView {
 //            make.height.equalTo(52)
 //        }
 //        titleLabel.font = Theme.font.text.withSize(18)
-//        titleLabel.textColor = Theme.textColor.white.withAlphaComponent(0.6)
+//        titleLabel.textColor = Theme.textColor.w1.withAlphaComponent(0.6)
 //        titleLabel.text = "过 关 啦！"
         
         timeLabel = UILabel()
@@ -341,7 +341,7 @@ class PickupMatchDoneView: UIView {
             make.top.equalToSuperview().inset(24)
         }
         timeLabel.font = Theme.font.text.withSize(14)
-        timeLabel.textColor = Theme.textColor.white.withAlphaComponent(0.6)
+        timeLabel.textColor = Theme.textColor.w1.withAlphaComponent(0.6)
         timeLabel.text = "过关啦！用时2分56秒，"
         
         descriptionLabel = UILabel()
@@ -353,7 +353,7 @@ class PickupMatchDoneView: UIView {
         }
         descriptionLabel.font = Theme.font.text.withSize(20)
         descriptionLabel.textAlignment = .center
-        descriptionLabel.textColor = Theme.textColor.white.withAlphaComponent(0.9)
+        descriptionLabel.textColor = Theme.textColor.w1.withAlphaComponent(0.9)
         descriptionLabel.text = "算有点水平吧"
         
         nextButton = UIButton()
@@ -364,8 +364,8 @@ class PickupMatchDoneView: UIView {
             make.bottom.equalToSuperview()
             make.height.equalTo(52)
         }
-        nextButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.9), for: .normal)
-        nextButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.6), for: .highlighted)
+        nextButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.9), for: .normal)
+        nextButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.6), for: .highlighted)
         nextButton.titleLabel?.font = Theme.font.text.withSize(16)
         nextButton.setTitle("下一关", for: .normal)
         nextButton.addTarget(self, action: #selector(handleNext), for: .touchUpInside)
@@ -378,8 +378,8 @@ class PickupMatchDoneView: UIView {
             make.width.equalTo(60)
             make.height.equalTo(48)
         }
-        closeButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.6), for: .normal)
-        closeButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.4), for: .highlighted)
+        closeButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.6), for: .normal)
+        closeButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.4), for: .highlighted)
         closeButton.titleLabel?.font = UIFont.ionicon(of: 32)
         closeButton.setTitle(String.ionicon(with: .iosClose), for: .normal)
         closeButton.addTarget(self, action: #selector(handleBackground), for: .touchUpInside)
@@ -402,8 +402,8 @@ class PickupMatchDoneView: UIView {
 //            make.bottom.equalTo(nextButton.snp.top).offset(-8)
 //            make.height.equalTo(24)
 //        }
-//        poetryButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.6), for: .normal)
-//        poetryButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.4), for: .highlighted)
+//        poetryButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.6), for: .normal)
+//        poetryButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.4), for: .highlighted)
 //        poetryButton.titleLabel?.font = Theme.font.text.withSize(12)
 //        poetryButton.setTitle("查看诗词 >", for: .normal)
 //        poetryButton.addTarget(self, action: #selector(handleNext), for: .touchUpInside)

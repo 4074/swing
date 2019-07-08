@@ -176,7 +176,7 @@ class WikiPoetryTableViewCell: TableViewSeparatorCell {
             make.width.equalTo(80)
         }
         authorLabel.font = Theme.font.text.withSize(13)
-        authorLabel.setTextColor(Theme.textColor.gray)
+        authorLabel.setTextColor(Theme.textColor.b3)
         authorLabel.textAlignment = .right
         
         titleLabel = UILabel()
@@ -187,7 +187,7 @@ class WikiPoetryTableViewCell: TableViewSeparatorCell {
             make.trailing.equalTo(authorLabel.snp.leading).offset(-16)
         }
         titleLabel.setFont(Theme.font.text.withSize(16))
-        titleLabel.setTextColor(Theme.textColor.black)
+        titleLabel.setTextColor(Theme.textColor.b1)
         
         summaryLabel = UILabel()
         contentView.addSubview(summaryLabel)
@@ -197,6 +197,6 @@ class WikiPoetryTableViewCell: TableViewSeparatorCell {
             make.bottom.equalToSuperview().inset(16)
         }
         summaryLabel.font = Theme.font.text.withSize(12)
-        summaryLabel.setTextColor(Theme.textColor.gray)
+        summaryLabel.setTextColor(Theme.textColor.b3)
     }
 }

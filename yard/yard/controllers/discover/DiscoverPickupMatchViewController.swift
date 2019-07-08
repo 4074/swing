@@ -32,14 +32,14 @@ class DiscoverPickupMatchViewController: BaseViewController {
         view.layer.masksToBounds = true
         initNavigationBar(title: "第\(matchIndex)关", withBack: false)
         let closeButton = Shaper.addCloseButton(navigationBar, action: #selector(handleClose))
-        closeButton.tintColor = Theme.textColor.black
+        closeButton.tintColor = Theme.textColor.b1
         
         PickupService.addBackgroundView(view: view)
         navigationBar.barTintColor = .clear
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.isTranslucent = true
-        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.textColor.black]
-        backButton?.tintColor = Theme.textColor.black
+        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.textColor.b1]
+        backButton?.tintColor = Theme.textColor.b1
         view.bringSubviewToFront(navigationBar)
         
         view.addLoadingView()

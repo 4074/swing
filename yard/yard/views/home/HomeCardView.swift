@@ -28,10 +28,8 @@ class HomeCardView: UIView {
     }
     
     func initView() {
-        self.backgroundColor = Theme.color.white
-        self.layer.shadowColor = Theme.color.darkBorder.cgColor
-        self.layer.shadowRadius = 12
-        self.layer.shadowOpacity = 0.4
+        self.backgroundColor = Theme.color.content
+        renderTheme()
         
         self.layer.roundCornersWithShadow(radius: 8)
         
@@ -47,6 +45,12 @@ class HomeCardView: UIView {
             let tap = UITapGestureRecognizer(target: self, action: #selector(handleSelect))
             contentView.addGestureRecognizer(tap)
         }
+    }
+    
+    func renderTheme() {
+        self.layer.shadowColor = Theme.color.shadow.cgColor
+        self.layer.shadowRadius = 12
+        self.layer.shadowOpacity = 1
     }
 
     @objc func handleSelect() {

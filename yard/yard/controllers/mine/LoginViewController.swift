@@ -131,7 +131,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.top.equalToSuperview().inset(8)
         }
         titleLabel.font = Theme.font.bold.withSize(20)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         titleLabel.text = "登录诗芸"
         
         tipsTextView = UITextView()
@@ -156,7 +156,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         tipsStyle.alignment = .center
         
         let tips = NSMutableAttributedString(string: "注册即代表同意 诗芸使用协议、隐私政策", attributes: [
-            NSAttributedString.Key.foregroundColor: Theme.textColor.gray,
+            NSAttributedString.Key.foregroundColor: Theme.textColor.b3,
             NSAttributedString.Key.font: Theme.font.text.withSize(14),
             NSAttributedString.Key.paragraphStyle: tipsStyle
             ])
@@ -209,7 +209,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         loginButton.isEnabled = false
         loginButton.setTitle("登录", for: .normal)
         loginButton.setFont(16)
-        loginButton.setTextColor(Theme.textColor.whiteButton)
+        loginButton.setTextColor(Theme.textColor.w2)
         loginButton.addTarget(self, action: #selector(self.handleLoginButton), for: .touchUpInside)
         
         goRegisterButton = UIButton()
@@ -234,7 +234,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.height.equalTo(32)
         }
         forgetButton.titleLabel?.font = Theme.font.text.withSize(15)
-        forgetButton.setTextColor(Theme.textColor.gray)
+        forgetButton.setTextColor(Theme.textColor.b3)
         forgetButton.setTitle("忘记密码", for: .normal)
         forgetButton.addTarget(self, action: #selector(handleForgetButton), for: .touchUpInside)
         
@@ -310,7 +310,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         textField.layer.addBorder(Theme.color.lightGrayBorder, edge: .bottom)
         textField.clipsToBounds = true
         textField.setFont(14)
-        textField.setTextColor(Theme.textColor.black)
+        textField.setTextColor(Theme.textColor.b1)
     }
     
     @objc override func goBack() {
@@ -617,7 +617,7 @@ class MobileView: UIView {
             make.width.equalTo(80)
         }
         label.font = UIFont.ionicon(of: 16)
-        label.textColor = Theme.textColor.black
+        label.textColor = Theme.textColor.b1
         setCode(code: "+86")
         
         textField = UITextField()
@@ -630,7 +630,7 @@ class MobileView: UIView {
         }
         textField.clipsToBounds = true
         textField.setFont(16)
-        textField.setTextColor(Theme.textColor.black)
+        textField.setTextColor(Theme.textColor.b1)
         textField.placeholder = "请输入手机号"
         textField.keyboardType = .numberPad
     }
@@ -675,9 +675,9 @@ class VerifyCodeView: UIView {
             make.width.equalTo(140)
         }
         button.setTitle("获取验证码", for: .normal)
-        button.setTitleColor(Theme.textColor.black, for: .normal)
-        button.setTitleColor(Theme.textColor.gray, for: .disabled)
-        button.setTitleColor(Theme.textColor.gray, for: .highlighted)
+        button.setTitleColor(Theme.textColor.b1, for: .normal)
+        button.setTitleColor(Theme.textColor.b3, for: .disabled)
+        button.setTitleColor(Theme.textColor.b3, for: .highlighted)
         button.contentHorizontalAlignment = .right
         button.titleLabel?.font = Theme.font.text.withSize(14)
         
@@ -691,7 +691,7 @@ class VerifyCodeView: UIView {
         }
         textField.clipsToBounds = true
         textField.setFont(16)
-        textField.setTextColor(Theme.textColor.black)
+        textField.setTextColor(Theme.textColor.b1)
         textField.placeholder = "请输入验证码"
         textField.keyboardType = .numberPad
     }
@@ -757,7 +757,7 @@ class SocialLoginView: UIView {
                 make.bottom.equalTo(first.snp.top).offset(-24)
             }
             titleLabel.font = Theme.font.text.withSize(14)
-            titleLabel.textColor = Theme.textColor.darkGray
+            titleLabel.textColor = Theme.textColor.b2
             titleLabel.text = "其他方式登录"
         }
     }

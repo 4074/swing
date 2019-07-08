@@ -106,7 +106,7 @@ class PostPoetryView: UIView {
             make.height.equalTo(20)
         }
         titleLabel.font = Theme.font.medium.withSize(16)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         
         contentLabel = UILabel()
         addSubview(contentLabel)
@@ -129,7 +129,7 @@ class PostPoetryView: UIView {
         let textAttributes: [NSAttributedString.Key : Any] = [
             NSAttributedString.Key.paragraphStyle: style,
             NSAttributedString.Key.font: Theme.font.text.withSize(15),
-            NSAttributedString.Key.foregroundColor: Theme.textColor.black
+            NSAttributedString.Key.foregroundColor: Theme.textColor.b1
         ]
         
         return textAttributes

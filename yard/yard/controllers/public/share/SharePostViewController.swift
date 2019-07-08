@@ -50,7 +50,7 @@ class SharePostViewController: ShareViewController {
             make.height.equalTo(avatarView.frame.height)
         }
         avatarView.nameLabel.font = Theme.font.medium.withSize(14)
-        avatarView.nameLabel.textColor = Theme.textColor.black
+        avatarView.nameLabel.textColor = Theme.textColor.b1
         height += 16 + avatarView.frame.height
         
         let dateLabel = UILabel()
@@ -60,7 +60,7 @@ class SharePostViewController: ShareViewController {
             make.centerY.equalTo(avatarView)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
         dateLabel.text = Utils.getDateText(time: post.date, format: "yyyy/M/d")
         
         let contentLabel = UILabel()
@@ -70,7 +70,7 @@ class SharePostViewController: ShareViewController {
         var contentHeight = post.content.height(width: cardView.frame.width - 32, attributes: attributes)
         contentHeight = post.content.isEmpty ? 0 : contentHeight
         contentLabel.font = Theme.font.text.withSize(16)
-        contentLabel.textColor = Theme.textColor.black
+        contentLabel.textColor = Theme.textColor.b1
         contentLabel.numberOfLines = 0
         contentLabel.attributedText = NSAttributedString(string: post.content, attributes: attributes)
         cardView.addSubview(contentLabel)
@@ -118,12 +118,12 @@ class SharePostViewController: ShareViewController {
             
             poetryView?.backgroundColor = Theme.color.selected
             poetryView?.titleLabel.font = Theme.font.medium.withSize(17)
-            poetryView?.titleLabel.textColor = Theme.textColor.black
+            poetryView?.titleLabel.textColor = Theme.textColor.b1
             poetryView?.contentLabel.numberOfLines = 0
             
             var attributes = PostPoetryView.getContentTextAttributes()
             attributes[NSAttributedString.Key.font] = Theme.font.text.withSize(16)
-            poetryView?.contentLabel.textColor = Theme.textColor.black
+            poetryView?.contentLabel.textColor = Theme.textColor.b1
             poetryView?.lineView.isHidden = true
             poetryView?.render(data: poetry, attributes: attributes, maxHeight: 10000)
             

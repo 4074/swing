@@ -132,7 +132,7 @@ class SelectTableViewCell: TableViewSeparatorCell {
             make.leading.equalToSuperview().inset(16)
         }
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         
         checkLabel = UILabel()
         contentView.addSubview(checkLabel)

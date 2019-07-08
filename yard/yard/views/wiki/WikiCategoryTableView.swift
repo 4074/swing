@@ -62,7 +62,7 @@ class WikiCategoryTableViewCell: WikiCollectionTableViewCell {
             make.top.equalToSuperview().inset(8)
         }
         titleLabel.setFont(13)
-        titleLabel.setTextColor(Theme.textColor.darkGray)
+        titleLabel.setTextColor(Theme.textColor.b2)
         
         lineView = UIView()
         contentView.addSubview(lineView)
@@ -104,7 +104,7 @@ class WikiCategoryCollectionViewCell: WikiCollectionCollectionViewCell {
         titleLabel.snp.updateConstraints { (make) in
             make.top.equalTo(iconLabel.snp.bottom).offset(8)
         }
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
     }
     
     override func renderView() {
@@ -119,7 +119,7 @@ class WikiCategoryCollectionViewCell: WikiCollectionCollectionViewCell {
             if iconLabel.backgroundColor == Theme.color.yixinList.purpleDark.dark {
                 iconLabel.backgroundColor = iconLabel.backgroundColor?.withAlphaComponent(0.7)
             }
-            iconLabel.textColor = Theme.textColor.black // c.dark //.change(ratio: -0.2) // Theme.textColor.white //
+            iconLabel.textColor = Theme.textColor.b1 // c.dark //.change(ratio: -0.2) // Theme.textColor.w1 //
         }
     }
 }

@@ -29,7 +29,7 @@ class SealLabel: UILabel {
         self.font = UIFont.boldSystemFont(ofSize: 14)
         self.backgroundColor = Theme.color.red
         self.textAlignment = .center
-        self.textColor = Theme.textColor.white
+        self.textColor = Theme.textColor.w1
         self.text = "院"
         
         self.layer.cornerRadius = 2

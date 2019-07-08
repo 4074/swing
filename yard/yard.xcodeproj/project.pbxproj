@@ -142,6 +142,7 @@
 		FBF16151208A102D00F7F611 /* Model.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = FBF1614F208A102D00F7F611 /* Model.xcdatamodeld */; };
 		FBF195552062877600BA49D4 /* WikiPoetryDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF195542062877600BA49D4 /* WikiPoetryDetailViewController.swift */; };
 		FBF1955720628EA900BA49D4 /* WikiPoetryContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF1955620628EA900BA49D4 /* WikiPoetryContentView.swift */; };
+		FBF78CE422C4F4A6009D5936 /* Color.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FBF78CE322C4F4A6009D5936 /* Color.xcassets */; };
 		FBFA20A521538F0F00741741 /* TextEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20A421538F0F00741741 /* TextEditViewController.swift */; };
 		FBFA20A72153A2AF00741741 /* DateEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20A62153A2AF00741741 /* DateEditViewController.swift */; };
 		FBFA20A92153BEA200741741 /* CitySelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFA20A82153BEA200741741 /* CitySelectViewController.swift */; };
@@ -307,6 +308,7 @@
 		FBF16150208A102D00F7F611 /* Model.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Model.xcdatamodel; sourceTree = "<group>"; };
 		FBF195542062877600BA49D4 /* WikiPoetryDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryDetailViewController.swift; sourceTree = "<group>"; };
 		FBF1955620628EA900BA49D4 /* WikiPoetryContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiPoetryContentView.swift; sourceTree = "<group>"; };
+		FBF78CE322C4F4A6009D5936 /* Color.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Color.xcassets; sourceTree = "<group>"; };
 		FBFA20A421538F0F00741741 /* TextEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditViewController.swift; sourceTree = "<group>"; };
 		FBFA20A62153A2AF00741741 /* DateEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateEditViewController.swift; sourceTree = "<group>"; };
 		FBFA20A82153BEA200741741 /* CitySelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CitySelectViewController.swift; sourceTree = "<group>"; };
@@ -452,6 +454,7 @@
 				FB458A5020493023001B769E /* Config.swift */,
 				FB2FB4A8204900B300764D80 /* AppDelegate.swift */,
 				FB2FB4AF204900B300764D80 /* Assets.xcassets */,
+				FBF78CE322C4F4A6009D5936 /* Color.xcassets */,
 				FB2FB4B1204900B300764D80 /* LaunchScreen.storyboard */,
 				FB2FB4B4204900B300764D80 /* Info.plist */,
 				FBF1614F208A102D00F7F611 /* Model.xcdatamodeld */,
@@ -857,6 +860,7 @@
 				FB2FB4B0204900B300764D80 /* Assets.xcassets in Resources */,
 				FB458A6A20494C70001B769E /* fz_song_fan.ttf in Resources */,
 				FB19A20D21E4DE4C0011FE99 /* fz_zzh_jian.ttf in Resources */,
+				FBF78CE422C4F4A6009D5936 /* Color.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1269,7 +1273,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = A7SERSCQNW;
 				INFOPLIST_FILE = yard/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = name.4074.develop.poetry;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1289,7 +1293,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = A7SERSCQNW;
 				INFOPLIST_FILE = yard/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = name.4074.develop.poetry;

@@ -234,7 +234,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
         iconLabel.setCornerRadius(20)
         iconLabel.layer.backgroundColor = Theme.color.green.cgColor
         iconLabel.font = UIFont.ionicon(of: 24)
-        iconLabel.textColor = Theme.textColor.white
+        iconLabel.textColor = Theme.textColor.w1
         iconLabel.text = String.ionicon(with: .iosChatboxes)
         iconLabel.textAlignment = .center
         
@@ -245,7 +245,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
             make.bottom.equalTo(wrapView.snp.centerY).offset(-2)
         }
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         titleLabel.text = "私信"
         
         descriptionLabel = UILabel()
@@ -255,7 +255,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
             make.top.equalTo(titleLabel.snp.bottom).offset(4)
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
-        descriptionLabel.textColor = Theme.textColor.lightGray
+        descriptionLabel.textColor = Theme.textColor.w2
         descriptionLabel.text = "暂时没有新消息"
         
         arrowLabel = UILabel()
@@ -264,7 +264,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
             make.centerY.equalToSuperview()
             make.trailing.equalToSuperview().inset(16)
         }
-        arrowLabel.textColor = Theme.textColor.lightGray
+        arrowLabel.textColor = Theme.textColor.w2
         arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16)
         
         badgeLabel = BadgeLabel()
@@ -330,7 +330,7 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
             make.height.equalTo(18)
         }
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.darkGray
+        titleLabel.textColor = Theme.textColor.b2
         
         signatureLabel = UILabel()
         contentView.addSubview(signatureLabel)
@@ -341,7 +341,7 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
             make.height.equalTo(16)
         }
         signatureLabel.font = Theme.font.text.withSize(12)
-        signatureLabel.textColor = Theme.textColor.gray
+        signatureLabel.textColor = Theme.textColor.b3
         
         dateLabel = UILabel()
         contentView.addSubview(dateLabel)
@@ -352,7 +352,7 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
             make.height.equalTo(14)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
     }
     
     func render(data: Notify) {
@@ -399,7 +399,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
             make.height.equalTo(18)
         }
         iconLabel.font = UIFont.ionicon(of: 14)
-        iconLabel.textColor = Theme.textColor.lightGray
+        iconLabel.textColor = Theme.textColor.w2
         
         postImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 60, height: 60))
         contentView.addSubview(postImageView)
@@ -420,7 +420,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
             make.trailing.equalTo(postImageView.snp.leading).offset(-16)
         }
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.darkGray
+        titleLabel.textColor = Theme.textColor.b2
         titleLabel.numberOfLines = 2
         
         avatarGroupView = AvatarGroupView(frame: CGRect(x: 0, y: 0, width: 200, height: 44))
@@ -441,7 +441,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
             make.height.equalTo(14)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
     }
     
     func render(data: Notify) {

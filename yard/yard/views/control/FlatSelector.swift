@@ -20,7 +20,7 @@ class FlatSelector: UIView {
     var resultLabel: UILabel!
     var collectionView: UICollectionView!
     
-    var colors: (normal: UIColor, active: UIColor)! = (Theme.textColor.darkGray, Theme.color.tint)
+    var colors: (normal: UIColor, active: UIColor)! = (Theme.textColor.b2, Theme.color.tint)
     var cols = 3
     var maxRows = 10
     var cellHeight: CGFloat = 30
@@ -60,7 +60,7 @@ class FlatSelector: UIView {
             make.height.equalTo(20)
         }
         titleLabel.font = UIFont.systemFont(ofSize: 14)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         titleLabel.text = dataSource.title
         
         let rows = getCellRows()

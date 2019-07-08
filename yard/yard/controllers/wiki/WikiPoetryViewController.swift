@@ -51,7 +51,7 @@ class WikiPoetryViewController: UIViewController {
             make.top.equalToSuperview().inset(16)
         }
         titleLabel.setFont(Theme.font.text.withSize(24))
-        titleLabel.setTextColor(Theme.textColor.black)
+        titleLabel.setTextColor(Theme.textColor.b1)
         titleLabel.text = "「 \(collection.title) 」"
         
         let descriptionLabel = UILabel()
@@ -61,7 +61,7 @@ class WikiPoetryViewController: UIViewController {
             make.top.equalTo(titleLabel.snp.bottom).offset(8)
         }
         descriptionLabel.setFont(Theme.font.text.withSize(12))
-        descriptionLabel.setTextColor(Theme.textColor.gray)
+        descriptionLabel.setTextColor(Theme.textColor.b3)
         descriptionLabel.text = collection.description
         
         tableView.tableHeaderView = tableHeaderView

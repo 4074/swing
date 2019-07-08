@@ -56,7 +56,7 @@ class NotifyService {
             }
             
             let text = NSMutableAttributedString(string: senderText + " " + actionText, attributes: [NSAttributedString.Key.paragraphStyle: style])
-            text.addAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.black], range: NSRange(location: 0, length: senderText.count))
+            text.addAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.b1], range: NSRange(location: 0, length: senderText.count))
             
             return text
         } else if data.targetType == "user" {
@@ -66,7 +66,7 @@ class NotifyService {
                 let actionText = "关注了你"
                 
                 let text = NSMutableAttributedString(string: senderText + " " + actionText, attributes: [NSAttributedString.Key.paragraphStyle: style])
-                text.addAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.black], range: NSRange(location: 0, length: senderText.count))
+                text.addAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.b1], range: NSRange(location: 0, length: senderText.count))
                 
                 return text
             }

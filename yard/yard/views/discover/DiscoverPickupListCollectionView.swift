@@ -136,27 +136,27 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
             make.edges.equalToSuperview()
         }
         lockLabel.setFont(UIFont.ionicon(of: 20))
-        lockLabel.textColor = Theme.textColor.black.withAlphaComponent(0.8) //Theme.textColor.white.withAlphaComponent(0.2)
+        lockLabel.textColor = Theme.textColor.b1.withAlphaComponent(0.8) //Theme.textColor.w1.withAlphaComponent(0.2)
         lockLabel.textAlignment = .center
         lockLabel.text = String.ionicon(with: .iosLock)
     }
     
     func renderView(match: PickupMatch, active: Bool) {
         titleLabel.text = String(match.index)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         titleLabel.backgroundColor = Theme.color.background
         titleLabel.setFont(Theme.font.text.withSize(14))
         checkLabel.isHidden = true
         lockLabel.isHidden = true
         
         if active {
-            titleLabel.textColor = Theme.textColor.black
+            titleLabel.textColor = Theme.textColor.b1
             titleLabel.backgroundColor = Theme.color.black.withAlphaComponent(0.1)
             titleLabel.setFont(Theme.font.text.withSize(18))
         } else if match.got {
             titleLabel.setFont(UIFont.ionicon(of: 28))
             titleLabel.text = String.ionicon(with: .iosCheckmarkCircleOutline)
-            titleLabel.textColor = Theme.textColor.black
+            titleLabel.textColor = Theme.textColor.b1
             titleLabel.backgroundColor = Theme.color.black.withAlphaComponent(0.1)
         } else {
             titleLabel.text = ""

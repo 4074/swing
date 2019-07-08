@@ -27,8 +27,8 @@ class PostActionView: UIView {
                 likeButton.setTitleColor(Theme.textColor.red, for: .normal)
                 likeButton.setImage(UIImage.ionicon(with: .iosHeart, textColor: Theme.textColor.red, size: iconSize), for: .normal)
             } else {
-                likeButton.setTitleColor(Theme.textColor.darkGray, for: .normal)
-                likeButton.setImage(UIImage.ionicon(with: .iosHeartOutline, textColor: Theme.textColor.darkGray, size: iconSize), for: .normal)
+                likeButton.setTitleColor(Theme.textColor.b2, for: .normal)
+                likeButton.setImage(UIImage.ionicon(with: .iosHeartOutline, textColor: Theme.textColor.b2, size: iconSize), for: .normal)
             }
         }
     }
@@ -78,7 +78,7 @@ class PostActionView: UIView {
         }
         styleButton(button: shareButton)
         shareButton.tag = 0
-        shareButton.setImage(UIImage.ionicon(with: .iosOpenOutline, textColor: Theme.textColor.darkGray, size: iconSize), for: .normal)
+        shareButton.setImage(UIImage.ionicon(with: .iosOpenOutline, textColor: Theme.textColor.b2, size: iconSize), for: .normal)
         
         likeButton = UIButton()
         self.addSubview(likeButton)
@@ -90,8 +90,8 @@ class PostActionView: UIView {
         }
         styleButton(button: likeButton)
         likeButton.tag = 1
-        likeButton.setTitleColor(Theme.textColor.darkGray, for: .normal)
-        likeButton.setImage(UIImage.ionicon(with: .iosHeartOutline, textColor: Theme.textColor.darkGray, size: iconSize), for: .normal)
+        likeButton.setTitleColor(Theme.textColor.b2, for: .normal)
+        likeButton.setImage(UIImage.ionicon(with: .iosHeartOutline, textColor: Theme.textColor.b2, size: iconSize), for: .normal)
         
         commentButton = UIButton()
         self.addSubview(commentButton)
@@ -103,11 +103,11 @@ class PostActionView: UIView {
         }
         styleButton(button: commentButton)
         commentButton.tag = 2
-        commentButton.setImage(UIImage.ionicon(with: .iosTextOutline, textColor: Theme.textColor.darkGray, size: iconSize), for: .normal)
+        commentButton.setImage(UIImage.ionicon(with: .iosTextOutline, textColor: Theme.textColor.b2, size: iconSize), for: .normal)
     }
     
     func styleButton(button: UIButton) {
-        button.setTitleColor(Theme.textColor.gray, for: .normal)
+        button.setTitleColor(Theme.textColor.b3, for: .normal)
         button.titleLabel?.font = Theme.font.text.withSize(12)
         button.addTarget(self, action: #selector(handleButton(_:)), for: .touchUpInside)
     }

@@ -155,7 +155,7 @@ class UserFollowListTableViewCell: TableViewSeparatorCell {
             make.trailing.equalTo(followButton.snp.leading).offset(-16)
         }
         signatureLabel.font = Theme.font.text.withSize(12)
-        signatureLabel.textColor = Theme.textColor.darkGray
+        signatureLabel.textColor = Theme.textColor.b2
     }
     
     func render(data: UserForFollow) {

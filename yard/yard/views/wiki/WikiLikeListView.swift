@@ -39,7 +39,7 @@ class WikiLikeListView: UIView {
             make.width.equalTo(16)
         }
         iconLabel.font = UIFont.ionicon(of: 14)
-        iconLabel.textColor = Theme.textColor.lightGray
+        iconLabel.textColor = Theme.textColor.w2
         iconLabel.text = String.ionicon(with: .iosHeart)
         
         imageWrapView = UIView()
@@ -62,7 +62,7 @@ class WikiLikeListView: UIView {
             make.leading.equalTo(imageWrapView.snp.trailing).offset(imageSpacing)
         }
         countLabel.font = Theme.font.text.withSize(12)
-        countLabel.textColor = Theme.textColor.darkGray
+        countLabel.textColor = Theme.textColor.b2
         countLabel.text = "\(dataSource.count)人喜欢"
         
         toggle()

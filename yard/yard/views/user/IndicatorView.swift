@@ -13,7 +13,7 @@ class IndicatorView: UIView {
     var stackView: UIStackView!
     var labels: [(title: UILabel, value: UILabel)] = []
     var dataSource: [(title: String, value: String, didSelect: ((Int) -> Void)?)] = []
-    var textColors: (title: UIColor, value: UIColor) = (Theme.textColor.gray, Theme.textColor.black)
+    var textColors: (title: UIColor, value: UIColor) = (Theme.textColor.b3, Theme.textColor.b1)
     var fonts: (title: UIFont, value: UIFont) = (Theme.font.text.withSize(12), Theme.font.text.withSize(14))
     
     override init(frame: CGRect) {
@@ -61,7 +61,7 @@ class IndicatorView: UIView {
                     make.width.equalTo(1)
                     make.height.equalTo(16)
                 }
-                line.backgroundColor = Theme.textColor.extraLightGray
+                line.backgroundColor = Theme.textColor.w3
             }
         }
     }

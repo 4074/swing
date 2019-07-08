@@ -26,7 +26,7 @@ class HistoryTableViewCell: UITableViewCell {
         
         titleLabel = UILabel()
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         contentView.addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
             make.centerY.equalToSuperview()
@@ -35,7 +35,7 @@ class HistoryTableViewCell: UITableViewCell {
         
         deleteButton = UIButton()
         deleteButton.setTitle(String.ionicon(with: .iosClose), for: .normal)
-        deleteButton.setTitleColor(Theme.textColor.darkGray, for: .normal)
+        deleteButton.setTitleColor(Theme.textColor.b2, for: .normal)
         deleteButton.titleLabel?.font = UIFont.ionicon(of: 20)
         contentView.addSubview(deleteButton)
         deleteButton.snp.makeConstraints { (make) in

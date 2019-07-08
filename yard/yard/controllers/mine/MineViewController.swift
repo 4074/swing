@@ -79,7 +79,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         
         let settingImage = UIImage.init(icon: .ionicons(.iosSettings), size: CGSize(width: 34, height: 34))
         settingButton = UIBarButtonItem(image: settingImage, style: .plain, target: self, action: #selector(self.handleSetting))
-        settingButton.tintColor = Theme.textColor.darkGray
+        settingButton.tintColor = Theme.textColor.b2
         navigationBar.topItem?.rightBarButtonItem = settingButton
         
         tableView = UITableView(frame: CGRect.zero, style: .grouped)
@@ -143,7 +143,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.trailing.equalToSuperview().inset(24)
         }
         arrowLabel.font = UIFont.ionicon(of: 14)
-        arrowLabel.textColor = Theme.textColor.lightGray
+        arrowLabel.textColor = Theme.textColor.w2
         arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 14)
         
         nameLabel = UILabel()
@@ -153,7 +153,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.top.equalTo(avatarView.snp.bottom).offset(16)
         }
         nameLabel.setFont(Theme.font.medium.withSize(16))
-        nameLabel.setTextColor(Theme.textColor.black)
+        nameLabel.setTextColor(Theme.textColor.b1)
         
         signatureLabel = UILabel()
         tableHeaderView.addSubview(signatureLabel)
@@ -162,7 +162,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.top.equalTo(nameLabel.snp.bottom).offset(8)
         }
         signatureLabel.setFont(Theme.font.text.withSize(12))
-        signatureLabel.setTextColor(Theme.textColor.darkGray)
+        signatureLabel.setTextColor(Theme.textColor.b2)
         
         tagsView = TagsView()
         tableHeaderView.addSubview(tagsView)
@@ -172,7 +172,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.width.equalTo(0)
             make.height.equalTo(0)
         }
-        tagsView.textColor = Theme.textColor.gray
+        tagsView.textColor = Theme.textColor.b3
         tagsView.labelBackgroundColor = Theme.color.background
         
         let lineView = UIView()
@@ -193,7 +193,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func renderHeader() {
         if let user = AuthServive.user {
-            nameLabel.setTextColor(Theme.textColor.black)
+            nameLabel.setTextColor(Theme.textColor.b1)
             nameLabel.text = user.username
             signatureLabel.text = user.signature
             tagsView.render(data: user.getTags())
@@ -228,7 +228,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         } else {
             // TODO: Default User Summary
             nameLabel.text = "点击登录"
-            nameLabel.textColor = Theme.textColor.gray
+            nameLabel.textColor = Theme.textColor.b3
         }
     }
     

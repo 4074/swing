@@ -48,7 +48,7 @@ class ShareViewController: BaseViewController {
         initNavigationBar()
         Shaper.addCloseButton(navigationBar, action: #selector(goBack))
 //        navigationBar.titleTextAttributes = [
-//            NSAttributedString.Key.foregroundColor: Theme.textColor.white,
+//            NSAttributedString.Key.foregroundColor: Theme.textColor.w1,
 //            NSAttributedString.Key.font: Theme.font.medium.withSize(17)
 //        ]
 //        navigationBar.barTintColor = Theme.color.black

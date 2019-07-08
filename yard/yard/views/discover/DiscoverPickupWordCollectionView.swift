@@ -123,8 +123,8 @@ class DiscoverPickupWordCollectionViewCell: UICollectionViewCell {
         contentView.isHidden = !dataSource.word.active
         
         titleLabel.text = dataSource.word.text
-        titleLabel.setTextColor(Theme.textColor.white.withAlphaComponent(0.9))
-        contentView.backgroundColor = dataSource.selected ? Theme.textColor.black.withAlphaComponent(0.2) : Theme.color.black.withAlphaComponent(0.6)
+        titleLabel.setTextColor(Theme.textColor.w1.withAlphaComponent(0.9))
+        contentView.backgroundColor = dataSource.selected ? Theme.textColor.b1.withAlphaComponent(0.2) : Theme.color.black.withAlphaComponent(0.6)
         
     }
     

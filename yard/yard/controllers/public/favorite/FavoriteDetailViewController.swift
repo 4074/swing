@@ -42,7 +42,7 @@ class FavoriteDetailViewController: BaseViewController {
         if let user = AuthServive.user {
             if user.id == favorite.author.id {
                 editButton = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(handleEdit))
-                editButton.tintColor = Theme.textColor.darkGray
+                editButton.tintColor = Theme.textColor.b2
                 navigationBar.topItem?.rightBarButtonItem = editButton
             } else {
                 followButton = FollowButton()
@@ -95,7 +95,7 @@ class FavoriteDetailViewController: BaseViewController {
             make.top.equalToSuperview().inset(8)
         }
         nameLabel.font = Theme.font.text.withSize(18)
-        nameLabel.textColor = Theme.textColor.black
+        nameLabel.textColor = Theme.textColor.b1
         nameLabel.textAlignment = .center
         
         lockLabel = UILabel()
@@ -105,7 +105,7 @@ class FavoriteDetailViewController: BaseViewController {
             make.leading.equalTo(nameLabel.snp.trailing).offset(8)
         }
         lockLabel.font = UIFont.ionicon(of: 16)
-        lockLabel.textColor = Theme.textColor.darkGray
+        lockLabel.textColor = Theme.textColor.b2
         lockLabel.text = String.ionicon(with: .iosLock)
         
         descriptionLabel = UILabel()
@@ -116,7 +116,7 @@ class FavoriteDetailViewController: BaseViewController {
             make.top.equalTo(nameLabel.snp.bottom).offset(8)
         }
         descriptionLabel.font = Theme.font.text.withSize(14)
-        descriptionLabel.textColor = Theme.textColor.darkGray
+        descriptionLabel.textColor = Theme.textColor.b2
         descriptionLabel.textAlignment = .center
         
         avatarNameView = AvatarNameView(avatar: favorite.author.avatar, name: favorite.author.username)
@@ -145,7 +145,7 @@ class FavoriteDetailViewController: BaseViewController {
             make.top.equalTo(line.snp.bottom).offset(10)
         }
         countLabel.font = Theme.font.text.withSize(12)
-        countLabel.textColor = Theme.textColor.darkGray
+        countLabel.textColor = Theme.textColor.b2
         
         followerLabel = UILabel()
         tableHeaderView.addSubview(followerLabel)
@@ -154,7 +154,7 @@ class FavoriteDetailViewController: BaseViewController {
             make.centerX.equalToSuperview().offset(DeviceInfo.resolution.width / 4)
         }
         followerLabel.font = Theme.font.text.withSize(12)
-        followerLabel.textColor = Theme.textColor.darkGray
+        followerLabel.textColor = Theme.textColor.b2
         followerLabel.textAlignment = .right
         
         let grayView = UIView()

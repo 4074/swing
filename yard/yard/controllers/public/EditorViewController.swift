@@ -67,7 +67,7 @@ class EditorViewController: BaseViewController {
         textView.textContainerInset = .zero
         textView.contentInset = .zero
         textView.textContainer.lineFragmentPadding = 0
-        textView.setTextColor(Theme.textColor.black)
+        textView.setTextColor(Theme.textColor.b1)
         textView.addPlaceholder("分享新想法..")
         textView.delegate = self
         
@@ -114,7 +114,7 @@ class EditorViewController: BaseViewController {
             make.edges.equalTo(poetryView)
         }
         poetryButton.setTitle("选择诗词", for: .normal)
-        poetryButton.setTitleColor(Theme.textColor.darkGray, for: .normal)
+        poetryButton.setTitleColor(Theme.textColor.b2, for: .normal)
         poetryButton.titleLabel?.font = Theme.font.text.withSize(16)
         poetryButton.addTarget(self, action: #selector(handlePoetryButton), for: .touchUpInside)
         

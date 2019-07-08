@@ -53,7 +53,7 @@ class TableLoadingFooterView: UIView {
             make.center.equalToSuperview()
         }
         tipsLabel.font = UIFont.systemFont(ofSize: 12)
-        tipsLabel.textColor = Theme.textColor.gray
+        tipsLabel.textColor = Theme.textColor.b3
         
         setStatus(.hidden)
     }

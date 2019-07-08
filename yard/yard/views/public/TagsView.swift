@@ -11,7 +11,7 @@ import UIKit
 class TagsView: UIView {
     var labels: [UILabel] = []
     var blurViews: [UIVisualEffectView] = []
-    var textColor: UIColor = Theme.textColor.white
+    var textColor: UIColor = Theme.textColor.w1
     var labelBackgroundColor: UIColor = .clear
     var hasBlur: Bool = false
     

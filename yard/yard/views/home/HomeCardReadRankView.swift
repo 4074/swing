@@ -35,7 +35,7 @@ class HomeCardReadRankView: HomeCardView {
             make.top.equalToSuperview().inset(24)
         }
         titleLabel.font = Theme.font.text.withSize(24)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         
         descriptionLabel = UILabel()
         contentView.addSubview(descriptionLabel)
@@ -44,7 +44,7 @@ class HomeCardReadRankView: HomeCardView {
             make.top.equalTo(titleLabel.snp.bottom).offset(8)
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
-        descriptionLabel.textColor = Theme.textColor.lightGray
+        descriptionLabel.textColor = Theme.textColor.b2
         
         tableView = UITableView()
         contentView.addSubview(tableView)
@@ -54,6 +54,7 @@ class HomeCardReadRankView: HomeCardView {
             make.top.equalTo(descriptionLabel.snp.bottom).offset(24)
             make.bottom.equalToSuperview().inset(24)
         }
+        tableView.backgroundColor = Theme.color.content
         tableView.tableFooterView = UIView()
         tableView.separatorStyle = .none
         tableView.isScrollEnabled = false
@@ -124,7 +125,7 @@ class ReadRankTableViewSeparatorCell: UITableViewCell {
             make.height.equalTo(36)
         }
         titleLabel.font = UIFont.ionicon(of: 40)
-        titleLabel.textColor = Theme.textColor.extraLightGray
+        titleLabel.textColor = Theme.textColor.w3
         titleLabel.text = String.ionicon(with: .iosMore)
     }
     
@@ -151,7 +152,9 @@ class ReadRankTableViewCell: UITableViewCell {
     }
     
     func initView() {
+        backgroundColor = Theme.color.content
         Shaper.setCellSelectedView(self)
+        
         scoreLabel = UILabel()
         contentView.addSubview(scoreLabel)
         scoreLabel.snp.makeConstraints { (make) in
@@ -159,7 +162,7 @@ class ReadRankTableViewCell: UITableViewCell {
             make.centerY.equalToSuperview()
         }
         scoreLabel.font = Theme.font.text.withSize(14)
-        scoreLabel.textColor = Theme.textColor.darkGray
+        scoreLabel.textColor = Theme.textColor.b2
         
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
         contentView.addSubview(avatarView)
@@ -178,7 +181,7 @@ class ReadRankTableViewCell: UITableViewCell {
             make.leading.equalTo(avatarView.snp.trailing).offset(14)
         }
         nameLabel.font = Theme.font.text.withSize(15)
-        nameLabel.textColor = Theme.textColor.black
+        nameLabel.textColor = Theme.textColor.b1
         
         timeLabel = UILabel()
         contentView.addSubview(timeLabel)
@@ -187,12 +190,12 @@ class ReadRankTableViewCell: UITableViewCell {
             make.trailing.equalToSuperview().inset(24)
         }
         timeLabel.font = Theme.font.text.withSize(10)
-        timeLabel.textColor = Theme.textColor.darkGray
+        timeLabel.textColor = Theme.textColor.b2
     }
     
     func render(data: HomeReadRankItem) {
         scoreLabel.text = String(data.score)
-        scoreLabel.textColor = data.score > 3 ? Theme.textColor.darkGray : Theme.color.yixinEditor.yellow.dark
+        scoreLabel.textColor = data.score > 3 ? Theme.textColor.b2 : Theme.color.yixinEditor.yellow.dark
         if data.score > 3 {
             scoreLabel.font = Theme.font.text.withSize(14)
         } else {

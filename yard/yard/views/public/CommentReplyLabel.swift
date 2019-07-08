@@ -33,7 +33,7 @@ class CommentReplyLabel: UIView {
             make.top.equalToSuperview()
         }
         label.font = Theme.font.text.withSize(14)
-        label.textColor = Theme.textColor.darkGray
+        label.textColor = Theme.textColor.b2
         label.numberOfLines = 0
         label.lineSpacing = 6
     }

@@ -10,7 +10,7 @@ import UIKit
 
 class USegmentedControl: UISegmentedControl {
 
-    var colors = (normal: Theme.textColor.gray, selected: Theme.textColor.black)
+    var colors = (normal: Theme.textColor.b3, selected: Theme.textColor.b1)
     
     override init(items: [Any]?) {
         super.init(items: items)
@@ -38,9 +38,9 @@ class USegmentedControl: UISegmentedControl {
         
         self.setDividerImage(UIImage(), forLeftSegmentState: UIControl.State(), rightSegmentState: UIControl.State(), barMetrics: .default)
         
-        self.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.gray], for: UIControl.State())
+        self.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.b3], for: UIControl.State())
         
-        self.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.black], for: .selected)
+        self.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.b1], for: .selected)
     }
     
     func getBackgroundImage(_ state: UIControl.State, colors: (normal: UIColor, selected: UIColor)) -> UIImage {

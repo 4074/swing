@@ -143,7 +143,7 @@ class ChatTableViewCell: TableViewSeparatorCell {
             make.top.equalTo(avatarView).inset(2)
         }
         nameLabel.font = Theme.font.text.withSize(16)
-        nameLabel.textColor = Theme.textColor.black
+        nameLabel.textColor = Theme.textColor.b1
         
         messageLabel = UILabel()
         contentView.addSubview(messageLabel)
@@ -153,7 +153,7 @@ class ChatTableViewCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         messageLabel.font = Theme.font.text.withSize(12)
-        messageLabel.textColor = Theme.textColor.gray
+        messageLabel.textColor = Theme.textColor.b3
         
         dateLabel = UILabel()
         contentView.addSubview(dateLabel)
@@ -162,7 +162,7 @@ class ChatTableViewCell: TableViewSeparatorCell {
             make.centerY.equalTo(nameLabel)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.lightGray
+        dateLabel.textColor = Theme.textColor.w2
     }
     
     func render(data: Chat, user: User!) {

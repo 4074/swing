@@ -65,7 +65,7 @@ class UserTopView: UIView {
         }
         
         avatarNameView = AvatarNameView(avatar: user.avatar, name: user.username, avatarSize: 28, fontSize: 16, spacing: 8)
-        avatarNameView.nameLabel.textColor = Theme.textColor.white
+        avatarNameView.nameLabel.textColor = Theme.textColor.w1
         contentView.addSubview(avatarNameView)
         avatarNameView.snp.makeConstraints { (make) in
             make.center.equalToSuperview()

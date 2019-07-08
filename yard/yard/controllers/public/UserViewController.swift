@@ -145,7 +145,7 @@ class UserViewController: BaseViewController {
             make.top.equalTo(avatarView.snp.bottom).offset(16)
         }
         nameLabel.setFont(Theme.font.medium.withSize(16))
-        nameLabel.setTextColor(Theme.textColor.white)
+        nameLabel.setTextColor(Theme.textColor.w1)
         nameLabel.text = user.username
         
         signatureLabel = UILabel()
@@ -155,7 +155,7 @@ class UserViewController: BaseViewController {
             make.top.equalTo(nameLabel.snp.bottom).offset(8)
         }
         signatureLabel.setFont(Theme.font.text.withSize(12))
-        signatureLabel.setTextColor(Theme.textColor.white)
+        signatureLabel.setTextColor(Theme.textColor.w1)
         
         tagsView = TagsView()
         userView.addSubview(tagsView)
@@ -191,7 +191,7 @@ class UserViewController: BaseViewController {
             chatButton.layer.cornerRadius = 16
             chatButton.layer.borderWidth = 1
             chatButton.layer.borderColor = Theme.color.white.withAlphaComponent(0.7).cgColor
-            chatButton.setImage(UIImage.ionicon(with: Ionicons.iosChatbubbles, textColor: Theme.textColor.white.withAlphaComponent(0.85), size: CGSize(width: 20, height: 20)), for: .normal)
+            chatButton.setImage(UIImage.ionicon(with: Ionicons.iosChatbubbles, textColor: Theme.textColor.w1.withAlphaComponent(0.85), size: CGSize(width: 20, height: 20)), for: .normal)
             chatButton.addTarget(self, action: #selector(handleChat), for: .touchUpInside)
         }
         
@@ -203,7 +203,7 @@ class UserViewController: BaseViewController {
             make.bottom.equalToSuperview().inset(16)
             make.height.equalTo(indicatorView.frame.height)
         }
-        indicatorView.textColors = (Theme.textColor.white, Theme.textColor.white)
+        indicatorView.textColors = (Theme.textColor.w1, Theme.textColor.w1)
         indicatorView.fonts = (Theme.font.text.withSize(12), Theme.font.text.withSize(16))
         
         tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height + 12)
@@ -361,13 +361,13 @@ class UserViewController: BaseViewController {
         if isSelf { return }
         if !dataSource.followed {
             followButton.backgroundColor = Theme.color.tint.withAlphaComponent(0.9)
-            followButton.setTitleColor(Theme.textColor.white, for: .normal)
+            followButton.setTitleColor(Theme.textColor.w1, for: .normal)
             followButton.layer.borderWidth = 0
             followButton.setTitle(" 关注", for: .normal)
-            followButton.setImage(UIImage.ionicon(with: Ionicons.mdAdd, textColor: Theme.textColor.white, size: CGSize(width: 16, height: 16)), for: .normal)
+            followButton.setImage(UIImage.ionicon(with: Ionicons.mdAdd, textColor: Theme.textColor.w1, size: CGSize(width: 16, height: 16)), for: .normal)
         } else {
             followButton.backgroundColor = .clear
-            followButton.setTitleColor(Theme.textColor.white.withAlphaComponent(0.85), for: .normal)
+            followButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.85), for: .normal)
             followButton.layer.borderWidth = chatButton.layer.borderWidth
             followButton.layer.borderColor = chatButton.layer.borderColor
             followButton.setImage(nil, for: .normal)

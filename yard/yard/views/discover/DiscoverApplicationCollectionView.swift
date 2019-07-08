@@ -83,7 +83,7 @@ class DiscoverApplicationCollectionViewCell: UICollectionViewCell {
         iconLabel.layer.cornerRadius = 18
         iconLabel.layer.masksToBounds = true
         iconLabel.font = UIFont.ionicon(of: 24)
-        iconLabel.textColor = Theme.textColor.white
+        iconLabel.textColor = Theme.textColor.w1
         iconLabel.textAlignment = .center
         
         tagButton = UIButton()
@@ -106,7 +106,7 @@ class DiscoverApplicationCollectionViewCell: UICollectionViewCell {
             make.top.equalTo(iconLabel.snp.bottom).offset(8)
         }
         titleLabel.font = Theme.font.text.withSize(13)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
     }
     
     func render(data: DiscoverApplication) {

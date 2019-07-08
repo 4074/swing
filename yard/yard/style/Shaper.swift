@@ -23,7 +23,7 @@ class Shaper {
             NSAttributedString.Key.foregroundColor: Theme.textColor.navigation,
             NSAttributedString.Key.font: Theme.font.medium.withSize(17)
         ]
-        bar.barTintColor = Theme.color.white
+        bar.barTintColor = Theme.color.content
         bar.tintColor = Theme.color.tint
         bar.isTranslucent = false
         
@@ -32,7 +32,7 @@ class Shaper {
     
     static func addDefaultNavigationBarShadow(_ bar: DefaultNavigationBar) {
         let height: CGFloat = 0.4
-        let color = Theme.color.darkBorder.cgColor
+        let color = Theme.color.separator.dark.cgColor
         let imageRect = CGRect(x: 0, y: 0, width: bar.frame.width, height: height)
         UIGraphicsBeginImageContext(imageRect.size)
         let context = UIGraphicsGetCurrentContext()!
@@ -82,7 +82,7 @@ class Shaper {
     static func createBackButton(action: Selector? = nil) -> UIBarButtonItem {
         let image = self.createBackButtonImage(size: CGSize(width: 36, height: 36))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
-        backButton.tintColor = Theme.textColor.black
+        backButton.tintColor = Theme.textColor.b1
         backButton.action = action
         
         return backButton
@@ -104,7 +104,7 @@ class Shaper {
     static func addCloseButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
         let image = self.createCloseButtonImage(size: CGSize(width: 36, height: 36))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
-        backButton.tintColor = Theme.textColor.darkGray
+        backButton.tintColor = Theme.textColor.b2
         navigationBar.topItem?.leftBarButtonItem = backButton
         backButton.action = action
         
@@ -115,7 +115,7 @@ class Shaper {
     static func addMoreButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
         let image = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
         let moreButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
-        moreButton.tintColor = Theme.textColor.darkGray
+        moreButton.tintColor = Theme.textColor.b2
         navigationBar.topItem?.rightBarButtonItem = moreButton
         moreButton.action = action
         
@@ -168,7 +168,7 @@ class Shaper {
             make.bottom.equalToSuperview()
             make.top.equalToSuperview() //.offset(-0.6)
         }
-        shadowView.backgroundColor = .white
+        shadowView.backgroundColor = Theme.color.content
         
 //        let lineView = UIView()
 //        shadowView.addSubview(lineView)
@@ -211,8 +211,8 @@ class Shaper {
             }
             
         }, otherButtonTitleArray: buttons)
-        sheet.buttonColor = color ?? Theme.textColor.black
-        sheet.cancelButtonColor = Theme.textColor.black
+        sheet.buttonColor = color ?? Theme.textColor.b1
+        sheet.cancelButtonColor = Theme.textColor.b1
         sheet.destructiveButtonBgColor = Theme.color.selected
         return sheet
     }
@@ -233,7 +233,7 @@ class Shaper {
     
     static func createShadowView() -> UIView {
         let shadowView = UIView()
-        shadowView.backgroundColor = .white
+        shadowView.backgroundColor = Theme.color.content
         shadowView.layer.shadowColor = Theme.color.shadow.cgColor
         shadowView.layer.shadowRadius = 8
         shadowView.layer.shadowOpacity = 1
@@ -279,7 +279,7 @@ extension UITableView {
         addConstraints([centerX, top])
         
         label.font = Theme.font.text.withSize(12)
-        label.textColor = Theme.textColor.lightGray
+        label.textColor = Theme.textColor.w2
         label.text = text
         label.textAlignment = .center
         

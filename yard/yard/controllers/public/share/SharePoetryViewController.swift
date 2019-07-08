@@ -40,7 +40,7 @@ class SharePoetryViewController: ShareViewController {
             make.height.equalTo(avatarView.frame.height)
         }
         avatarView.nameLabel.font = Theme.font.medium.withSize(14)
-        avatarView.nameLabel.textColor = Theme.textColor.black
+        avatarView.nameLabel.textColor = Theme.textColor.b1
         contentHeight += 32 + avatarView.frame.height
         
         dateLabel = UILabel()
@@ -50,7 +50,7 @@ class SharePoetryViewController: ShareViewController {
             make.centerY.equalTo(avatarView)
         }
         dateLabel.font = Theme.font.thin.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray.withAlphaComponent(0.6)
+        dateLabel.textColor = Theme.textColor.b3.withAlphaComponent(0.6)
         dateLabel.text = Utils.getDateText(time: Int(Date().timeIntervalSince1970 * 1000), format: "yyyy/M/d")
         
         descLabel = UILabel()
@@ -61,7 +61,7 @@ class SharePoetryViewController: ShareViewController {
             make.height.equalTo(20)
         }
         descLabel.font = Theme.font.thin.withSize(14)
-        descLabel.textColor = Theme.textColor.gray.withAlphaComponent(0.6)
+        descLabel.textColor = Theme.textColor.b3.withAlphaComponent(0.6)
         if isHead {
             descLabel.text = "生成了一首藏头诗"
         } else {
@@ -126,7 +126,7 @@ class SharePoetryViewController: ShareViewController {
             make.height.equalTo(20)
         }
         slonganLabel.font = Theme.font.thin.withSize(14)
-        slonganLabel.textColor = Theme.textColor.gray.withAlphaComponent(0.6)
+        slonganLabel.textColor = Theme.textColor.b3.withAlphaComponent(0.6)
         slonganLabel.text = "读诗词 · 见众生"
         
         contentHeight += 32 + 20 + 32

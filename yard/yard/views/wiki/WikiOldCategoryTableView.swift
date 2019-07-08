@@ -168,7 +168,7 @@ class WikiOldCategoryCollectionViewCell: UICollectionViewCell {
             make.width.equalTo(24)
         }
         titleLabel.setFont(Theme.font.poem.withSize(20))
-        titleLabel.setTextColor(Theme.textColor.black)
+        titleLabel.setTextColor(Theme.textColor.b1)
         titleLabel.textAlignment = .center
         titleLabel.numberOfLines = 0
         
@@ -180,7 +180,7 @@ class WikiOldCategoryCollectionViewCell: UICollectionViewCell {
             make.width.equalTo(16)
         }
         descriptionLabel.setFont(Theme.font.text.withSize(12))
-        descriptionLabel.setTextColor(Theme.textColor.lightGray)
+        descriptionLabel.setTextColor(Theme.textColor.w2)
         descriptionLabel.textAlignment = .center
         descriptionLabel.numberOfLines = 0
     }

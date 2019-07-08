@@ -120,7 +120,7 @@ class GroupSelectTableViewCell: TableViewSeparatorCell {
             make.leading.equalToSuperview().inset(16)
         }
         titleLabel.font = Theme.font.text.withSize(14)
-        titleLabel.textColor = Theme.textColor.black
+        titleLabel.textColor = Theme.textColor.b1
         
         arrowLabel = UILabel()
         contentView.addSubview(arrowLabel)
@@ -128,7 +128,7 @@ class GroupSelectTableViewCell: TableViewSeparatorCell {
             make.centerY.equalToSuperview()
             make.trailing.equalToSuperview().inset(16)
         }
-        arrowLabel.textColor = Theme.textColor.lightGray
+        arrowLabel.textColor = Theme.textColor.w2
         arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16)
     }
     

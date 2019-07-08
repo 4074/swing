@@ -54,7 +54,7 @@ class AvatarGroupView: UIView {
                 avatarViews.append(avatarView)
             } else {
                 let moreLabel = UILabel(frame: CGRect(x: x, y: 0, width: frame.height, height: frame.height))
-                moreLabel.layer.backgroundColor = Theme.textColor.lightGray.cgColor
+                moreLabel.layer.backgroundColor = Theme.textColor.w2.cgColor
                 moreLabel.setCornerRadius(frame.height / 2)
                 self.addSubview(moreLabel)
                 
@@ -63,7 +63,7 @@ class AvatarGroupView: UIView {
                 moreButton?.layer.borderWidth = borderWidth
                 moreButton?.layer.borderColor = Theme.color.white.cgColor
                 moreButton?.titleLabel?.font = UIFont.ionicon(of: 24)
-                moreButton?.setTitleColor(Theme.textColor.white, for: .normal)
+                moreButton?.setTitleColor(Theme.textColor.w1, for: .normal)
                 moreButton?.setTitle(String.ionicon(with: .iosMore), for: .normal)
                 
                 moreButton?.addTarget(self, action: #selector(handle), for: .touchUpInside)

@@ -33,7 +33,7 @@ class SettingTableViewDefaultCell: TableViewSeparatorCell {
             make.leading.equalToSuperview().inset(16)
         }
         titleLabel.setFont(14)
-        titleLabel.setTextColor(Theme.textColor.black)
+        titleLabel.setTextColor(Theme.textColor.b1)
         
         arrowLabel = UILabel()
         contentView.addSubview(arrowLabel)
@@ -41,7 +41,7 @@ class SettingTableViewDefaultCell: TableViewSeparatorCell {
             make.centerY.equalToSuperview()
             make.trailing.equalToSuperview().inset(16)
         }
-        arrowLabel.textColor = Theme.textColor.extraLightGray
+        arrowLabel.textColor = Theme.textColor.w3
         arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16)
     }
 }
@@ -71,7 +71,7 @@ class SettingTableViewTipsCell: TableViewSeparatorCell {
             make.leading.equalToSuperview().inset(16)
         }
         titleLabel.setFont(14)
-        titleLabel.setTextColor(Theme.textColor.black)
+        titleLabel.setTextColor(Theme.textColor.b1)
         
         tipsLabel = UILabel()
         contentView.addSubview(tipsLabel)
@@ -80,7 +80,7 @@ class SettingTableViewTipsCell: TableViewSeparatorCell {
             make.leading.equalToSuperview().inset(16)
         }
         tipsLabel.setFont(10)
-        tipsLabel.setTextColor(Theme.textColor.gray)
+        tipsLabel.setTextColor(Theme.textColor.b3)
     }
 }
 

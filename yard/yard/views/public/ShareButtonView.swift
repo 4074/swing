@@ -94,8 +94,8 @@ class ShareButtonView: UIView {
             make.height.equalTo(88)
         }
         cancelButton.setTitle("取 消", for: .normal)
-        cancelButton.setTitleColor(Theme.textColor.black, for: .normal)
-        cancelButton.setTitleColor(Theme.textColor.darkGray, for: .highlighted)
+        cancelButton.setTitleColor(Theme.textColor.b1, for: .normal)
+        cancelButton.setTitleColor(Theme.textColor.b2, for: .highlighted)
         cancelButton.titleLabel?.font = Theme.font.text.withSize(16)
         cancelButton.addTarget(self, action: #selector(hide), for: .touchUpInside)
         cancelButton.contentEdgeInsets = UIEdgeInsets(top: -20, left: 0, bottom: 20, right: 0)
@@ -247,7 +247,7 @@ class ShareButtonCollectionViewCell: UICollectionViewCell {
             make.center.equalToSuperview()
         }
         iconLabel.font = UIFont.ionicon(of: 28)
-        iconLabel.textColor = Theme.textColor.black
+        iconLabel.textColor = Theme.textColor.b1
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
@@ -257,7 +257,7 @@ class ShareButtonCollectionViewCell: UICollectionViewCell {
             make.top.equalTo(wrapView.snp.bottom).offset(8)
         }
         titleLabel.font = Theme.font.text.withSize(12)
-        titleLabel.textColor = Theme.textColor.darkGray
+        titleLabel.textColor = Theme.textColor.b2
         titleLabel.textAlignment = .center
     }
     
@@ -268,9 +268,9 @@ class ShareButtonCollectionViewCell: UICollectionViewCell {
     func render(data: ShareButtonDataItem, theme: ShareButtonCollectionViewTheme) {
         
 //        contentView.backgroundColor = theme == .white ? Theme.color.white : Theme.color.black
-        titleLabel.textColor = theme == .white ? Theme.textColor.darkGray : Theme.textColor.white
+        titleLabel.textColor = theme == .white ? Theme.textColor.b2 : Theme.textColor.w1
         titleLabel.text = data.title
-        iconLabel.textColor = theme == .white ? Theme.textColor.black : Theme.textColor.white
+        iconLabel.textColor = theme == .white ? Theme.textColor.b1 : Theme.textColor.w1
         wrapView.backgroundColor = data.color
         
         if data.target == .Download {

@@ -50,7 +50,7 @@ class ForgetViewController: BaseViewController {
         }
         textField.placeholder = "输入邮箱"
         textField.font = Theme.font.text.withSize(14)
-        textField.textColor = Theme.textColor.black
+        textField.textColor = Theme.textColor.b1
         textField.keyboardType = .emailAddress
         
         doneButton = UIButton()

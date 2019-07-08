@@ -142,7 +142,7 @@ class WikiModifyTableViewCell: UITableViewCell {
     let statusColor: [String: UIColor] = [
         "已采纳": Theme.textColor.success,
         "待商榷": Theme.textColor.error,
-        "待处理": Theme.textColor.darkGray
+        "待处理": Theme.textColor.b2
     ]
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
@@ -188,7 +188,7 @@ class WikiModifyTableViewCell: UITableViewCell {
         dateLabel.font = UIFont.ionicon(of: 12)
         dateLabel.text = String.ionicon(with: .iosCalendarOutline)
         dateLabel.textAlignment = .right
-        dateLabel.textColor = Theme.textColor.lightGray
+        dateLabel.textColor = Theme.textColor.w2
         
         contentLabel = UILabel()
         contentView.addSubview(contentLabel)
@@ -199,7 +199,7 @@ class WikiModifyTableViewCell: UITableViewCell {
             make.height.equalTo(38)
         }
         contentLabel.font = Theme.font.text.withSize(14)
-        contentLabel.textColor = Theme.textColor.black
+        contentLabel.textColor = Theme.textColor.b1
         contentLabel.numberOfLines = 2
     }
     
@@ -218,7 +218,7 @@ class WikiModifyTableViewCell: UITableViewCell {
         default:
             iconLabel.font = UIFont.ionicon(of: 24)
             iconLabel.text = String.ionicon(with: .iosBulbOutline)
-            iconLabel.textColor = Theme.textColor.darkGray
+            iconLabel.textColor = Theme.textColor.b2
             iconLabel.layer.backgroundColor = Theme.color.background.cgColor
             break
         }

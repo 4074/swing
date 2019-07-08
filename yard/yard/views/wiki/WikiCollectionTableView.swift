@@ -169,7 +169,7 @@ class WikiCollectionCollectionViewCell: UICollectionViewCell {
         iconLabel.layer.masksToBounds = true
         iconLabel.backgroundColor = Theme.color.blue
         iconLabel.setFont(Theme.font.text.withSize(18))
-        iconLabel.setTextColor(Theme.textColor.white)
+        iconLabel.setTextColor(Theme.textColor.w1)
         iconLabel.textAlignment = .center
         
         titleLabel = UILabel()
@@ -179,7 +179,7 @@ class WikiCollectionCollectionViewCell: UICollectionViewCell {
             make.top.equalTo(iconLabel.snp.bottom).offset(12)
         }
         titleLabel.setFont(Theme.font.text.withSize(14))
-        titleLabel.setTextColor(Theme.textColor.black)
+        titleLabel.setTextColor(Theme.textColor.b1)
         titleLabel.textAlignment = .center
     }
     
@@ -187,7 +187,7 @@ class WikiCollectionCollectionViewCell: UICollectionViewCell {
         titleLabel.text = dataSource.title
         iconLabel.text = String(dataSource.title[..<dataSource.title.index(dataSource.title.startIndex, offsetBy: 1)])
         
-        var c: (light: UIColor, dark: UIColor) = (Theme.textColor.gray, Theme.textColor.black)
+        var c: (light: UIColor, dark: UIColor) = (Theme.textColor.b3, Theme.textColor.b1)
         
         switch dataSource.title {
         case "小学诗词":
@@ -213,6 +213,6 @@ class WikiCollectionCollectionViewCell: UICollectionViewCell {
         }
         
         iconLabel.backgroundColor = c.light
-        iconLabel.textColor = Theme.textColor.white
+        iconLabel.textColor = Theme.textColor.w1
     }
 }

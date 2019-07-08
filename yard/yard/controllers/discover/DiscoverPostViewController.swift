@@ -164,7 +164,7 @@ class DiscoverPostViewController: InputEditorViewController {
             }
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.gray
+        dateLabel.textColor = Theme.textColor.b3
         dateLabel.text = Utils.getDateTextSinceNow(time: post.date)
         
         linkButton = UIButton()
@@ -191,7 +191,7 @@ class DiscoverPostViewController: InputEditorViewController {
             }
         }
         contentLabel.font = Theme.font.text.withSize(16)
-        contentLabel.textColor = Theme.textColor.black
+        contentLabel.textColor = Theme.textColor.b1
         contentLabel.numberOfLines = 0
         if !post.content.isEmpty {
             contentLabel.attributedText = NSAttributedString(string: post.content, attributes: PostTableViewCell.getContentTextAttributes())

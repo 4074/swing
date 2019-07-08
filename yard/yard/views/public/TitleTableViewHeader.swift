@@ -22,7 +22,7 @@ class TitleTableViewHeader: UITableViewHeaderFooterView {
             make.centerY.equalToSuperview()
         }
         titleLabel.setFont(Theme.font.text.withSize(12))
-        titleLabel.setTextColor(Theme.textColor.darkGray)
+        titleLabel.setTextColor(Theme.textColor.b2)
     }
     
     required init?(coder aDecoder: NSCoder) {

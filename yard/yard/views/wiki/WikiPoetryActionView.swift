@@ -16,7 +16,7 @@ class WikiPoetryActionView: UIView {
     var didSelected: ((_ key: String) -> Void)?
     var keys: [String] = ["share", "favorite", "like", "comment"]
     let size = CGSize(width: 20, height: 20)
-    let color = Theme.textColor.darkGray
+    let color = Theme.textColor.b2
     var like: Bool = false {
         didSet {
             if let actionView = actionView {

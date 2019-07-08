@@ -34,7 +34,7 @@ class BadgeLabel: UILabel {
     
     func initView() {
         font = Theme.font.text.withSize(12)
-        textColor = Theme.textColor.white
+        textColor = Theme.textColor.w1
         layer.backgroundColor = Theme.color.red.cgColor
         setCornerRadius(9)
         isHidden = true

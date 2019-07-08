@@ -13,29 +13,37 @@ class Theme {
     
     struct color {
         static let systemTint: UIColor = UIColor.fromHexString("#e02829")
-        static let tint = UIColor.fromHexString("e02829") //c3493c //("46BC5A") //("e0453e")
-        static let barTint = UIColor.fromHexString("e02829") //e02829 //("787878")
+        static let tint = UIColor.fromHexString("e02829")
+        static let barTint = UIColor.fromHexString("e02829")
         static let white = UIColor.white
         static let black = UIColor.black
         static let toastBackground = Theme.color.black.withAlphaComponent(0.8)
         static let darkBorder = UIColor.fromHexString("c8c8c8")
         static let grayBorder = UIColor.fromHexString("e8e8e8")
         static let green = UIColor.fromHexString("46BC5A")
-        static let shadow = UIColor.black.withAlphaComponent(0.04)
+        
         static let loading = UIColor.fromHexString("e02829")
         
         static let lightGrayBorder = UIColor.groupTableViewBackground
-        static let background = UIColor.fromHexString("f4f4f4")
-        static let content: UIColor = .white
+        
+        static let background = UIColor(named: "background") ?? UIColor.fromHexString("f4f4f4")
+        static let content = UIColor(named: "content") ?? UIColor.white
+        static let shadow = UIColor(named: "shadow") ?? UIColor.black.withAlphaComponent(0.4)
+        static let selected = UIColor(named: "selected") ?? UIColor.fromHexString("f4f4f4")
+        
+        struct separator {
+            static let dark = UIColor(named: "separator.dark") ?? UIColor.fromHexString("c8c8c8")
+        }
+        
+        
         static let lightGrayBackground = UIColor.fromHexString("f4f4f4").withAlphaComponent(0.5)
-        static let selected = UIColor.fromHexString("f4f4f4")
+        
         
         static let whiteBackgroundAlpha = UIColor.white.withAlphaComponent(0.96)
         
         static let red = UIColor.fromHexString("fa605c")
         static let darkRed = UIColor.fromHexString("fa605c")
         
-//        static let green = UIColor.fromHexString("73d559")
         static let blue = UIColor.fromHexString("4089ee")
         static let orange = UIColor.fromHexString("fd8344")
         static let yellow = UIColor.fromHexString("ffbb2c")
@@ -138,65 +146,23 @@ class Theme {
             )
         }
         
-        struct pickup1 {
-            static let background = [UIColor.fromHexString("ede7d7").cgColor, UIColor.fromHexString("ecc6c7").cgColor]
-            static let black = UIColor.fromHexString("183549")
-            static let yellow = UIColor.fromHexString("fff085")
-            static let yellowDark = UIColor.fromHexString("fc1941")
-            static let cyan = UIColor.fromHexString("91e5d9")
-            static let cyanDark = UIColor.fromHexString("479186")
-            static let red = UIColor.fromHexString("fa534f")
-            static let pink = UIColor.fromHexString("ffb6c5")
-            static let pinkDark = UIColor.fromHexString("fd879b")
-        }
-        
-        struct pickup2 {
-            static let background = [UIColor.fromHexString("f1d3e5").cgColor, UIColor.fromHexString("c9b7d2").cgColor]
-            static let black = UIColor.fromHexString("414637")
-            static let gray = UIColor.fromHexString("6b7360")
-            static let green = UIColor.fromHexString("84bc4c")
-            static let greenDark = UIColor.fromHexString("487a47")
-            static let greenLight = UIColor.fromHexString("b8d55c")
-        }
-        
         struct pickup {
-            static let background = [UIColor.fromHexString("fff0e8").cgColor, UIColor.fromHexString("fff0e8").cgColor, UIColor.fromHexString("ffc4dd").cgColor]
-//            static let background = [Theme.color.yixinList.cyan.dark.cgColor, Theme.color.yixinList.cyan.dark.cgColor, Theme.color.yixinList.cyan.light.cgColor, Theme.color.yixinList.orange.dark.to(target: UIColor.black, ratio: 0.2).cgColor]
             static let black = UIColor.fromHexString("3d374e")
-            static let cyan = UIColor.fromHexString("29998a")
-            static let cyanLight = UIColor.fromHexString("79dbcd")
-            
-            static let purple = UIColor.fromHexString("d7bec2")
-            static let red = UIColor.fromHexString("ff596f")
-            static let pink = UIColor.fromHexString("ff9ebd")
-            static let pinkLight = UIColor.fromHexString("ffc4dd")
-        }
-        
-        struct pickup3 {
-            static let background = [Theme.color.tint.cgColor, UIColor.fromHexString("00c397").cgColor, UIColor.fromHexString("00c397").cgColor]
-            static let g = UIColor.fromHexString("00837f").cgColor
-            static let black = UIColor.fromHexString("3d374e")
-            static let cyan = UIColor.fromHexString("65be66")
-            static let cyanLight = UIColor.fromHexString("9ece6d")
-            static let purple = UIColor.fromHexString("d7bec2")
-            static let red = UIColor.fromHexString("ff596f")
-            static let pink = UIColor.fromHexString("ff9ebd")
-            static let pinkLight = UIColor.fromHexString("ffc4dd")
         }
     }
     
     struct textColor {
-        static let navigation = UIColor.fromHexString("242424")
+        static let navigation = UIColor(named: "text.b1") ?? UIColor.fromHexString("242424")
         
         static let tint = UIColor.fromHexString("e02829") //fa605c
         
-        static let black = UIColor.fromHexString("232323")
-        static let dark = UIColor.fromHexString("484848")
-        static let white = UIColor.white
-        static let extraLightGray = UIColor.fromHexString("d8d8d8")
-        static let lightGray = UIColor.fromHexString("cccccc")
-        static let gray = UIColor.fromHexString("a0a0a0")
-        static let darkGray = UIColor.fromHexString("787878")
+        static let b1 = UIColor(named: "text.b1") ?? UIColor.fromHexString("242424")
+        static let b2 = UIColor(named: "text.b2") ?? UIColor.fromHexString("787878")
+        static let b3 = UIColor(named: "text.b3") ?? UIColor.fromHexString("a0a0a0")
+        
+        static let w1 = UIColor(named: "text.w1") ?? UIColor.white
+        static let w2 = UIColor(named: "text.w2") ?? UIColor.fromHexString("cccccc")
+        static let w3 = UIColor(named: "text.w3") ?? UIColor.fromHexString("d8d8d8")
         
         static let green = UIColor.fromHexString("46BC5A")
         

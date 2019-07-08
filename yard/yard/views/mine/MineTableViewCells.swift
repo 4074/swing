@@ -44,7 +44,7 @@ class MineTableViewAvatarCell: TableViewSeparatorCell {
             make.leading.equalTo(avatarView.snp.trailing).offset(12)
         }
         nameLabel.setFont(14)
-        nameLabel.setTextColor(Theme.textColor.black)
+        nameLabel.setTextColor(Theme.textColor.b1)
     }
 }
 
@@ -100,7 +100,7 @@ class MineTableViewIconCell: TableViewSeparatorCell {
             make.leading.equalTo(iconLabel.snp.trailing).offset(8)
         }
         titleLabel.setFont(14)
-        titleLabel.setTextColor(Theme.textColor.black)
+        titleLabel.setTextColor(Theme.textColor.b1)
         
         centerLabel = UILabel()
         contentView.addSubview(centerLabel)
@@ -109,7 +109,7 @@ class MineTableViewIconCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         centerLabel.font = Theme.font.text.withSize(12)
-        centerLabel.textColor = Theme.textColor.dark
+        centerLabel.textColor = Theme.textColor.b1
         
         upLabel = UILabel()
         contentView.addSubview(upLabel)
@@ -118,7 +118,7 @@ class MineTableViewIconCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         upLabel.font = Theme.font.text.withSize(12)
-        upLabel.textColor = Theme.textColor.dark
+        upLabel.textColor = Theme.textColor.b1
         
         downLabel = UILabel()
         contentView.addSubview(downLabel)
@@ -127,7 +127,7 @@ class MineTableViewIconCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         downLabel.font = Theme.font.text.withSize(12)
-        downLabel.textColor = Theme.textColor.gray
+        downLabel.textColor = Theme.textColor.b3
         
         badgeLabel = BadgeLabel()
         contentView.addSubview(badgeLabel)

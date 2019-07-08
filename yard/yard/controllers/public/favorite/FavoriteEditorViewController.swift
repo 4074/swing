@@ -20,7 +20,7 @@ class FavoriteEditorViewController: BaseViewController {
     
     var verified: Bool = false {
         didSet {
-            doneButton.tintColor = verified ? Theme.textColor.tint : Theme.textColor.lightGray
+            doneButton.tintColor = verified ? Theme.textColor.tint : Theme.textColor.w2
         }
     }
     var descriptionMaxCount: Int = 80
@@ -66,7 +66,7 @@ class FavoriteEditorViewController: BaseViewController {
         initNavigationBar(title: title, withBack: false)
         _ = Shaper.addCloseButton(navigationBar, action: #selector(close))
         doneButton = UIBarButtonItem(title: "完成", style: .plain, target: self, action: #selector(done))
-        doneButton.tintColor = Theme.textColor.lightGray
+        doneButton.tintColor = Theme.textColor.w2
         doneButton.setTitleTextAttributes([NSAttributedString.Key.font : Theme.font.text.withSize(16)], for: .normal)
         doneButton.setTitleTextAttributes([NSAttributedString.Key.font : Theme.font.text.withSize(16)], for: .selected)
         doneButton.setTitleTextAttributes([NSAttributedString.Key.font : Theme.font.text.withSize(16)], for: .focused)
@@ -149,7 +149,7 @@ class FavoriteEditorViewController: BaseViewController {
             make.top.equalTo(privacyView.snp.bottom).offset(8)
         }
         privacyTipsLabel.font = Theme.font.text.withSize(12)
-        privacyTipsLabel.textColor = Theme.textColor.gray
+        privacyTipsLabel.textColor = Theme.textColor.b3
         privacyTipsLabel.text = privacyTips[false]
         
         let privacyLabel = UILabel()
@@ -159,7 +159,7 @@ class FavoriteEditorViewController: BaseViewController {
             make.leading.equalToSuperview().inset(16)
         }
         privacyLabel.font = Theme.font.text.withSize(16)
-        privacyLabel.textColor = Theme.textColor.black
+        privacyLabel.textColor = Theme.textColor.b1
         privacyLabel.text = "设为私密"
         
         privacySwitch = UISwitch()

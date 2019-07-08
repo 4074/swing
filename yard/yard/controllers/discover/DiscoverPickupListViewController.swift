@@ -32,8 +32,8 @@ class DiscoverPickupListViewController: BaseViewController {
         navigationBar.barTintColor = .clear
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.isTranslucent = true
-        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.textColor.black]
-        backButton?.tintColor = Theme.textColor.black
+        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.textColor.b1]
+        backButton?.tintColor = Theme.textColor.b1
         view.bringSubviewToFront(navigationBar)
         
         collectionView = DiscoverPickupListCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar))
@@ -65,7 +65,7 @@ class DiscoverPickupListViewController: BaseViewController {
             make.bottom.equalToSuperview()
         }
         e.plate.isHidden = true
-        e.label.textColor = Theme.textColor.black
+        e.label.textColor = Theme.textColor.b1
     }
     
     func loadData() {

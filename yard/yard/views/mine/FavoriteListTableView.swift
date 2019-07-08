@@ -115,7 +115,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
             make.top.equalToSuperview().inset(24)
         }
         nameLabel.font = Theme.font.text.withSize(16)
-        nameLabel.textColor = Theme.textColor.black
+        nameLabel.textColor = Theme.textColor.b1
         
         lockLabel = UILabel()
         contentView.addSubview(lockLabel)
@@ -124,7 +124,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
             make.leading.equalTo(nameLabel.snp.trailing).offset(8)
         }
         lockLabel.font = UIFont.ionicon(of: 14)
-        lockLabel.textColor = Theme.textColor.lightGray
+        lockLabel.textColor = Theme.textColor.w2
         lockLabel.text = String.ionicon(with: .iosLock)
         
         descriptionLabel = UILabel()
@@ -135,7 +135,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
             make.top.equalTo(nameLabel.snp.bottom).offset(12)
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
-        descriptionLabel.textColor = Theme.textColor.gray
+        descriptionLabel.textColor = Theme.textColor.b3
 //        descriptionLabel.numberOfLines = 2
         
         avatarImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 20, height: 20))
@@ -156,7 +156,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
             make.leading.equalTo(avatarImageView.snp.trailing).offset(4)
         }
         authorLabel.font = Theme.font.text.withSize(12)
-        authorLabel.textColor = Theme.textColor.darkGray
+        authorLabel.textColor = Theme.textColor.b2
         
         countUnitLabel = UILabel()
         contentView.addSubview(countUnitLabel)
@@ -165,7 +165,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         countUnitLabel.font = Theme.font.text.withSize(12)
-        countUnitLabel.textColor = Theme.textColor.gray
+        countUnitLabel.textColor = Theme.textColor.b3
         countUnitLabel.text = "首"
         
         countLabel = UILabel()
@@ -175,7 +175,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
             make.trailing.equalTo(countUnitLabel.snp.leading).offset(-8)
         }
         countLabel.font = Theme.font.text.withSize(18)
-        countLabel.textColor = Theme.textColor.black
+        countLabel.textColor = Theme.textColor.b1
         
         followerLabel = UILabel()
         contentView.addSubview(followerLabel)
@@ -184,7 +184,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         followerLabel.font = Theme.font.text.withSize(12)
-        followerLabel.textColor = Theme.textColor.gray
+        followerLabel.textColor = Theme.textColor.b3
     }
     
     func renderView(data: FavoriteItem) {

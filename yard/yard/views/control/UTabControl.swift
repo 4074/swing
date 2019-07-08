@@ -23,7 +23,7 @@ class UTabControl: UIControl {
     var activeLineView: UIView?
     var activeLineWidth: CGFloat = 20
     var activeLineHeight: CGFloat = 2
-    var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.black, Theme.color.tint)
+    var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.b1, Theme.color.tint)
     var selectedIndex: Int = -1
     
     var isAnimating = false

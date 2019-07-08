@@ -69,7 +69,7 @@ class WikiAuthorViewController: BaseViewController {
             make.centerY.equalToSuperview()
         }
         nameLabel.setFont(Theme.font.text.withSize(24))
-        nameLabel.setTextColor(Theme.textColor.black)
+        nameLabel.setTextColor(Theme.textColor.b1)
         
         countLabel = UILabel()
         nameView.addSubview(countLabel)
@@ -78,7 +78,7 @@ class WikiAuthorViewController: BaseViewController {
             make.centerY.equalToSuperview()
         }
         countLabel.setFont(Theme.font.text.withSize(14))
-        countLabel.setTextColor(Theme.textColor.black)
+        countLabel.setTextColor(Theme.textColor.b1)
         
         descriptionTitleLabel = UTitleView()
         tableHeaderView.addSubview(descriptionTitleLabel)
@@ -118,7 +118,7 @@ class WikiAuthorViewController: BaseViewController {
             make.top.equalTo(descriptionTitleLabel.snp.bottom).offset(8)
         }
         descriptionLabel.setFont(Theme.font.text.withSize(14))
-        descriptionLabel.setTextColor(Theme.textColor.black)
+        descriptionLabel.setTextColor(Theme.textColor.b1)
         descriptionLabel.numberOfLines = 0
         descriptionLabel.backgroundColor = Theme.color.white
     }

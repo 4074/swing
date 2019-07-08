@@ -77,7 +77,7 @@ class FeedbackViewController: BaseViewController {
         }
         usernameTextField.text = AuthServive.user?.username
         usernameTextField.font = UIFont.systemFont(ofSize: 16)
-        usernameTextField.textColor = Theme.textColor.black
+        usernameTextField.textColor = Theme.textColor.b1
         usernameTextField.placeholder = "用户名"
         usernameTextField.isUserInteractionEnabled = false
         
@@ -89,7 +89,7 @@ class FeedbackViewController: BaseViewController {
             make.top.equalTo(usernameTextField.snp.bottom)
             make.height.equalTo(0.6)
         }
-        borderView.backgroundColor = Theme.textColor.lightGray.withAlphaComponent(0.4)
+        borderView.backgroundColor = Theme.textColor.w2.withAlphaComponent(0.4)
         
         if withImage {
             let imageViewHeight: CGFloat = 110
@@ -148,7 +148,7 @@ class FeedbackViewController: BaseViewController {
             }
         }
         contentTextView.font = UIFont.systemFont(ofSize: 16)
-        contentTextView.textColor = Theme.textColor.black
+        contentTextView.textColor = Theme.textColor.b1
         contentTextView.isEditable = true
         contentTextView.textContainerInset = UIEdgeInsets(top: 12, left: 12, bottom: 12, right: 12)
         contentTextView.placeholder = placeholder

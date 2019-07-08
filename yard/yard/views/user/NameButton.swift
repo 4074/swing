@@ -17,8 +17,8 @@ class NameButton: UIButton {
     override init(frame: CGRect) {
         super.init(frame: frame)
         titleLabel?.font = Theme.font.text.withSize(14)
-        setTitleColor(Theme.textColor.dark, for: .normal)
-        setTitleColor(Theme.textColor.darkGray, for: .highlighted)
+        setTitleColor(Theme.textColor.b1, for: .normal)
+        setTitleColor(Theme.textColor.b2, for: .highlighted)
         addTarget(self, action: #selector(handle), for: .touchUpInside)
     }
     

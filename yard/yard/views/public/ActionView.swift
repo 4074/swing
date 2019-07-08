@@ -62,7 +62,7 @@ class ActionView: UIView {
                 make.top.equalTo(imageView.snp.bottom).offset(4)
             }
             titleLabel.font = Theme.font.text.withSize(10)
-            titleLabel.textColor = Theme.textColor.darkGray
+            titleLabel.textColor = Theme.textColor.b2
             titleLabel.text = item.title
             
             itemViews.append((wrap, imageView, titleLabel))

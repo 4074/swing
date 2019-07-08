@@ -47,9 +47,9 @@ class MineEditMobileViewController: TextEditViewController {
             make.width.equalTo(140)
         }
         codeButton.setTitle("获取验证码", for: .normal)
-        codeButton.setTitleColor(Theme.textColor.black, for: .normal)
-        codeButton.setTitleColor(Theme.textColor.gray, for: .disabled)
-        codeButton.setTitleColor(Theme.textColor.gray, for: .highlighted)
+        codeButton.setTitleColor(Theme.textColor.b1, for: .normal)
+        codeButton.setTitleColor(Theme.textColor.b3, for: .disabled)
+        codeButton.setTitleColor(Theme.textColor.b3, for: .highlighted)
         codeButton.contentHorizontalAlignment = .right
         codeButton.titleLabel?.font = Theme.font.text.withSize(14)
         codeButton.addTarget(self, action: #selector(handleCodeButton), for: .touchUpInside)
@@ -63,7 +63,7 @@ class MineEditMobileViewController: TextEditViewController {
             make.height.equalTo(24)
         }
         codeTextField.font = Theme.font.text.withSize(16)
-        codeTextField.textColor = Theme.textColor.black
+        codeTextField.textColor = Theme.textColor.b1
         codeTextField.placeholder = "输入验证码"
         codeTextField.keyboardType = .phonePad
         

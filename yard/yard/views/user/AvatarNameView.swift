@@ -48,7 +48,7 @@ class AvatarNameView: UIView {
             make.leading.equalTo(imageView.snp.trailing).offset(spacing)
         }
         nameLabel.font = labelFont
-        nameLabel.textColor = Theme.textColor.darkGray
+        nameLabel.textColor = Theme.textColor.b2
     }
     
     func renderView(avatar: String, name: String) {

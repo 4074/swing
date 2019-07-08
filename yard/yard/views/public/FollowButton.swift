@@ -12,7 +12,7 @@ class FollowButton: UIButton {
 
     var followed: Bool = false {
         didSet {
-            setTitleColor(followed ? Theme.textColor.gray : Theme.textColor.white, for: .normal)
+            setTitleColor(followed ? Theme.textColor.b3 : Theme.textColor.w1, for: .normal)
             setTitle(followed ? "已关注" : (String.ionicon(with: .mdAdd) + " 关注"), for: .normal)
             setBackgroundColor()
         }

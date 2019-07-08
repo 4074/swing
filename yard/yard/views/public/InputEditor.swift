@@ -45,7 +45,7 @@ class InputEditor: UIView {
             make.bottom.equalToSuperview().inset(8)
         }
         textView.setFont(16)
-        textView.setTextColor(Theme.textColor.black)
+        textView.setTextColor(Theme.textColor.b1)
         textView.isEditable = true
         textView.delegate = self
         textView.returnKeyType = .send

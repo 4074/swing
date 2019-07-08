@@ -244,7 +244,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
             }
             
             textView.setFont(Theme.font.text.withSize(14))
-            textView.setTextColor(Theme.textColor.black)
+            textView.setTextColor(Theme.textColor.b1)
             textView.textContainerInset = .zero
             textView.contentInset = .zero
             textView.textContainer.lineFragmentPadding = 0

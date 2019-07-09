@@ -153,7 +153,7 @@ class ReadRankTableViewCell: UITableViewCell {
     
     func initView() {
         backgroundColor = Theme.color.content
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         
         scoreLabel = UILabel()
         contentView.addSubview(scoreLabel)

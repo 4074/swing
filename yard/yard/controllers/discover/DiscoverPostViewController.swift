@@ -82,7 +82,7 @@ class DiscoverPostViewController: InputEditorViewController {
         tableView.dataSource = self
         tableView.delegate = self
         tableView.separatorInset = UIEdgeInsets(top: 0, left: 64, bottom: 0, right: 16)
-        tableView.separatorColor = Theme.color.grayBorder
+        Shaper.setTableView(tableView)
         
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 200))
         tableView.tableHeaderView = tableHeaderView
@@ -261,7 +261,7 @@ class DiscoverPostViewController: InputEditorViewController {
             make.bottom.equalToSuperview()
             make.height.equalTo(0.4)
         }
-        lineView.backgroundColor = Theme.color.grayBorder
+        lineView.backgroundColor = Theme.color.separator.dark
         
         setHeaderHeight()
         

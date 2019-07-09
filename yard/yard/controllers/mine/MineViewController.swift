@@ -121,7 +121,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func initTableHeaderView() {
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 208))
-        tableHeaderView.backgroundColor = Theme.color.white
+        tableHeaderView.backgroundColor = Theme.color.content
         tableView.tableHeaderView = tableHeaderView
         
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
@@ -228,7 +228,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         } else {
             // TODO: Default User Summary
             nameLabel.text = "点击登录"
-            nameLabel.textColor = Theme.textColor.b3
+            nameLabel.textColor = Theme.textColor.b2
         }
     }
     
@@ -295,7 +295,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
         switch type {
         case "message":
             cell.iconLabel.text = String.ionicon(with: .iosFiling)
-            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.red.light.cgColor
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.red.dark.withAlphaComponent(0.15).cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.red.dark
             cell.hasTopSeparator = false
             cell.hasBottomSeparator = false
@@ -304,11 +304,11 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             }
         case "opinion":
             cell.iconLabel.text = String.ionicon(with: .iosPaper)
-            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.green.light.cgColor
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.green.dark.withAlphaComponent(0.15).cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.green.dark
         case "follow":
             cell.iconLabel.text = String.ionicon(with: .mdEye)
-            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.cyan.light.cgColor
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.cyan.dark.withAlphaComponent(0.15).cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.cyan.dark
             
             cell.centerLabel.isHidden = true
@@ -326,7 +326,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             
         case "favorite":
             cell.iconLabel.text = String.ionicon(with: .iosFolderOpen)
-            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.yellow.light.cgColor
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.yellow.dark.withAlphaComponent(0.15).cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.yellow.dark
             
             cell.centerLabel.isHidden = true
@@ -344,7 +344,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             
         case "modify":
             cell.iconLabel.text = String.ionicon(with: .iosBrush)
-            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.blue.light.cgColor
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.blue.dark.withAlphaComponent(0.15).cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.blue.dark
             
             cell.centerLabel.isHidden = true
@@ -362,7 +362,7 @@ extension MineViewController: UITableViewDataSource, UITableViewDelegate {
             
         case "history":
             cell.iconLabel.text = String.ionicon(with: .iosBook)
-            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.purple.light.cgColor
+            cell.iconLabel.layer.backgroundColor = Theme.color.yixinList.purple.dark.withAlphaComponent(0.15).cgColor
             cell.iconLabel.textColor = Theme.color.yixinList.purple.dark
             
             cell.centerLabel.isHidden = false

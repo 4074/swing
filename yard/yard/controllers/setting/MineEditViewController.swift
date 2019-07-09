@@ -431,7 +431,7 @@ class MineEditTableViewCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in

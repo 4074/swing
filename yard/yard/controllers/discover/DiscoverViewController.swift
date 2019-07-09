@@ -115,7 +115,7 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
         collectionView.didSelected = goNext
         
         tableHeaderView.frame = CGRect(x: 0, y: 12, width: view.frame.width, height: collectionView.frame.height + 32)
-        tableHeaderView.backgroundColor = Theme.color.white
+        tableHeaderView.backgroundColor = Theme.color.content
         
         let tableHeaderWrap = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: tableHeaderView.frame.height + 24))
         tableHeaderWrap.addSubview(tableHeaderView)

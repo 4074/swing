@@ -35,7 +35,6 @@ class Theme {
             static let dark = UIColor(named: "separator.dark") ?? UIColor.fromHexString("c8c8c8")
         }
         
-        
         static let lightGrayBackground = UIColor.fromHexString("f4f4f4").withAlphaComponent(0.5)
         
         

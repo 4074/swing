@@ -65,6 +65,7 @@ class PoetryDetailAuthorView: UIView {
         textView.contentInset = .zero
         textView.textContainer.lineFragmentPadding = 0
         textView.isEditable = false
+        textView.backgroundColor = nil
     }
     
     func render(data: WikiAuthorGroupItem) {

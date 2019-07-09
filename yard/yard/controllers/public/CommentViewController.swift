@@ -205,7 +205,7 @@ class CommentReplyTableViewCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         backgroundColor = Theme.color.lightGrayBackground
         
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: avatarWidth, height: avatarWidth))

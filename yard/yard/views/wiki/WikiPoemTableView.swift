@@ -99,7 +99,7 @@ class WikiPoemTableViewCell: UITableViewCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         authorLabel = UILabel()
         contentView.addSubview(authorLabel)
         authorLabel.snp.makeConstraints { (make) in

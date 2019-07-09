@@ -92,6 +92,7 @@ class WikiPoetryContentView: UIView {
         textView.textContainerInset = .zero
         textView.contentInset = .zero
         textView.textContainer.lineFragmentPadding = 0
+        textView.backgroundColor = nil
         
         let style = NSMutableParagraphStyle()
         style.paragraphSpacing = 8

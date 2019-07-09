@@ -52,7 +52,7 @@ class WikiCategoryTableViewCell: WikiCollectionTableViewCell {
             make.top.equalToSuperview().inset(12)
             make.height.equalTo(32)
         }
-        titleView.backgroundColor = Theme.color.white
+        titleView.backgroundColor = Theme.color.content
         
         titleLabel = UILabel()
         titleView.addSubview(titleLabel)
@@ -72,7 +72,7 @@ class WikiCategoryTableViewCell: WikiCollectionTableViewCell {
             make.top.equalTo(titleLabel.snp.bottom).offset(6)
             make.height.equalTo(0.6)
         }
-        lineView.backgroundColor = Theme.color.lightGrayBorder
+        lineView.backgroundColor = Theme.color.separator.dark
         
         collectionView.snp.updateConstraints { (make) in
             make.top.equalToSuperview().offset(12 + 32)
@@ -112,7 +112,7 @@ class WikiCategoryCollectionViewCell: WikiCollectionCollectionViewCell {
         let colors = WikiService.getIconColorForCollection(collection: dataSource)
         
         if let c = colors {
-            iconLabel.backgroundColor = c.light //c.dark//.change(ratio: -0.2)
+            iconLabel.backgroundColor = c.dark.withAlphaComponent(0.2) //c.dark//.change(ratio: -0.2)
             if iconLabel.backgroundColor == Theme.color.yixinList.purple.dark {
                 iconLabel.backgroundColor = iconLabel.backgroundColor?.withAlphaComponent(0.7)
             }

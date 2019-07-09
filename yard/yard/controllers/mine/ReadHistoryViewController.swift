@@ -131,7 +131,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         
         iconLabel = UILabel()
         contentView.addSubview(iconLabel)

@@ -112,7 +112,7 @@ class WikiAuthorTableViewCell: UITableViewCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)

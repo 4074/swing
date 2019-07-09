@@ -23,8 +23,7 @@ class SettingTableViewDefaultCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        self.selectedBackgroundView = UIView()
-        self.selectedBackgroundView?.backgroundColor = Theme.color.selected
+        Shaper.setTableViewCell(self)
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
@@ -115,8 +114,7 @@ class SettingTableViewButtonCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        self.selectedBackgroundView = UIView()
-        self.selectedBackgroundView?.backgroundColor = Theme.color.selected
+        Shaper.setTableViewCell(self)
         
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)

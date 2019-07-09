@@ -18,7 +18,7 @@ class BaseViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = Theme.color.content
     }
     
     override func viewDidDisappear(_ animated: Bool) {

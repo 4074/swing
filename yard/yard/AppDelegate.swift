@@ -38,7 +38,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         self.window = UIWindow(frame: UIScreen.main.bounds)
         self.window?.tintColor = Theme.color.systemTint
         self.window?.rootViewController = navigationController
-        self.window?.backgroundColor = UIColor.white
+        self.window?.backgroundColor = Theme.color.background
         self.window?.makeKeyAndVisible()
         
         for n in UIFont.familyNames {

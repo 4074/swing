@@ -35,7 +35,7 @@ class PostTableViewCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         let spacing = PostTableViewCell.spacing
         
         lineView = UIView()
@@ -81,7 +81,7 @@ class PostTableViewCell: TableViewSeparatorCell {
             make.centerY.equalTo(nameButton)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.b3
+        dateLabel.textColor = Theme.textColor.b2
         
         contentLabel = UILabel()
         wrapView.addSubview(contentLabel)

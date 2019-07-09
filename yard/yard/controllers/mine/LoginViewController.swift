@@ -103,7 +103,6 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func initView() {
         initNavigationBar()
-        view.backgroundColor = Theme.color.white
         Shaper.setNavigationBarClear(navigationBar)
         
         let backButton = Shaper.addCloseButton(navigationBar)
@@ -156,7 +155,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         tipsStyle.alignment = .center
         
         let tips = NSMutableAttributedString(string: "注册即代表同意 诗芸使用协议、隐私政策", attributes: [
-            NSAttributedString.Key.foregroundColor: Theme.textColor.b3,
+            NSAttributedString.Key.foregroundColor: Theme.textColor.b2,
             NSAttributedString.Key.font: Theme.font.text.withSize(14),
             NSAttributedString.Key.paragraphStyle: tipsStyle
             ])
@@ -205,11 +204,11 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.height.equalTo(48)
         }
         loginButton.setCornerRadius(4)
-        loginButton.backgroundColor = Theme.color.tint.withAlphaComponent(0.2)
+        loginButton.backgroundColor = Theme.color.tint.withAlphaComponent(0.3)
         loginButton.isEnabled = false
         loginButton.setTitle("登录", for: .normal)
         loginButton.setFont(16)
-        loginButton.setTextColor(Theme.textColor.w2)
+        loginButton.setTextColor(Theme.textColor.w1.withAlphaComponent(0.6))
         loginButton.addTarget(self, action: #selector(self.handleLoginButton), for: .touchUpInside)
         
         goRegisterButton = UIButton()
@@ -234,7 +233,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.height.equalTo(32)
         }
         forgetButton.titleLabel?.font = Theme.font.text.withSize(15)
-        forgetButton.setTextColor(Theme.textColor.b3)
+        forgetButton.setTextColor(Theme.textColor.b2)
         forgetButton.setTitle("忘记密码", for: .normal)
         forgetButton.addTarget(self, action: #selector(handleForgetButton), for: .touchUpInside)
         
@@ -307,7 +306,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func styleTextField(_ textField: UITextField) {
-        textField.layer.addBorder(Theme.color.lightGrayBorder, edge: .bottom)
+        textField.layer.addBorder(Theme.color.separator.dark, edge: .bottom)
         textField.clipsToBounds = true
         textField.setFont(14)
         textField.setTextColor(Theme.textColor.b1)
@@ -524,10 +523,12 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         let verified = verifyTextField()
         if verified {
             loginButton.isEnabled = true
+            loginButton.setTitleColor(Theme.textColor.w1, for: .normal)
             loginButton.backgroundColor = Theme.color.tint
         } else {
             loginButton.isEnabled = false
-            loginButton.backgroundColor = Theme.color.tint.withAlphaComponent(0.2)
+            loginButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.6), for: .normal)
+            loginButton.backgroundColor = Theme.color.tint.withAlphaComponent(0.3)
         }
         
     }
@@ -600,7 +601,7 @@ class MobileView: UIView {
     
     func initView() {
         let line = UIView()
-        line.backgroundColor = Theme.color.lightGrayBorder
+        line.backgroundColor = Theme.color.separator.dark
         addSubview(line)
         line.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -657,7 +658,7 @@ class VerifyCodeView: UIView {
     
     func initView() {
         let line = UIView()
-        line.backgroundColor = Theme.color.lightGrayBorder
+        line.backgroundColor = Theme.color.separator.dark
         addSubview(line)
         line.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
@@ -741,7 +742,7 @@ class SocialLoginView: UIView {
             button.backgroundColor = item.color
             let buttonImage = item.image?.resize(to: CGSize(width: buttonSize.width * 0.6, height: buttonSize.height * 0.6))
             button.setImage(buttonImage, for: .normal)
-            button.setImage(Shaper.setImageColor(image: buttonImage, color: UIColor.white.withAlphaComponent(0.8)), for: .highlighted)
+            button.setImage(Shaper.setImageColor(image: buttonImage, color: Theme.color.content), for: .highlighted)
             button.setCornerRadius(buttonSize.width / 2)
             button.tag = index
             button.addTarget(self, action: #selector(handle(sender:)), for: .touchUpInside)

@@ -46,7 +46,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: avatarWidth, height: avatarWidth))
         contentView.addSubview(avatarView)
         avatarView.snp.makeConstraints { (make) in

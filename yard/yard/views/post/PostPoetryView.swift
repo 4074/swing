@@ -84,7 +84,7 @@ class PostPoetryView: UIView {
     
     func initView() {
         isUserInteractionEnabled = true
-        backgroundColor = Theme.color.selected.to(target: .white, ratio: 0.4)
+        backgroundColor = Theme.color.selected
         setCornerRadius(6)
         
         lineView = UIView()

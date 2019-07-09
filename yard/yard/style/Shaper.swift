@@ -152,7 +152,13 @@ class Shaper {
         return collectionView
     }
     
-    static func setCellSelectedView(_ cell: UITableViewCell) {
+    static func setTableView(_ tableView: UITableView) {
+        tableView.separatorColor = Theme.color.separator.dark
+        tableView.backgroundColor = Theme.color.content
+    }
+    
+    static func setTableViewCell(_ cell: UITableViewCell) {
+        cell.backgroundColor = Theme.color.content
         let selectedView = UIView()
         selectedView.backgroundColor = Theme.color.selected
         cell.selectedBackgroundView = selectedView

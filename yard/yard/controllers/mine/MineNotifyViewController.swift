@@ -208,7 +208,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         contentView.backgroundColor = Theme.color.background
         
         wrapView = UIView()
@@ -301,7 +301,7 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 44, height: 44))
         contentView.addSubview(avatarView)
         avatarView.snp.makeConstraints { (make) in
@@ -389,7 +389,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         iconLabel = UILabel()
         contentView.addSubview(iconLabel)
         iconLabel.snp.makeConstraints { (make) in

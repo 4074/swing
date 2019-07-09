@@ -118,7 +118,7 @@ class UserFollowListTableViewCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: 40, height: 40))
         contentView.addSubview(avatarView)
         avatarView.snp.makeConstraints { (make) in

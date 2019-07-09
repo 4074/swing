@@ -155,7 +155,7 @@ class WikiModifyTableViewCell: UITableViewCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         
         iconLabel = UILabel(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
         contentView.addSubview(iconLabel)

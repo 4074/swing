@@ -60,7 +60,7 @@ class InputEditorViewController: BaseViewController {
             make.top.equalTo(inputEditor.snp.bottom)
             make.height.equalTo(20)
         }
-        inputEditorMask.backgroundColor = .white
+        inputEditorMask.backgroundColor = Theme.color.content
         inputEditor.isHidden = !visible
         inputEditor.heightDidChange = inputHeightDidChange
         inputEditor.didSend = inputDidSend

@@ -24,7 +24,7 @@ class ActionView: UIView {
     }
     
     func initView() {
-        backgroundColor = .white
+        backgroundColor = Theme.color.content
         
         for (index, item) in items.enumerated() {
             let wrap = UIView(frame: CGRect(x: 0, y: 0, width: frame.width/CGFloat(items.count), height: frame.height))

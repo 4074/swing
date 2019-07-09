@@ -114,20 +114,33 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     
     @objc
     func handleMore() {
-        if actionSheet == nil {
-            actionSheet = Shaper.createActionSheet(title: "", buttons: ["勘误"], didSelected: {index in
-                
-                if index == 1 {
-                    let controller = ModifyListViewController()
-                    controller.params = ["pid": self.poetry.id]
-                    controller.poetry = self.poetry
-                    self.navigationController?.pushViewController(controller, animated: true)
-                }
-                
-            })
-        }
+        let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+        alert.view.tintColor = Theme.textColor.b1
         
-        actionSheet!.show()
+        alert.addAction(UIAlertAction(title: "勘误", style: .default, handler: { (_) in
+            let controller = ModifyListViewController()
+            controller.params = ["pid": self.poetry.id]
+            controller.poetry = self.poetry
+            self.navigationController?.pushViewController(controller, animated: true)
+        }))
+        
+        alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
+        self.present(alert, animated: true, completion: nil)
+        
+//        if actionSheet == nil {
+//            actionSheet = Shaper.createActionSheet(title: "", buttons: ["勘误"], didSelected: {index in
+//
+//                if index == 1 {
+//                    let controller = ModifyListViewController()
+//                    controller.params = ["pid": self.poetry.id]
+//                    controller.poetry = self.poetry
+//                    self.navigationController?.pushViewController(controller, animated: true)
+//                }
+//
+//            })
+//        }
+//
+//        actionSheet!.show()
     }
     
     func loadData() {
@@ -201,7 +214,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     
     func renderContentView() {
         poetryContentView = WikiPoetryContentView(poetry: dataSource.content)
-        poetryContentView.backgroundColor = Theme.color.white
+//        poetryContentView.backgroundColor = Theme.color.white
         contentView.addSubview(poetryContentView)
         poetryContentView.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
@@ -218,7 +231,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
             make.top.equalTo(poetryContentView.snp.bottom).offset(32)
             make.height.equalTo(400)
         }
-        descriptionView.backgroundColor = Theme.color.white
+//        descriptionView.backgroundColor = Theme.color.white
         
         descriptionTabs = getTabs(poetry: dataSource.content)
         descriptionTab = UTabColorControl(items: descriptionTabs)
@@ -248,6 +261,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
             textView.textContainerInset = .zero
             textView.contentInset = .zero
             textView.textContainer.lineFragmentPadding = 0
+            textView.backgroundColor = nil
             
             let textAttributes = getTextAttributes(textView: textView)
             

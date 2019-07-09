@@ -163,7 +163,7 @@ class WikiPoetryTableViewCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        Shaper.setCellSelectedView(self)
+        Shaper.setTableViewCell(self)
         contentView.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()
             make.height.equalTo(72)

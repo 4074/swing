@@ -56,7 +56,7 @@ class ModifyListViewController: BaseViewController {
             make.bottom.equalToSuperview()
         }
         tableView.tableFooterView = UIView()
-        tableView.separatorColor = Theme.color.grayBorder
+        tableView.separatorColor = Theme.color.separator.dark
         tableView.register(WikiModifyTableViewCell.self, forCellReuseIdentifier: "Cell")
         tableView.dataSource = self
         tableView.delegate = self
@@ -188,7 +188,7 @@ class WikiModifyTableViewCell: UITableViewCell {
         dateLabel.font = UIFont.ionicon(of: 12)
         dateLabel.text = String.ionicon(with: .iosCalendarOutline)
         dateLabel.textAlignment = .right
-        dateLabel.textColor = Theme.textColor.w2
+        dateLabel.textColor = Theme.textColor.b2
         
         contentLabel = UILabel()
         contentView.addSubview(contentLabel)
@@ -208,13 +208,13 @@ class WikiModifyTableViewCell: UITableViewCell {
         case "已采纳":
             iconLabel.font = UIFont.ionicon(of: 32)
             iconLabel.text = String.ionicon(with: .iosCheckmark)
-            iconLabel.textColor = Theme.textColor.success
-            iconLabel.layer.backgroundColor = Theme.textColor.success.to(target: .white, ratio: 0.8).cgColor
+            iconLabel.textColor = Theme.textColor.w1
+            iconLabel.layer.backgroundColor = Theme.textColor.success.cgColor
         case "未采纳":
             iconLabel.font = UIFont.ionicon(of: 32)
             iconLabel.text = String.ionicon(with: .iosClose)
-            iconLabel.textColor = Theme.textColor.error
-            iconLabel.layer.backgroundColor = Theme.textColor.error.to(target: .white, ratio: 0.8).cgColor
+            iconLabel.textColor = Theme.textColor.w1
+            iconLabel.layer.backgroundColor = Theme.textColor.error.cgColor
         default:
             iconLabel.font = UIFont.ionicon(of: 24)
             iconLabel.text = String.ionicon(with: .iosBulbOutline)

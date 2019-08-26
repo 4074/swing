@@ -207,6 +207,8 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
             let controller = ChatDetailViewController()
             controller.user = sender
             controller.chat = chat!
+            controller.placeholder = "大胆说呀..."
+            controller.autoFocus = true
             navigationController?.pushViewController(controller, animated: true)
         }
     }

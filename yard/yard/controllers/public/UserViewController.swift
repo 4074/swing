@@ -97,7 +97,7 @@ class UserViewController: BaseViewController {
         tableView.tableFooterView = UIView()
         
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: userHeight))
-        tableHeaderView.backgroundColor = .white
+        tableHeaderView.backgroundColor = Theme.color.content
         tableView.tableHeaderView = tableHeaderView
         
         userView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: userHeight))
@@ -116,7 +116,7 @@ class UserViewController: BaseViewController {
         
         userBlackView = UIView(frame: userBackgroundView.frame)
         userView.addSubview(userBlackView)
-        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.4)
+        userBlackView.backgroundColor = .clear
         
         avatarView = UIImageView(frame: CGRect(x: 0, y: 0, width: 80, height: 80))
         userView.addSubview(avatarView)
@@ -212,13 +212,13 @@ class UserViewController: BaseViewController {
         tabControl = UTabColorControl()
         tabControl.frame = CGRect(x: 0, y: Consts.height.navigationBar, width: view.frame.width, height: 36)
         view.addSubview(tabControl)
-        tabControl.backgroundColor = Theme.color.white
+        tabControl.backgroundColor = Theme.color.content
         tabControl.isHidden = true
         tabControl.spacing = 0
         tabControl.itemWidth = view.frame.width / 3
         tabControl.font = Theme.font.text.withSize(14)
         tabControl.items = ["\(selfText)的动态", "最近阅读", "\(selfText)的诗单"]
-        tabControl.renderLine(color: Theme.color.darkBorder)
+        tabControl.renderLine(color: Theme.color.separator.dark)
         tabControl.setFont(Theme.font.text.withSize(14))
         tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange(sender:)), for: .valueChanged)
         
@@ -336,6 +336,7 @@ class UserViewController: BaseViewController {
         renderFollowButton()
         
         userTopView.render(user: dataSource.user)
+        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.4)
         
         view.bringSubviewToFront(userTopView)
         view.bringSubviewToFront(navigationBar)
@@ -608,7 +609,7 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
         tabControl.frame = self.tabControl.bounds
         tabControl.backgroundColor = self.tabControl.backgroundColor
         
-        tabControl.renderLine(color: Theme.color.darkBorder)
+        tabControl.renderLine(color: Theme.color.separator.dark)
         tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange(sender:)), for: .valueChanged)
         tabControl.selectedIndex = modeIndex
         tabControl.renderActive()

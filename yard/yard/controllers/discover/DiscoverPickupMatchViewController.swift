@@ -19,7 +19,7 @@ class DiscoverPickupMatchViewController: BaseViewController {
     var matchView: PickupMatchView?
     var doneView: PickupMatchDoneView!
     
-    var actionSheet: LCActionSheet?
+    var textColor = DiscoverPickupListViewController.textColor
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -32,14 +32,14 @@ class DiscoverPickupMatchViewController: BaseViewController {
         view.layer.masksToBounds = true
         initNavigationBar(title: "第\(matchIndex)关", withBack: false)
         let closeButton = Shaper.addCloseButton(navigationBar, action: #selector(handleClose))
-        closeButton.tintColor = Theme.textColor.b1
+        closeButton.tintColor = textColor
         
         PickupService.addBackgroundView(view: view)
         navigationBar.barTintColor = .clear
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.isTranslucent = true
-        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.textColor.b1]
-        backButton?.tintColor = Theme.textColor.b1
+        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: textColor]
+        backButton?.tintColor = textColor
         view.bringSubviewToFront(navigationBar)
         
         view.addLoadingView()
@@ -102,6 +102,9 @@ class DiscoverPickupMatchViewController: BaseViewController {
             }
             self.doneView.toggle(visible: true, second: second)
         }
+        matchView?.fail = {
+            self.toast(message: "答案错误", type: .error)
+        }
         
         view.bringSubviewToFront(doneView)
     }
@@ -120,17 +123,15 @@ class DiscoverPickupMatchViewController: BaseViewController {
             return
         }
         
-        if actionSheet == nil {
-            actionSheet = Shaper.createActionSheet(title: "确定退出吗？", buttons: ["退出"], didSelected: { (index) in
-                
-                if index == 1 {
-                    self.dismiss(animated: true, completion: nil)
-                }
-                
-            }, color: Theme.color.red)
-        }
+        Shaper.createActionSheet(controller: self, title: "确定退出吗？", buttons: ["退出"], didSelected: { (index) in
+            
+            if index == 1 {
+                self.dismiss(animated: true, completion: nil)
+            }
+            
+        }, style: .destructive)
         
-        actionSheet!.show()
+
     }
 }
 

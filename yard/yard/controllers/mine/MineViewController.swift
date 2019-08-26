@@ -144,7 +144,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
         arrowLabel.font = UIFont.ionicon(of: 14)
         arrowLabel.textColor = Theme.textColor.w2
-        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 14)
+        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 14, color: Theme.textColor.b2)
         
         nameLabel = UILabel()
         tableHeaderView.addSubview(nameLabel)
@@ -172,8 +172,8 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.width.equalTo(0)
             make.height.equalTo(0)
         }
-        tagsView.textColor = Theme.textColor.b3
-        tagsView.labelBackgroundColor = Theme.color.background
+        tagsView.textColor = Theme.textColor.b2
+        tagsView.labelBackgroundColor = Theme.color.selected
         
         let lineView = UIView()
         tableHeaderView.addSubview(lineView)

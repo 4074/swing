@@ -42,7 +42,7 @@ class WikiPoetryViewController: UIViewController {
         tableView.previewDelegate = self
         
         let tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 90))
-        tableHeaderView.backgroundColor = Theme.color.white
+        tableHeaderView.backgroundColor = Theme.color.content
         
         titleLabel = UILabel()
         tableHeaderView.addSubview(titleLabel)
@@ -61,7 +61,7 @@ class WikiPoetryViewController: UIViewController {
             make.top.equalTo(titleLabel.snp.bottom).offset(8)
         }
         descriptionLabel.setFont(Theme.font.text.withSize(12))
-        descriptionLabel.setTextColor(Theme.textColor.b3)
+        descriptionLabel.setTextColor(Theme.textColor.b2)
         descriptionLabel.text = collection.description
         
         tableView.tableHeaderView = tableHeaderView

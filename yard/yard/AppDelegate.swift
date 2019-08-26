@@ -9,6 +9,7 @@
 import UIKit
 import SwiftDate
 import OpenShare
+import Bugly
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -22,8 +23,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
 
 //        CrashEye.add(delegate: self)
-        
-        DeviceInfo.setup()
+        Bugly.start(withAppId: "3605c87bd2")
         Consts.setup()
         Store.shared.setup()
         Share.setup()
@@ -40,6 +40,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         self.window?.rootViewController = navigationController
         self.window?.backgroundColor = Theme.color.background
         self.window?.makeKeyAndVisible()
+        
+        DeviceInfo.setup(window: window!)
         
         for n in UIFont.familyNames {
             Theme.fontNames.append(n)

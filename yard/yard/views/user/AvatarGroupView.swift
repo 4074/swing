@@ -40,7 +40,7 @@ class AvatarGroupView: UIView {
                 let avatarView = AvatarView(frame: CGRect(x: x, y: 0, width: frame.height, height: frame.height))
                 avatarView.button.setCornerRadius(frame.height / 2)
                 avatarView.button.layer.borderWidth = borderWidth
-                avatarView.button.layer.borderColor = Theme.color.white.cgColor
+                avatarView.button.layer.borderColor = Theme.color.content.cgColor
                 
                 let imageViewFrame = CGRect(x: borderWidth, y: borderWidth, width: frame.height - borderWidth * 2, height: frame.height - borderWidth * 2)
                 avatarView.imageView.frame = imageViewFrame

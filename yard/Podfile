@@ -29,6 +29,7 @@ def pods
     pod 'Socket.IO-Client-Swift'
     pod 'VisualEffectView'
     pod 'KMPlaceholderTextView'
+    pod 'Bugly'
 end
 
 target ‘yard’ do

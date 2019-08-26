@@ -29,7 +29,7 @@ class AvatarView: UIView {
         addSubview(imageView)
         imageView.layer.cornerRadius = imageView.frame.width / 2
         imageView.layer.masksToBounds = true
-        imageView.image = UIImage.ionicon(with: .iosPerson, textColor: Theme.color.darkBorder, size: frame.size)
+        imageView.image = UIImage.ionicon(with: .iosPerson, textColor: Theme.color.separator.dark, size: frame.size)
         
         button = UIButton(frame: self.bounds)
         addSubview(button)

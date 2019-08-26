@@ -29,7 +29,7 @@ class UTitleView: UIView {
     }
     
     func initView() {
-        self.backgroundColor = Theme.color.white
+        self.backgroundColor = Theme.color.content
         
         titleLabel = UILabel()
         self.addSubview(titleLabel)

@@ -12,6 +12,7 @@ class InputEditor: UIView {
 
     var textView: UITextView!
     var lineView: UIView!
+    var shadowView: UIView?
     
     var heightDidChange: ((_ height: CGFloat, _ line: Int) -> Void)?
     var height: CGFloat = 20
@@ -33,8 +34,8 @@ class InputEditor: UIView {
     }
     
     func initView() {
-        self.backgroundColor = .white
-        Shaper.addTopShadowView(view: self)
+        self.backgroundColor = Theme.color.content
+        shadowView = Shaper.addTopShadowView(view: self)
         
         textView = UITextView()
         self.addSubview(textView)
@@ -61,8 +62,20 @@ class InputEditor: UIView {
         style.alignment = .justified
         textView.typingAttributes = [
             NSAttributedString.Key.paragraphStyle: style,
-            NSAttributedString.Key.font: textView.font!
+            NSAttributedString.Key.font: textView.font!,
+            NSAttributedString.Key.foregroundColor: Theme.textColor.b1
         ]
+    }
+    
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if #available(iOS 12.0, *) {
+            if let prev = previousTraitCollection, prev.userInterfaceStyle != traitCollection.userInterfaceStyle {
+                shadowView?.layer.shadowColor = Theme.color.shadow.cgColor
+            }
+        } else {
+            // Fallback on earlier versions
+        }
     }
     
     func setPlaceholder(text: String = "这一刻的想法") {
@@ -106,7 +119,8 @@ extension InputEditor: UITextViewDelegate {
         style.alignment = .justified
         let attributes = [
             NSAttributedString.Key.paragraphStyle: style,
-            NSAttributedString.Key.font: textView.font!
+            NSAttributedString.Key.font: textView.font!,
+            NSAttributedString.Key.foregroundColor: Theme.textColor.b1
         ]
         
         var height = text.height(width: self.frame.width - 16 - textView.textContainerInset.left - textView.textContainerInset.right, attributes: attributes)

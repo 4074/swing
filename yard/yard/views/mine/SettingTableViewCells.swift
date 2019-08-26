@@ -41,7 +41,7 @@ class SettingTableViewDefaultCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         arrowLabel.textColor = Theme.textColor.w3
-        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16)
+        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16, color: Theme.textColor.b2)
     }
 }
 

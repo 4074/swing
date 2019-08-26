@@ -27,8 +27,6 @@ class WikiPoetryTableView: UITableView {
     var editable: Bool = false
     var headerVisibleForce: Bool = false
     
-    var actionSheet: LCActionSheet?
-    
     override init(frame: CGRect, style: UITableView.Style) {
         super.init(frame: frame, style: style)
         initView()
@@ -39,7 +37,8 @@ class WikiPoetryTableView: UITableView {
     }
     
     func initView() {
-//        self.backgroundColor = Theme.color.background
+        Shaper.setTableView(self)
+        backgroundColor = Theme.color.background
         self.tableFooterView = UIView()
         self.register(WikiPoetryTableViewCell.self, forCellReuseIdentifier: "Cell")
         self.register(TitleTableViewHeader.self, forHeaderFooterViewReuseIdentifier: "Header")
@@ -123,19 +122,16 @@ extension WikiPoetryTableView: UITableViewDataSource, UITableViewDelegate {
     }
     
     func handleRemove(data: WikiPoetrySummaryItem) {
-        if actionSheet == nil {
-            actionSheet = Shaper.createActionSheet(title: "确定要删除【\(data.title)】吗？", buttons: ["删除"], didSelected: {index in
-                
+        if let c = controller {
+            Shaper.createActionSheet(controller: c, title: "确定要删除【\(data.title)】吗？", buttons: ["删除"], didSelected: {index in
                 if index == 1 {
                     if let d = self.didRemove {
                         d(data)
                     }
                 }
                 
-            }, color: Theme.color.red)
+            }, style: .destructive)
         }
-        
-        actionSheet!.show()
     }
 }
 
@@ -176,7 +172,7 @@ class WikiPoetryTableViewCell: TableViewSeparatorCell {
             make.width.equalTo(80)
         }
         authorLabel.font = Theme.font.text.withSize(13)
-        authorLabel.setTextColor(Theme.textColor.b3)
+        authorLabel.setTextColor(Theme.textColor.b2)
         authorLabel.textAlignment = .right
         
         titleLabel = UILabel()
@@ -197,6 +193,6 @@ class WikiPoetryTableViewCell: TableViewSeparatorCell {
             make.bottom.equalToSuperview().inset(16)
         }
         summaryLabel.font = Theme.font.text.withSize(12)
-        summaryLabel.setTextColor(Theme.textColor.b3)
+        summaryLabel.setTextColor(Theme.textColor.b2)
     }
 }

@@ -146,6 +146,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         tipsTextView.isScrollEnabled = false
         tipsTextView.clipsToBounds = true
         tipsTextView.textAlignment = .center
+        tipsTextView.backgroundColor = .clear
         tipsTextView.linkTextAttributes = [
             NSAttributedString.Key.foregroundColor: Theme.textColor.link
         ]
@@ -220,7 +221,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.height.equalTo(32)
         }
         goRegisterButton.titleLabel?.font = Theme.font.text.withSize(15)
-        goRegisterButton.setTextColor(Theme.textColor.tint)
+        goRegisterButton.setTextColor(Theme.textColor.b2)
         goRegisterButton.setTitle("帐号密码登录", for: .normal)
         goRegisterButton.addTarget(self, action: #selector(handleGoRegisterButton), for: .touchUpInside)
         
@@ -246,7 +247,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.height.equalTo(32)
         }
         goLoginButton.titleLabel?.font = Theme.font.text.withSize(15)
-        goLoginButton.setTextColor(Theme.textColor.tint)
+        goLoginButton.setTextColor(Theme.textColor.b2)
         goLoginButton.setTitle("验证码登录", for: .normal)
         goLoginButton.addTarget(self, action: #selector(handleGoLoginButton), for: .touchUpInside)
         

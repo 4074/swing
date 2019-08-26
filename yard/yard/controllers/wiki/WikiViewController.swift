@@ -43,11 +43,6 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
 //        }
     }
     
-    override func renderTheme() {
-        super.renderTheme()
-        tabControl.renderActive()
-    }
-    
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         if(navigationController!.viewControllers.count > 1){
             return true

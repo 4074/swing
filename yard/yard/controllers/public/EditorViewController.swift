@@ -49,7 +49,7 @@ class EditorViewController: BaseViewController {
     }
     
     func initView() {
-        view.backgroundColor = .white
+        view.backgroundColor = Theme.color.content
         navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "")
         closeButton = Shaper.addCloseButton(navigationBar, action: #selector(self.handleBackButton))
         doneButton = UIBarButtonItem(title: "发表", style: .plain, target: self, action: #selector(self.handleDoneButton))
@@ -67,6 +67,7 @@ class EditorViewController: BaseViewController {
         textView.textContainerInset = .zero
         textView.contentInset = .zero
         textView.textContainer.lineFragmentPadding = 0
+        textView.backgroundColor = .clear
         textView.setTextColor(Theme.textColor.b1)
         textView.addPlaceholder("分享新想法..")
         textView.delegate = self
@@ -95,6 +96,7 @@ class EditorViewController: BaseViewController {
         collectionView.register(EditorCollectionViewEmptyCell.self, forCellWithReuseIdentifier: "Empty")
         collectionView.dataSource = self
         collectionView.delegate = self
+        collectionView.backgroundColor = .clear
         
         poetryView = PostPoetryView()
         view.addSubview(poetryView)
@@ -137,7 +139,8 @@ class EditorViewController: BaseViewController {
         if content != "" || !imageUrls.isEmpty {
             createPost(content, images: imageUrls, poetry: poetry)
         } else {
-            self.dismiss(animated: true, completion: nil)
+            toast(message: "说点什么吧...", type: .warn)
+//            self.dismiss(animated: true, completion: nil)
         }
     }
     
@@ -206,6 +209,9 @@ class EditorViewController: BaseViewController {
     
     func presentImagePicker() {
         let imagePicker = DKImagePickerController()
+        imagePicker.navigationBar.setBackgroundImage(UIImage(), for: .default)
+        imagePicker.navigationBar.shadowImage = UIImage()
+        imagePicker.view.backgroundColor = .white
         let config = DKImageAssetExporterConfiguration()
         imagePicker.maxSelectableCount = imageMaximum - imageUrls.count
         imagePicker.exporter = DKImageAssetExporter(configuration: config)
@@ -326,13 +332,13 @@ class EditorCollectionViewEmptyCell: UICollectionViewCell {
     }
     
     func initView() {
-        contentView.layer.addDashBorder(Theme.color.darkBorder, thickness: 1, dashPattern: [6, 4])
+        contentView.layer.addDashBorder(Theme.color.separator.dark, thickness: 1, dashPattern: [6, 4])
         addLabel = UILabel()
         self.addSubview(addLabel)
         addLabel.snp.makeConstraints { (make) in
             make.center.equalToSuperview()
         }
-        addLabel.textColor = Theme.color.darkBorder
+        addLabel.textColor = Theme.color.separator.dark
         addLabel.font = UIFont.ionicon(of: 48)
         addLabel.text = String.ionicon(with: .iosAdd)
     }

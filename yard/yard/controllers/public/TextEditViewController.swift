@@ -45,7 +45,7 @@ class TextEditViewController: BaseViewController {
             make.top.equalTo(navigationBar.snp.bottom).offset(12)
             make.height.equalTo(44)
         }
-        textWrapView.backgroundColor = Theme.color.white
+        textWrapView.backgroundColor = Theme.color.content
         
         textField = UITextField()
         textWrapView.addSubview(textField)

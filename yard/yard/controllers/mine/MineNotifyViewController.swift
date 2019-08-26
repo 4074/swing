@@ -220,7 +220,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
             make.bottom.equalToSuperview().inset(8)
             make.height.equalTo(72)
         }
-        wrapView.backgroundColor = Theme.color.white
+        wrapView.backgroundColor = Theme.color.content
         
         iconLabel = UILabel()
         wrapView.addSubview(iconLabel)
@@ -255,7 +255,7 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
             make.top.equalTo(titleLabel.snp.bottom).offset(4)
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
-        descriptionLabel.textColor = Theme.textColor.w2
+        descriptionLabel.textColor = Theme.textColor.b2
         descriptionLabel.text = "暂时没有新消息"
         
         arrowLabel = UILabel()
@@ -264,8 +264,8 @@ class MineNotifyTableViewChatCell: TableViewSeparatorCell {
             make.centerY.equalToSuperview()
             make.trailing.equalToSuperview().inset(16)
         }
-        arrowLabel.textColor = Theme.textColor.w2
-        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16)
+        arrowLabel.textColor = Theme.textColor.b2
+        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16, color: Theme.textColor.b2)
         
         badgeLabel = BadgeLabel()
         contentView.addSubview(badgeLabel)
@@ -341,7 +341,7 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
             make.height.equalTo(16)
         }
         signatureLabel.font = Theme.font.text.withSize(12)
-        signatureLabel.textColor = Theme.textColor.b3
+        signatureLabel.textColor = Theme.textColor.b2
         
         dateLabel = UILabel()
         contentView.addSubview(dateLabel)
@@ -352,7 +352,7 @@ class MineNotifyTableViewFollowCell: TableViewSeparatorCell {
             make.height.equalTo(14)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.b3
+        dateLabel.textColor = Theme.textColor.b2
     }
     
     func render(data: Notify) {
@@ -441,7 +441,7 @@ class MineNotifyTableViewPostCell: TableViewSeparatorCell {
             make.height.equalTo(14)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.b3
+        dateLabel.textColor = Theme.textColor.b2
     }
     
     func render(data: Notify) {

@@ -60,7 +60,7 @@ class SharePostViewController: ShareViewController {
             make.centerY.equalTo(avatarView)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.b3
+        dateLabel.textColor = Theme.textColor.b2
         dateLabel.text = Utils.getDateText(time: post.date, format: "yyyy/M/d")
         
         let contentLabel = UILabel()

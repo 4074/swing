@@ -21,7 +21,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     var hasMore: Bool = true
     
     var refreshDate: Date = Date()
-    var needRefresh: Bool {
+    @objc var needRefresh: Bool {
         get {
             // 10分钟刷新
             return Date().timeIntervalSince(refreshDate) > 10 * 60
@@ -36,6 +36,8 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
         
         cardWidth = DeviceInfo.resolution.width - (cardSpace + cardInset) * 2
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(didBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
         
         initView()
         loadData()
@@ -99,11 +101,20 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
         l.backgroundColor = nil
     }
     
-    func scrollToLeft(force: Bool = false) {
-        scrollView.setContentOffset(.zero, animated: true)
+    @objc
+    func didBecomeActive() {
+        refreshIfNeed()
+    }
+    
+    func refreshIfNeed(force: Bool = false) {
         if needRefresh || force {
             loadData(beforeId: dataSource.first?.id)
         }
+    }
+    
+    func scrollToLeft(force: Bool = false) {
+        scrollView.setContentOffset(.zero, animated: true)
+        refreshIfNeed(force: force)
     }
     
     func loadData(beforeId: Int? = nil, afterId: Int? = nil) {

@@ -24,7 +24,8 @@ class DiscoverPickupListCollectionView: UICollectionView {
         }
     }
     
-    var didChange: ((_ match: PickupMatch) -> Void)?
+    var didChange: ((_ match: PickupMatch?) -> Void)?
+    var textColor: UIColor = DiscoverPickupListViewController.textColor
     
     var selectEnabled = true
     
@@ -78,7 +79,7 @@ extension DiscoverPickupListCollectionView: UICollectionViewDataSource, UICollec
         cell.renderView(match: match, active: isActive(index: indexPath.row))
         let diff = Float(match.index - lastGot)
         let opacity = diff <= 0 ? 1 : (diff >= 16 ? 0 : (diff <= 4 ? 1 : (1 - ((diff - 4) / 12))))
-        cell.layer.opacity = opacity
+        cell.contentView.layer.opacity = opacity
         
         return cell
     }
@@ -86,8 +87,8 @@ extension DiscoverPickupListCollectionView: UICollectionViewDataSource, UICollec
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let match = data[indexPath.row]
         
-        if let did = didChange, match.got || isActive(index: indexPath.row) {
-            did(match)
+        if let did = didChange {
+            did(match.got || isActive(index: indexPath.row) ? match : nil)
         }
     }
 }
@@ -97,6 +98,7 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
     var titleLabel: UILabel!
     var checkLabel: UILabel!
     var lockLabel: UILabel!
+    var textColor = DiscoverPickupListViewController.textColor
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -136,27 +138,27 @@ class DiscoverPickupListCollectionViewCell: UICollectionViewCell {
             make.edges.equalToSuperview()
         }
         lockLabel.setFont(UIFont.ionicon(of: 20))
-        lockLabel.textColor = Theme.textColor.b1.withAlphaComponent(0.8) //Theme.textColor.w1.withAlphaComponent(0.2)
+        lockLabel.textColor = textColor.withAlphaComponent(0.8) //Theme.textColor.w1.withAlphaComponent(0.2)
         lockLabel.textAlignment = .center
         lockLabel.text = String.ionicon(with: .iosLock)
     }
     
     func renderView(match: PickupMatch, active: Bool) {
         titleLabel.text = String(match.index)
-        titleLabel.textColor = Theme.textColor.b1
+        titleLabel.textColor = textColor
         titleLabel.backgroundColor = Theme.color.background
         titleLabel.setFont(Theme.font.text.withSize(14))
         checkLabel.isHidden = true
         lockLabel.isHidden = true
         
         if active {
-            titleLabel.textColor = Theme.textColor.b1
+            titleLabel.textColor = textColor
             titleLabel.backgroundColor = Theme.color.black.withAlphaComponent(0.1)
             titleLabel.setFont(Theme.font.text.withSize(18))
         } else if match.got {
             titleLabel.setFont(UIFont.ionicon(of: 28))
             titleLabel.text = String.ionicon(with: .iosCheckmarkCircleOutline)
-            titleLabel.textColor = Theme.textColor.b1
+            titleLabel.textColor = textColor
             titleLabel.backgroundColor = Theme.color.black.withAlphaComponent(0.1)
         } else {
             titleLabel.text = ""

@@ -85,6 +85,7 @@ class HomeCardHotPostView: HomeCardView {
         
         if let poetry = dataSource.poetry {
             poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: contentView.frame.width, height: 0))
+            poetryView.backgroundClear = true
             poetryView.titleLabel.font = Theme.font.text.withSize(18)
             var attributes = PostPoetryView.getContentTextAttributes()
             attributes[NSAttributedString.Key.font] = Theme.font.text.withSize(16)

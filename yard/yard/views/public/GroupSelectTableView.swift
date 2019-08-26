@@ -129,7 +129,7 @@ class GroupSelectTableViewCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         arrowLabel.textColor = Theme.textColor.w2
-        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16)
+        arrowLabel.setIcon(icon: .ionicons(.iosArrowRight), iconSize: 16, color: Theme.textColor.b2)
     }
     
     func render(data: LocationItem) {

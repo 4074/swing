@@ -13,10 +13,11 @@ class WikiPoetryActionView: UIView {
 
     var controller: UIViewController?
     var actionView: ActionView?
+    var shadowView: UIView?
     var didSelected: ((_ key: String) -> Void)?
     var keys: [String] = ["share", "favorite", "like", "comment"]
     let size = CGSize(width: 20, height: 20)
-    let color = Theme.textColor.b2
+    var color = Theme.textColor.b2
     var like: Bool = false {
         didSet {
             if let actionView = actionView {
@@ -58,9 +59,7 @@ class WikiPoetryActionView: UIView {
             UIImage.ionicon(with: Ionicons.iosHeart, textColor: Theme.textColor.red, size: size)
     }
     
-    func initView() {
-        Shaper.addTopShadowView(view: self)
-        
+    func getItems() -> [(image: UIImage, title: String)] {
         var items: [(image: UIImage, title: String)] = []
         
         items.append((
@@ -69,7 +68,7 @@ class WikiPoetryActionView: UIView {
         ))
         
         items.append((
-             UIImage.ionicon(with: Ionicons.iosFolderOpenOutline, textColor: color, size: size),
+            UIImage.ionicon(with: Ionicons.iosFolderOpenOutline, textColor: color, size: size),
             "收入诗单"
         ))
         
@@ -83,8 +82,13 @@ class WikiPoetryActionView: UIView {
             "想法 " + String(commentCount)
         ))
         
-        
-        actionView = ActionView(frame: self.bounds, items: items)
+        return items
+    }
+    
+    func initView() {
+        shadowView = Shaper.addTopShadowView(view: self)
+
+        actionView = ActionView(frame: self.bounds, items: getItems())
         self.addSubview(actionView!)
         actionView!.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()
@@ -93,6 +97,29 @@ class WikiPoetryActionView: UIView {
         for item in actionView!.itemViews {
             let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
             item.view.addGestureRecognizer(tap)
+        }
+    }
+    
+    func renderImages() {
+        let items = getItems()
+        
+        if let actionView = actionView {
+            for (i, v) in actionView.itemViews.enumerated() {
+                v.image.image = items[i].image
+            }
+        }
+    }
+    
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if #available(iOS 12.0, *) {
+            if let prev = previousTraitCollection, prev.userInterfaceStyle != traitCollection.userInterfaceStyle {
+                color = UIColor.fromHexString(color.toHexString())
+                shadowView?.layer.shadowColor = Theme.color.shadow.cgColor
+                renderImages()
+            }
+        } else {
+            // Fallback on earlier versions
         }
     }
     

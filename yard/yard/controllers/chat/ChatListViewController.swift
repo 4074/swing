@@ -153,7 +153,7 @@ class ChatTableViewCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         messageLabel.font = Theme.font.text.withSize(12)
-        messageLabel.textColor = Theme.textColor.b3
+        messageLabel.textColor = Theme.textColor.b2
         
         dateLabel = UILabel()
         contentView.addSubview(dateLabel)

@@ -32,7 +32,6 @@ class WikiAuthorViewController: BaseViewController {
     }
     
     func initView() {
-        view.backgroundColor = Theme.color.white
         initNavigationBar()
         
         tableView = WikiPoetryTableView()
@@ -45,7 +44,7 @@ class WikiAuthorViewController: BaseViewController {
         }
         
         let tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 200))
-        tableHeaderView.backgroundColor = Theme.color.white
+        tableHeaderView.backgroundColor = Theme.color.content
         tableView.tableHeaderView = tableHeaderView
         tableView.didScroll = scrollViewDidScroll
         tableView.didSelected = poetryCellDidSelected
@@ -60,7 +59,7 @@ class WikiAuthorViewController: BaseViewController {
             make.top.equalToSuperview().inset(16)
             make.height.equalTo(32)
         }
-        nameView.backgroundColor = Theme.color.white
+        nameView.backgroundColor = Theme.color.content
         
         nameLabel = UILabel()
         nameView.addSubview(nameLabel)
@@ -120,7 +119,7 @@ class WikiAuthorViewController: BaseViewController {
         descriptionLabel.setFont(Theme.font.text.withSize(14))
         descriptionLabel.setTextColor(Theme.textColor.b1)
         descriptionLabel.numberOfLines = 0
-        descriptionLabel.backgroundColor = Theme.color.white
+        descriptionLabel.backgroundColor = Theme.color.content
     }
     
     func renderView() {

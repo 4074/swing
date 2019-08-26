@@ -16,7 +16,7 @@ class ShareViewController: BaseViewController {
     var shareTitle: String = ""
     var shareDescription: String = ""
     
-    var background: UIColor = UIColor.fromHexString("d9d6df").to(target: .white, ratio: 0.4)
+    var background: UIColor = Theme.color.background
     
     var shareCollectView: ShareButtonCollectionView!
     var shareItems = [
@@ -47,14 +47,6 @@ class ShareViewController: BaseViewController {
         title = title ?? "分享"
         initNavigationBar()
         Shaper.addCloseButton(navigationBar, action: #selector(goBack))
-//        navigationBar.titleTextAttributes = [
-//            NSAttributedString.Key.foregroundColor: Theme.textColor.w1,
-//            NSAttributedString.Key.font: Theme.font.medium.withSize(17)
-//        ]
-//        navigationBar.barTintColor = Theme.color.black
-//        navigationBar.tintColor = Theme.color.white
-//        backButton?.tintColor = Theme.color.white
-//        view.backgroundColor = Theme.color.black
         
         shareCollectView = ShareButtonCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 80))
         shareCollectView.contentInset = UIEdgeInsets(top: 24, left: 16, bottom: 0, right: 16)

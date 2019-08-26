@@ -172,7 +172,7 @@ class Shaper {
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
-            make.top.equalToSuperview() //.offset(-0.6)
+            make.top.equalToSuperview().offset(0)
         }
         shadowView.backgroundColor = Theme.color.content
         
@@ -206,21 +206,45 @@ class Shaper {
         return image?.maskWithColor(color: color)?.withRenderingMode(.alwaysOriginal)
     }
     
-    static func createActionSheet(title: String, buttons: [String], didSelected: ((_ index: Int) -> Void)? = nil, color: UIColor? = nil) -> LCActionSheet {
-        let sheet = LCActionSheet(title: title, cancelButtonTitle: "取消", clicked: { (actionSheet, buttonIndex) in
-            var index = buttonIndex
-            if buttonIndex == actionSheet.cancelButtonIndex {
-                index = 0
+//    static func createActionSheet(title: String, buttons: [String], didSelected: ((_ index: Int) -> Void)? = nil, color: UIColor? = nil) -> LCActionSheet {
+//        let sheet = LCActionSheet(title: title, cancelButtonTitle: "取消", clicked: { (actionSheet, buttonIndex) in
+//            var index = buttonIndex
+//            if buttonIndex == actionSheet.cancelButtonIndex {
+//                index = 0
+//            }
+//            if let d = didSelected {
+//                d(index)
+//            }
+//
+//        }, otherButtonTitleArray: buttons)
+//        sheet.buttonColor = color ?? Theme.textColor.black
+//        sheet.cancelButtonColor = Theme.textColor.black
+//        sheet.destructiveButtonBgColor = Theme.color.selected
+//        return sheet
+//    }
+    
+    @discardableResult
+    static func createActionSheet(controller: UIViewController, title: String, buttons: [String], didSelected: ((_ index: Int) -> Void)? = nil, style: UIAlertAction.Style = .default) -> UIAlertController {
+        let alertController = UIAlertController(title: title, message: nil, preferredStyle: .actionSheet)
+        
+        for (index, item) in buttons.enumerated() {
+            let OKAction = UIAlertAction(title: item, style: style) {
+                action in
+                didSelected?(index + 1)
             }
-            if let d = didSelected {
-                d(index)
-            }
-            
-        }, otherButtonTitleArray: buttons)
-        sheet.buttonColor = color ?? Theme.textColor.b1
-        sheet.cancelButtonColor = Theme.textColor.b1
-        sheet.destructiveButtonBgColor = Theme.color.selected
-        return sheet
+            alertController.addAction(OKAction)
+        }
+        
+        let cancelAction = UIAlertAction(title: "取消", style: .cancel) {
+            action in
+            didSelected?(0)
+        }
+        alertController.view.tintColor = UIView().tintColor
+        alertController.addAction(cancelAction)
+        
+        controller.present(alertController, animated: true, completion: nil)
+        
+        return alertController
     }
     
     static func renderShadow(view: UIView) {

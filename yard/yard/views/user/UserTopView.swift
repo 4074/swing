@@ -15,7 +15,7 @@ class UserTopView: UIView {
     
     override init(frame: CGRect) {
         super.init(frame: frame)
-        backgroundColor = Theme.color.white
+        backgroundColor = Theme.color.content
     }
     
     required init?(coder aDecoder: NSCoder) {
@@ -30,7 +30,7 @@ class UserTopView: UIView {
         
         let userBlackView = UIView(frame: userBackgroundView.frame)
         addSubview(userBlackView)
-        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.4)
+        userBlackView.backgroundColor = Theme.color.content
 
         if let url = URL(string: user.cover) {
             userBackgroundView.hnk_setImageFromURL(url, placeholder: nil, format: nil, failure: { (_) in

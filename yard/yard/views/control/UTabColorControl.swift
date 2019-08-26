@@ -17,7 +17,7 @@ class UTabColorControl: UIControl {
     }
     var itemLabels = [UILabel]()
     var lineView: UIView?
-    var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.b3, Theme.color.tint)
+    var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.b2, Theme.color.tint)
     var font: UIFont = Theme.font.text.withSize(16)
     var selectedIndex: Int = -1
     var inset: CGFloat = 0

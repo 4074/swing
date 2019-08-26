@@ -153,6 +153,7 @@ class FeedbackViewController: BaseViewController {
         contentTextView.textContainerInset = UIEdgeInsets(top: 12, left: 12, bottom: 12, right: 12)
         contentTextView.placeholder = placeholder
         contentTextView.clipsToBounds = true
+        contentTextView.backgroundColor = .clear
         
         errorView = UIView()
         view.addSubview(errorView)

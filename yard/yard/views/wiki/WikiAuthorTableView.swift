@@ -132,6 +132,6 @@ class WikiAuthorTableViewCell: UITableViewCell {
             make.bottom.equalToSuperview().inset(16)
         }
         summaryLabel.font = Theme.font.text.withSize(12)
-        summaryLabel.setTextColor(Theme.textColor.b3)
+        summaryLabel.setTextColor(Theme.textColor.b2)
     }
 }

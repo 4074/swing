@@ -19,6 +19,7 @@ class PickupMatchView: UIView {
     var disableIndex: [Int] = []
     
     var done: ((PickupMatch) -> Void)?
+    var fail: (() -> Void)?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -124,7 +125,7 @@ class PickupMatchView: UIView {
     }
     
     func answerDidChange(_ selected: [Int]) {
-        collectionView.selectEnabled = selected.count < answer.count
+        collectionView.selectEnabled = selected.count + disableIndex.count < answer.count
         
         var index = 0
         for i in 0..<answer.count {
@@ -140,6 +141,7 @@ class PickupMatchView: UIView {
             let got = checkAnswer()
             if !got {
                 poetryViews[questionIndex].answerView.textColor = Theme.textColor.darkRed
+                fail?()
             } else {
                 for s in selected {
                     dataSource.words[s].active = false
@@ -158,7 +160,7 @@ class PickupMatchView: UIView {
                 }
             }
         } else {
-            poetryViews[questionIndex].answerView.textColor = Theme.textColor.b1
+            poetryViews[questionIndex].answerView.textColor = DiscoverPickupListViewController.textColor
         }
     }
     
@@ -226,7 +228,7 @@ class PickupMatchPoetryView: UIView {
         }
         checkLabel.setFont(UIFont.ionicon(of: 24))
         checkLabel.text = String.ionicon(with: .iosCheckmarkCircleOutline)
-        checkLabel.textColor = Theme.textColor.b1
+        checkLabel.textColor = DiscoverPickupListViewController.textColor
         checkLabel.isHidden = true
         
         answerView = DiscoverPickupAnswerCollectionView(frame: CGRect(x: 0, y: 0, width: frame.width - 64, height: 32))
@@ -270,13 +272,13 @@ class PickupMatchDoneView: UIView {
             var time = ""
             var description = ""
             if s < 60 {
-                description = "就是你了，全村的希望！"
+                description = "全村的希望！"
                 time = String(s) + "秒"
             } else {
                 if s < 120 {
                     description = "算有点水平吧"
                 } else {
-                    description = "语文是体育老师教的吗？"
+                    description = "有点慢哦～"
                 }
                 
                 let m = s / 60

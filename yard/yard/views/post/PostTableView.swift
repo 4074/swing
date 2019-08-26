@@ -79,6 +79,7 @@ class PostTableView: UITableView {
     
     func sharePost(_ post: PostItem) {
         let next = SharePostViewController()
+        next.modalPresentationStyle = .overFullScreen
         next.post = post
         controller?.present(next, animated: true, completion: nil)
     }

@@ -16,7 +16,7 @@ class FavoriteSelectViewController: BaseViewController {
     var indexSelectedCache: [Int] = []
     var indexSelected: [Int] = [] {
         didSet {
-            doneButton.tintColor = hasChange() ? Theme.textColor.tint : Theme.textColor.w2
+            doneButton.tintColor = hasChange() ? Theme.textColor.tint : Theme.textColor.b3
         }
     }
     
@@ -68,14 +68,14 @@ class FavoriteSelectViewController: BaseViewController {
         createButton.setTitle("创建诗单", for: .normal)
         createButton.setTitleColor(Theme.textColor.tint, for: .normal)
         createButton.titleLabel?.font = Theme.font.text.withSize(16)
-        createButton.backgroundColor = Theme.color.white
+        createButton.backgroundColor = Theme.color.content
         createButton.addTarget(self, action: #selector(create), for: .touchUpInside)
         
         tableView.tableHeaderView = tableHeaderView
         tableView.register(FavoriteSelectTableViewCell.self, forCellReuseIdentifier: "Cell")
         tableView.dataSource = self
         tableView.delegate = self
-        tableView.separatorColor = Theme.color.grayBorder
+        tableView.separatorColor = Theme.color.separator.dark
     }
     
     func handleCreate(_ data: FavoriteItem, _ isRemove: Bool) {
@@ -204,8 +204,7 @@ class FavoriteSelectTableViewCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        selectedBackgroundView = UIView()
-        selectedBackgroundView?.backgroundColor = Theme.color.selected
+        Shaper.setTableViewCell(self)
         
         nameLabel = UILabel()
         contentView.addSubview(nameLabel)
@@ -223,7 +222,7 @@ class FavoriteSelectTableViewCell: TableViewSeparatorCell {
             make.leading.equalTo(nameLabel.snp.trailing).offset(8)
         }
         lockLabel.font = UIFont.ionicon(of: 14)
-        lockLabel.textColor = Theme.textColor.w2
+        lockLabel.textColor = Theme.textColor.b2
         lockLabel.text = String.ionicon(with: .iosLock)
         
         countLabel = UILabel()
@@ -233,7 +232,7 @@ class FavoriteSelectTableViewCell: TableViewSeparatorCell {
             make.centerY.equalToSuperview().offset(10)
         }
         countLabel.font = Theme.font.text.withSize(12)
-        countLabel.textColor = Theme.textColor.w2
+        countLabel.textColor = Theme.textColor.b2
         
         selectLabel = UILabel()
         contentView.addSubview(selectLabel)
@@ -250,6 +249,6 @@ class FavoriteSelectTableViewCell: TableViewSeparatorCell {
         nameLabel.text = data.name
         countLabel.text = "\(data.pids.count) 首诗词"
         lockLabel.isHidden = !data.privacy
-        selectLabel.textColor = selected ? Theme.textColor.tint : Theme.textColor.w3
+        selectLabel.textColor = selected ? Theme.textColor.tint : Theme.textColor.b3
     }
 }

@@ -26,10 +26,13 @@ class PostPoetryView: UIView {
     var config: PostPoetryViewConfig?
     var titleSpacing: CGFloat = 4
     var insets: UIEdgeInsets = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16)
+    var backgroundClear: Bool = false
     
     var active: Bool = false {
         didSet {
-            backgroundColor = active ? Theme.color.background : Theme.color.selected
+            if !backgroundClear {
+                backgroundColor = active ? Theme.color.background : Theme.color.selected
+            }
             
             if oldValue && !active {
                 if let d = dataSource {

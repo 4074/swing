@@ -76,7 +76,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
     func initView() {
         title = application.name
         initNavigationBar()
-        view.backgroundColor = Theme.color.white
+        view.backgroundColor = Theme.color.content
         shareButton = UIBarButtonItem(image: UIImage.ionicon(with: .iosOpenOutline, textColor: Theme.textColor.b2, size: CGSize(width: 24, height: 24)), style: .plain, target: self, action: #selector(handleShare))
         shareButton.tintColor = Theme.textColor.b2
         navigationBar.topItem?.rightBarButtonItem = shareButton
@@ -111,7 +111,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
         initPoetryView()
         
         editorView = UIView()
-        editorView.backgroundColor = Theme.color.white
+        editorView.backgroundColor = Theme.color.content
         contentView.addSubview(editorView)
         editorView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(16)
@@ -135,7 +135,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
         poetryView.bringSubviewToFront(poetryErrorView)
         
         keywordField = UITextField(frame: CGRect(x: 0, y: 0, width: width, height: 32))
-        keywordField.layer.addBorder(Theme.color.lightGrayBorder, thickness: 1, edge: .bottom)
+        keywordField.layer.addBorder(Theme.color.selected, thickness: 1, edge: .bottom)
         keywordField.placeholder = "填写藏头的句子，最多八个字哦～"
         keywordField.font = Theme.font.text.withSize(16)
         editorView.addSubview(keywordField)
@@ -188,7 +188,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
             make.height.equalTo(doneButton.frame.height)
         }
         doneButton.setTitle("生成一下", for: .normal)
-        doneButton.setTitleColor(UIColor.white, for: .normal)
+        doneButton.setTitleColor(Theme.textColor.w1, for: .normal)
         doneButton.titleLabel?.font = UIFont.systemFont(ofSize: 16)
         doneButton.backgroundColor = Theme.color.tint
         doneButton.addTarget(self, action: #selector(self.handleDone), for: .touchUpInside)
@@ -199,6 +199,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
     
     func initPoetryView() {
         poetryTextView = UITextView()
+        poetryTextView.backgroundColor = .clear
         poetryTextView.setFont(Theme.font.text.withSize(16))
         poetryTextView.setTextColor(Theme.textColor.b1)
         poetryTextView.isEditable = false
@@ -313,6 +314,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
             )
             
             let controller = SharePoetryViewController()
+            controller.modalPresentationStyle = .overFullScreen
             controller.poetry = poetry
             controller.isHead = true
             present(controller, animated: true, completion: nil)

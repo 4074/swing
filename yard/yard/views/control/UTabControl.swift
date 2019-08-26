@@ -23,11 +23,7 @@ class UTabControl: UIControl {
     var activeLineView: UIView?
     var activeLineWidth: CGFloat = 20
     var activeLineHeight: CGFloat = 2
-    var colors: (normal: UIColor, active: UIColor) {
-        get {
-            return (Theme.textColor.b1, Theme.color.tint)
-        }
-    }
+    var colors: (normal: UIColor, active: UIColor) = (Theme.textColor.b1, Theme.color.tint)
     var selectedIndex: Int = -1
     
     var isAnimating = false
@@ -168,6 +164,21 @@ class UTabControl: UIControl {
         }
     }
     
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if #available(iOS 12.0, *) {
+            if let prev = previousTraitCollection, prev.userInterfaceStyle != traitCollection.userInterfaceStyle {
+                colors = (
+                    UIColor.fromHexString(colors.normal.toHexString()),
+                    UIColor.fromHexString(colors.active.toHexString())
+                )
+                renderActive()
+            }
+        } else {
+            // Fallback on earlier versions
+        }
+    }
+    
     func setLinePosition(_ x: CGFloat) {
         if isAnimating {
             return
@@ -175,6 +186,9 @@ class UTabControl: UIControl {
         
         let itemWidth = getItemWidth(0)
         let left = x, right = x + itemWidth
+        
+        let c = colors.normal.toHexString()
+        
         for (index, item) in itemLabels.enumerated() {
             guard let label = item else {
                 continue

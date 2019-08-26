@@ -187,7 +187,7 @@ class WikiCollectionCollectionViewCell: UICollectionViewCell {
         titleLabel.text = dataSource.title
         iconLabel.text = String(dataSource.title[..<dataSource.title.index(dataSource.title.startIndex, offsetBy: 1)])
         
-        var c: (light: UIColor, dark: UIColor) = (Theme.textColor.b3, Theme.textColor.b1)
+        var c: (light: UIColor, dark: UIColor) = (Theme.textColor.b2, Theme.textColor.b1)
         
         switch dataSource.title {
         case "小学诗词":

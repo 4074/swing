@@ -36,7 +36,7 @@ class PoetrySelectViewController: BaseViewController {
     }
     
     func initView() {
-        view.backgroundColor = Theme.color.white
+        view.backgroundColor = Theme.color.content
         
         searchBar = UISearchBar()
         view.addSubview(searchBar)

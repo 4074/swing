@@ -126,21 +126,6 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         
         alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
         self.present(alert, animated: true, completion: nil)
-        
-//        if actionSheet == nil {
-//            actionSheet = Shaper.createActionSheet(title: "", buttons: ["勘误"], didSelected: {index in
-//
-//                if index == 1 {
-//                    let controller = ModifyListViewController()
-//                    controller.params = ["pid": self.poetry.id]
-//                    controller.poetry = self.poetry
-//                    self.navigationController?.pushViewController(controller, animated: true)
-//                }
-//
-//            })
-//        }
-//
-//        actionSheet!.show()
     }
     
     func loadData() {
@@ -306,6 +291,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
     
     func share() {
         let controller = SharePoetryViewController()
+        controller.modalPresentationStyle = .overFullScreen
         controller.poetry = dataSource
         present(controller, animated: true, completion: nil)
     }

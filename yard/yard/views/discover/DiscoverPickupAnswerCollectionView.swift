@@ -17,7 +17,7 @@ class DiscoverPickupAnswerCollectionView: UICollectionView {
     }
     var disableIndex: [Int] = []
     
-    var textColor: UIColor = Theme.textColor.b1 {
+    var textColor: UIColor = DiscoverPickupListViewController.textColor {
         didSet {
             self.reloadData()
         }

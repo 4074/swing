@@ -36,7 +36,7 @@ class MineEditMobileViewController: TextEditViewController {
             make.top.equalTo(textWrapView.snp.bottom)
             make.height.equalTo(44)
         }
-        codeTextWrapView.backgroundColor = Theme.color.white
+        codeTextWrapView.backgroundColor = Theme.color.content
         
         codeButton = UIButton()
         codeTextWrapView.addSubview(codeButton)

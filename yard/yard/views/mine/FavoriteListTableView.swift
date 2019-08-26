@@ -37,6 +37,7 @@ class FavoriteListTableView: UIView {
     
     func initView() {
         tableView = UITableView()
+        tableView.backgroundColor = Theme.color.background
         addSubview(tableView)
         tableView.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()
@@ -100,8 +101,7 @@ class FavoriteListTableViewCell: TableViewSeparatorCell {
     }
     
     func initView() {
-        selectedBackgroundView = UIView()
-        selectedBackgroundView?.backgroundColor = Theme.color.background
+        Shaper.setTableViewCell(self)
         
         contentView.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()

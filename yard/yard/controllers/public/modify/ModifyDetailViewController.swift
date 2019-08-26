@@ -145,13 +145,13 @@ class ModifyDetailItemView: UIView {
         case "已采纳":
             iconLabel.font = UIFont.ionicon(of: 32)
             iconLabel.text = String.ionicon(with: .iosCheckmark)
-            iconLabel.textColor = Theme.textColor.success
-            iconLabel.layer.backgroundColor = Theme.textColor.success.to(target: .white, ratio: 0.8).cgColor
+            iconLabel.textColor = Theme.textColor.w1
+            iconLabel.layer.backgroundColor = Theme.textColor.success.cgColor
         case "未采纳":
             iconLabel.font = UIFont.ionicon(of: 32)
             iconLabel.text = String.ionicon(with: .iosClose)
-            iconLabel.textColor = Theme.textColor.error
-            iconLabel.layer.backgroundColor = Theme.textColor.error.to(target: .white, ratio: 0.8).cgColor
+            iconLabel.textColor = Theme.textColor.w1
+            iconLabel.layer.backgroundColor = Theme.textColor.error.cgColor
         default:
             iconLabel.font = UIFont.ionicon(of: 24)
             iconLabel.text = String.ionicon(with: .iosBulbOutline)
@@ -168,7 +168,7 @@ class ModifyDetailItemView: UIView {
             make.width.equalTo(0.5)
             make.bottom.equalToSuperview()
         }
-        lineView.backgroundColor = Theme.color.darkBorder
+        lineView.backgroundColor = Theme.textColor.b2
         sendSubviewToBack(lineView)
         
         avatarView = AvatarNameView(avatar: author.avatar, name: author.username)
@@ -188,7 +188,7 @@ class ModifyDetailItemView: UIView {
             make.centerY.equalTo(avatarView)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.b3
+        dateLabel.textColor = Theme.textColor.b2
         dateLabel.text = Utils.getDateTextSinceNow(time: date)
         
         contentLabel = UILabel()

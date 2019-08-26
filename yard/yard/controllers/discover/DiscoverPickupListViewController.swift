@@ -12,6 +12,7 @@ import VisualEffectView
 class DiscoverPickupListViewController: BaseViewController {
 
     var collectionView: DiscoverPickupListCollectionView!
+    static let textColor: UIColor = UIColor.fromHexString("#333")
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -32,8 +33,8 @@ class DiscoverPickupListViewController: BaseViewController {
         navigationBar.barTintColor = .clear
         navigationBar.setBackgroundImage(UIImage(), for: .default)
         navigationBar.isTranslucent = true
-        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.textColor.b1]
-        backButton?.tintColor = Theme.textColor.b1
+        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: DiscoverPickupListViewController.textColor]
+        backButton?.tintColor = DiscoverPickupListViewController.textColor
         view.bringSubviewToFront(navigationBar)
         
         collectionView = DiscoverPickupListCollectionView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar))
@@ -65,7 +66,7 @@ class DiscoverPickupListViewController: BaseViewController {
             make.bottom.equalToSuperview()
         }
         e.plate.isHidden = true
-        e.label.textColor = Theme.textColor.b1
+        e.label.textColor = DiscoverPickupListViewController.textColor
     }
     
     func loadData() {
@@ -85,11 +86,17 @@ class DiscoverPickupListViewController: BaseViewController {
         collectionView.data = PickupService.Store.matches
     }
     
-    func matchDidSelected(_ match: PickupMatch) {
+    func matchDidSelected(_ match: PickupMatch?) {
+        guard let match = match else {
+            toast(message: "未解锁", type: .warn)
+            return
+        }
+        
         if let user = AuthServive.user {
             let controller = DiscoverPickupMatchViewController()
             controller.matchIndex = match.index
             controller.user = user
+            controller.modalPresentationStyle = .overFullScreen
             present(controller, animated: true, completion: nil)
         } else {
             let controller = LoginViewController()

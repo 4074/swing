@@ -225,7 +225,10 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func handleDidCreate(_ post: PostItem) {
-        posts.insert(post, at: 0)
-        tableView.reloadData()
+        tableView.setContentOffset(.zero, animated: true)
+        Utils.setTimeout(0.6) {
+            self.posts.insert(post, at: 0)
+            self.tableView.reloadData()
+        }
     }
 }

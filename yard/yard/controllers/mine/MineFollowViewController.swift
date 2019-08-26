@@ -37,9 +37,11 @@ class MineFollowViewController: BaseViewController {
         tabControl.renderActive()
         tabControl.setFont(Theme.font.text.withSize(16))
         tabControl.addTarget(self, action: #selector(self.handleChange), for: .valueChanged)
-        navigationBar.topItem?.titleView = tabControl
+        
+        view.addSubview(tabControl)
         tabControl.snp.makeConstraints { (make) in
-            make.center.equalToSuperview()
+            make.centerX.equalToSuperview()
+            make.top.equalToSuperview().offset(20)
             make.width.equalTo(200)
             make.height.equalTo(36)
         }

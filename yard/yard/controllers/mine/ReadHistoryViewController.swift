@@ -165,7 +165,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
             make.trailing.equalToSuperview().inset(16)
         }
         descriptionLabel.font = Theme.font.text.withSize(12)
-        descriptionLabel.textColor = Theme.textColor.b3
+        descriptionLabel.textColor = Theme.textColor.b2
     }
     
     func render(data: ReadHistoryItem) {
@@ -187,7 +187,7 @@ class ReadHistoryTableViewCell: UITableViewCell {
         if let data = dataSource {
             switch data.type {
             case .poetry:
-                iconLabel.backgroundColor = Theme.color.yixinList.purple.dark.to(target: .black, ratio: 0.4)
+                iconLabel.backgroundColor = Theme.color.yixinList.purple.dark.to(target: .black, ratio: 0.6)
             default:
                 break
             }

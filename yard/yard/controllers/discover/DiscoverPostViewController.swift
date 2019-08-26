@@ -20,6 +20,9 @@ class DiscoverPostViewController: InputEditorViewController {
                 tableView.showEmptyLabel(text: "还没有评论～")
             } else {
                 tableView.hideEmptyLabel()
+                if let f = tableView.tableFooterView {
+                    tableView.tableFooterView?.frame = CGRect(x: f.frame.minX, y: f.frame.minY, width: f.frame.width, height: 44)
+                }
             }
         }
     }
@@ -87,7 +90,7 @@ class DiscoverPostViewController: InputEditorViewController {
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 200))
         tableView.tableHeaderView = tableHeaderView
         
-        tableFooterView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 44))
+        tableFooterView = TableLoadingFooterView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 88))
         tableView.tableFooterView = tableFooterView
         tableView.addLoadingView().snp.remakeConstraints { (make) in
             make.leading.equalTo(view)
@@ -164,7 +167,7 @@ class DiscoverPostViewController: InputEditorViewController {
             }
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.b3
+        dateLabel.textColor = Theme.textColor.b2
         dateLabel.text = Utils.getDateTextSinceNow(time: post.date)
         
         linkButton = UIButton()
@@ -342,7 +345,9 @@ class DiscoverPostViewController: InputEditorViewController {
     @objc
     func handleLink() {
         if !post.link.isEmpty, let url = URL(string: post.link) {
-            let controller = SFSafariViewController(url: url, entersReaderIfAvailable: false)
+            let config = SFSafariViewController.Configuration()
+            config.entersReaderIfAvailable = false
+            let controller = SFSafariViewController(url: url, configuration: config)
             present(controller, animated: true, completion: nil)
         } else {
             toast(message: "无法跳转到原文", type: .error)
@@ -351,18 +356,11 @@ class DiscoverPostViewController: InputEditorViewController {
     
     @objc
     func handleMore() {
-        if actionSheet == nil {
-            actionSheet = Shaper.createActionSheet(title: "", buttons: ["删除动态"], didSelected: {index in
-                if index == 1 {
-                    Utils.alert("确定删除动态吗？", message: nil, controller: self, sure: {
-                       self.delete()
-                    }, cancel: {}, text: ("删除", "取消"))
-                }
-
-            }, color: Theme.textColor.red)
-        }
-        
-        actionSheet?.show()
+        Utils.alert(controller: self, sure: [("删除动态", {
+            Utils.alert("确定删除动态吗？", message: nil, controller: self, sure: {
+                self.delete()
+            }, cancel: {}, text: ("删除", "取消"))
+        })])
     }
     
     func delete() {
@@ -395,6 +393,7 @@ class DiscoverPostViewController: InputEditorViewController {
     
     func sharePost() {
         let next = SharePostViewController()
+        next.modalPresentationStyle = .overFullScreen
         next.post = post
         present(next, animated: true, completion: nil)
     }

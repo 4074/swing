@@ -17,11 +17,16 @@ class ChatDetailViewController: InputEditorViewController {
     var tableView: ChatMessageTableView!
     var tableHeight: (normal: CGFloat, withKeyboard: CGFloat) = (0, 0)
     var dateShown: Int = 0
+    var placeholder: String = ""
+    var autoFocus: Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
         title = chat.partner.username
         initView()
+        if !placeholder.isEmpty {
+            inputEditor.setPlaceholder(text: placeholder)
+        }
         
         if chat.id < 0 {
             loadChat()
@@ -33,6 +38,11 @@ class ChatDetailViewController: InputEditorViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        
+        if autoFocus {
+            autoFocus = false
+            inputEditor.textView.becomeFirstResponder()
+        }
         
         SocketService.onChatMessage(id: chat.id) { (message) in
             var m = message
@@ -269,8 +279,8 @@ class ChatDateTableViewCell: UITableViewCell {
             make.height.equalTo(20)
         }
         dateLabel.font = Theme.font.text.withSize(12)
-        dateLabel.textColor = Theme.textColor.w1
-        dateLabel.backgroundColor = Theme.textColor.w3
+        dateLabel.textColor = Theme.textColor.b2
+        dateLabel.backgroundColor = Theme.color.selected
         dateLabel.setCornerRadius(4)
     }
     
@@ -326,13 +336,14 @@ class ChatMessageTableViewCell: UITableViewCell {
             make.height.greaterThanOrEqualTo(36)
             make.bottom.equalToSuperview().inset(8)
         }
-        textView.backgroundColor = Theme.color.white
+        textView.backgroundColor = Theme.color.content
         textView.isEditable = false
         textView.isScrollEnabled = false
         textView.contentInset = .zero
         textView.textContainerInset = UIEdgeInsets(top: 10, left: 6, bottom: 10, right: 6)
         textView.setCornerRadius(6)
-        textView.font = Theme.font.text.withSize(14)
+        textView.font = Theme.font.text.withSize(16)
+        textView.textColor = Theme.textColor.b1
     }
 }
 
@@ -342,6 +353,7 @@ class ChatMessageRightTableViewCell: ChatMessageTableViewCell {
         direction = "right"
         super.initView()
         textView.backgroundColor = Theme.color.yixinList.green.dark
+        textView.textColor = Theme.textColor.black
     }
     
 }

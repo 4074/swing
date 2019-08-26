@@ -55,6 +55,30 @@ class Utils {
         return alertController
     }
     
+    @discardableResult
+    static func alert(controller: UIViewController, sure: [(text: String, fn: (()->Void))], cancel: (text: String, fn: (()->Void)?) = ("取消", nil)) -> UIAlertController {
+        let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+        
+        for item in sure {
+            let OKAction = UIAlertAction(title: item.text, style: .default) {
+                action in
+                item.fn()
+            }
+            alertController.addAction(OKAction)
+        }
+        
+        let cancelAction = UIAlertAction(title: cancel.text, style: .cancel) {
+            action in
+            cancel.fn?()
+        }
+        alertController.view.tintColor = UIView().tintColor
+        alertController.addAction(cancelAction)
+        
+        controller.present(alertController, animated: true, completion: nil)
+        
+        return alertController
+    }
+    
     /**
      定时器
      - parameter interval: 时间间隔，单位秒

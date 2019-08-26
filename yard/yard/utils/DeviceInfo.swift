@@ -14,8 +14,8 @@ class DeviceInfo {
     static var isIphoneX = false
     static var device = Device.current
     
-    static func setup() {
+    static func setup(window: UIWindow) {
         resolution = UIScreen.main.bounds.size
-        isIphoneX = resolution.height == 812
+        isIphoneX = window.safeAreaInsets.top == 44
     }
 }

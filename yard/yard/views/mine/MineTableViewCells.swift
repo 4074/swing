@@ -127,7 +127,7 @@ class MineTableViewIconCell: TableViewSeparatorCell {
             make.trailing.equalToSuperview().inset(16)
         }
         downLabel.font = Theme.font.text.withSize(12)
-        downLabel.textColor = Theme.textColor.b3
+        downLabel.textColor = Theme.textColor.b2
         
         badgeLabel = BadgeLabel()
         contentView.addSubview(badgeLabel)

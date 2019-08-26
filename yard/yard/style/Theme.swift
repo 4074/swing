@@ -38,7 +38,7 @@ class Theme {
         static let lightGrayBackground = UIColor.fromHexString("f4f4f4").withAlphaComponent(0.5)
         
         
-        static let whiteBackgroundAlpha = UIColor.white.withAlphaComponent(0.96)
+        static let whiteBackgroundAlpha = color.content.withAlphaComponent(0.96)
         
         static let red = UIColor.fromHexString("fa605c")
         static let darkRed = UIColor.fromHexString("fa605c")
@@ -155,6 +155,7 @@ class Theme {
         
         static let tint = UIColor.fromHexString("e02829") //fa605c
         
+        static let black = UIColor.fromHexString("242424")
         static let b1 = UIColor(named: "text.b1") ?? UIColor.fromHexString("242424")
         static let b2 = UIColor(named: "text.b2") ?? UIColor.fromHexString("787878")
         static let b3 = UIColor(named: "text.b3") ?? UIColor.fromHexString("a0a0a0")

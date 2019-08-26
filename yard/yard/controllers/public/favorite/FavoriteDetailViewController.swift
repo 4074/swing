@@ -79,7 +79,7 @@ class FavoriteDetailViewController: BaseViewController {
         }
         
         tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 160))
-        tableHeaderView.backgroundColor = Theme.color.white
+        tableHeaderView.backgroundColor = Theme.color.content
         tableView.tableHeaderView = tableHeaderView
         tableHeaderView.snp.makeConstraints { (make) in
             make.leading.equalTo(tableView)
@@ -136,7 +136,7 @@ class FavoriteDetailViewController: BaseViewController {
             make.top.equalTo(avatarNameView.snp.bottom).offset(16)
             make.height.equalTo(0.4)
         }
-        line.backgroundColor = Theme.color.grayBorder
+        line.backgroundColor = Theme.color.separator.dark
         
         countLabel = UILabel()
         tableHeaderView.addSubview(countLabel)

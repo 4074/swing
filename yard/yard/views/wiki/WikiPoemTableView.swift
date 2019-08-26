@@ -108,7 +108,7 @@ class WikiPoemTableViewCell: UITableViewCell {
             make.width.equalTo(80)
         }
         authorLabel.font = Theme.font.text.withSize(14)
-        authorLabel.setTextColor(Theme.textColor.b3)
+        authorLabel.setTextColor(Theme.textColor.b2)
         authorLabel.textAlignment = .right
         
         titleLabel = UILabel()
@@ -129,7 +129,7 @@ class WikiPoemTableViewCell: UITableViewCell {
             make.bottom.equalToSuperview().inset(16)
         }
         summaryLabel.font = Theme.font.text.withSize(12)
-        summaryLabel.setTextColor(Theme.textColor.b3)
+        summaryLabel.setTextColor(Theme.textColor.b2)
     }
 }
 

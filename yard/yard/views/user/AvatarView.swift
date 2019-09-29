@@ -24,6 +24,13 @@ class AvatarView: UIView {
         initView()
     }
     
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if let prev = previousTraitCollection, prev.userInterfaceStyle != traitCollection.userInterfaceStyle {
+            imageView.image = UIImage.ionicon(with: .iosPerson, textColor: Theme.color.separator.dark, size: frame.size)
+        }
+    }
+    
     func initView() {
         imageView = UIImageView(frame: CGRect(x: 0, y: 0, width: frame.width, height: frame.width))
         addSubview(imageView)

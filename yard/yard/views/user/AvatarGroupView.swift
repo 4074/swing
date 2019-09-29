@@ -61,7 +61,7 @@ class AvatarGroupView: UIView {
                 moreButton = UIButton(frame: CGRect(x: x, y: 0, width: frame.height, height: frame.height))
                 moreButton?.setCornerRadius(frame.height / 2)
                 moreButton?.layer.borderWidth = borderWidth
-                moreButton?.layer.borderColor = Theme.color.white.cgColor
+                moreButton?.layer.borderColor = Theme.color.content.cgColor
                 moreButton?.titleLabel?.font = UIFont.ionicon(of: 24)
                 moreButton?.setTitleColor(Theme.textColor.w1, for: .normal)
                 moreButton?.setTitle(String.ionicon(with: .iosMore), for: .normal)

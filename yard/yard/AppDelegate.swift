@@ -17,13 +17,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     var navigationController: UINavigationController?
 
-//    func crashEyeDidCatchCrash(with model:CrashModel) {
-//        print(model)
-//    }
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
-
-//        CrashEye.add(delegate: self)
+        self.window = UIWindow(frame: UIScreen.main.bounds)
+        
         Bugly.start(withAppId: "3605c87bd2")
+        DeviceInfo.setup(window: window!)
         Consts.setup()
         Store.shared.setup()
         Share.setup()
@@ -32,16 +30,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         AuthServive.loadUser()
         MainService.loadSetting()
         SocketService.setup()
-        
+
         navigationController = MainService.getRootViewController()
-        
-        self.window = UIWindow(frame: UIScreen.main.bounds)
         self.window?.tintColor = Theme.color.systemTint
         self.window?.rootViewController = navigationController
         self.window?.backgroundColor = Theme.color.background
         self.window?.makeKeyAndVisible()
-        
-        DeviceInfo.setup(window: window!)
         
         for n in UIFont.familyNames {
             Theme.fontNames.append(n)

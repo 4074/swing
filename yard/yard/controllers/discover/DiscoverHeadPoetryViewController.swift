@@ -218,7 +218,7 @@ class DiscoverHeadPoetryViewController: BaseViewController {
         poetryErrorView.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()
         }
-        poetryErrorView.backgroundColor = Theme.color.whiteBackgroundAlpha
+        poetryErrorView.backgroundColor = Theme.color.contentBackgroundAlpha
         poetryErrorView.isHidden = true
         
         let errorLabel = UILabel()

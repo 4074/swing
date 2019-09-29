@@ -34,7 +34,7 @@ class Share {
         OpenShare.connectQQ(withAppId: QQAppID)
     }
     
-    static func share(target: ShareTarget, title: String = "分享", image: UIImage? = nil, desc: String = "来自诗云的分享", completion: @escaping (_ completed: Bool) -> Void) {
+    static func share(target: ShareTarget, title: String = "分享", image: UIImage? = nil, desc: String = "来自诗云的分享", completion: @escaping (Bool, String?) -> Void) {
         let message = OSMessage()
         if let image = image {
             message.image = image
@@ -44,57 +44,68 @@ class Share {
         
         switch target {
         case .Weixin:
-            OpenShare.share(toWeixinSession: message, success: { (m) in
-                print(m)
-                completion(true)
-            }) { (m, e) in
-                print(e)
-                completion(false)
+            if OpenShare.isWeixinInstalled() {
+                OpenShare.share(toWeixinSession: message, success: { (m) in
+                    completion(true, nil)
+                }) { (m, e) in
+                    completion(false, nil)
+                }
+            } else {
+                completion(false, "未安装微信")
             }
+            
         case .WeixinTimeline:
-            OpenShare.share(toWeixinTimeline: message, success: { (m) in
-                print(m)
-                completion(true)
-            }) { (m, e) in
-                print(e)
-                completion(false)
+            if OpenShare.isWeixinInstalled() {
+                OpenShare.share(toWeixinTimeline: message, success: { (m) in
+                    completion(true, nil)
+                }) { (m, e) in
+                    completion(false, nil)
+                }
+            } else {
+                completion(false, "未安装微信")
             }
         case .Weibo:
-            if let image = image {
-                message.title = ""
-            }
-            OpenShare.share(toWeibo: message, success: { (m) in
-                print(m)
-                completion(true)
-            }) { (m, e) in
-                print(e)
-                completion(false)
+            if OpenShare.isWeiboInstalled() {
+                if let _ = image {
+                    message.title = ""
+                }
+                OpenShare.share(toWeibo: message, success: { (m) in
+                    completion(true, nil)
+                }) { (m, e) in
+                    completion(false, nil)
+                }
+            } else {
+                completion(false, "未安装微博")
             }
         case .QQ:
-            if let image = image {
-                message.title = title
-                message.thumbnail = image
-                message.desc = desc
-            }
-            OpenShare.share(toQQFriends: message, success: { (m) in
-                print(m)
-                completion(true)
-            }) { (m, e) in
-                print(e)
-                completion(false)
+            if OpenShare.isQQInstalled() {
+                if let image = image {
+                    message.title = title
+                    message.thumbnail = image
+                    message.desc = desc
+                }
+                OpenShare.share(toQQFriends: message, success: { (m) in
+                    completion(true, nil)
+                }) { (m, e) in
+                    completion(false, nil)
+                }
+            } else {
+                completion(false, "未安装QQ")
             }
         case .QQZone:
-            if let image = image {
-                message.title = title
-                message.thumbnail = image
-                message.desc = desc
-            }
-            OpenShare.share(toQQZone: message, success: { (m) in
-                print(m)
-                completion(true)
-            }) { (m, e) in
-                print(e)
-                completion(false)
+            if OpenShare.isQQInstalled() {
+                if let image = image {
+                    message.title = title
+                    message.thumbnail = image
+                    message.desc = desc
+                }
+                OpenShare.share(toQQZone: message, success: { (m) in
+                    completion(true, nil)
+                }) { (m, e) in
+                    completion(false, nil)
+                }
+            } else {
+                completion(false, "未安装QQ")
             }
         default:
             break

@@ -89,6 +89,7 @@ class WikiCommentTableViewCell: TableViewSeparatorCell {
                 d(self.dataSource)
             }
         }
+        contentLabel.activeBackgroundColor = Theme.color.selected
         
         replyView = UIView()
         contentView.addSubview(replyView)

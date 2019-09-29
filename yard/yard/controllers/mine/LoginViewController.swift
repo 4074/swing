@@ -437,35 +437,43 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func handleSocialLogin(target: ShareTarget) {
         if target == .QQ {
-            OpenShare.qqAuth("诗芸", success: { (result) in
-                if let r = result {
-                    var data = [String: String]()
-                    for (k, v) in r {
-                        if let s = v as? String {
-                            data[k.description] = s
+            if OpenShare.isQQInstalled() {
+                OpenShare.qqAuth("诗芸", success: { (result) in
+                    if let r = result {
+                        var data = [String: String]()
+                        for (k, v) in r {
+                            if let s = v as? String {
+                                data[k.description] = s
+                            }
                         }
+                        self.loginWithSocial(type: target.rawValue, data: data)
                     }
-                    self.loginWithSocial(type: target.rawValue, data: data)
+                    
+                }) { (result, error) in
+                    self.toast(message: "QQ登录失败，试试其他方式", type: .error)
+                    print("fail")
                 }
-                
-            }) { (result, error) in
-                self.toast(message: "QQ登录失败，试试其他方式", type: .error)
-                print("fail")
+            } else {
+                self.toast(message: "未安装QQ，请使用其他方式", type: .error)
             }
         } else if target == .Weibo {
-            OpenShare.weiboAuth("诗芸", redirectURI: Share.WeiboRedirectURI, success: { (result) in
-                if let r = result {
-                    var data = [String: String]()
-                    for (k, v) in r {
-                        if let s = v as? String {
-                            data[k.description] = s
+            if OpenShare.isWeiboInstalled() {
+                OpenShare.weiboAuth("诗芸", redirectURI: Share.WeiboRedirectURI, success: { (result) in
+                    if let r = result {
+                        var data = [String: String]()
+                        for (k, v) in r {
+                            if let s = v as? String {
+                                data[k.description] = s
+                            }
                         }
+                        self.loginWithSocial(type: target.rawValue, data: data)
                     }
-                    self.loginWithSocial(type: target.rawValue, data: data)
+                }) { (result, error) in
+                    self.toast(message: "微博登录失败，试试其他方式", type: .error)
+                    print("fail")
                 }
-            }) { (result, error) in
-                self.toast(message: "微博登录失败，试试其他方式", type: .error)
-                print("fail")
+            } else {
+                self.toast(message: "未安装微博，请使用其他方式", type: .error)
             }
         }
     }
@@ -578,11 +586,10 @@ extension LoginViewController: UITextViewDelegate {
     }
     
     func openPage(type: String) {
-        //        Utils.setTimeout(0) {
         let controller = WebViewController()
-        controller.url = Config.host + "page/" + type
+        let mode = traitCollection.userInterfaceStyle == .dark ? "dark" : "light"
+        controller.url = Config.host + "page/" + type + "?mode=" + mode
         self.navigationController?.pushViewController(controller, animated: true)
-        //        }
     }
 }
 
@@ -638,7 +645,7 @@ class MobileView: UIView {
     }
     
     func setCode(code: String) {
-        label.text = code + " " + String.ionicon(with: .iosArrowDown)
+        label.text = "   " + code //+ " " + String.ionicon(with: .iosArrowDown)
     }
     
 }
@@ -741,12 +748,10 @@ class SocialLoginView: UIView {
             
             button.layer.opacity = 0.8
             button.backgroundColor = item.color
-            let buttonImage = item.image?.resize(to: CGSize(width: buttonSize.width * 0.6, height: buttonSize.height * 0.6))
-            button.setImage(buttonImage, for: .normal)
-            button.setImage(Shaper.setImageColor(image: buttonImage, color: Theme.color.content), for: .highlighted)
             button.setCornerRadius(buttonSize.width / 2)
             button.tag = index
             button.addTarget(self, action: #selector(handle(sender:)), for: .touchUpInside)
+            setButtonImage(button: button, item: item)
             
             buttons.append(button)
         }
@@ -762,6 +767,12 @@ class SocialLoginView: UIView {
             titleLabel.textColor = Theme.textColor.b2
             titleLabel.text = "其他方式登录"
         }
+    }
+    
+    func setButtonImage(button: UIButton, item: ShareButtonDataItem) {
+        let buttonImage = item.image?.resize(to: CGSize(width: buttonSize.width * 0.6, height: buttonSize.height * 0.6))
+        button.setImage(buttonImage, for: .normal)
+        button.setImage(Shaper.setImageColor(image: buttonImage, color: .white), for: .highlighted)
     }
     
     @objc

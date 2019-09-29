@@ -41,15 +41,6 @@ class HomeCardKrView: HomeCardView {
             make.height.equalTo(64)
         }
         
-//        shadowLayer = CALayer()
-//        shadowLayer.frame = CGRect(x: 0, y: -200, width: 600, height: 264)
-//        shadowLayer.backgroundColor = UIColor.white.cgColor
-//        shadowLayer.shadowColor = UIColor.black.cgColor
-//        shadowLayer.isHidden = true
-//        shadowLayer.shadowRadius = 8
-//        shadowLayer.shadowOpacity = 0.4
-//        headerView.layer.insertSublayer(shadowLayer, at: 0)
-        
         contentView.backgroundColor = Theme.color.content
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)

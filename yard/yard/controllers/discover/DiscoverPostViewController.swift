@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import LCActionSheet
 import SafariServices
 
 class DiscoverPostViewController: InputEditorViewController {
@@ -39,9 +38,9 @@ class DiscoverPostViewController: InputEditorViewController {
     var pictureView: PictureView!
     var poetryView: PostPoetryView!
     var actionView: PostActionView!
+    var actionShadowView: UIView?
     var likeListView: WikiLikeListView!
     var lineView: UIView!
-    var shareButtonView: ShareButtonView?
     
     var tableView: TouchThroughTableView!
     var tableHeaderView: UIView!
@@ -53,8 +52,6 @@ class DiscoverPostViewController: InputEditorViewController {
     var lastId: Int = 0
     var hasMore: Bool = false
     var moreThanOnePage: Bool = false
-    
-    var actionSheet: LCActionSheet?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -260,7 +257,7 @@ class DiscoverPostViewController: InputEditorViewController {
         tableHeaderView.addSubview(lineView)
         lineView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)
-            make.width.equalTo(view.frame.height - spacing * 2)
+            make.width.equalTo(view.frame.width - spacing * 2)
             make.bottom.equalToSuperview()
             make.height.equalTo(0.4)
         }
@@ -276,7 +273,7 @@ class DiscoverPostViewController: InputEditorViewController {
             make.bottom.equalToSuperview()
             make.height.equalTo(Consts.height.tabBar)
         }
-        Shaper.addTopShadowView(view: actionViewWrap)
+        actionShadowView = Shaper.addTopShadowView(view: actionViewWrap)
         
         actionView = PostActionView()
         actionViewWrap.addSubview(actionView)
@@ -297,6 +294,13 @@ class DiscoverPostViewController: InputEditorViewController {
         
         initEditor(y: view.frame.height - Consts.height.tabBar)
         displayEditorIfNeed()
+    }
+    
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if let prev = previousTraitCollection, prev.userInterfaceStyle != traitCollection.userInterfaceStyle {
+            actionShadowView?.layer.shadowColor = Theme.color.shadow.cgColor
+        }
     }
     
     func displayEditorIfNeed() {

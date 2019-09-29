@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>诗芸Debug</string>
+	<string>诗芸DEV</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -51,6 +51,8 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>weibosdk</string>
+		<string>weixin</string>
+		<string>mqqapi</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
@@ -61,6 +63,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>拍摄头像或者图片</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>定位动态</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>保存分享图片</string>
 	<key>NSPhotoLibraryUsageDescription</key>

@@ -65,7 +65,6 @@ class FavoriteListViewController: BaseViewController {
             make.top.equalTo(navigationBar.snp.bottom)
             make.height.equalTo(32)
         }
-//        tabControl.renderShadow()
         tabControl.setFont(Theme.font.text.withSize(14))
         tabControl.addTarget(self, action: #selector(self.handleSegmentedChange), for: .valueChanged)
         

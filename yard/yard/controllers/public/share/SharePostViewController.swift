@@ -11,7 +11,10 @@ import UIKit
 class SharePostViewController: ShareViewController {
 
     var post: PostItem!
-    
+    var imageWrapView: UIView?
+    var imageScrollView: UIScrollView!
+    var imageContentView: UIView!
+    var imagePageControl: UIPageControl!
     override func viewDidLoad() {
         super.viewDidLoad()
     }
@@ -85,38 +88,75 @@ class SharePostViewController: ShareViewController {
             height += 16 + contentHeight
         }
         
-        var imageWrapView: UIView!
-        var imageView: UIImageView?
-        if let image = post.images.first, let imageSize = post.imageSizes.first {
-            imageView = UIImageView(frame: CGRect(x: 0, y: 0, width: cardView.frame.width, height: (cardView.frame.width / imageSize.width) * imageSize.height))
-            imageWrapView = UIView()
+        if let _ = post.images.first, let s = post.imageSizes.first {
+            let imageSize = CGSize(width: cardView.frame.width, height: (cardView.frame.width / s.width) * s.height)
             
-            cardView.addSubview(imageWrapView)
+            imageWrapView = UIView()
+            cardView.addSubview(imageWrapView!)
             imageWrapView!.snp.makeConstraints { (make) in
                 make.leading.equalToSuperview()
                 make.trailing.equalToSuperview()
                 make.top.equalTo(contentLabel.snp.bottom).offset(8)
-                make.height.equalTo(imageView!.frame.height + 8)
+                make.height.equalTo(imageSize.height + 8)
             }
             
-            imageWrapView.addSubview(imageView!)
-            imageView!.snp.makeConstraints { (make) in
+            imageScrollView = UIScrollView()
+            imageWrapView?.addSubview(imageScrollView)
+            imageScrollView.snp.makeConstraints { (make) in
                 make.leading.equalToSuperview()
                 make.trailing.equalToSuperview()
                 make.top.equalToSuperview().offset(8)
-                make.height.equalTo(imageView!.frame.height)
+                make.bottom.equalToSuperview()
             }
-            Shaper.setImage(imageView: imageView!, url: image)
+            imageScrollView.isPagingEnabled = true
+            imageScrollView.showsHorizontalScrollIndicator = false
+            imageScrollView.delegate = self
             
-            height += 16 + imageView!.frame.height
+            imageContentView = UIView()
+            imageScrollView.addSubview(imageContentView)
+            imageContentView.snp.makeConstraints { (make) in
+                make.edges.equalToSuperview()
+                make.centerY.equalToSuperview()
+                make.width.equalTo(cardView.frame.width * CGFloat(post.images.count))
+            }
+            
+            for (i, image) in post.images.enumerated() {
+                let imageView = UIImageView(frame: CGRect(origin: .zero, size: imageSize))
+                imageContentView.addSubview(imageView)
+                imageView.snp.makeConstraints { (make) in
+                    make.leading.equalToSuperview().inset(imageView.frame.width * CGFloat(i))
+                    make.top.equalToSuperview().offset(8)
+                    make.height.equalTo(imageView.frame.height)
+                    make.width.equalTo(imageView.frame.width)
+                }
+                imageView.contentMode = .scaleAspectFill
+                Shaper.setImage(imageView: imageView, url: image)
+            }
+            
+            imagePageControl = UIPageControl()
+            imagePageControl.pageIndicatorTintColor = Theme.textColor.w3
+            imagePageControl.currentPageIndicatorTintColor = Theme.textColor.w1
+            imagePageControl.numberOfPages = post.images.count
+            imagePageControl.currentPage = 0
+            imagePageControl.hidesForSinglePage = true
+            imageWrapView?.addSubview(imagePageControl)
+            imagePageControl.snp.makeConstraints { (make) in
+                make.centerX.equalToSuperview()
+                make.bottom.equalToSuperview()
+                make.height.equalTo(40)
+            }
+            imagePageControl.layer.opacity = 0.6
+            
+            height += 16 + imageSize.height
         }
         
         var poetryView: PostPoetryView?
         if let poetry = post.poetry {
             let config = PostPoetryViewConfig(titleSpacing: 8)
-            poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: cardView.frame.width - 32, height: PostPoetryView.minHeight), config: config)
+            poetryView = PostPoetryView(frame: CGRect(x: 0, y: 0, width: cardView.frame.width - 16, height: PostPoetryView.minHeight), config: config)
             
-            poetryView?.backgroundColor = Theme.color.selected
+            poetryView?.backgroundColor = nil
+            poetryView?.isUserInteractionEnabled = false
             poetryView?.titleLabel.font = Theme.font.medium.withSize(17)
             poetryView?.titleLabel.textColor = Theme.textColor.b1
             poetryView?.contentLabel.numberOfLines = 0
@@ -129,17 +169,17 @@ class SharePostViewController: ShareViewController {
             
             cardView.addSubview(poetryView!)
             poetryView!.snp.makeConstraints { (make) in
-                make.leading.equalToSuperview().inset(16)
-                make.trailing.equalToSuperview().inset(16)
-                make.top.equalTo((imageView ?? contentLabel).snp.bottom).offset(16)
+                make.leading.equalToSuperview().inset(8)
+                make.trailing.equalToSuperview().inset(8)
+                make.top.equalTo((imageWrapView ?? contentLabel).snp.bottom).offset(16)
                 make.height.equalTo(poetryView!.frame.height)
             }
             
             height += 16 + poetryView!.frame.height
             height += 32
         } else {
-            imageWrapView.layer.cornerRadius = 8
-            imageWrapView.layer.masksToBounds = true
+            imageWrapView?.layer.cornerRadius = 8
+            imageWrapView?.layer.masksToBounds = true
         }
         
         cardView.snp.updateConstraints { (make) in
@@ -155,6 +195,20 @@ class SharePostViewController: ShareViewController {
         showShare(delay: 0.4)
     }
     
+    override func beforeShare() {
+        super.beforeShare()
+        if imageWrapView != nil {
+            imagePageControl.layer.opacity = 0
+        }
+    }
+    
+    override func afterShare() {
+        super.afterShare()
+        if imageWrapView != nil {
+            imagePageControl.layer.opacity = 0.6
+        }
+    }
+    
     func renderFooter() {
         let logoView = LogoView()
         logoView.render()
@@ -165,5 +219,12 @@ class SharePostViewController: ShareViewController {
             make.width.equalTo(logoView.frame.width)
             make.height.equalTo(logoView.frame.height)
         }
+    }
+}
+
+extension SharePostViewController: UIScrollViewDelegate {
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let pageNumber = round(scrollView.contentOffset.x / (view.frame.width - 32))
+        imagePageControl.currentPage = Int(pageNumber)
     }
 }

@@ -41,7 +41,7 @@ class DateEditViewController: BaseViewController {
             make.top.equalTo(navigationBar.snp.bottom).offset(12)
             make.height.equalTo(280)
         }
-        datePicker.backgroundColor = Theme.color.white
+        datePicker.backgroundColor = Theme.color.content
         datePicker.maximumDate = Date()
         datePicker.locale = Locale(identifier: "zh_CN")
         datePicker.datePickerMode = .date

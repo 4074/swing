@@ -107,11 +107,6 @@ class UTabColorControl: UIControl {
             lineView = line
         }
     }
-    
-    func renderShadow() {
-        contentView.backgroundColor = Theme.color.white
-        Shaper.renderShadow(view: self)
-    }
 
     func renderActive() {
         for (index, label) in itemLabels.enumerated() {

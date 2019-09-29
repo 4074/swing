@@ -39,7 +39,7 @@ class WikiLikeListView: UIView {
             make.width.equalTo(16)
         }
         iconLabel.font = UIFont.ionicon(of: 14)
-        iconLabel.textColor = Theme.textColor.w2
+        iconLabel.textColor = Theme.textColor.red
         iconLabel.text = String.ionicon(with: .iosHeart)
         
         imageWrapView = UIView()

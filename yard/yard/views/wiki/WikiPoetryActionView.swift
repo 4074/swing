@@ -112,14 +112,9 @@ class WikiPoetryActionView: UIView {
     
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         super.traitCollectionDidChange(previousTraitCollection)
-        if #available(iOS 12.0, *) {
-            if let prev = previousTraitCollection, prev.userInterfaceStyle != traitCollection.userInterfaceStyle {
-                color = UIColor.fromHexString(color.toHexString())
-                shadowView?.layer.shadowColor = Theme.color.shadow.cgColor
-                renderImages()
-            }
-        } else {
-            // Fallback on earlier versions
+        if let prev = previousTraitCollection, prev.userInterfaceStyle != traitCollection.userInterfaceStyle {
+            shadowView?.layer.shadowColor = Theme.color.shadow.cgColor
+            renderImages()
         }
     }
     

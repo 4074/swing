@@ -166,16 +166,8 @@ class UTabControl: UIControl {
     
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         super.traitCollectionDidChange(previousTraitCollection)
-        if #available(iOS 12.0, *) {
-            if let prev = previousTraitCollection, prev.userInterfaceStyle != traitCollection.userInterfaceStyle {
-                colors = (
-                    UIColor.fromHexString(colors.normal.toHexString()),
-                    UIColor.fromHexString(colors.active.toHexString())
-                )
-                renderActive()
-            }
-        } else {
-            // Fallback on earlier versions
+        if let prev = previousTraitCollection, prev.userInterfaceStyle != traitCollection.userInterfaceStyle {
+            renderActive()
         }
     }
     

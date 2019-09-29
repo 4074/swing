@@ -21,7 +21,7 @@ class FollowButton: UIButton {
     var loading: Bool = false {
         didSet {
             if loading {
-                aiView.color = followed ? Theme.color.tint : Theme.color.white
+                aiView.color = followed ? Theme.color.tint : Theme.color.content
                 aiView.isHidden = false
                 aiView.startAnimating()
             } else {

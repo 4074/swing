@@ -28,17 +28,19 @@ class Theme {
         
         static let background = UIColor(named: "background") ?? UIColor.fromHexString("f4f4f4")
         static let content = UIColor(named: "content") ?? UIColor.white
-        static let shadow = UIColor(named: "shadow") ?? UIColor.black.withAlphaComponent(0.4)
+        static let shadow = UIColor(named: "shadow") ?? UIColor.white
         static let selected = UIColor(named: "selected") ?? UIColor.fromHexString("f4f4f4")
         
         struct separator {
             static let dark = UIColor(named: "separator.dark") ?? UIColor.fromHexString("c8c8c8")
+            static let light = UIColor(named: "separator.light") ?? UIColor.fromHexString("e8e8e8")
         }
+        
         
         static let lightGrayBackground = UIColor.fromHexString("f4f4f4").withAlphaComponent(0.5)
         
         
-        static let whiteBackgroundAlpha = color.content.withAlphaComponent(0.96)
+        static let contentBackgroundAlpha = color.content.withAlphaComponent(0.96)
         
         static let red = UIColor.fromHexString("fa605c")
         static let darkRed = UIColor.fromHexString("fa605c")

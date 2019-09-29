@@ -97,20 +97,36 @@ class ShareViewController: BaseViewController {
     }
     
     func shareDidSelected(_ data: ShareButtonDataItem) {
+        beforeShare()
+        Utils.setTimeout(0) {
+            self.share(data)
+            self.afterShare()
+        }
+    }
+    
+    func share(_ data: ShareButtonDataItem) {
         let image = getShareImage()
         if data.target == .More {
             shareMore(image: image!)
         } else if data.target == .Download {
             UIImageWriteToSavedPhotosAlbum(image!, self, #selector(imageDidSave(_:didFinishSavingWithError:contextInfo:)), nil)
         }
-        Share.share(target: data.target, title: shareTitle, image: image, desc: shareDescription) { completed -> Void in
+        Share.share(target: data.target, title: shareTitle, image: image, desc: shareDescription) { (completed, message) -> Void in
             if completed {
-                self.toast(message: "分享成功")
+                self.toast(message: message ?? "分享成功")
                 self.goBack()
             } else {
-                self.toast(message: "分享失败", type: .error)
+                self.toast(message: message ?? "分享失败", type: .error)
             }
         }
+    }
+    
+    func beforeShare() {
+        
+    }
+    
+    func afterShare() {
+        
     }
     
     func getShareImage() -> UIImage? {
@@ -119,6 +135,7 @@ class ShareViewController: BaseViewController {
         contentView.drawHierarchy(in: bounds, afterScreenUpdates: false)
         let image = UIGraphicsGetImageFromCurrentImageContext()
         UIGraphicsEndImageContext()
+        
         return image
     }
     

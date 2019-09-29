@@ -31,7 +31,6 @@ class SettingViewController: BaseViewController {
             cellTypes.removeLast()
         }
         
-        view.backgroundColor = UIColor.white
         navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "设置")
         backButton = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
         
@@ -167,7 +166,8 @@ extension SettingViewController: UITableViewDataSource, UITableViewDelegate {
             }
         case "about":
             let controller = WebViewController()
-            controller.url = Config.host + "page/about?version=" + Config.version
+            let mode = traitCollection.userInterfaceStyle == .dark ? "dark" : "light"
+            controller.url = Config.host + "page/about?version=" + Config.version + "&mode=" + mode
             navigationController?.pushViewController(controller, animated: true)
         case "evaluate":
             MainService.gotoAppStore()

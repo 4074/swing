@@ -43,20 +43,20 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
         super.viewDidLoad()
         navigationController?.interactivePopGestureRecognizer?.delegate = self
         initView()
-        loadData()
+        listen()
+//        loadData()
     }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        listen()
         renderHeader()
         loadData()
     }
     
-    override func viewDidDisappear(_ animated: Bool) {
-        super.viewDidDisappear(animated)
-        unlisten()
-    }
+//    override func viewDidDisappear(_ animated: Bool) {
+//        super.viewDidDisappear(animated)
+//        unlisten()
+//    }
     
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         if(navigationController!.viewControllers.count > 1){
@@ -71,6 +71,7 @@ class MineViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     @objc func handleLoginSuccess() {
         tableView.reloadData()
+        loadData()
     }
     
     func initView() {

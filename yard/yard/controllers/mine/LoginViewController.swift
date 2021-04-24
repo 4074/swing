@@ -358,13 +358,10 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
         case let passwordCredential as ASPasswordCredential:
         
             // Sign in using an existing iCloud Keychain credential.
-            let username = passwordCredential.user
-            let password = passwordCredential.password
-            
-            // For the purpose of this demo app, show the password credential as an alert.
-            DispatchQueue.main.async {
-//                self.showPasswordCredentialAlert(username: username, password: password)
-            }
+            var data = [String: String]()
+            data["uid"] = passwordCredential.user
+//            let password = passwordCredential.password
+            self.loginWithSocial(type: "Apple", data: data)
             
         default:
             break

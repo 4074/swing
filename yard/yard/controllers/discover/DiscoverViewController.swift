@@ -219,9 +219,19 @@ class DiscoverViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     @objc
     func create() {
-        let controller = EditorViewController()
-        controller.didCreate = handleDidCreate
-        present(controller, animated: true, completion: nil)
+        if let _ = AuthServive.user {
+            let controller = EditorViewController()
+            controller.didCreate = handleDidCreate
+            present(controller, animated: true, completion: nil)
+        } else {
+            let controller = LoginViewController()
+            controller.didDisappear = { b in
+                if b {
+                    self.create()
+                }
+            }
+            LoginViewController.present(parent: self, controller: controller)
+        }
     }
     
     func handleDidCreate(_ post: PostItem) {

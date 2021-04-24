@@ -17,6 +17,7 @@ enum ShareTarget: String {
     case Weibo = "Weibo"
     case Download = "Download"
     case More = "More"
+    case Apple = "Apple"
 }
 
 class Share {

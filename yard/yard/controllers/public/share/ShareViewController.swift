@@ -98,9 +98,11 @@ class ShareViewController: BaseViewController {
     
     func shareDidSelected(_ data: ShareButtonDataItem) {
         beforeShare()
-        Utils.setTimeout(0) {
+        Utils.setTimeout(0.05) {
             self.share(data)
-            self.afterShare()
+            Utils.setTimeout(0.05) {
+                self.afterShare()
+            }
         }
     }
     

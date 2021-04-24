@@ -18,4 +18,8 @@ struct NotificationName {
         static let remove = NSNotification.Name("post.remove")
         static let like = NSNotification.Name("post.like")
     }
+    
+    struct pickup {
+        static let pass = NSNotification.Name("pickup.pass")
+    }
 }

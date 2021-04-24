@@ -94,6 +94,8 @@ class DiscoverPickupMatchViewController: BaseViewController {
             }) {
                 PickupService.Store.matches[index].got = true
                 self.dataSource?.got = true
+                NotificationCenter.default.post(name: NotificationName.pickup.pass, object: nil)
+                _ = PickupService.passPickupMatch(uid: self.user.id, index: index + 1)
             }
             
             var second: Int?
@@ -110,7 +112,6 @@ class DiscoverPickupMatchViewController: BaseViewController {
     }
     
     func nextMatch() {
-        _ = PickupService.passPickupMatch(uid: user.id, index: matchIndex)
         matchIndex += 1
         navigationBar.topItem?.title = "第\(matchIndex)关"
         loadData()

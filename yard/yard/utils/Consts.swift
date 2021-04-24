@@ -24,6 +24,8 @@ class Consts {
         49
     )
     
+    static var isSimulator = false
+    
     static func setup() {
         height = (
             DeviceInfo.isIphoneX ? 44 : 20,
@@ -32,6 +34,12 @@ class Consts {
             DeviceInfo.isIphoneX ? 30 : 0,
             DeviceInfo.isIphoneX ? 83 : 49
         )
+        
+        #if targetEnvironment(simulator)
+            isSimulator = true
+        #else
+          // your real device code
+        #endif
     }
     
 }

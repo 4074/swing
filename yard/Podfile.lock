@@ -126,7 +126,7 @@ DEPENDENCIES:
   - ZLSwipeableViewSwift (from `https://github.com/zhxnlai/ZLSwipeableViewSwift`)
 
 SPEC REPOS:
-  https://github.com/cocoapods/specs.git:
+  https://github.com/CocoaPods/Specs.git:
     - ActiveLabel
     - Alamofire
     - Bugly
@@ -248,4 +248,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 8cfb2346b511ca0501050aa5e18497e4d3ee5622
 
-COCOAPODS: 1.7.5
+COCOAPODS: 1.10.1

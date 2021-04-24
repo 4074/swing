@@ -98,11 +98,13 @@ class PickupService {
         imageView.image = image
         imageView.layer.masksToBounds = true
         
-        let visualEffectView = VisualEffectView(frame: view.bounds)
+        let visualEffectView = UIVisualEffectView(frame: view.bounds)
         
-        visualEffectView.colorTint = Theme.color.black
-        visualEffectView.colorTintAlpha = 0.1
-        visualEffectView.blurRadius = 20
+//        visualEffectView.colorTint = Theme.color.black
+//        visualEffectView.colorTintAlpha = 0.1
+//        visualEffectView.blurRadius = 20
+        visualEffectView.effect = UIBlurEffect(style: .light)
+//        visualEffectView.alpha = 0.9
         view.addSubview(visualEffectView)
     }
 }

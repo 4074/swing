@@ -316,10 +316,9 @@ class PickupMatchDoneView: UIView {
         contentView.layer.shadowOpacity = 0.2
         contentView.layer.shadowOffset = CGSize(width: 0, height: 2)
         
-        let visualEffectView = VisualEffectView(frame: bounds)
-//        visualEffectView.colorTint = Theme.color.black
-//        visualEffectView.colorTintAlpha = 0.1
-        visualEffectView.blurRadius = 8
+        let visualEffectView = UIVisualEffectView(frame: bounds)
+        visualEffectView.effect = UIBlurEffect(style: .dark)
+        visualEffectView.alpha = 0.6
         contentView.addSubview(visualEffectView)
         visualEffectView.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()

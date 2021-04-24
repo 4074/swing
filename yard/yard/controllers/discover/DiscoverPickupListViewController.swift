@@ -18,6 +18,8 @@ class DiscoverPickupListViewController: BaseViewController {
         super.viewDidLoad()
         initView()
         loadData()
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(handlePass), name: NotificationName.pickup.pass, object: nil)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -67,6 +69,11 @@ class DiscoverPickupListViewController: BaseViewController {
         }
         e.plate.isHidden = true
         e.label.textColor = DiscoverPickupListViewController.textColor
+    }
+    
+    @objc
+    func handlePass() {
+        renderView()
     }
     
     func loadData() {

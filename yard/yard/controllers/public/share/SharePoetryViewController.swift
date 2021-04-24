@@ -60,7 +60,7 @@ class SharePoetryViewController: ShareViewController {
             make.top.equalTo(avatarView.snp.bottom).offset(16)
             make.height.equalTo(20)
         }
-        descLabel.font = Theme.font.thin.withSize(14)
+        descLabel.font = Theme.font.text.withSize(14)
         descLabel.textColor = Theme.textColor.b2
         if isHead {
             descLabel.text = "生成了一首藏头诗"
@@ -124,8 +124,8 @@ class SharePoetryViewController: ShareViewController {
             make.top.equalTo(cardView.snp.bottom).offset(32)
             make.height.equalTo(20)
         }
-        slonganLabel.font = Theme.font.thin.withSize(14)
-        slonganLabel.textColor = Theme.textColor.b2
+        slonganLabel.font = Theme.font.text.withSize(12)
+        slonganLabel.textColor = Theme.textColor.b3
         slonganLabel.text = "读诗词 · 见众生"
         
         contentHeight += 32 + 20 + 32

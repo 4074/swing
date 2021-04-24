@@ -9,8 +9,9 @@
 import UIKit
 import ExtensionKit
 import OpenShare
+import AuthenticationServices
 
-class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
+class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
     
     var titleLabel: UILabel!
     var tipsTextView: UITextView!
@@ -109,6 +110,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         backButton.action = #selector(self.goBack)
         
         initLoginBox()
+//        renderAppleLoginButton()
         renderForMode()
     }
     
@@ -306,6 +308,90 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
     }
     
+//    func renderAppleLoginButton() {
+//        let rect = CGRect(x: 0, y: 0, width: 160, height: 44)
+//        let appleLoginButton = ASAuthorizationAppleIDButton(type: .signIn, style: .whiteOutline)
+//        view.addSubview(appleLoginButton)
+//        appleLoginButton.snp.makeConstraints { (make) in
+//            make.top.equalTo(socialLoginView.snp.top).offset(-144)
+//            make.centerX.equalToSuperview()
+//            make.width.equalTo(rect.width)
+//            make.height.equalTo(rect.height)
+//        }
+//        appleLoginButton.addTarget(self, action: #selector(handleAppleLogin(sender:)), for: .touchUpInside)
+//    }
+    
+    func handleAppleLogin() {
+        let appleIDProvider = ASAuthorizationAppleIDProvider()
+        let request = appleIDProvider.createRequest()
+        request.requestedScopes = [.fullName, .email]
+        
+        let authorizationController = ASAuthorizationController(authorizationRequests: [request])
+        authorizationController.delegate = self
+        authorizationController.presentationContextProvider = self
+        authorizationController.performRequests()
+    }
+    
+    func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+        return self.view.window!
+    }
+    
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
+        switch authorization.credential {
+        case let appleIDCredential as ASAuthorizationAppleIDCredential:
+            
+            // Create an account in your system.
+            var data = [String: String]()
+            data["uid"] = appleIDCredential.user
+            if let fullName = appleIDCredential.fullName {
+                data["username"] = fullName.givenName
+            }
+            if let email = appleIDCredential.email {
+                data["email"] = email
+            }
+            if let token = String.init(data: appleIDCredential.identityToken ?? Data(), encoding: .utf8) {
+                data["token"] = token
+            }
+            
+            self.loginWithSocial(type: "Apple", data: data)
+        
+        case let passwordCredential as ASPasswordCredential:
+        
+            // Sign in using an existing iCloud Keychain credential.
+            let username = passwordCredential.user
+            let password = passwordCredential.password
+            
+            // For the purpose of this demo app, show the password credential as an alert.
+            DispatchQueue.main.async {
+//                self.showPasswordCredentialAlert(username: username, password: password)
+            }
+            
+        default:
+            break
+        }
+    }
+    
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+        var errorStr : String?
+        switch (error as NSError).code {
+            case ASAuthorizationError.canceled.rawValue :
+                errorStr = "用户取消了授权请求"
+            case ASAuthorizationError.failed.rawValue :
+                errorStr = "授权请求失败"
+            case ASAuthorizationError.invalidResponse.rawValue :
+                errorStr = "授权请求无响应"
+            case ASAuthorizationError.notHandled.rawValue :
+                errorStr = "未能处理授权请求"
+            case ASAuthorizationError.unknown.rawValue :
+                errorStr = "授权请求失败原因未知"
+        default:
+            break
+        }
+        if let str = errorStr {
+             print(str)
+        }
+    }
+    
     func styleTextField(_ textField: UITextField) {
         textField.layer.addBorder(Theme.color.separator.dark, edge: .bottom)
         textField.clipsToBounds = true
@@ -419,7 +505,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func login(username: String, password: String) {
         view.showLoadingView()
-        _ = AuthServive.login(username: username, password: password).map{ user -> Void in
+        AuthServive.login(username: username, password: password).map{ user -> Void in
             self.handleLoginSuccess(user: user)
             }.catch({ (error) in
                 self.toast(message: error.localizedDescription, type: .error)
@@ -475,12 +561,14 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
             } else {
                 self.toast(message: "未安装微博，请使用其他方式", type: .error)
             }
+        } else if target == .Apple {
+            self.handleAppleLogin()
         }
     }
     
     func loginWithSocial(type: String, data: [String: String]) {
         view.showLoadingView()
-        _ = AuthServive.loginWithSocial(type: type, data: data).map{ user -> Void in
+        AuthServive.loginWithSocial(type: type, data: data).map{ user -> Void in
             self.handleLoginSuccess(user: user)
             }.catch({ (error) in
                 self.toast(message: error.localizedDescription, type: .error)
@@ -518,7 +606,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func register(mobile: String, code: String) {
         view.showLoadingView()
-        _ = AuthServive.register(mobile: mobile, code: code).map{ user -> Void in
+        AuthServive.register(mobile: mobile, code: code).map{ user -> Void in
             self.handleLoginSuccess(user: user)
             }.catch({ (error) in
                 self.toast(message: error.localizedDescription, type: .error)
@@ -711,8 +799,7 @@ class VerifyCodeView: UIView {
 class SocialLoginView: UIView {
     
     var items = [
-        ShareButtonDataItem(title: "微博", target: .Weibo, color: Theme.color.red, image: UIImage(named: "weibo_128")),
-        ShareButtonDataItem(title: "QQ", target: .QQ, color: Theme.color.blue, image: UIImage(named: "qq_128"))
+        ShareButtonDataItem(title: "Apple", target: .Apple, color: Theme.color.blackWithTheme, image: UIImage(systemName: "apple"))
     ]
     var buttons: [UIButton] = []
     var titleLabel: UILabel!
@@ -722,6 +809,15 @@ class SocialLoginView: UIView {
     
     override init(frame: CGRect) {
         super.init(frame: frame)
+        
+        if OpenShare.isQQInstalled() {
+            items.insert(ShareButtonDataItem(title: "QQ", target: .QQ, color: Theme.color.blue, image: UIImage(named: "qq_128")), at: 0)
+        }
+        
+        if OpenShare.isWeiboInstalled() {
+            items.insert(ShareButtonDataItem(title: "微博", target: .Weibo, color: Theme.color.red, image: UIImage(named: "weibo_128")), at: 0)
+        }
+        
         initView()
     }
     
@@ -731,27 +827,37 @@ class SocialLoginView: UIView {
     
     func initView() {
         for (index, item) in items.enumerated() {
+
             let button = UIButton()
             addSubview(button)
             button.snp.makeConstraints { (make) in
                 make.bottom.equalToSuperview()
                 make.width.equalTo(buttonSize.width)
                 make.height.equalTo(buttonSize.height)
-                if index == 0 {
+                if (
+                    items.count == 1 && index == 0 || items.count == 3 && index == 1
+                ) {
+                    make.centerX.equalToSuperview()
+                } else if index == 0 {
                     make.leading.equalToSuperview()
-                } else if index == items.count - 1 {
-                    make.trailing.equalToSuperview()
                 } else {
-                    make.centerX.equalToSuperview().multipliedBy(Double(index) / Double(items.count - 1))
+                    make.trailing.equalToSuperview()
                 }
             }
             
-            button.layer.opacity = 0.8
             button.backgroundColor = item.color
             button.setCornerRadius(buttonSize.width / 2)
             button.tag = index
             button.addTarget(self, action: #selector(handle(sender:)), for: .touchUpInside)
-            setButtonImage(button: button, item: item)
+            
+            if (item.target == .Apple) {
+                button.setTitle("", for: .normal)
+                button.setFont(28)
+                button.setTextColor(Theme.color.whiteWithTheme)
+            } else {
+//                button.layer.opacity = 0.8
+                setButtonImage(button: button, item: item)
+            }
             
             buttons.append(button)
         }

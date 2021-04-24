@@ -17,6 +17,8 @@ class Theme {
         static let barTint = UIColor.fromHexString("e02829")
         static let white = UIColor.white
         static let black = UIColor.black
+        static let whiteWithTheme = UIColor(named: "white") ?? UIColor.white
+        static let blackWithTheme = UIColor(named: "black") ?? UIColor.black
         static let toastBackground = Theme.color.black.withAlphaComponent(0.8)
         static let darkBorder = UIColor.fromHexString("c8c8c8")
         static let grayBorder = UIColor.fromHexString("e8e8e8")

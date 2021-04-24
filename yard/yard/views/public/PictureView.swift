@@ -102,7 +102,7 @@ class PictureView: UIView {
                 return nil
             }
             let r = JXPhotoBrowserZoomTransitioning.resRect(oriRes: cell.imageView!, to: view)
-            return CGRect(x: r.minX, y: r.minY, width: r.width, height: r.width)
+            return CGRect(x: r.minX, y: r.minY, width: r.width, height: self.data.count == 1 ? r.height : r.width)
         }
         
         dataSource.registerCell(for: collectionView)

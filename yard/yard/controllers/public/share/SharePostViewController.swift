@@ -130,6 +130,7 @@ class SharePostViewController: ShareViewController {
                     make.width.equalTo(imageView.frame.width)
                 }
                 imageView.contentMode = .scaleAspectFill
+                imageView.clipsToBounds = true
                 Shaper.setImage(imageView: imageView, url: image)
             }
             

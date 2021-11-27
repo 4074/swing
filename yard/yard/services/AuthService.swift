@@ -113,15 +113,15 @@ class AuthServive {
     }
     
     static func getSelfText(u: User) -> String {
-        guard let user = self.user else {
-            return ""
+        if let user = self.user, user.id == u.id {
+            return "我"
         }
-        return user.id == u.id ? "我" : (u.sex == "女" ? "她" : "他")
+        return u.sex == "女" ? "她" : "他"
     }
     
     static func getSelfText(id: Int) -> String {
         guard let user = self.user else {
-            return ""
+            return "他"
         }
         return user.id == id ? "我" : "他"
     }

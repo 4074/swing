@@ -63,7 +63,7 @@ class UserViewController: BaseViewController {
         Shaper.setNavigationBarClear(navigationBar)
         backButton?.tintColor = Theme.color.white
         
-        var userHeight: CGFloat = user.type == "publisher" ? 220 : 296
+        let userHeight: CGFloat = user.type == "publisher" ? 220 : 296
         let userTopHeight = userHeight + offsetYFit
         userTopView = UserTopView(frame: CGRect(x: 0, y: Consts.height.navigationBar - userTopHeight, width: view.frame.width, height: userTopHeight))
         view.addSubview(userTopView)
@@ -217,7 +217,7 @@ class UserViewController: BaseViewController {
         tabControl.spacing = 0
         tabControl.itemWidth = view.frame.width / 3
         tabControl.font = Theme.font.text.withSize(14)
-        tabControl.items = ["\(selfText)的动态", "最近阅读", "\(selfText)的诗单"]
+        tabControl.items = ["最近阅读", "\(selfText)的动态", "\(selfText)的诗单"]
         tabControl.renderLine(color: Theme.color.separator.dark)
         tabControl.setFont(Theme.font.text.withSize(14))
         tabControl.addTarget(self, action: #selector(self.handleSummarySegmentedChange(sender:)), for: .valueChanged)
@@ -330,8 +330,8 @@ class UserViewController: BaseViewController {
             ("关注\(selfText)的", String(dataSource.follow.to), goFollowList)
         ])
         
-        tabControl.items = ["\(selfText)的动态", "最近阅读", "\(selfText)的诗单"]
-        headerTabControl?.items = ["\(selfText)的动态", "最近阅读", "\(selfText)的诗单"]
+        tabControl.items = ["最近阅读", "\(selfText)的动态", "\(selfText)的诗单"]
+        headerTabControl?.items = ["最近阅读", "\(selfText)的动态", "\(selfText)的诗单"]
          
         renderFollowButton()
         
@@ -349,6 +349,7 @@ class UserViewController: BaseViewController {
         }
         self.poetry = poetry
         self.favorite = dataSource.favorite
+        tableView.reloadData()
     }
     
     func goFollowList(index: Int) {
@@ -530,9 +531,9 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         var count = 0
-        if modeIndex == 0 {
+        if modeIndex == 1 {
             count = posts.count
-        } else if modeIndex == 1 {
+        } else if modeIndex == 0 {
             count = poetry.count
         } else {
             count = favorite.count
@@ -548,7 +549,7 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if modeIndex == 0 {
+        if modeIndex == 1 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "Post", for: indexPath) as! PostTableViewCell
             let item = posts[indexPath.row]
             
@@ -562,7 +563,7 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
             cell.actionView.didSelected = actionDidSelect
             
             return cell
-        } else if modeIndex == 1 {
+        } else if modeIndex == 0 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "Poetry", for: indexPath) as! WikiPoetryTableViewCell
             let item = poetry[indexPath.row]
             cell.hasBottomSeparator = indexPath.row < poetry.count - 1
@@ -581,9 +582,9 @@ extension UserViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        if modeIndex == 0 {
+        if modeIndex == 1 {
             goPostViewController(posts[indexPath.row])
-        } else if modeIndex == 1 {
+        } else if modeIndex == 0 {
             let item = poetry[indexPath.row]
             let controller = WikiPoetryDetailViewController()
             controller.poetry = item

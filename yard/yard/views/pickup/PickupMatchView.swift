@@ -7,7 +7,7 @@
 //
 
 import UIKit
-import VisualEffectView
+//import VisualEffectView
 
 class PickupMatchView: UIView {
 

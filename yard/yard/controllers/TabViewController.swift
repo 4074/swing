@@ -131,20 +131,24 @@ public extension UITabBarController {
         if index >= tabBar.subviews.count {
             return
         }
-        
+
         let tag = index + 999
-        
+
         removeDotAtTabBarItemIndex(index: index)
         let dotDiameter = radius * 2
         let xOffsetBase = CGFloat(21)
         let yOffsetBase = CGFloat(3)
-        
+
         if text == nil {
             let dot = UIView(frame: CGRect(x: xOffsetBase + xOffset, y: yOffsetBase + yOffset, width: dotDiameter, height: dotDiameter))
             dot.tag = tag
             dot.backgroundColor = color
             dot.layer.cornerRadius = radius
-            tabBar.subviews[index].subviews.first?.insertSubview(dot, at: 1)
+            for sub in tabBar.subviews[index].subviews {
+                if (String(describing: sub).hasPrefix("<UITabBarSwappableImageView")) {
+                    sub.insertSubview(dot, at: 1)
+                }
+            }
         } else {
             let label = UILabel(frame: CGRect(x: xOffsetBase + xOffset, y: yOffsetBase + yOffset, width: dotDiameter, height: dotDiameter))
             label.tag = tag
@@ -152,7 +156,11 @@ public extension UITabBarController {
             label.adjustsFontSizeToFitWidth = true
             label.minimumScaleFactor = 0.3
             label.text = text!
-            tabBar.subviews[index].subviews.first?.insertSubview(label, at: 1)
+            for sub in tabBar.subviews[index].subviews {
+                if (String(describing: sub).hasPrefix("<UITabBarSwappableImageView")) {
+                    sub.insertSubview(label, at: 1)
+                }
+            }
         }
     }
     
@@ -161,9 +169,12 @@ public extension UITabBarController {
             return
         }
         let tag = index + 999
-        if let subviews = tabBar.subviews[index].subviews.first?.subviews {
-            for subview in subviews where subview.tag == tag {
-                subview.removeFromSuperview()
+        for sub in tabBar.subviews[index].subviews {
+            print(String(describing: sub))
+            if (String(describing: sub).hasPrefix("<UITabBarSwappableImageView")) {
+                for subview in sub.subviews where subview.tag == tag {
+                    subview.removeFromSuperview()
+                }
             }
         }
     }

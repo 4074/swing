@@ -41,7 +41,7 @@ class MineFollowViewController: BaseViewController {
         view.addSubview(tabControl)
         tabControl.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
-            make.top.equalToSuperview().offset(20)
+            make.top.equalToSuperview().offset(Consts.height.statusBar)
             make.width.equalTo(200)
             make.height.equalTo(36)
         }

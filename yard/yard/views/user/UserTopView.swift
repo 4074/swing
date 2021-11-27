@@ -30,7 +30,7 @@ class UserTopView: UIView {
         
         let userBlackView = UIView(frame: userBackgroundView.frame)
         addSubview(userBlackView)
-        userBlackView.backgroundColor = Theme.color.content
+        userBlackView.backgroundColor = Theme.color.black.withAlphaComponent(0.4)
 
         if let url = URL(string: user.cover) {
             userBackgroundView.hnk_setImageFromURL(url, placeholder: nil, format: nil, failure: { (_) in

@@ -11,6 +11,7 @@ import Photos
 import DKImagePickerController
 import ExtensionKit
 import JXPhotoBrowser
+import ZLPhotoBrowser
 
 class EditorViewController: BaseViewController {
     
@@ -136,7 +137,7 @@ class EditorViewController: BaseViewController {
     
     @objc func handleDoneButton() {
         let content = textView.text ?? ""
-        if content != "" || !imageUrls.isEmpty {
+        if content != "" || !images.isEmpty {
             createPost(content, images: imageUrls, poetry: poetry)
         } else {
             toast(message: "说点什么吧...", type: .warn)
@@ -168,34 +169,25 @@ class EditorViewController: BaseViewController {
         
         view.showLoadingView()
         _ = PostService.createPost(uid: user.id, content: content, images: images, imageSizes: imageSizes, poetry: poetry).map{ result -> Void in
-            self.uploadImage(id: result.id, urls: self.imageUrls)
+            self.uploadImage(id: result.id, images: self.images)
         }.catch{ error in
             self.view.hideLoadingView()
             self.toast(error: error)
         }
     }
     
-    func uploadImage(id: Int, urls: [URL]) {
+    func uploadImage(id: Int, images: [UIImage]) {
         DispatchQueue(label: "name.4074.poetry.editor.image.upload").async {
-            var images = [RequestUploadFileItem]()
-            for url in urls {
-                do {
-                    let d = try Data(contentsOf: url)
-                    if let image = UIImage(data: d) {
-                        images.append(
-                            RequestUploadFileItem.fromImage(image: image)
-                        )
-                    }
-                } catch {
-                    print(error)
-                    self.toast(message: "找不到图片，换一张试试", type: .error)
-                    self.view.hideLoadingView()
-                }
+            var files = [RequestUploadFileItem]()
+            for image in images {
+                files.append(
+                    RequestUploadFileItem.fromImage(image: image)
+                )
             }
             
             // upload
             DispatchQueue.main.async {
-                PostService.uploadImage(id: id, images: images).map{ result -> Void in
+                PostService.uploadImage(id: id, images: files).map{ result -> Void in
                     self.didCreate?(result)
                     self.dismiss(animated: true, completion: nil)
                     }.catch{ error in
@@ -208,37 +200,60 @@ class EditorViewController: BaseViewController {
     }
     
     func presentImagePicker() {
-        let imagePicker = DKImagePickerController()
-        imagePicker.navigationBar.setBackgroundImage(UIImage(), for: .default)
-        imagePicker.navigationBar.shadowImage = UIImage()
-        imagePicker.view.backgroundColor = .white
-        let config = DKImageAssetExporterConfiguration()
-        imagePicker.maxSelectableCount = imageMaximum - imageUrls.count
-        imagePicker.exporter = DKImageAssetExporter(configuration: config)
-        imagePicker.didSelectAssets = {(assets: [DKAsset]) in
-            imagePicker.exporter?.exportAssetsAsynchronously(assets: assets, completion: { (result) in
-                for a in assets {
-                    a.fetchOriginalImage(completeBlock: { (image, info) in
-                        if let im = image {
-                            self.images.append(im)
-                            self.imageSizes.append(im.size)
-                        }
-                    })
-                    if let url = a.localTemporaryPath {
-                        self.imageUrls.append(URL(string: url.absoluteString)!)
-                        if self.imageUrls.count >= self.imageMaximum {
-                            break
-                        }
-                    }
-                }
-                self.collectionView.reloadData()
-                self.collectionView.snp.updateConstraints({ (make) in
-                    let row = max(ceil(CGFloat(self.imageUrls.count) / 4), 1)
-                    make.height.equalTo(self.collectionViewLayout.itemSize.height * row + self.collectionViewLayout.minimumLineSpacing * (row - 1))
-                })
-            })
+        let ps = ZLPhotoPreviewSheet()
+        ps.selectImageBlock = { [self] (images, assets, isOriginal) in
+            for image in images {
+                self.images.append(image)
+                self.imageSizes.append(image.size)
+           }
+           self.collectionView.reloadData()
+           self.collectionView.snp.updateConstraints({ (make) in
+               let row = max(ceil(CGFloat(min(self.images.count + 1, 9)) / 3), 1)
+               make.height.equalTo(self.collectionViewLayout.itemSize.height * row + self.collectionViewLayout.minimumLineSpacing * (row - 1))
+           })
+            // TODO: read image url
+//            for asset in assets {
+//                asset.getURL { url in
+//                    if let u = url {
+//                        self.imageUrls.append(u)
+//                    }
+//                }
+//            }
+        
         }
-        self.present(imagePicker, animated: true, completion: nil)
+        ps.showPhotoLibrary(sender: self)
+        
+//        let imagePicker = DKImagePickerController()
+//        imagePicker.navigationBar.setBackgroundImage(UIImage(), for: .default)
+//        imagePicker.navigationBar.shadowImage = UIImage()
+//        imagePicker.view.backgroundColor = .white
+//        let config = DKImageAssetExporterConfiguration()
+//        imagePicker.maxSelectableCount = imageMaximum - imageUrls.count
+//        imagePicker.exporter = DKImageAssetExporter(configuration: config)
+//        imagePicker.didSelectAssets = {(assets: [DKAsset]) in
+//            imagePicker.exporter?.exportAssetsAsynchronously(assets: assets, completion: { (result) in
+//                for a in assets {
+//                    a.fetchOriginalImage(completeBlock: { (image, info) in
+//                        if let im = image {
+//                            self.images.append(im)
+//                            self.imageSizes.append(im.size)
+//                        }
+//                    })
+//                    if let url = a.localTemporaryPath {
+//                        self.imageUrls.append(URL(string: url.absoluteString)!)
+//                        if self.imageUrls.count >= self.imageMaximum {
+//                            break
+//                        }
+//                    }
+//                }
+//                self.collectionView.reloadData()
+//                self.collectionView.snp.updateConstraints({ (make) in
+//                    let row = max(ceil(CGFloat(min(self.imageUrls.count + 1, 9)) / 3), 1)
+//                    make.height.equalTo(self.collectionViewLayout.itemSize.height * row + self.collectionViewLayout.minimumLineSpacing * (row - 1))
+//                })
+//            })
+//        }
+//        self.present(imagePicker, animated: true, completion: nil)
     }
     
     func presentImageBrowser(index: Int) {
@@ -268,15 +283,15 @@ extension EditorViewController: UITextViewDelegate {
 
 extension EditorViewController: UICollectionViewDataSource, UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return imageUrls.count + (imageUrls.count >= imageMaximum ? 0 : 1)
+        return images.count + (images.count >= imageMaximum ? 0 : 1)
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        if indexPath.row < imageUrls.count {
+        if indexPath.row < images.count {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Cell", for: indexPath) as! EditorCollectionViewImageCell
             cell.imageView.frame = CGRect(origin: .zero, size: self.collectionViewLayout.itemSize)
-            cell.imageView.image = nil
-            cell.imageView.hnk_setImageFromURL(imageUrls[indexPath.row])
+            cell.imageView.image = images[indexPath.row]
+//            cell.imageView.hnk_setImageFromURL(imageUrls[indexPath.row])
             return cell
         } else {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Empty", for: indexPath) as! EditorCollectionViewEmptyCell
@@ -286,7 +301,7 @@ extension EditorViewController: UICollectionViewDataSource, UICollectionViewDele
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        if indexPath.row == imageUrls.count {
+        if indexPath.row == images.count {
             presentImagePicker()
         } else {
             presentImageBrowser(index: indexPath.row)

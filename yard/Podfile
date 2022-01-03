@@ -1,4 +1,5 @@
 #source 'https://git.coding.net/hging/Specs.git'
+source 'https://github.com/CocoaPods/Specs.git'
 platform :ios, '10.3'
 use_frameworks!
 
@@ -30,6 +31,7 @@ def pods
     pod 'VisualEffectView'
     pod 'KMPlaceholderTextView'
     pod 'Bugly'
+    pod 'ZLPhotoBrowser'
 end
 
 target ‘yard’ do

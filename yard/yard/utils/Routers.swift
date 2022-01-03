@@ -11,7 +11,7 @@ import Alamofire
 
 enum PostRouter: URLRequestConvertible {
     
-    case list()
+    case list
     case create([String: Any])
     
     func asURLRequest() throws -> URLRequest {

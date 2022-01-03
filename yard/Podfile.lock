@@ -92,6 +92,9 @@ PODS:
   - YYWebImage (1.0.5):
     - YYCache
     - YYImage
+  - ZLPhotoBrowser (4.2.1):
+    - ZLPhotoBrowser/Core (= 4.2.1)
+  - ZLPhotoBrowser/Core (4.2.1)
   - ZLSwipeableViewSwift (0.0.8)
 
 DEPENDENCIES:
@@ -123,6 +126,7 @@ DEPENDENCIES:
   - URefresher (from `https://github.com/4074/URefresher.git`)
   - UToast (from `https://github.com/4074/UToast.git`)
   - VisualEffectView
+  - ZLPhotoBrowser
   - ZLSwipeableViewSwift (from `https://github.com/zhxnlai/ZLSwipeableViewSwift`)
 
 SPEC REPOS:
@@ -156,6 +160,8 @@ SPEC REPOS:
     - YYCache
     - YYImage
     - YYWebImage
+  trunk:
+    - ZLPhotoBrowser
 
 EXTERNAL SOURCES:
   DKImagePickerController:
@@ -244,8 +250,9 @@ SPEC CHECKSUMS:
   YYCache: 8105b6638f5e849296c71f331ff83891a4942952
   YYImage: 1e1b62a9997399593e4b9c4ecfbbabbf1d3f3b54
   YYWebImage: 5f7f36aee2ae293f016d418c7d6ba05c4863e928
+  ZLPhotoBrowser: 7507a7069f377be5d74e4ed25de2779c7770b39b
   ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
 
-PODFILE CHECKSUM: 8cfb2346b511ca0501050aa5e18497e4d3ee5622
+PODFILE CHECKSUM: 9d6bc61304a83dd6803e76432a5796e8f384b65c
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.11.2

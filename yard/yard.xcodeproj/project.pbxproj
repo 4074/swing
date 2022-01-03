@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		718C64CAF9B8D6C140786F3C /* Pods_yard.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA0FE9476CAD9C7189E2B830 /* Pods_yard.framework */; };
 		FB066263211B0A2B0043F136 /* MineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066262211B0A2B0043F136 /* MineService.swift */; };
 		FB066265211BE13B0043F136 /* FavoriteListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066264211BE13B0043F136 /* FavoriteListViewController.swift */; };
 		FB066267211C14DF0043F136 /* FavoriteListTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB066266211C14DF0043F136 /* FavoriteListTableView.swift */; };
@@ -84,6 +83,8 @@
 		FB6B2B932146168A0029EC4C /* IndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6B2B922146168A0029EC4C /* IndicatorView.swift */; };
 		FB6C3597214E64FF00D69FBF /* SelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6C3596214E64FF00D69FBF /* SelectViewController.swift */; };
 		FB6C3599214E968B00D69FBF /* MineEditUsernameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6C3598214E968B00D69FBF /* MineEditUsernameViewController.swift */; };
+		FB7309382782DDF4004F94D2 /* Pods_yard.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA0FE9476CAD9C7189E2B830 /* Pods_yard.framework */; };
+		FB73093C2782E7A3004F94D2 /* Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB73093B2782E7A3004F94D2 /* Ex.swift */; };
 		FB790F19214A5E1D006872B4 /* MineEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB790F18214A5E1D006872B4 /* MineEditViewController.swift */; };
 		FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */; };
 		FB7FDFE220690C8600DFB6A0 /* Discover.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE120690C8600DFB6A0 /* Discover.swift */; };
@@ -250,6 +251,7 @@
 		FB6B2B922146168A0029EC4C /* IndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorView.swift; sourceTree = "<group>"; };
 		FB6C3596214E64FF00D69FBF /* SelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectViewController.swift; sourceTree = "<group>"; };
 		FB6C3598214E968B00D69FBF /* MineEditUsernameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineEditUsernameViewController.swift; sourceTree = "<group>"; };
+		FB73093B2782E7A3004F94D2 /* Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ex.swift; sourceTree = "<group>"; };
 		FB790F18214A5E1D006872B4 /* MineEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineEditViewController.swift; sourceTree = "<group>"; };
 		FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverHeadPoetryViewController.swift; sourceTree = "<group>"; };
 		FB7FDFE120690C8600DFB6A0 /* Discover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Discover.swift; sourceTree = "<group>"; };
@@ -338,8 +340,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FB7309382782DDF4004F94D2 /* Pods_yard.framework in Frameworks */,
 				FBFC300D2632A86F002B0C02 /* AuthenticationServices.framework in Frameworks */,
-				718C64CAF9B8D6C140786F3C /* Pods_yard.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -477,6 +479,7 @@
 				FB458A2B20492D6B001B769E /* Utils.swift */,
 				FBF161452089C0E100F7F611 /* Store.swift */,
 				FB8E7F95211DBF1900D7CCCB /* Share.swift */,
+				FB73093B2782E7A3004F94D2 /* Ex.swift */,
 			);
 			path = utils;
 			sourceTree = "<group>";
@@ -930,6 +933,7 @@
 				"${BUILT_PRODUCTS_DIR}/YYCache/YYCache.framework",
 				"${BUILT_PRODUCTS_DIR}/YYImage/YYImage.framework",
 				"${BUILT_PRODUCTS_DIR}/YYWebImage/YYWebImage.framework",
+				"${BUILT_PRODUCTS_DIR}/ZLPhotoBrowser/ZLPhotoBrowser.framework",
 				"${BUILT_PRODUCTS_DIR}/ZLSwipeableViewSwift/ZLSwipeableViewSwift.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
@@ -970,6 +974,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYCache.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYImage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYWebImage.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ZLPhotoBrowser.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ZLSwipeableViewSwift.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1052,6 +1057,7 @@
 				FB0D3A9921D100BC00E38671 /* FeedbackViewController.swift in Sources */,
 				FBBAFEED2138243600E7362E /* DiscoverPostViewController.swift in Sources */,
 				FB7FDFE420690E9D00DFB6A0 /* FlatSelector.swift in Sources */,
+				FB73093C2782E7A3004F94D2 /* Ex.swift in Sources */,
 				FBFA20A92153BEA200741741 /* CitySelectViewController.swift in Sources */,
 				FB8F545721C7D3B60015324E /* HomeCardHotPostView.swift in Sources */,
 				FB6393B2207F847000511361 /* DiscoverPickupMatchViewController.swift in Sources */,
@@ -1282,7 +1288,7 @@
 				PRODUCT_NAME = yard;
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -1305,7 +1311,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = name.4074.poetry;
 				PRODUCT_NAME = yard;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;

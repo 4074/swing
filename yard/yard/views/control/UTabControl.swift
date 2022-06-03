@@ -179,8 +179,6 @@ class UTabControl: UIControl {
         let itemWidth = getItemWidth(0)
         let left = x, right = x + itemWidth
         
-        let c = colors.normal.toHexString()
-        
         for (index, item) in itemLabels.enumerated() {
             guard let label = item else {
                 continue

@@ -176,6 +176,17 @@ class Utils {
     static func isMobile(_ mobile: String) -> Bool {
         return Regex("^\\d{11}$").matches(mobile)
     }
+    
+    static func getTopController() -> UIViewController? {
+        let keyWindow = UIApplication.shared.windows.filter {$0.isKeyWindow}.first
+        if var topController = keyWindow?.rootViewController {
+            while let presentedViewController = topController.presentedViewController {
+                topController = presentedViewController
+            }
+            return topController
+        }
+        return nil
+    }
 }
 
 class TableViewSeparatorCell: UITableViewCell {
@@ -258,8 +269,8 @@ extension UIColor {
 
 
 extension String {
-    public func height(width: CGFloat, attributes: [NSAttributedString.Key: Any]) -> CGFloat {
-        let constraintRect = CGSize(width: width, height: .greatestFiniteMagnitude)
+    public func height(width: CGFloat, attributes: [NSAttributedString.Key: Any], maxHeight: CGFloat = 4000) -> CGFloat {
+        let constraintRect = CGSize(width: width, height: maxHeight)
         let boundingBox = self.boundingRect(with: constraintRect, options: .usesLineFragmentOrigin, attributes: attributes, context: nil)
         
         return ceil(boundingBox.height)

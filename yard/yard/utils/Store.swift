@@ -117,7 +117,7 @@ extension Store {
             }
             
             static func removeKeyword(_ keyword: String) {
-                if let index = keywords.index(of: keyword) {
+                if let index = keywords.firstIndex(of: keyword) {
                     keywords.remove(at: index)
                     saveKeyword()
                 }

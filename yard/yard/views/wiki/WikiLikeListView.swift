@@ -12,13 +12,21 @@ class WikiLikeListView: UIView {
 
     var iconLabel: UILabel!
     var imageWrapView: UIView!
-    var imageViews: [UIImageView] = []
+    var imageViews: [AvatarView] = []
     var countLabel: UILabel!
     
     var imageWidth: CGFloat = 24
     var imageSpacing: CGFloat = 4
     var dataSource: [UserLite] = []
     var height: CGFloat = 60
+    
+    var controller: UIViewController? {
+        didSet {
+            for av in imageViews {
+                av.controller = controller
+            }
+        }
+    }
 
     init(width: CGFloat, likes: [UserLite]) {
         super.init(frame: CGRect(x: 0, y: 0, width: width, height: height))
@@ -102,9 +110,9 @@ class WikiLikeListView: UIView {
             return
         }
         
-        let imageView = UIImageView(frame: CGRect(x: 0, y: 0, width: imageWidth, height: imageWidth))
-        imageWrapView.addSubview(imageView)
-        imageView.snp.makeConstraints { (make) in
+        let avatarView = AvatarView(frame: CGRect(x: 0, y: 0, width: imageWidth, height: imageWidth))
+        imageWrapView.addSubview(avatarView)
+        avatarView.snp.makeConstraints { (make) in
             make.centerY.equalToSuperview()
             make.width.equalTo(imageWidth)
             make.height.equalTo(imageWidth)
@@ -114,11 +122,26 @@ class WikiLikeListView: UIView {
                 make.leading.equalToSuperview()
             }
         }
-        imageView.layer.cornerRadius = imageWidth / 2
-        imageView.layer.masksToBounds = true
-        if let url = URL(string: like.avatar) {
-            imageView.hnk_setImageFromURL(url)
-        }
-        imageViews.append(imageView)
+        avatarView.render(data: like)
+        imageViews.append(avatarView)
+        
+//        let imageView = UIImageView(frame: CGRect(x: 0, y: 0, width: imageWidth, height: imageWidth))
+//        imageWrapView.addSubview(imageView)
+//        imageView.snp.makeConstraints { (make) in
+//            make.centerY.equalToSuperview()
+//            make.width.equalTo(imageWidth)
+//            make.height.equalTo(imageWidth)
+//            if let last = imageViews.last {
+//                make.leading.equalTo(last.snp.trailing).offset(imageSpacing)
+//            } else {
+//                make.leading.equalToSuperview()
+//            }
+//        }
+//        imageView.layer.cornerRadius = imageWidth / 2
+//        imageView.layer.masksToBounds = true
+//        if let url = URL(string: like.avatar) {
+//            imageView.hnk_setImageFromURL(url)
+//        }
+//        imageViews.append(imageView)
     }
 }

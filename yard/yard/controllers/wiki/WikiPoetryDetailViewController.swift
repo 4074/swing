@@ -172,6 +172,7 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         }
         
         likeListView = WikiLikeListView(width: view.frame.width - 32, likes: dataSource.info.likes)
+        likeListView.controller = self
         contentView.addSubview(likeListView)
         likeListView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(16)

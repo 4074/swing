@@ -136,6 +136,8 @@
 		FBEA0FED2085E7AB002E4F6A /* MineTableViewCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEA0FEC2085E7AB002E4F6A /* MineTableViewCells.swift */; };
 		FBEA0FEF20887990002E4F6A /* WikiSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEA0FEE20887990002E4F6A /* WikiSearchViewController.swift */; };
 		FBEA0FF1208881F3002E4F6A /* EmptyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEA0FF0208881F3002E4F6A /* EmptyView.swift */; };
+		FBEE41BB284A30C80030DE2D /* JXPhotoBrowserProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEE41BA284A30C70030DE2D /* JXPhotoBrowserProgressView.swift */; };
+		FBEE41BD284A32C60030DE2D /* LoadingImageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEE41BC284A32C60030DE2D /* LoadingImageCell.swift */; };
 		FBEEE567208A12D900F1A0BF /* HistoryTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEEE566208A12D900F1A0BF /* HistoryTableView.swift */; };
 		FBF161462089C0E100F7F611 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF161452089C0E100F7F611 /* Store.swift */; };
 		FBF16151208A102D00F7F611 /* Model.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = FBF1614F208A102D00F7F611 /* Model.xcdatamodeld */; };
@@ -303,6 +305,8 @@
 		FBEA0FEC2085E7AB002E4F6A /* MineTableViewCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineTableViewCells.swift; sourceTree = "<group>"; };
 		FBEA0FEE20887990002E4F6A /* WikiSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiSearchViewController.swift; sourceTree = "<group>"; };
 		FBEA0FF0208881F3002E4F6A /* EmptyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyView.swift; sourceTree = "<group>"; };
+		FBEE41BA284A30C70030DE2D /* JXPhotoBrowserProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JXPhotoBrowserProgressView.swift; sourceTree = "<group>"; };
+		FBEE41BC284A32C60030DE2D /* LoadingImageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingImageCell.swift; sourceTree = "<group>"; };
 		FBEEE566208A12D900F1A0BF /* HistoryTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryTableView.swift; sourceTree = "<group>"; };
 		FBF161452089C0E100F7F611 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		FBF16150208A102D00F7F611 /* Model.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Model.xcdatamodel; sourceTree = "<group>"; };
@@ -655,6 +659,8 @@
 				FBFA20B2215A549E00741741 /* TagsView.swift */,
 				FB4E1929216C587000A7DDBF /* BadgeLabel.swift */,
 				FB55591B2202EF1600B98111 /* LogoView.swift */,
+				FBEE41BA284A30C70030DE2D /* JXPhotoBrowserProgressView.swift */,
+				FBEE41BC284A32C60030DE2D /* LoadingImageCell.swift */,
 			);
 			path = public;
 			sourceTree = "<group>";
@@ -905,13 +911,11 @@
 				"${BUILT_PRODUCTS_DIR}/DKPhotoGallery/DKPhotoGallery.framework",
 				"${BUILT_PRODUCTS_DIR}/DeviceKit/DeviceKit.framework",
 				"${BUILT_PRODUCTS_DIR}/ExtensionKit/ExtensionKit.framework",
-				"${BUILT_PRODUCTS_DIR}/FLAnimatedImage/FLAnimatedImage.framework",
 				"${BUILT_PRODUCTS_DIR}/HXPhotoPicker/HXPhotoPicker.framework",
 				"${BUILT_PRODUCTS_DIR}/HanekeSwift/Haneke.framework",
 				"${BUILT_PRODUCTS_DIR}/IoniconsKit/IoniconsKit.framework",
 				"${BUILT_PRODUCTS_DIR}/JXPhotoBrowser/JXPhotoBrowser.framework",
 				"${BUILT_PRODUCTS_DIR}/KMPlaceholderTextView/KMPlaceholderTextView.framework",
-				"${BUILT_PRODUCTS_DIR}/Kingfisher/Kingfisher.framework",
 				"${BUILT_PRODUCTS_DIR}/LCActionSheet/LCActionSheet.framework",
 				"${BUILT_PRODUCTS_DIR}/Masonry/Masonry.framework",
 				"${BUILT_PRODUCTS_DIR}/OpenShare/OpenShare.framework",
@@ -925,14 +929,12 @@
 				"${BUILT_PRODUCTS_DIR}/Starscream/Starscream.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftDate/SwiftDate.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftIcons/SwiftIcons.framework",
+				"${BUILT_PRODUCTS_DIR}/SwiftyGif/SwiftyGif.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftyJSON/SwiftyJSON.framework",
 				"${BUILT_PRODUCTS_DIR}/TextFieldEffects/TextFieldEffects.framework",
 				"${BUILT_PRODUCTS_DIR}/URefresher/URefresher.framework",
 				"${BUILT_PRODUCTS_DIR}/UToast/UToast.framework",
 				"${BUILT_PRODUCTS_DIR}/VisualEffectView/VisualEffectView.framework",
-				"${BUILT_PRODUCTS_DIR}/YYCache/YYCache.framework",
-				"${BUILT_PRODUCTS_DIR}/YYImage/YYImage.framework",
-				"${BUILT_PRODUCTS_DIR}/YYWebImage/YYWebImage.framework",
 				"${BUILT_PRODUCTS_DIR}/ZLPhotoBrowser/ZLPhotoBrowser.framework",
 				"${BUILT_PRODUCTS_DIR}/ZLSwipeableViewSwift/ZLSwipeableViewSwift.framework",
 			);
@@ -946,13 +948,11 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/DKPhotoGallery.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/DeviceKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ExtensionKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FLAnimatedImage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/HXPhotoPicker.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Haneke.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/IoniconsKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/JXPhotoBrowser.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/KMPlaceholderTextView.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Kingfisher.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LCActionSheet.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Masonry.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenShare.framework",
@@ -966,14 +966,12 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Starscream.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftDate.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftIcons.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftyGif.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftyJSON.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TextFieldEffects.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/URefresher.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/UToast.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/VisualEffectView.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYCache.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYImage.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYWebImage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ZLPhotoBrowser.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ZLSwipeableViewSwift.framework",
 			);
@@ -1004,6 +1002,7 @@
 				FBB2037C2143E22100112B7B /* UserViewController.swift in Sources */,
 				FB066263211B0A2B0043F136 /* MineService.swift in Sources */,
 				FBA30E64205A1D0300FA53E8 /* WikiService.swift in Sources */,
+				FBEE41BB284A30C80030DE2D /* JXPhotoBrowserProgressView.swift in Sources */,
 				FBFA20CC2168B4F800741741 /* ChatListViewController.swift in Sources */,
 				FB8E7F98211F0CD600D7CCCB /* FavoriteFollowViewController.swift in Sources */,
 				FBD30A9E2115F04100083838 /* WikiCommentListView.swift in Sources */,
@@ -1038,6 +1037,7 @@
 				FB458A3420492D6B001B769E /* Routers.swift in Sources */,
 				FB066267211C14DF0043F136 /* FavoriteListTableView.swift in Sources */,
 				FB4E192A216C587000A7DDBF /* BadgeLabel.swift in Sources */,
+				FBEE41BD284A32C60030DE2D /* LoadingImageCell.swift in Sources */,
 				FB6B2B91214610480029EC4C /* NameButton.swift in Sources */,
 				FBFA20CE2168BA4000741741 /* ChatService.swift in Sources */,
 				FB9A4289212913E300BF0DEA /* EditorViewController.swift in Sources */,
@@ -1208,7 +1208,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -1262,7 +1262,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
@@ -1276,14 +1276,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = yard/yard.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 0;
 				DEVELOPMENT_TEAM = A7SERSCQNW;
 				INFOPLIST_FILE = yard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = name.4074.poetry;
 				PRODUCT_NAME = yard;
 				PROVISIONING_PROFILE = "";
@@ -1299,18 +1299,19 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = yard/yard.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 0;
 				DEVELOPMENT_TEAM = A7SERSCQNW;
 				INFOPLIST_FILE = yard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.2.3;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = name.4074.poetry;
 				PRODUCT_NAME = yard;
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_COMPILATION_MODE = singlefile;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

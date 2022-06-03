@@ -75,7 +75,7 @@ extension DiscoverPickupWordCollectionView: UICollectionViewDataSource, UICollec
             return
         }
 
-        if let index = selected.index(of: indexPath.row) {
+        if let index = selected.firstIndex(of: indexPath.row) {
             selected.remove(at: index)
         } else {
             if selectEnabled {

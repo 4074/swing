@@ -117,7 +117,7 @@ class FavoriteListViewController: BaseViewController {
         view.showLoadingView()
         if index == 0 {
             
-            _ = MineService.loadPoetryFavoriteList(uid: user.id).map{ result -> Void in
+            MineService.loadPoetryFavoriteList(uid: user.id).map{ result -> Void in
                 self.mineFavorite = result
                 self.mineTableView.data = result
                 self.dataStatus[index] = true
@@ -131,7 +131,7 @@ class FavoriteListViewController: BaseViewController {
             
         } else {
             
-            _ = MineService.loadFollowFavoriteList(uid: user.id).map{ result -> Void in
+            MineService.loadFollowFavoriteList(uid: user.id).map{ result -> Void in
                 self.focusFavorite = result
                 self.focusTableView.data = result
                 self.dataStatus[index] = true

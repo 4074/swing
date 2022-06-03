@@ -1,147 +1,144 @@
 PODS:
-  - ActiveLabel (1.0.1)
+  - ActiveLabel (1.1.0)
   - Alamofire (4.8.2)
-  - Bugly (2.5.0)
-  - CropViewController (2.4.0)
+  - Bugly (2.5.91)
+  - CropViewController (2.6.1)
   - DeviceKit (2.0.0)
-  - DKCamera (1.6.4)
-  - DKImagePickerController/Camera (4.1.4):
+  - DKCamera (1.6.7)
+  - DKImagePickerController (4.3.3):
+    - DKImagePickerController/Camera (= 4.3.3)
+    - DKImagePickerController/Core (= 4.3.3)
+    - DKImagePickerController/ImageDataManager (= 4.3.3)
+    - DKImagePickerController/InlineCamera (= 4.3.3)
+    - DKImagePickerController/PhotoEditor (= 4.3.3)
+    - DKImagePickerController/PhotoGallery (= 4.3.3)
+    - DKImagePickerController/Resource (= 4.3.3)
+  - DKImagePickerController/Camera (4.3.3):
     - DKCamera
     - DKImagePickerController/Core
-  - DKImagePickerController/Core (4.1.4):
+  - DKImagePickerController/Core (4.3.3):
     - DKImagePickerController/ImageDataManager
     - DKImagePickerController/Resource
-  - DKImagePickerController/ImageDataManager (4.1.4)
-  - DKImagePickerController/PhotoEditor (4.1.4):
-    - CropViewController (~> 2.4)
+  - DKImagePickerController/ImageDataManager (4.3.3)
+  - DKImagePickerController/InlineCamera (4.3.3):
+    - DKCamera
     - DKImagePickerController/Core
-  - DKImagePickerController/PhotoGallery (4.1.4):
+  - DKImagePickerController/PhotoEditor (4.3.3):
+    - CropViewController (~> 2.5)
+    - DKImagePickerController/Core
+  - DKImagePickerController/PhotoGallery (4.3.3):
     - DKImagePickerController/Core
     - DKPhotoGallery
-  - DKImagePickerController/Resource (4.1.4)
-  - DKPhotoGallery (0.0.12):
-    - DKPhotoGallery/Core (= 0.0.12)
-    - DKPhotoGallery/Model (= 0.0.12)
-    - DKPhotoGallery/Preview (= 0.0.12)
-    - DKPhotoGallery/Resource (= 0.0.12)
-    - SDWebImage/GIF
-  - DKPhotoGallery/Core (0.0.12):
+  - DKImagePickerController/Resource (4.3.3)
+  - DKPhotoGallery (0.0.17):
+    - DKPhotoGallery/Core (= 0.0.17)
+    - DKPhotoGallery/Model (= 0.0.17)
+    - DKPhotoGallery/Preview (= 0.0.17)
+    - DKPhotoGallery/Resource (= 0.0.17)
+    - SDWebImage
+    - SwiftyGif
+  - DKPhotoGallery/Core (0.0.17):
     - DKPhotoGallery/Model
     - DKPhotoGallery/Preview
-    - SDWebImage/GIF
-  - DKPhotoGallery/Model (0.0.12):
-    - SDWebImage/GIF
-  - DKPhotoGallery/Preview (0.0.12):
+    - SDWebImage
+    - SwiftyGif
+  - DKPhotoGallery/Model (0.0.17):
+    - SDWebImage
+    - SwiftyGif
+  - DKPhotoGallery/Preview (0.0.17):
     - DKPhotoGallery/Model
     - DKPhotoGallery/Resource
-    - SDWebImage/GIF
-  - DKPhotoGallery/Resource (0.0.12):
-    - SDWebImage/GIF
+    - SDWebImage
+    - SwiftyGif
+  - DKPhotoGallery/Resource (0.0.17):
+    - SDWebImage
+    - SwiftyGif
   - ExtensionKit (0.1.1)
-  - FLAnimatedImage (1.0.12)
-  - HanekeSwift (1.1)
-  - HXPhotoPicker (2.2.9):
-    - SDWebImage (~> 4.4.6)
-    - YYWebImage
+  - HanekeSwift (1.2)
+  - HXPhotoPicker (3.3.1):
+    - HXPhotoPicker/Default (= 3.3.1)
+  - HXPhotoPicker/Default (3.3.1)
   - IoniconsKit (1.1.0)
-  - JXPhotoBrowser (2.2.1):
-    - JXPhotoBrowser/Kingfisher (= 2.2.1)
-  - JXPhotoBrowser/Core (2.2.1)
-  - JXPhotoBrowser/Kingfisher (2.2.1):
-    - JXPhotoBrowser/Core
-    - Kingfisher
-  - Kingfisher (5.3.1)
+  - JXPhotoBrowser (3.1.3)
   - KMPlaceholderTextView (1.4.0)
   - LCActionSheet (3.5.4):
     - Masonry (~> 1.1.0)
   - Masonry (1.1.0)
   - OpenShare (0.0.1)
-  - PromiseKit (6.8.4):
-    - PromiseKit/CorePromise (= 6.8.4)
-    - PromiseKit/Foundation (= 6.8.4)
-    - PromiseKit/UIKit (= 6.8.4)
-  - PromiseKit/CorePromise (6.8.4)
-  - PromiseKit/Foundation (6.8.4):
+  - PromiseKit (6.8.5):
+    - PromiseKit/CorePromise (= 6.8.5)
+    - PromiseKit/Foundation (= 6.8.5)
+    - PromiseKit/UIKit (= 6.8.5)
+  - PromiseKit/CorePromise (6.8.5)
+  - PromiseKit/Foundation (6.8.5):
     - PromiseKit/CorePromise
-  - PromiseKit/UIKit (6.8.4):
+  - PromiseKit/UIKit (6.8.5):
     - PromiseKit/CorePromise
-  - PullToRefresher (3.1)
-  - ReachabilitySwift (4.3.1)
-  - SDWebImage (4.4.6):
-    - SDWebImage/Core (= 4.4.6)
-  - SDWebImage/Core (4.4.6)
-  - SDWebImage/GIF (4.4.6):
-    - FLAnimatedImage (~> 1.0)
-    - SDWebImage/Core
+  - PullToRefresher (3.3)
+  - ReachabilitySwift (5.0.0)
+  - SDWebImage (5.12.5):
+    - SDWebImage/Core (= 5.12.5)
+  - SDWebImage/Core (5.12.5)
   - SnapKit (4.2.0)
   - Socket.IO-Client-Swift (15.0.0):
     - Starscream (~> 3.1)
-  - Starscream (3.1.0)
-  - STRegex (2.1.0)
-  - SwiftDate (6.0.2)
+  - Starscream (3.1.1)
+  - STRegex (2.1.1)
+  - SwiftDate (6.3.1)
   - SwiftIcons (2.3.2)
-  - SwiftyJSON (5.0.0)
+  - SwiftyGif (5.4.3)
+  - SwiftyJSON (5.0.1)
   - TextFieldEffects (1.5.1)
   - URefresher (0.1.0)
   - UToast (0.1.0)
-  - VisualEffectView (3.1.1)
-  - YYCache (1.0.4)
-  - YYImage (1.0.4):
-    - YYImage/Core (= 1.0.4)
-  - YYImage/Core (1.0.4)
-  - YYWebImage (1.0.5):
-    - YYCache
-    - YYImage
-  - ZLPhotoBrowser (4.2.1):
-    - ZLPhotoBrowser/Core (= 4.2.1)
-  - ZLPhotoBrowser/Core (4.2.1)
-  - ZLSwipeableViewSwift (0.0.8)
+  - VisualEffectView (4.1.3)
+  - ZLPhotoBrowser (4.2.6):
+    - ZLPhotoBrowser/Core (= 4.2.6)
+  - ZLPhotoBrowser/Core (4.2.6)
+  - ZLSwipeableViewSwift (0.0.9)
 
 DEPENDENCIES:
-  - ActiveLabel
-  - Alamofire
-  - Bugly
-  - DeviceKit
-  - DKImagePickerController/Camera (from `https://github.com/zhangao0086/DKImagePickerController`)
-  - DKImagePickerController/PhotoEditor (from `https://github.com/zhangao0086/DKImagePickerController`)
-  - DKImagePickerController/PhotoGallery (from `https://github.com/zhangao0086/DKImagePickerController`)
+  - ActiveLabel (~> 1.1.0)
+  - Alamofire (~> 4.8.2)
+  - Bugly (~> 2.5.0)
+  - DeviceKit (~> 2.0.0)
+  - DKImagePickerController (~> 4.3.3)
   - ExtensionKit (from `https://github.com/4074/ExtensionKit`)
   - HanekeSwift (from `https://github.com/Haneke/HanekeSwift.git`)
-  - HXPhotoPicker
+  - HXPhotoPicker (~> 3.3.1)
   - IoniconsKit (from `https://github.com/4074/IoniconsKit.git`)
-  - JXPhotoBrowser
-  - KMPlaceholderTextView
+  - JXPhotoBrowser (~> 3.1.3)
+  - KMPlaceholderTextView (~> 1.4.0)
   - LCActionSheet
   - OpenShare (from `https://github.com/100apps/openshare`)
-  - PromiseKit
-  - PullToRefresher
-  - ReachabilitySwift
-  - SnapKit
-  - Socket.IO-Client-Swift
-  - STRegex
-  - SwiftDate
+  - PromiseKit (~> 6.8.4)
+  - PullToRefresher (~> 3.3)
+  - ReachabilitySwift (~> 5.0.0)
+  - SnapKit (~> 4.2.0)
+  - Socket.IO-Client-Swift (~> 15.0.0)
+  - STRegex (~> 2.1.0)
+  - SwiftDate (~> 6.3.1)
   - SwiftIcons (from `https://github.com/dcarra01/SwiftIcons.git`)
-  - SwiftyJSON
-  - TextFieldEffects
+  - SwiftyJSON (~> 5.0.0)
+  - TextFieldEffects (~> 1.5.1)
   - URefresher (from `https://github.com/4074/URefresher.git`)
   - UToast (from `https://github.com/4074/UToast.git`)
-  - VisualEffectView
-  - ZLPhotoBrowser
+  - VisualEffectView (~> 4.1.3)
+  - ZLPhotoBrowser (~> 4.2.1)
   - ZLSwipeableViewSwift (from `https://github.com/zhxnlai/ZLSwipeableViewSwift`)
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
+  https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git:
     - ActiveLabel
     - Alamofire
     - Bugly
     - CropViewController
     - DeviceKit
     - DKCamera
+    - DKImagePickerController
     - DKPhotoGallery
-    - FLAnimatedImage
     - HXPhotoPicker
     - JXPhotoBrowser
-    - Kingfisher
     - KMPlaceholderTextView
     - LCActionSheet
     - Masonry
@@ -154,18 +151,13 @@ SPEC REPOS:
     - Starscream
     - STRegex
     - SwiftDate
+    - SwiftyGif
     - SwiftyJSON
     - TextFieldEffects
     - VisualEffectView
-    - YYCache
-    - YYImage
-    - YYWebImage
-  trunk:
     - ZLPhotoBrowser
 
 EXTERNAL SOURCES:
-  DKImagePickerController:
-    :git: https://github.com/zhangao0086/DKImagePickerController
   ExtensionKit:
     :git: https://github.com/4074/ExtensionKit
   HanekeSwift:
@@ -184,14 +176,11 @@ EXTERNAL SOURCES:
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
 
 CHECKOUT OPTIONS:
-  DKImagePickerController:
-    :commit: 95ee085be7ef2b0997617b47dc71e45a54ff9dc0
-    :git: https://github.com/zhangao0086/DKImagePickerController
   ExtensionKit:
     :commit: 2b83aa94b16c75885cc2c56ef7d14e20b51fa47c
     :git: https://github.com/4074/ExtensionKit
   HanekeSwift:
-    :commit: 51efaca931f04f63f0cfbb77f35d55b1c286f847
+    :commit: a2e8e5b9a91eef90138a4f43c9a0044c4e90a6ef
     :git: https://github.com/Haneke/HanekeSwift.git
   IoniconsKit:
     :commit: b189bb60876f5213138b69899be14ccf3888879c
@@ -209,50 +198,46 @@ CHECKOUT OPTIONS:
     :commit: 5ff91867e0c9f22497476aafb62df8d42966597d
     :git: https://github.com/4074/UToast.git
   ZLSwipeableViewSwift:
-    :commit: 18d6109a7be65bb76eb57dd63bbe9d2e43b4ebfc
+    :commit: da15cc753d1028effa0533ce68f6d86e685da011
     :git: https://github.com/zhxnlai/ZLSwipeableViewSwift
 
 SPEC CHECKSUMS:
-  ActiveLabel: b8b2396fe25308d563601437d6605bf691c3b5db
+  ActiveLabel: 5e3f4de79a1952d4604b845a0610d4776e4b82b3
   Alamofire: ae5c501addb7afdbb13687d7f2f722c78734c2d3
-  Bugly: 3ca9f255c01025582df26f9222893b383c7e4b4e
-  CropViewController: a090820b15fc3da68e694d7c192a4708c576828b
+  Bugly: afe841bba2ea6de6d432a3c125240a5e75949c55
+  CropViewController: 58fb440f30dac788b129d2a1f24cffdcb102669c
   DeviceKit: 72d36709552d4b3582abd76a53949148acad9811
-  DKCamera: 61fa47629a39354e5111bca1fe96695de020dcb9
-  DKImagePickerController: 1b21dd7ba0eb488ef0869d1eb6f23b3534b69bb5
-  DKPhotoGallery: 1b4d65d9a485dfdd2002f22daa5b955eafb350ea
+  DKCamera: a902b66921fca14b7a75266feb8c7568aa7caa71
+  DKImagePickerController: 72fd378f244cef3d27288e0aebf217a4467e4012
+  DKPhotoGallery: fdfad5125a9fdda9cc57df834d49df790dbb4179
   ExtensionKit: b8e89558c1ef71a855fb03426a13df8988cda4a1
-  FLAnimatedImage: 4a0b56255d9b05f18b6dd7ee06871be5d3b89e31
-  HanekeSwift: cb662a1f22b10ff3ff1d7b5030ae451da5d93831
-  HXPhotoPicker: 9ddb80fba3b591c4b5c3b80b0498ee3893d80b5a
+  HanekeSwift: 0ee43c4cfe871ef8cc7382bda8729b6374c41748
+  HXPhotoPicker: f1274d0c931ad8564e0f23f33fe8b6110b639bd7
   IoniconsKit: 11e04bb11af3d052bcdd34a837e0421affe6f3bd
-  JXPhotoBrowser: da05bee143ce1bf7fa020efb0ae5d5b5c985f4cb
-  Kingfisher: d9e7e0b209b59b8f9873aa2f37654e81a7beea51
+  JXPhotoBrowser: d32e94e1226d43bf5ed83164e3f5b651fed625e0
   KMPlaceholderTextView: 2206c3df39979e9396e2d96fa9f427a8951121b0
   LCActionSheet: a015dee43c54c8f6631e86facd9e2ad59dc1b5ab
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
-  OpenShare: b852b286bcd8e67504205393b481bc5c379bdbbf
-  PromiseKit: 51794a832647e7b819336dc2279039ce9f1cc49b
-  PullToRefresher: ec8c1942bd61bb512ff520c49f9f00903cfa86c7
-  ReachabilitySwift: 4032e2f59586e11e3b0ebe15b167abdd587a388b
-  SDWebImage: 3f3f0c02f09798048c47a5ed0a13f17b063572d8
+  OpenShare: 710e71434e3de826992e62cd24238f19e60cfc65
+  PromiseKit: 9616b0afef31eae56ab9ce044c8ec2b8612a15cd
+  PullToRefresher: 6fc2ab6494caf949bcf6f0223ffd23f9d21a06f6
+  ReachabilitySwift: 985039c6f7b23a1da463388634119492ff86c825
+  SDWebImage: 0905f1b7760fc8ac4198cae0036600d67478751e
   SnapKit: fe8a619752f3f27075cc9a90244d75c6c3f27e2a
   Socket.IO-Client-Swift: c039a808195d22a7192962841b8c035cb61ea49e
-  Starscream: 08172b481e145289c4930cb567230fb55897cfa4
-  STRegex: dfa420d93d8c1402956233b3879ec1fc14b45fbe
-  SwiftDate: bbed9b23bfec599bd62b9a305afc554f7bd0eb6f
+  Starscream: 4bb2f9942274833f7b4d296a55504dcfc7edb7b0
+  STRegex: d49e88d0fe58538d3175fdd989bc1243b9be2a07
+  SwiftDate: 72d28954e8e1c6c1c0f917ccc8005e4f83c7d4b2
   SwiftIcons: e652cfd2676441c462ad57b6e92977faf577e590
-  SwiftyJSON: 36413e04c44ee145039d332b4f4e2d3e8d6c4db7
+  SwiftyGif: 6c3eafd0ce693cad58bb63d2b2fb9bacb8552780
+  SwiftyJSON: 2f33a42c6fbc52764d96f13368585094bfd8aa5e
   TextFieldEffects: 7d372f58aeaf9acd9626bbf962680aef926b085d
   URefresher: 0d46857cdcd0ebccde7294a15e40cea727423276
   UToast: 817d1567554d2e1da291f7673541004a073f8271
-  VisualEffectView: bde340c8268765c2d71f7f115930733ba7e4a926
-  YYCache: 8105b6638f5e849296c71f331ff83891a4942952
-  YYImage: 1e1b62a9997399593e4b9c4ecfbbabbf1d3f3b54
-  YYWebImage: 5f7f36aee2ae293f016d418c7d6ba05c4863e928
-  ZLPhotoBrowser: 7507a7069f377be5d74e4ed25de2779c7770b39b
-  ZLSwipeableViewSwift: 488041f77089bfc03fe1419579ef32e976709f5d
+  VisualEffectView: 172fce132b8208da6c0b7c572e7f3987ad54546d
+  ZLPhotoBrowser: ed14d3e4bf9783f8190670e087bf9f305dabb878
+  ZLSwipeableViewSwift: 0d4f2061d36e6daee2b3da8977e0906feee0383d
 
-PODFILE CHECKSUM: 9d6bc61304a83dd6803e76432a5796e8f384b65c
+PODFILE CHECKSUM: e5c7eec9e4ac3a375715a1ef8dc8384ce0601a82
 
 COCOAPODS: 1.11.2

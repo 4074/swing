@@ -128,7 +128,7 @@ class AuthServive {
     
     static func refreshUser() {
         if let u = user {
-            MineService.loadUser(id: u.id).map{ result -> Void in
+            _ = MineService.loadUser(id: u.id).map{ result -> Void in
                 user = result
                 _ = user?.save()
             }

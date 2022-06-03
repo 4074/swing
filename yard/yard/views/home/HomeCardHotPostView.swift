@@ -90,7 +90,7 @@ class HomeCardHotPostView: HomeCardView {
             var attributes = PostPoetryView.getContentTextAttributes()
             attributes[NSAttributedString.Key.font] = Theme.font.text.withSize(16)
             poetryView.render(data: poetry, attributes: attributes, maxHeight: 100)
-            
+
             let visualEffectView = UIVisualEffectView(frame: CGRect(x: 0, y: 0, width: contentView.frame.width, height: poetryView.frame.height + 4))
             visualEffectView.effect = UIBlurEffect(style: .dark)
             visualEffectView.alpha = 0.4
@@ -101,7 +101,7 @@ class HomeCardHotPostView: HomeCardView {
                 make.bottom.equalTo(imageView)
                 make.height.equalTo(visualEffectView.frame.height)
             }
-            
+
             contentView.addSubview(poetryView)
             poetryView.snp.makeConstraints { (make) in
                 make.leading.equalToSuperview()

@@ -71,7 +71,7 @@ class ChatDetailViewController: InputEditorViewController {
     }
     
     func loadChat() {
-        ChatService.loadChat(id: chat.id, uid: user.id, partner: chat.partner.id).map{ result -> Void in
+        _ = ChatService.loadChat(id: chat.id, uid: user.id, partner: chat.partner.id).map{ result -> Void in
             if result.id > 0 {
                 self.chat = result
                 self.setMessages()

@@ -85,29 +85,41 @@ class PictureView: UIView {
         return (viewSize, CGSize(width: itemWidth, height: itemHeight))
     }
     
-    func displayImages(index: Int) {
-        let loader = JXKingfisherLoader()
-        let dataSource = JXNetworkingDataSource(photoLoader: loader, numberOfItems: { () -> Int in
-            return self.data.count
-        }, placeholder: { (_) -> UIImage? in
-            let cell = self.collectionView?.cellForItem(at: IndexPath(item: index, section: 0)) as? PictureCollectionViewCell
-            return cell?.imageView.image
-        }) { (index) -> String? in
-            return self.data[index]
+    func openPhotoBrowser(_ collectionView: UICollectionView, indexPath: IndexPath) {
+        let browser = JXPhotoBrowser()
+        browser.numberOfItems = {
+            self.data.count
         }
         
-        let trans = JXPhotoBrowserZoomTransitioning { (browser, index, view) -> CGRect? in
-            let indexPath = IndexPath(item: index, section: 0)
-            guard let cell = self.collectionView.cellForItem(at: indexPath) as? PictureCollectionViewCell else {
+        // 使用自定义的Cell
+        browser.cellClassAtIndex = { _ in
+            LoadingImageCell.self
+        }
+        
+        browser.reloadCellAtIndex = { context in
+            let browserCell = context.cell as? LoadingImageCell
+            let indexPath = IndexPath(item: context.index, section: indexPath.section)
+            let collectionCell = collectionView.cellForItem(at: indexPath) as? PictureCollectionViewCell
+            let placeholder = collectionCell?.imageView.image
+            browserCell?.reloadData(placeholder: placeholder, urlString: self.data[context.index])
+        }
+        
+        // 更丝滑的Zoom动画
+        browser.transitionAnimator = JXPhotoBrowserSmoothZoomAnimator(transitionViewAndFrame: { (index, destinationView) -> JXPhotoBrowserSmoothZoomAnimator.TransitionViewAndFrame? in
+            let path = IndexPath(item: index, section: indexPath.section)
+            guard let cell = collectionView.cellForItem(at: path) as? PictureCollectionViewCell else {
                 return nil
             }
-            let r = JXPhotoBrowserZoomTransitioning.resRect(oriRes: cell.imageView!, to: view)
-            return CGRect(x: r.minX, y: r.minY, width: r.width, height: self.data.count == 1 ? r.height : r.width)
-        }
-        
-        dataSource.registerCell(for: collectionView)
-        let browser = JXPhotoBrowser(dataSource: dataSource, delegate: JXDefaultPageControlDelegate(), transDelegate: trans)
-        browser.show(pageIndex: index)
+            let image = cell.imageView.image
+            let transitionView = UIImageView(image: image)
+            transitionView.contentMode = cell.imageView.contentMode
+            transitionView.clipsToBounds = true
+            let thumbnailFrame = cell.imageView.convert(cell.imageView.bounds, to: destinationView)
+            return (transitionView, thumbnailFrame)
+        })
+        browser.pageIndicator = JXPhotoBrowserDefaultPageIndicator()
+        browser.pageIndex = indexPath.item
+        browser.show(method: .push(inNC: nil))
     }
     
     required init?(coder aDecoder: NSCoder) {
@@ -138,7 +150,7 @@ extension PictureView: UICollectionViewDataSource, UICollectionViewDelegate, UIC
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        displayImages(index: indexPath.row)
+        openPhotoBrowser(collectionView, indexPath: indexPath)
     }
 }
 

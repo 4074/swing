@@ -240,6 +240,7 @@ class DiscoverPostViewController: InputEditorViewController {
         }
         
         likeListView = WikiLikeListView(width: view.frame.width - 32, likes: post.likes)
+        likeListView.controller = self
         tableHeaderView.addSubview(likeListView)
         likeListView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview().inset(spacing)

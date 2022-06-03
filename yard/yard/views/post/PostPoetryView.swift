@@ -181,7 +181,7 @@ class PostPoetryView: UIView {
             let maxHeight = maxHeight ?? maxTextHeight
             textHeight = maxHeight
             let text = p.paragraghs.joined(separator: "\n")
-            textHeight = text.height(width: width - 32, attributes: attributes)
+            textHeight = text.height(width: width - 32, attributes: attributes, maxHeight: maxHeight)
             textHeight = min(textHeight, maxHeight)
             
             height = textHeight + 12 + 20 + titleSpacing + 12

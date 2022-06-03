@@ -180,7 +180,7 @@ class FavoriteDetailViewController: BaseViewController {
     }
 
     func loadData() {
-        MineService.loadFavoritePoetry(id: favorite.id).map{ result -> Void in
+        _ = MineService.loadFavoritePoetry(id: favorite.id).map{ result -> Void in
             self.dataSource = result
             self.tableView.data = [WikiCollectionPoetryGroup(title: "", data: result)]
         }

@@ -111,7 +111,7 @@ class FavoriteSelectViewController: BaseViewController {
             return
         }
         
-        MineService.loadPoetryFavoriteList(uid: user.id).map{ result -> Void in
+        _ = MineService.loadPoetryFavoriteList(uid: user.id).map{ result -> Void in
             self.favoriteList = result
             for (index, item) in result.enumerated() {
                 if item.pids.contains(self.pid) {

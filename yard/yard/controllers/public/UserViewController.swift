@@ -106,7 +106,7 @@ class UserViewController: BaseViewController {
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalToSuperview()
-            make.height.equalTo(userView.frame.height)
+            make.height.equalTo(tableHeaderView.frame.height)
         }
         
         userBackgroundView = UIImageView(frame: CGRect(x: 0, y: -offsetYFit, width: view.frame.width, height: 308))
@@ -206,7 +206,7 @@ class UserViewController: BaseViewController {
         indicatorView.textColors = (Theme.textColor.w1, Theme.textColor.w1)
         indicatorView.fonts = (Theme.font.text.withSize(12), Theme.font.text.withSize(16))
         
-        tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height + 12)
+        tableHeaderView.frame = CGRect(x: 0, y: 0, width: view.frame.width, height: userView.frame.height - 8)
         
         let selfText = AuthServive.getSelfText(id: user.id)
         tabControl = UTabColorControl()
@@ -240,7 +240,7 @@ class UserViewController: BaseViewController {
         tableView.addErrorView().snp.remakeConstraints { (make) in
             make.leading.equalToSuperview()
             make.width.equalTo(view.frame.width)
-            make.top.equalTo(tableView.tableHeaderView!.snp.bottom).offset(tabControl.frame.height)
+            make.top.equalTo(tableView.tableHeaderView!.snp.bottom).offset(tabControl.frame.height + 20)
             make.height.equalTo(view.frame.height - tableView.tableHeaderView!.frame.height - tabControl.frame.height)
         }
     }
@@ -380,6 +380,7 @@ class UserViewController: BaseViewController {
     func handleDidScroll(y: CGFloat) {
         
         scrollY = y
+        print(y)
         if y <= -offsetYFit {
             userBackgroundView.frame = CGRect(x: 0, y: y, width: view.frame.width, height: userView.frame.height - y)
             userBlackView.frame = userBackgroundView.frame
@@ -396,7 +397,7 @@ class UserViewController: BaseViewController {
         }
         
         if user.type != "publisher" {
-            if y > tableHeaderView.frame.height - Consts.height.navigationBar {
+            if y > tableHeaderView.frame.height - Consts.height.navigationBar + 22 {
                 if tabControl.isHidden {
                     tabControl.isHidden = false
                 }

@@ -153,7 +153,7 @@ class EditorViewController: BaseViewController {
     
     func handlePoetrySelected(_ data: WikiPoetrySummaryItem) {
         poetryButton.isHidden = true
-        WikiService.loadPoetryContent(data).map{ result -> Void in
+        _ = WikiService.loadPoetryContent(data).map{ result -> Void in
             self.poetry = result
             self.poetryView.render(data: result)
             self.poetryView.snp.updateConstraints({ (make) in
@@ -222,59 +222,22 @@ class EditorViewController: BaseViewController {
         
         }
         ps.showPhotoLibrary(sender: self)
-        
-//        let imagePicker = DKImagePickerController()
-//        imagePicker.navigationBar.setBackgroundImage(UIImage(), for: .default)
-//        imagePicker.navigationBar.shadowImage = UIImage()
-//        imagePicker.view.backgroundColor = .white
-//        let config = DKImageAssetExporterConfiguration()
-//        imagePicker.maxSelectableCount = imageMaximum - imageUrls.count
-//        imagePicker.exporter = DKImageAssetExporter(configuration: config)
-//        imagePicker.didSelectAssets = {(assets: [DKAsset]) in
-//            imagePicker.exporter?.exportAssetsAsynchronously(assets: assets, completion: { (result) in
-//                for a in assets {
-//                    a.fetchOriginalImage(completeBlock: { (image, info) in
-//                        if let im = image {
-//                            self.images.append(im)
-//                            self.imageSizes.append(im.size)
-//                        }
-//                    })
-//                    if let url = a.localTemporaryPath {
-//                        self.imageUrls.append(URL(string: url.absoluteString)!)
-//                        if self.imageUrls.count >= self.imageMaximum {
-//                            break
-//                        }
-//                    }
-//                }
-//                self.collectionView.reloadData()
-//                self.collectionView.snp.updateConstraints({ (make) in
-//                    let row = max(ceil(CGFloat(min(self.imageUrls.count + 1, 9)) / 3), 1)
-//                    make.height.equalTo(self.collectionViewLayout.itemSize.height * row + self.collectionViewLayout.minimumLineSpacing * (row - 1))
-//                })
-//            })
-//        }
-//        self.present(imagePicker, animated: true, completion: nil)
     }
     
-    func presentImageBrowser(index: Int) {
-        let dataSource = JXLocalDataSource(numberOfItems: {
-            return self.images.count
-        }, localImage: { index -> UIImage? in
-            return self.images[index]
-        })
-        
-        let trans = JXPhotoBrowserZoomTransitioning { (browser, index, view) -> CGRect? in
-            let indexPath = IndexPath(item: index, section: 0)
-            guard let cell = self.collectionView.cellForItem(at: indexPath) as? EditorCollectionViewImageCell else {
-                return nil
-            }
-            let r = JXPhotoBrowserZoomTransitioning.resRect(oriRes: cell.imageView!, to: view)
-            return CGRect(x: r.minX, y: r.minY, width: r.width, height: r.width)
+    func openPhotoBrowser(_ collectionView: UICollectionView, indexPath: IndexPath) {
+        let browser = JXPhotoBrowser()
+        browser.numberOfItems = {
+            self.images.count
+        }
+
+        browser.reloadCellAtIndex = { context in
+            let browserCell = context.cell as? JXPhotoBrowserImageCell
+            browserCell?.imageView.image = self.images[context.index]
         }
         
-        dataSource.registerCell(for: collectionView)
-        let browser = JXPhotoBrowser(dataSource: dataSource, delegate: JXNumberPageControlDelegate(), transDelegate: trans)
-        browser.show(pageIndex: index)
+        browser.pageIndicator = JXPhotoBrowserDefaultPageIndicator()
+        browser.pageIndex = indexPath.item
+        browser.show()
     }
 }
 
@@ -304,7 +267,7 @@ extension EditorViewController: UICollectionViewDataSource, UICollectionViewDele
         if indexPath.row == images.count {
             presentImagePicker()
         } else {
-            presentImageBrowser(index: indexPath.row)
+            openPhotoBrowser(collectionView, indexPath: indexPath)
         }
     }
 }

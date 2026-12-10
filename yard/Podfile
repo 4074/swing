@@ -1,7 +1,7 @@
 #source 'https://git.coding.net/hging/Specs.git'
 #source 'https://github.com/CocoaPods/Specs.git'
 source 'https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git'
-platform :ios, '10.3'
+platform :ios, '12.0'
 use_frameworks!
 
 def pods
@@ -35,7 +35,22 @@ def pods
     pod 'ZLPhotoBrowser', '~> 4.2.1'
 end
 
-target ‘yard’ do
+target 'yard' do
     pods
+end
+
+post_install do |installer|
+    installer.pods_project.build_configurations.each do |config|
+        if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 12.0
+            config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
+        end
+    end
+    installer.pods_project.targets.each do |target|
+        target.build_configurations.each do |config|
+            if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 12.0
+                config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
+            end
+        end
+    end
 end
 

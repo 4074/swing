@@ -18,7 +18,7 @@ import URefresher
 class Shaper {
     
     static func setDefaultNavigationBar(bar: DefaultNavigationBar, title: String = "") {
-        bar.pushItem(UINavigationItem(title: title), animated: false)
+        bar.pushItem(DefaultNavigationItem(title: title), animated: false)
         bar.titleTextAttributes = [
             NSAttributedString.Key.foregroundColor: Theme.textColor.navigation,
             NSAttributedString.Key.font: Theme.font.medium.withSize(17)
@@ -84,6 +84,7 @@ class Shaper {
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.b1
         backButton.action = action
+        DefaultNavigationBar.removeButtonBackground(from: backButton)
         
         return backButton
     }
@@ -105,6 +106,7 @@ class Shaper {
         let image = self.createCloseButtonImage(size: CGSize(width: 36, height: 36))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.b2
+        DefaultNavigationBar.removeButtonBackground(from: backButton)
         navigationBar.topItem?.leftBarButtonItem = backButton
         backButton.action = action
         
@@ -116,6 +118,7 @@ class Shaper {
         let image = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
         let moreButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         moreButton.tintColor = Theme.textColor.b2
+        DefaultNavigationBar.removeButtonBackground(from: moreButton)
         navigationBar.topItem?.rightBarButtonItem = moreButton
         moreButton.action = action
         

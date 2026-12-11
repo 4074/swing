@@ -83,7 +83,7 @@
 		FB6B2B932146168A0029EC4C /* IndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6B2B922146168A0029EC4C /* IndicatorView.swift */; };
 		FB6C3597214E64FF00D69FBF /* SelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6C3596214E64FF00D69FBF /* SelectViewController.swift */; };
 		FB6C3599214E968B00D69FBF /* MineEditUsernameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6C3598214E968B00D69FBF /* MineEditUsernameViewController.swift */; };
-		FB7309382782DDF4004F94D2 /* Pods_yard.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA0FE9476CAD9C7189E2B830 /* Pods_yard.framework */; };
+		FB7309382782DDF4004F94D2 /* Pods_swing.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA0FE9476CAD9C7189E2B830 /* Pods_swing.framework */; };
 		FB73093C2782E7A3004F94D2 /* Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB73093B2782E7A3004F94D2 /* Ex.swift */; };
 		FB790F19214A5E1D006872B4 /* MineEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB790F18214A5E1D006872B4 /* MineEditViewController.swift */; };
 		FB7FDFE020690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFDF20690A6D00DFB6A0 /* DiscoverHeadPoetryViewController.swift */; };
@@ -170,9 +170,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		79591A3EEA7A87F0E81E6BA4 /* Pods-yard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-yard.release.xcconfig"; path = "Pods/Target Support Files/Pods-yard/Pods-yard.release.xcconfig"; sourceTree = "<group>"; };
-		BA0FE9476CAD9C7189E2B830 /* Pods_yard.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_yard.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		D26D70795BF5F81CEBC65544 /* Pods-yard.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-yard.debug.xcconfig"; path = "Pods/Target Support Files/Pods-yard/Pods-yard.debug.xcconfig"; sourceTree = "<group>"; };
+		79591A3EEA7A87F0E81E6BA4 /* Pods-swing.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-swing.release.xcconfig"; path = "Pods/Target Support Files/Pods-swing/Pods-swing.release.xcconfig"; sourceTree = "<group>"; };
+		BA0FE9476CAD9C7189E2B830 /* Pods_swing.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_swing.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D26D70795BF5F81CEBC65544 /* Pods-swing.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-swing.debug.xcconfig"; path = "Pods/Target Support Files/Pods-swing/Pods-swing.debug.xcconfig"; sourceTree = "<group>"; };
 		FB066262211B0A2B0043F136 /* MineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineService.swift; sourceTree = "<group>"; };
 		FB066264211BE13B0043F136 /* FavoriteListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListViewController.swift; sourceTree = "<group>"; };
 		FB066266211C14DF0043F136 /* FavoriteListTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListTableView.swift; sourceTree = "<group>"; };
@@ -192,7 +192,7 @@
 		FB25F266220C047F0038EA5B /* SettingPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingPasswordViewController.swift; sourceTree = "<group>"; };
 		FB25F269220D71390038EA5B /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		FB25F26B220F15210038EA5B /* ForgetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgetViewController.swift; sourceTree = "<group>"; };
-		FB2FB4A5204900B300764D80 /* yard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = yard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB2FB4A5204900B300764D80 /* swing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = swing.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FB2FB4A8204900B300764D80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FB2FB4AF204900B300764D80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FB2FB4B2204900B300764D80 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -336,7 +336,7 @@
 		FBFA20CD2168BA4000741741 /* ChatService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatService.swift; sourceTree = "<group>"; };
 		FBFA20CF2169E64100741741 /* ChatDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatDetailViewController.swift; sourceTree = "<group>"; };
 		FBFC300C2632A86F002B0C02 /* AuthenticationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AuthenticationServices.framework; path = System/Library/Frameworks/AuthenticationServices.framework; sourceTree = SDKROOT; };
-		FBFC30102632E02C002B0C02 /* yard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = yard.entitlements; sourceTree = "<group>"; };
+		FBFC30102632E02C002B0C02 /* swing.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = swing.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -344,7 +344,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FB7309382782DDF4004F94D2 /* Pods_yard.framework in Frameworks */,
+				FB7309382782DDF4004F94D2 /* Pods_swing.framework in Frameworks */,
 				FBFC300D2632A86F002B0C02 /* AuthenticationServices.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -355,8 +355,8 @@
 		B8C809EF2B587E58FFFF6603 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				D26D70795BF5F81CEBC65544 /* Pods-yard.debug.xcconfig */,
-				79591A3EEA7A87F0E81E6BA4 /* Pods-yard.release.xcconfig */,
+				D26D70795BF5F81CEBC65544 /* Pods-swing.debug.xcconfig */,
+				79591A3EEA7A87F0E81E6BA4 /* Pods-swing.release.xcconfig */,
 			);
 			name = Pods;
 			sourceTree = "<group>";
@@ -365,7 +365,7 @@
 			isa = PBXGroup;
 			children = (
 				FBFC300C2632A86F002B0C02 /* AuthenticationServices.framework */,
-				BA0FE9476CAD9C7189E2B830 /* Pods_yard.framework */,
+				BA0FE9476CAD9C7189E2B830 /* Pods_swing.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -431,7 +431,7 @@
 		FB2FB49C204900B300764D80 = {
 			isa = PBXGroup;
 			children = (
-				FB2FB4A7204900B300764D80 /* yard */,
+				FB2FB4A7204900B300764D80 /* swing */,
 				FB2FB4A6204900B300764D80 /* Products */,
 				B8C809EF2B587E58FFFF6603 /* Pods */,
 				D4C0924E97AC71F68B5FCC7E /* Frameworks */,
@@ -441,15 +441,15 @@
 		FB2FB4A6204900B300764D80 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				FB2FB4A5204900B300764D80 /* yard.app */,
+				FB2FB4A5204900B300764D80 /* swing.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		FB2FB4A7204900B300764D80 /* yard */ = {
+		FB2FB4A7204900B300764D80 /* swing */ = {
 			isa = PBXGroup;
 			children = (
-				FBFC30102632E02C002B0C02 /* yard.entitlements */,
+				FBFC30102632E02C002B0C02 /* swing.entitlements */,
 				FBC4EB99223F86C7005A6797 /* logo_round_20190318.png */,
 				FB4E1930217DEA7100A7DDBF /* games */,
 				FB458A2520492C72001B769E /* utils */,
@@ -469,7 +469,7 @@
 				FBF1614F208A102D00F7F611 /* Model.xcdatamodeld */,
 				FB3BE8D1230D73D200B5A67D /* Bridging-Header.h */,
 			);
-			path = yard;
+			path = swing;
 			sourceTree = "<group>";
 		};
 		FB458A2520492C72001B769E /* utils */ = {
@@ -807,9 +807,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		FB2FB4A4204900B300764D80 /* yard */ = {
+		FB2FB4A4204900B300764D80 /* swing */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = FB2FB4B7204900B300764D80 /* Build configuration list for PBXNativeTarget "yard" */;
+			buildConfigurationList = FB2FB4B7204900B300764D80 /* Build configuration list for PBXNativeTarget "swing" */;
 			buildPhases = (
 				6BA387372CB145770C67BE52 /* [CP] Check Pods Manifest.lock */,
 				FB2FB4A1204900B300764D80 /* Sources */,
@@ -821,9 +821,9 @@
 			);
 			dependencies = (
 			);
-			name = yard;
-			productName = yard;
-			productReference = FB2FB4A5204900B300764D80 /* yard.app */;
+			name = swing;
+			productName = swing;
+			productReference = FB2FB4A5204900B300764D80 /* swing.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -842,7 +842,7 @@
 					};
 				};
 			};
-			buildConfigurationList = FB2FB4A0204900B300764D80 /* Build configuration list for PBXProject "yard" */;
+			buildConfigurationList = FB2FB4A0204900B300764D80 /* Build configuration list for PBXProject "swing" */;
 			compatibilityVersion = "Xcode 8.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -856,7 +856,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				FB2FB4A4204900B300764D80 /* yard */,
+				FB2FB4A4204900B300764D80 /* swing */,
 			);
 		};
 /* End PBXProject section */
@@ -889,7 +889,7 @@
 			);
 			name = "[CP] Check Pods Manifest.lock";
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-yard-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-swing-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -902,7 +902,7 @@
 			files = (
 			);
 			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-yard/Pods-yard-frameworks.sh",
+				"${PODS_ROOT}/Target Support Files/Pods-swing/Pods-swing-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/ActiveLabel/ActiveLabel.framework",
 				"${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework",
 				"${BUILT_PRODUCTS_DIR}/CropViewController/CropViewController.framework",
@@ -977,7 +977,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-yard/Pods-yard-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-swing/Pods-swing-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -1272,20 +1272,21 @@
 		};
 		FB2FB4B8204900B300764D80 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D26D70795BF5F81CEBC65544 /* Pods-yard.debug.xcconfig */;
+			baseConfigurationReference = D26D70795BF5F81CEBC65544 /* Pods-swing.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = yard/yard.entitlements;
+				CODE_SIGN_ENTITLEMENTS = swing/swing.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 0;
 				DEVELOPMENT_TEAM = A7SERSCQNW;
-				INFOPLIST_FILE = yard/Info.plist;
+				INFOPLIST_FILE = swing/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = name.4074.poetry;
-				PRODUCT_NAME = yard;
+				PRODUCT_NAME = swing;
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
@@ -1295,21 +1296,22 @@
 		};
 		FB2FB4B9204900B300764D80 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 79591A3EEA7A87F0E81E6BA4 /* Pods-yard.release.xcconfig */;
+			baseConfigurationReference = 79591A3EEA7A87F0E81E6BA4 /* Pods-swing.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = yard/yard.entitlements;
+				CODE_SIGN_ENTITLEMENTS = swing/swing.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 0;
 				DEVELOPMENT_TEAM = A7SERSCQNW;
-				INFOPLIST_FILE = yard/Info.plist;
+				INFOPLIST_FILE = swing/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.2.3;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = name.4074.poetry;
-				PRODUCT_NAME = yard;
+				PRODUCT_NAME = swing;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_COMPILATION_MODE = singlefile;
 				SWIFT_VERSION = 5.0;
@@ -1320,7 +1322,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		FB2FB4A0204900B300764D80 /* Build configuration list for PBXProject "yard" */ = {
+		FB2FB4A0204900B300764D80 /* Build configuration list for PBXProject "swing" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				FB2FB4B5204900B300764D80 /* Debug */,
@@ -1329,7 +1331,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		FB2FB4B7204900B300764D80 /* Build configuration list for PBXNativeTarget "yard" */ = {
+		FB2FB4B7204900B300764D80 /* Build configuration list for PBXNativeTarget "swing" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				FB2FB4B8204900B300764D80 /* Debug */,

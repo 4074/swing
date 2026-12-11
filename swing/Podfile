@@ -35,7 +35,7 @@ def pods
     pod 'ZLPhotoBrowser', '~> 4.2.1'
 end
 
-target 'yard' do
+target 'swing' do
     pods
 end
 

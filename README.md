@@ -1,4 +1,4 @@
-# 诗芸 (yard-ios)
+# 诗芸 (swing)
 
 iOS client for **诗芸 (Poetryun)** — a Chinese classical poetry reading, community, and discovery app written in Swift and UIKit.
 
@@ -30,11 +30,11 @@ cd yard-ios
 ### 2. Install CocoaPods dependencies
 
 ```bash
-cd yard
+cd swing
 pod install
 ```
 
-> **Note:** `yard/Podfile` uses the Tsinghua TUNA CocoaPods specs mirror by default and configures:
+> **Note:** `swing/Podfile` uses the Tsinghua TUNA CocoaPods specs mirror by default and configures:
 > - A minimum `IPHONEOS_DEPLOYMENT_TARGET` of `13.0` across all pod targets.
 > - `EXCLUDED_ARCHS[sdk=iphonesimulator*] = arm64` for legacy `Bugly.framework` simulator compatibility (physical device `arm64` builds are unaffected).
 
@@ -43,15 +43,15 @@ pod install
 Always open the generated **workspace**, not the `.xcodeproj` file:
 
 ```bash
-open yard/yard.xcworkspace
+open swing/swing.xcworkspace
 ```
 
 ### 4. Build from the Command Line
 
 ```bash
 xcodebuild \
-  -workspace yard/yard.xcworkspace \
-  -scheme yard \
+  -workspace swing/swing.xcworkspace \
+  -scheme swing \
   -configuration Debug \
   -sdk iphonesimulator \
   -destination "generic/platform=iOS Simulator" \
@@ -60,19 +60,19 @@ xcodebuild \
 
 ## Configuration
 
-- **API Environment**: Configured in `yard/yard/Config.swift` via `Config.env` (`0`: production, `1`: staging, `2`/`3`: local development).
-- **App Info & Permissions**: Configured in `yard/yard/Info.plist` (bundle ID `name.4074.poetry`, custom fonts `fz_song_fan.ttf` / `fz_zzh_jian.ttf`, URL schemes for social sharing, and `UIDesignRequiresCompatibility = true` for classic UIKit chrome on iOS 26+).
+- **API Environment**: Configured in `swing/swing/Config.swift` via `Config.env` (`0`: production, `1`: staging, `2`/`3`: local development).
+- **App Info & Permissions**: Configured in `swing/swing/Info.plist` (bundle ID `name.4074.poetry`, custom fonts `fz_song_fan.ttf` / `fz_zzh_jian.ttf`, URL schemes for social sharing, and `UIDesignRequiresCompatibility = true` for classic UIKit chrome on iOS 26+).
 
 ## Project Structure
 
 ```text
 yard-ios/
-└── yard/
+└── swing/
     ├── Podfile                 # CocoaPods dependencies & post_install config
     ├── Podfile.lock
-    ├── yard.xcodeproj
-    ├── yard.xcworkspace        # Open this in Xcode
-    └── yard/
+    ├── swing.xcodeproj
+    ├── swing.xcworkspace       # Open this in Xcode
+    └── swing/
         ├── AppDelegate.swift   # App lifecycle & global setup
         ├── Config.swift        # Environment & API host configuration
         ├── Info.plist

@@ -10,7 +10,7 @@ import UIKit
 
 class Config {
     // 0 for production, 1 for test, 2 for development
-    static let env = 0
+    static let env = 2
     
     static let host: String = {
         return ["https://api.poetryun.com/", "https://yard.4074.name/", "http://localhost:4080/", "http://10.254.242.78:4080/"][env]

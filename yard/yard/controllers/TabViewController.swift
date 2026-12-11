@@ -21,7 +21,6 @@ class TabViewController: UITabBarController {
         ["default": .iosPersonOutline, "selected": .iosPersonOutline]
     ]
     let imageSize = CGSize(width: 24, height: 24)
-    var shadowView: UIView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -38,8 +37,19 @@ class TabViewController: UITabBarController {
         }
     }
     
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        tabBar.layer.shadowPath = UIBezierPath(rect: tabBar.bounds).cgPath
+    }
+    
+    func configureTabBarShadow() {
+        tabBar.clipsToBounds = false
+        tabBar.layer.masksToBounds = false
+        tabBar.layer.shadowColor = Theme.color.shadow.resolvedColor(with: traitCollection).cgColor
+        tabBar.layer.shadowOffset = CGSize(width: 0, height: -2)
+        tabBar.layer.shadowRadius = 8
+        tabBar.layer.shadowOpacity = 1
+        tabBar.layer.shadowPath = UIBezierPath(rect: tabBar.bounds).cgPath
     }
     
     func configureTabBarAppearance() {
@@ -93,17 +103,7 @@ class TabViewController: UITabBarController {
         tabBar.isTranslucent = false
         tabBar.backgroundColor = Theme.color.content
         configureTabBarAppearance()
-        
-//        shadowView = Shaper.createShadowView()
-//        view.addSubview(shadowView)
-//        shadowView.snp.makeConstraints { (make) in
-//            make.leading.equalTo(tabBar)
-//            make.trailing.equalTo(tabBar)
-//            make.bottom.equalTo(tabBar)
-//            make.top.equalTo(tabBar).offset(0)
-//        }
-//        
-        view.bringSubviewToFront(tabBar)
+        configureTabBarShadow()
     }
     
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
@@ -122,18 +122,7 @@ class TabViewController: UITabBarController {
         }
         
         configureTabBarAppearance()
-        
-        shadowView?.removeFromSuperview()
-        shadowView = Shaper.createShadowView()
-        view.addSubview(shadowView)
-        shadowView.snp.makeConstraints { (make) in
-            make.leading.equalTo(tabBar)
-            make.trailing.equalTo(tabBar)
-            make.bottom.equalTo(tabBar)
-            make.top.equalTo(tabBar).offset(0)
-        }
-        
-        view.bringSubviewToFront(tabBar)
+        configureTabBarShadow()
     }
 }
 

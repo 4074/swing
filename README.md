@@ -20,14 +20,7 @@ iOS client for **诗芸 (Poetryun)** — a Chinese classical poetry reading, com
 
 ## Getting Started
 
-### 1. Clone the repository
-
-```bash
-git clone git@github.com:4074/yard-ios.git
-cd yard-ios
-```
-
-### 2. Install CocoaPods dependencies
+### 1. Install CocoaPods dependencies
 
 ```bash
 cd swing
@@ -38,7 +31,7 @@ pod install
 > - A minimum `IPHONEOS_DEPLOYMENT_TARGET` of `13.0` across all pod targets.
 > - `EXCLUDED_ARCHS[sdk=iphonesimulator*] = arm64` for legacy `Bugly.framework` simulator compatibility (physical device `arm64` builds are unaffected).
 
-### 3. Open in Xcode
+### 2. Open in Xcode
 
 Always open the generated **workspace**, not the `.xcodeproj` file:
 
@@ -46,7 +39,7 @@ Always open the generated **workspace**, not the `.xcodeproj` file:
 open swing/swing.xcworkspace
 ```
 
-### 4. Build from the Command Line
+### 3. Build from the Command Line
 
 ```bash
 xcodebuild \

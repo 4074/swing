@@ -101,8 +101,12 @@ class DefaultNavigationBar: UINavigationBar, UINavigationBarDelegate {
         navItem.rightBarButtonItems?.forEach { configureButtonItem($0, side: .right) }
     }
 
+    private static let usesCompatibilityDesign: Bool = {
+        return (Bundle.main.object(forInfoDictionaryKey: "UIDesignRequiresCompatibility") as? Bool) ?? false
+    }()
+
     static func configureButtonItem(_ item: UIBarButtonItem?, side: ButtonSide) {
-        guard let item = item else { return }
+        guard let item = item, !usesCompatibilityDesign else { return }
         removeButtonBackground(from: item)
         if #available(iOS 26.0, *) {
             let offset: CGFloat = side == .left ? -buttonHorizontalOutset : buttonHorizontalOutset
@@ -112,7 +116,7 @@ class DefaultNavigationBar: UINavigationBar, UINavigationBarDelegate {
     }
 
     static func removeButtonBackground(from item: UIBarButtonItem?) {
-        guard let item = item else { return }
+        guard let item = item, !usesCompatibilityDesign else { return }
         if #available(iOS 26.0, *) {
             item.hidesSharedBackground = true
             item.sharesBackground = false

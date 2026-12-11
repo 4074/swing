@@ -40,37 +40,59 @@ class TabViewController: UITabBarController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+    }
+    
+    func configureTabBarAppearance() {
+        let appearance = UITabBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = Theme.color.content
+        appearance.shadowColor = .clear
+        appearance.shadowImage = UIImage()
         
-        for s in tabBar.subviews {
-            let d = s.description
-            if d.contains("_UIBarBackground") {
-                s.isHidden = true
-                break
-            }
+        let itemAppearance = UITabBarItemAppearance()
+        itemAppearance.normal.titleTextAttributes = [
+            .foregroundColor: Theme.textColor.b2
+        ]
+        itemAppearance.selected.titleTextAttributes = [
+            .foregroundColor: Theme.color.barTint
+        ]
+        itemAppearance.normal.titlePositionAdjustment = UIOffset(horizontal: 0, vertical: -2)
+        itemAppearance.selected.titlePositionAdjustment = UIOffset(horizontal: 0, vertical: -2)
+        
+        appearance.stackedLayoutAppearance = itemAppearance
+        appearance.inlineLayoutAppearance = itemAppearance
+        appearance.compactInlineLayoutAppearance = itemAppearance
+        
+        tabBar.standardAppearance = appearance
+        if #available(iOS 15.0, *) {
+            tabBar.scrollEdgeAppearance = appearance
         }
     }
     
     func initView() {
-        self.viewControllers = [HomeViewController(), DiscoverViewController(), WikiViewController(), MineViewController()]
+        let controllers: [UIViewController] = [
+            HomeViewController(),
+            DiscoverViewController(),
+            WikiViewController(),
+            MineViewController()
+        ]
         
-        tabBar.tintColor = Theme.color.barTint
-        tabBar.layer.borderWidth = 0
-        tabBar.layer.masksToBounds = true
-        tabBar.isTranslucent = false
-        tabBar.backgroundColor = Theme.color.content
-        
-        for (index, item) in tabBar.items!.enumerated() {
+        for (index, controller) in controllers.enumerated() {
             let title = titles[index]
             let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.b2, size: imageSize).withRenderingMode(.alwaysOriginal)
             let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: Theme.color.barTint, size: imageSize).withRenderingMode(.alwaysOriginal)
-            item.title = title
-            item.titlePositionAdjustment = UIOffset(horizontal: 0, vertical: -4)
-            item.image = image
-            item.selectedImage = imageSelected
+            let item = UITabBarItem(title: title, image: image, selectedImage: imageSelected)
             item.tag = index
-            item.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.textColor.b2], for: .normal)
-            item.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.color.barTint], for: .highlighted)
+            controller.tabBarItem = item
         }
+        
+        self.viewControllers = controllers
+        
+        tabBar.tintColor = Theme.color.barTint
+        tabBar.unselectedItemTintColor = Theme.textColor.b2
+        tabBar.isTranslucent = false
+        tabBar.backgroundColor = Theme.color.content
+        configureTabBarAppearance()
         
 //        shadowView = Shaper.createShadowView()
 //        view.addSubview(shadowView)
@@ -85,20 +107,23 @@ class TabViewController: UITabBarController {
     }
     
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
         if let prev = previousTraitCollection?.userInterfaceStyle, prev != traitCollection.userInterfaceStyle {
             renderTheme()
         }
     }
     
     func renderTheme() {
-        for (index, item) in tabBar.items!.enumerated() {
+        for (index, item) in (tabBar.items ?? []).enumerated() {
             let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.b2, size: imageSize).withRenderingMode(.alwaysOriginal)
             let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: Theme.color.barTint, size: imageSize).withRenderingMode(.alwaysOriginal)
             item.image = image
             item.selectedImage = imageSelected
         }
         
-        shadowView.removeFromSuperview()
+        configureTabBarAppearance()
+        
+        shadowView?.removeFromSuperview()
         shadowView = Shaper.createShadowView()
         view.addSubview(shadowView)
         shadowView.snp.makeConstraints { (make) in

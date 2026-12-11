@@ -8,20 +8,20 @@
 
 import UIKit
 
-class DefaultNavigationBar: UINavigationBar {
+class DefaultNavigationBar: UINavigationBar, UINavigationBarDelegate {
     var contentOffset: CGFloat?
-    
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        
-        for subview in subviews {
-            let stringFromClass = NSStringFromClass(subview.classForCoder)
-            if stringFromClass.contains("BarBackground") {
-                subview.frame = self.bounds
-            } else if stringFromClass.contains("UINavigationBarContentView") {
-                let y = contentOffset ?? Consts.height.statusBar
-                subview.frame = CGRect(x: 0, y: y, width: subview.frame.width, height: subview.frame.height)
-            }
-        }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        delegate = self
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        delegate = self
+    }
+
+    func position(for bar: UIBarPositioning) -> UIBarPosition {
+        return .topAttached
     }
 }

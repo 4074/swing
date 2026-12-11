@@ -50,14 +50,14 @@ class Shaper {
     }
     
     static func addDefaultNavigationBar(view: UIView, title: String = "") -> DefaultNavigationBar {
-        let navigationBar = DefaultNavigationBar(frame: CGRect(x: 0, y: 0, width: DeviceInfo.resolution.width, height: Consts.height.navigationBar))
+        let navigationBar = DefaultNavigationBar(frame: CGRect(x: 0, y: 0, width: DeviceInfo.resolution.width, height: Consts.height.navigationContent))
 
         view.addSubview(navigationBar)
         navigationBar.snp.makeConstraints { make in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
-            make.top.equalToSuperview()
-            make.height.equalTo(navigationBar.frame.height)
+            make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
+            make.height.equalTo(Consts.height.navigationContent)
         }
         
         self.setDefaultNavigationBar(bar: navigationBar, title: title)

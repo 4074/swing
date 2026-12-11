@@ -19,6 +19,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
         self.window = UIWindow(frame: UIScreen.main.bounds)
+        self.window?.tintColor = Theme.color.systemTint
+        self.window?.backgroundColor = Theme.color.background
+        self.window?.makeKeyAndVisible()
         
         Bugly.start(withAppId: "3605c87bd2")
         DeviceInfo.setup(window: window!)
@@ -32,10 +35,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         SocketService.setup()
 
         navigationController = MainService.getRootViewController()
-        self.window?.tintColor = Theme.color.systemTint
         self.window?.rootViewController = navigationController
-        self.window?.backgroundColor = Theme.color.background
-        self.window?.makeKeyAndVisible()
         
         for n in UIFont.familyNames {
             Theme.fontNames.append(n)

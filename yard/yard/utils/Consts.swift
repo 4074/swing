@@ -27,12 +27,18 @@ class Consts {
     static var isSimulator = false
     
     static func setup() {
+        let statusBarHeight: CGFloat = DeviceInfo.safeAreaInsets.top > 0
+            ? DeviceInfo.safeAreaInsets.top
+            : (DeviceInfo.isIphoneX ? 44 : 20)
+        let navigationContentHeight: CGFloat = 44
+        let bottomInset: CGFloat = DeviceInfo.safeAreaInsets.bottom
+        
         height = (
-            DeviceInfo.isIphoneX ? 44 : 20,
-            44,
-            DeviceInfo.isIphoneX ? 88 : 64,
-            DeviceInfo.isIphoneX ? 30 : 0,
-            DeviceInfo.isIphoneX ? 83 : 49
+            statusBarHeight,
+            navigationContentHeight,
+            statusBarHeight + navigationContentHeight,
+            bottomInset,
+            49 + bottomInset
         )
         
         #if targetEnvironment(simulator)

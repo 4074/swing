@@ -12,10 +12,12 @@ import DeviceKit
 class DeviceInfo {
     static var resolution = CGSize(width: 375, height: 667)
     static var isIphoneX = false
+    static var safeAreaInsets: UIEdgeInsets = .zero
     static var device = Device.current
     
     static func setup(window: UIWindow) {
         resolution = UIScreen.main.bounds.size
-        isIphoneX = window.safeAreaInsets.top >= 44
+        safeAreaInsets = window.safeAreaInsets
+        isIphoneX = safeAreaInsets.top >= 44
     }
 }

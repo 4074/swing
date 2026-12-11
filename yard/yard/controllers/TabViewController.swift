@@ -72,15 +72,15 @@ class TabViewController: UITabBarController {
             item.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: Theme.color.barTint], for: .highlighted)
         }
         
-        shadowView = Shaper.createShadowView()
-        view.addSubview(shadowView)
-        shadowView.snp.makeConstraints { (make) in
-            make.leading.equalTo(tabBar)
-            make.trailing.equalTo(tabBar)
-            make.bottom.equalTo(tabBar)
-            make.top.equalTo(tabBar).offset(0)
-        }
-        
+//        shadowView = Shaper.createShadowView()
+//        view.addSubview(shadowView)
+//        shadowView.snp.makeConstraints { (make) in
+//            make.leading.equalTo(tabBar)
+//            make.trailing.equalTo(tabBar)
+//            make.bottom.equalTo(tabBar)
+//            make.top.equalTo(tabBar).offset(0)
+//        }
+//        
         view.bringSubviewToFront(tabBar)
     }
     

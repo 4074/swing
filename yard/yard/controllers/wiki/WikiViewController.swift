@@ -61,7 +61,7 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         tabControl.frame = CGRect(x: 0, y: 0, width: 180, height: 32)
         navigationBar.topItem?.titleView = tabControl
         
-//        view.addSubview(tabControl)
+        view.addSubview(tabControl)
         tabControl.snp.makeConstraints { (make) in
             make.centerX.equalToSuperview()
             make.width.equalTo(180)

@@ -19,6 +19,9 @@ def pods
     pod 'PullToRefresher', '~> 3.3'
     pod 'ZLSwipeableViewSwift', :git => 'https://github.com/zhxnlai/ZLSwipeableViewSwift'
     pod 'OpenShare', :git => 'https://github.com/100apps/openshare'
+    pod 'WechatOpenSDK-XCFramework', '~> 2.1.0'
+    pod 'RCWeibo_SDK', '~> 3.3.2'
+    pod 'TencentOpenAPI_iOS', '~> 3.5.5'
     pod 'HanekeSwift', :git => 'https://github.com/Haneke/HanekeSwift.git'
     pod 'SwiftIcons', :git => 'https://github.com/dcarra01/SwiftIcons.git'
     pod 'LCActionSheet'
@@ -58,7 +61,12 @@ post_install do |installer|
         target.xcconfigs.each do |variant, xcconfig|
             xcconfig_path = target.xcconfig_path(variant)
             xcconfig.attributes['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'arm64'
+            xcconfig.libraries.delete('stdc++')
+            xcconfig.libraries.delete('z.1.1.3')
             xcconfig.save_as(xcconfig_path)
+            content = File.read(xcconfig_path)
+            patched = content.gsub(' -l"stdc++"', '').gsub(' -l"z.1.1.3"', '')
+            File.write(xcconfig_path, patched) if patched != content
         end
     end
 end

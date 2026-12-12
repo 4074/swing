@@ -28,6 +28,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Consts.setup()
         Store.shared.setup()
         Share.setup()
+        SocialAuthManager.shared.setup()
         SwiftDate.defaultRegion = Region.local
         
         AuthServive.loadUser()
@@ -45,11 +46,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+        if SocialAuthManager.shared.handleOpenURL(url) {
+            return true
+        }
         if OpenShare.handleOpen(url) {
             return true
         }
         
-        return true
+        return false
+    }
+
+    func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
+        if SocialAuthManager.shared.handleUniversalLink(userActivity) {
+            return true
+        }
+        return false
     }
     
     func applicationWillResignActive(_ application: UIApplication) {

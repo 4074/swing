@@ -92,6 +92,7 @@
 		FB7FDFE620691D9400DFB6A0 /* DiscoverService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7FDFE520691D9400DFB6A0 /* DiscoverService.swift */; };
 		FB816D652060B458001703A7 /* HomeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB816D642060B458001703A7 /* HomeCardView.swift */; };
 		FB8E7F96211DBF1900D7CCCB /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F95211DBF1900D7CCCB /* Share.swift */; };
+		FB9E8F022D1A000100D7CCCB /* SocialAuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9E8F012D1A000100D7CCCB /* SocialAuthManager.swift */; };
 		FB8E7F98211F0CD600D7CCCB /* FavoriteFollowViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F97211F0CD600D7CCCB /* FavoriteFollowViewController.swift */; };
 		FB8E7F9A21204FE000D7CCCB /* TableLoadingFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F9921204FE000D7CCCB /* TableLoadingFooterView.swift */; };
 		FB8E7F9C21206D4900D7CCCB /* FollowButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8E7F9B21206D4900D7CCCB /* FollowButton.swift */; };
@@ -261,6 +262,7 @@
 		FB7FDFE520691D9400DFB6A0 /* DiscoverService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverService.swift; sourceTree = "<group>"; };
 		FB816D642060B458001703A7 /* HomeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardView.swift; sourceTree = "<group>"; };
 		FB8E7F95211DBF1900D7CCCB /* Share.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Share.swift; sourceTree = "<group>"; };
+		FB9E8F012D1A000100D7CCCB /* SocialAuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialAuthManager.swift; sourceTree = "<group>"; };
 		FB8E7F97211F0CD600D7CCCB /* FavoriteFollowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteFollowViewController.swift; sourceTree = "<group>"; };
 		FB8E7F9921204FE000D7CCCB /* TableLoadingFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableLoadingFooterView.swift; sourceTree = "<group>"; };
 		FB8E7F9B21206D4900D7CCCB /* FollowButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowButton.swift; sourceTree = "<group>"; };
@@ -483,6 +485,7 @@
 				FB458A2B20492D6B001B769E /* Utils.swift */,
 				FBF161452089C0E100F7F611 /* Store.swift */,
 				FB8E7F95211DBF1900D7CCCB /* Share.swift */,
+				FB9E8F012D1A000100D7CCCB /* SocialAuthManager.swift */,
 				FB73093B2782E7A3004F94D2 /* Ex.swift */,
 			);
 			path = utils;
@@ -816,6 +819,7 @@
 				FB2FB4A2204900B300764D80 /* Frameworks */,
 				FB2FB4A3204900B300764D80 /* Resources */,
 				D0D9BA8FFD624B9AE3F6BE4E /* [CP] Embed Pods Frameworks */,
+				14976181B6EF0249E5FE8122 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -878,6 +882,26 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		14976181B6EF0249E5FE8122 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-swing/Pods-swing-resources.sh",
+				"${PODS_ROOT}/RCWeibo_SDK/libWeiboSDK/WeiboSDK.bundle",
+				"${PODS_ROOT}/TencentOpenAPI_iOS/TencentOpenApi_IOS_Bundle.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/WeiboSDK.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/TencentOpenApi_IOS_Bundle.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-swing/Pods-swing-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		6BA387372CB145770C67BE52 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1023,6 +1047,7 @@
 				FB458A3320492D6B001B769E /* NotificationName.swift in Sources */,
 				FB4E1939217DFAC200A7DDBF /* PickupService.swift in Sources */,
 				FB8E7F96211DBF1900D7CCCB /* Share.swift in Sources */,
+				FB9E8F022D1A000100D7CCCB /* SocialAuthManager.swift in Sources */,
 				FBEA0FEF20887990002E4F6A /* WikiSearchViewController.swift in Sources */,
 				FBD30A982112DFAF00083838 /* WikiPoetryActionView.swift in Sources */,
 				FBD14E23222BBC810031B589 /* MineEditMobileViewController.swift in Sources */,
@@ -1289,6 +1314,7 @@
 				PRODUCT_NAME = swing;
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "swing/Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1314,6 +1340,7 @@
 				PRODUCT_NAME = swing;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_COMPILATION_MODE = singlefile;
+				SWIFT_OBJC_BRIDGING_HEADER = "swing/Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

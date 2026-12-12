@@ -12,3 +12,8 @@
 #endif /* Bridging_Header_h */
 
 #import <Bugly/Bugly.h>
+#import <WechatOpenSDK/WXApi.h>
+#import <WechatOpenSDK/WXApiObject.h>
+#import <RCWeibo_SDK/WeiboSDK.h>
+#import <TencentOpenAPI/TencentOAuth.h>
+#import <TencentOpenAPI/sdkdef.h>

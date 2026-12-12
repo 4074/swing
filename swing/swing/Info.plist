@@ -30,6 +30,7 @@
 				<string>wx8fe4d27caabf2c86</string>
 				<string>tencent101491799</string>
 				<string>tencent101491799.content</string>
+				<string>QQ060CA457</string>
 				<string>wb3179435101</string>
 			</array>
 		</dict>
@@ -50,9 +51,35 @@
 	<string></string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-		<string>weibosdk</string>
 		<string>weixin</string>
+		<string>weixinULAPI</string>
+		<string>weixinURLParamsAPI</string>
+		<string>sinaweibo</string>
+		<string>sinaweibohd</string>
+		<string>sinaweibosso</string>
+		<string>sinaweibohdsso</string>
+		<string>weibosdk</string>
+		<string>weibosdk2.5</string>
+		<string>weibosdk3.3</string>
+		<string>mqq</string>
 		<string>mqqapi</string>
+		<string>mqqwpa</string>
+		<string>mqqbrowser</string>
+		<string>mqqOpensdkSSoLogin</string>
+		<string>mqqopensdkapiV2</string>
+		<string>mqqopensdkapiV3</string>
+		<string>mqqopensdkapiV4</string>
+		<string>mqqopensdkminiapp</string>
+		<string>wtloginmqq2</string>
+		<string>mqzone</string>
+		<string>mqzoneopensdk</string>
+		<string>mqzoneopensdkapi</string>
+		<string>mqzoneopensdkapi19</string>
+		<string>mqzoneopensdkapiV2</string>
+		<string>tim</string>
+		<string>timapi</string>
+		<string>timOpensdkSSoLogin</string>
+		<string>wtlogintim</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

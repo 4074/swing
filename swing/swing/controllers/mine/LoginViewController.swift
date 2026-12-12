@@ -8,7 +8,6 @@
 
 import UIKit
 import ExtensionKit
-import OpenShare
 import AuthenticationServices
 
 class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
@@ -279,11 +278,8 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
         socialLoginView.snp.makeConstraints { (make) in
             make.bottom.equalToSuperview().inset(Consts.height.bottomBar + 40)
             make.centerX.equalToSuperview()
-            make.width.equalTo(
-                socialLoginView.buttonSize.width * CGFloat(socialLoginView.items.count)
-                + CGFloat(socialLoginView.items.count - 1) * 32
-            )
-            make.height.equalTo(60)
+            make.width.equalTo(socialLoginView.preferredWidth)
+            make.height.equalTo(76)
         }
         socialLoginView.didSelect = handleSocialLogin
     }
@@ -519,47 +515,35 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     }
     
     func handleSocialLogin(target: ShareTarget) {
-        if target == .QQ {
-            if OpenShare.isQQInstalled() {
-                OpenShare.qqAuth("诗芸", success: { (result) in
-                    if let r = result {
-                        var data = [String: String]()
-                        for (k, v) in r {
-                            if let s = v as? String {
-                                data[k.description] = s
-                            }
-                        }
-                        self.loginWithSocial(type: target.rawValue, data: data)
-                    }
-                    
-                }) { (result, error) in
-                    self.toast(message: "QQ登录失败，试试其他方式", type: .error)
-                    print("fail")
-                }
-            } else {
-                self.toast(message: "未安装QQ，请使用其他方式", type: .error)
+        switch target {
+        case .Weixin:
+            SocialAuthManager.shared.loginWithWeChat(from: self) { [weak self] result in
+                self?.handleSocialAuthResult(target: target, result: result)
             }
-        } else if target == .Weibo {
-            if OpenShare.isWeiboInstalled() {
-                OpenShare.weiboAuth("诗芸", redirectURI: Share.WeiboRedirectURI, success: { (result) in
-                    if let r = result {
-                        var data = [String: String]()
-                        for (k, v) in r {
-                            if let s = v as? String {
-                                data[k.description] = s
-                            }
-                        }
-                        self.loginWithSocial(type: target.rawValue, data: data)
-                    }
-                }) { (result, error) in
-                    self.toast(message: "微博登录失败，试试其他方式", type: .error)
-                    print("fail")
-                }
-            } else {
-                self.toast(message: "未安装微博，请使用其他方式", type: .error)
+        case .Weibo:
+            SocialAuthManager.shared.loginWithWeibo { [weak self] result in
+                self?.handleSocialAuthResult(target: target, result: result)
             }
-        } else if target == .Apple {
+        case .QQ:
+            SocialAuthManager.shared.loginWithQQ { [weak self] result in
+                self?.handleSocialAuthResult(target: target, result: result)
+            }
+        case .Apple:
             self.handleAppleLogin()
+        default:
+            break
+        }
+    }
+
+    private func handleSocialAuthResult(target: ShareTarget, result: Result<[String: String], SocialAuthError>) {
+        switch result {
+        case .success(let data):
+            self.loginWithSocial(type: target.rawValue, data: data)
+        case .failure(let error):
+            if case .cancelled = error {
+                return
+            }
+            self.toast(message: error.localizedDescription, type: .error)
         }
     }
     
@@ -795,25 +779,32 @@ class VerifyCodeView: UIView {
 
 class SocialLoginView: UIView {
     
-    var items = [
-        ShareButtonDataItem(title: "Apple", target: .Apple, color: Theme.color.blackWithTheme, image: UIImage(systemName: "apple"))
-    ]
+    var items: [ShareButtonDataItem] = []
     var buttons: [UIButton] = []
+    var stackView: UIStackView!
     var titleLabel: UILabel!
     
     let buttonSize: CGSize = CGSize(width: 36, height: 36)
+    let buttonSpacing: CGFloat = 28
     var didSelect: ((ShareTarget) -> Void)?
+
+    var preferredWidth: CGFloat {
+        guard !items.isEmpty else { return 120 }
+        let buttonsWidth = buttonSize.width * CGFloat(items.count)
+            + CGFloat(max(0, items.count - 1)) * buttonSpacing
+        return max(120, buttonsWidth)
+    }
     
     override init(frame: CGRect) {
         super.init(frame: frame)
         
-        if OpenShare.isQQInstalled() {
-            items.insert(ShareButtonDataItem(title: "QQ", target: .QQ, color: Theme.color.blue, image: UIImage(named: "qq_128")), at: 0)
-        }
-        
-        if OpenShare.isWeiboInstalled() {
-            items.insert(ShareButtonDataItem(title: "微博", target: .Weibo, color: Theme.color.red, image: UIImage(named: "weibo_128")), at: 0)
-        }
+        let candidates = [
+            ShareButtonDataItem(title: "微信", target: .Weixin, color: Theme.textColor.green, image: UIImage(named: "wx_128")),
+            ShareButtonDataItem(title: "微博", target: .Weibo, color: Theme.color.red, image: UIImage(named: "weibo_128")),
+            ShareButtonDataItem(title: "QQ", target: .QQ, color: Theme.color.blue, image: UIImage(named: "qq_128")),
+            ShareButtonDataItem(title: "Apple", target: .Apple, color: Theme.color.blackWithTheme, image: UIImage(systemName: "apple"))
+        ]
+        items = candidates.filter { SocialAuthManager.shared.shouldShowLoginButton(for: $0.target) }
         
         initView()
     }
@@ -823,28 +814,29 @@ class SocialLoginView: UIView {
     }
     
     func initView() {
-        for (index, item) in items.enumerated() {
+        stackView = UIStackView()
+        stackView.axis = .horizontal
+        stackView.alignment = .center
+        stackView.distribution = .equalSpacing
+        stackView.spacing = buttonSpacing
+        addSubview(stackView)
+        stackView.snp.makeConstraints { (make) in
+            make.bottom.equalToSuperview()
+            make.centerX.equalToSuperview()
+            make.height.equalTo(buttonSize.height)
+        }
 
+        for (index, item) in items.enumerated() {
             let button = UIButton()
-            addSubview(button)
             button.snp.makeConstraints { (make) in
-                make.bottom.equalToSuperview()
                 make.width.equalTo(buttonSize.width)
                 make.height.equalTo(buttonSize.height)
-                if (
-                    items.count == 1 && index == 0 || items.count == 3 && index == 1
-                ) {
-                    make.centerX.equalToSuperview()
-                } else if index == 0 {
-                    make.leading.equalToSuperview()
-                } else {
-                    make.trailing.equalToSuperview()
-                }
             }
             
             button.backgroundColor = item.color
             button.setCornerRadius(buttonSize.width / 2)
             button.tag = index
+            button.accessibilityLabel = item.title
             button.addTarget(self, action: #selector(handle(sender:)), for: .touchUpInside)
             
             if (item.target == .Apple) {
@@ -852,19 +844,19 @@ class SocialLoginView: UIView {
                 button.setFont(28)
                 button.setTextColor(Theme.color.whiteWithTheme)
             } else {
-//                button.layer.opacity = 0.8
                 setButtonImage(button: button, item: item)
             }
             
+            stackView.addArrangedSubview(button)
             buttons.append(button)
         }
         
-        if let first = buttons.first {
+        if !buttons.isEmpty {
             titleLabel = UILabel()
             addSubview(titleLabel)
             titleLabel.snp.makeConstraints { (make) in
                 make.centerX.equalToSuperview()
-                make.bottom.equalTo(first.snp.top).offset(-24)
+                make.bottom.equalTo(stackView.snp.top).offset(-20)
             }
             titleLabel.font = Theme.font.text.withSize(14)
             titleLabel.textColor = Theme.textColor.b2

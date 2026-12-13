@@ -11,13 +11,29 @@ import IoniconsKit
 
 class WikiPoetryActionView: UIView {
 
+    static let glassCapsuleHeight: CGFloat = 60
+    static let glassHorizontalInset: CGFloat = 20
+
+    static var preferredHeight: CGFloat {
+        if #available(iOS 26.0, *) {
+            return glassCapsuleHeight + max(Consts.height.bottomBar, 12)
+        }
+        return Consts.height.tabBar
+    }
+
     var controller: UIViewController?
     var actionView: ActionView?
     var shadowView: UIView?
+    var glassView: UIVisualEffectView?
     var didSelected: ((_ key: String) -> Void)?
     var keys: [String] = ["share", "favorite", "like", "comment"]
     let size = CGSize(width: 20, height: 20)
-    var color = Theme.textColor.b2
+    var color: UIColor {
+        if #available(iOS 26.0, *) {
+            return Theme.textColor.b1
+        }
+        return Theme.textColor.b2
+    }
     var like: Bool = false {
         didSet {
             if let actionView = actionView {
@@ -41,7 +57,7 @@ class WikiPoetryActionView: UIView {
     }
     
     init(poetry: WikiPoetry) {
-        super.init(frame: CGRect(x: 0, y: 0, width: DeviceInfo.resolution.width, height: Consts.height.tabBar))
+        super.init(frame: CGRect(x: 0, y: 0, width: DeviceInfo.resolution.width, height: WikiPoetryActionView.preferredHeight))
         like = poetry.action.like
         likeCount = poetry.info.likes.count
         commentCount = poetry.info.comments.count
@@ -86,18 +102,60 @@ class WikiPoetryActionView: UIView {
     }
     
     func initView() {
-        shadowView = Shaper.addTopShadowView(view: self)
+        if #available(iOS 26.0, *) {
+            backgroundColor = .clear
 
-        actionView = ActionView(frame: self.bounds, items: getItems())
-        self.addSubview(actionView!)
-        actionView!.snp.makeConstraints { (make) in
-            make.edges.equalToSuperview()
+            let glassEffect = UIGlassEffect(style: .regular)
+            glassEffect.isInteractive = true
+            let effectView = UIVisualEffectView(effect: glassEffect)
+            effectView.cornerConfiguration = .capsule()
+            glassView = effectView
+            addSubview(effectView)
+
+            let bottomOffset = max(Consts.height.bottomBar, 12)
+            effectView.snp.makeConstraints { (make) in
+                make.leading.equalToSuperview().inset(WikiPoetryActionView.glassHorizontalInset)
+                make.trailing.equalToSuperview().inset(WikiPoetryActionView.glassHorizontalInset)
+                make.bottom.equalToSuperview().inset(bottomOffset)
+                make.height.equalTo(WikiPoetryActionView.glassCapsuleHeight)
+            }
+
+            let contentWidth = max(0, bounds.width - WikiPoetryActionView.glassHorizontalInset * 2 - 24)
+            let inner = ActionView(
+                frame: CGRect(x: 0, y: 0, width: contentWidth, height: WikiPoetryActionView.glassCapsuleHeight),
+                items: getItems(),
+                isGlassStyle: true
+            )
+            actionView = inner
+            effectView.contentView.addSubview(inner)
+            inner.snp.makeConstraints { (make) in
+                make.top.bottom.equalToSuperview()
+                make.leading.trailing.equalToSuperview().inset(12)
+            }
+        } else {
+            shadowView = Shaper.addTopShadowView(view: self)
+
+            actionView = ActionView(frame: self.bounds, items: getItems())
+            self.addSubview(actionView!)
+            actionView!.snp.makeConstraints { (make) in
+                make.edges.equalToSuperview()
+            }
         }
         
         for item in actionView!.itemViews {
             let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
             item.view.addGestureRecognizer(tap)
         }
+    }
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        if #available(iOS 26.0, *), let glassView = glassView {
+            let converted = convert(point, to: glassView)
+            if !glassView.bounds.contains(converted) {
+                return nil
+            }
+        }
+        return super.hitTest(point, with: event)
     }
     
     func renderImages() {

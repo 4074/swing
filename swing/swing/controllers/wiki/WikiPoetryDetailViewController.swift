@@ -93,13 +93,22 @@ class WikiPoetryDetailViewController: InputEditorViewController {
         
         Shaper.addMoreButton(navigationBar, action: #selector(handleMore))
         
-        scrollView = UIScrollView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar - Consts.height.tabBar))
+        scrollView = UIScrollView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: view.frame.height - Consts.height.navigationBar - WikiPoetryActionView.preferredHeight))
         view.addSubview(scrollView)
         scrollView.snp.makeConstraints { (make) in
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(navigationBar.snp.bottom)
-            make.bottom.equalToSuperview().inset(Consts.height.tabBar)
+            if #available(iOS 26.0, *) {
+                make.bottom.equalToSuperview()
+            } else {
+                make.bottom.equalToSuperview().inset(Consts.height.tabBar)
+            }
+        }
+        if #available(iOS 26.0, *) {
+            let bottomInset = WikiPoetryActionView.preferredHeight + 16
+            scrollView.contentInset.bottom = bottomInset
+            scrollView.verticalScrollIndicatorInsets.bottom = WikiPoetryActionView.preferredHeight
         }
         scrollView.delegate = self
         

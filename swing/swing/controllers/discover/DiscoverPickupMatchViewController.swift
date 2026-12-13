@@ -35,10 +35,7 @@ class DiscoverPickupMatchViewController: BaseViewController {
         closeButton.tintColor = textColor
         
         PickupService.addBackgroundView(view: view)
-        navigationBar.barTintColor = .clear
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.isTranslucent = true
-        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: textColor]
+        Shaper.setNavigationBarClear(navigationBar, titleColor: textColor)
         backButton?.tintColor = textColor
         view.bringSubviewToFront(navigationBar)
         

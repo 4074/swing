@@ -59,15 +59,11 @@ class WikiViewController: BaseViewController, UIGestureRecognizerDelegate {
         }
         tabControl = UTabControl(items: modes, itemWidth: 180 / CGFloat(modes.count))
         tabControl.frame = CGRect(x: 0, y: 0, width: 180, height: 32)
-        navigationBar.topItem?.titleView = tabControl
-        
-        view.addSubview(tabControl)
         tabControl.snp.makeConstraints { (make) in
-            make.centerX.equalToSuperview()
             make.width.equalTo(180)
             make.height.equalTo(32)
-            make.bottom.equalToSuperview()
         }
+        navigationBar.topItem?.titleView = tabControl
         tabControl.lineView?.isHidden = true
         tabControl.addTarget(self, action: #selector(self.handleSegmentedChange), for: .valueChanged)
         

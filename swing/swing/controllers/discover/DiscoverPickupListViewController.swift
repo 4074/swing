@@ -32,10 +32,7 @@ class DiscoverPickupListViewController: BaseViewController {
         initNavigationBar()
         
         PickupService.addBackgroundView(view: view)
-        navigationBar.barTintColor = .clear
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.isTranslucent = true
-        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: DiscoverPickupListViewController.textColor]
+        Shaper.setNavigationBarClear(navigationBar, titleColor: DiscoverPickupListViewController.textColor)
         backButton?.tintColor = DiscoverPickupListViewController.textColor
         view.bringSubviewToFront(navigationBar)
         

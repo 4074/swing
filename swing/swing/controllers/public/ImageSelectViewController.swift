@@ -26,10 +26,8 @@ class ImageSelectViewController: BaseViewController {
 
     func initView() {
         initNavigationBar()
-        navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: Theme.color.white.withAlphaComponent(0.8)]
+        Shaper.setNavigationBarClear(navigationBar, titleColor: Theme.color.white.withAlphaComponent(0.8))
         backButton?.tintColor = Theme.color.white.withAlphaComponent(0.8)
-        navigationBar.barTintColor = .clear
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
         
         let editImage = UIImage.init(icon: .ionicons(.iosComposeOutline), size: CGSize(width: 34, height: 34))
         editButton = UIBarButtonItem(image: editImage, style: .plain, target: self, action: #selector(self.handleEdit))

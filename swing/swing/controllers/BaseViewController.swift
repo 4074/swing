@@ -12,7 +12,7 @@ import UToast
 class BaseViewController: UIViewController {
 
     var navigationBar: UINavigationBar!
-    var navigationMockView: UIView!
+    var navigationMockView: UIView?
     var backButton: UIBarButtonItem?
     var isReAppear: Bool = false
     
@@ -42,12 +42,16 @@ class BaseViewController: UIViewController {
     }
     
     func addNavigationBarShadow() {
-        navigationMockView = UIView()
-        view.addSubview(navigationMockView)
-        navigationMockView.snp.makeConstraints { (make) in
+        if #available(iOS 26.0, *) {
+            return
+        }
+        let mockView = UIView()
+        navigationMockView = mockView
+        view.addSubview(mockView)
+        mockView.snp.makeConstraints { (make) in
             make.edges.equalTo(navigationBar)
         }
-        Shaper.renderShadow(view: navigationMockView)
+        Shaper.renderShadow(view: mockView)
     }
     
     @objc func goBack() {

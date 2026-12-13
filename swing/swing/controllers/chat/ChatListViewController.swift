@@ -48,7 +48,9 @@ class ChatListViewController: BaseViewController {
         tableView.dataSource = self
         tableView.delegate = self
         
-        view.bringSubviewToFront(navigationMockView)
+        if let mockView = navigationMockView {
+            view.bringSubviewToFront(mockView)
+        }
         view.bringSubviewToFront(navigationBar)
     }
     

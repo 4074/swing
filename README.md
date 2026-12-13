@@ -54,7 +54,7 @@ xcodebuild \
 ## Configuration
 
 - **API Environment**: Configured in `swing/swing/Config.swift` via `Config.env` (`0`: production, `1`: staging, `2`/`3`: local development).
-- **App Info & Permissions**: Configured in `swing/swing/Info.plist` (bundle ID `name.4074.poetry`, custom fonts `fz_song_fan.ttf` / `fz_zzh_jian.ttf`, URL schemes for social sharing, and `UIDesignRequiresCompatibility = true` for classic UIKit chrome on iOS 26+).
+- **App Info & Permissions**: Configured in `swing/swing/Info.plist` (bundle ID `name.4074.poetry`, custom fonts `fz_song_fan.ttf` / `fz_zzh_jian.ttf`, URL schemes for social auth & sharing, and native iOS 26 Liquid Glass support).
 
 ## Project Structure
 

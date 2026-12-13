@@ -12,8 +12,10 @@ class ActionView: UIView {
 
     var itemViews: [(view: UIView, image: UIImageView, label: UILabel)] = []
     var items: [(image: UIImage, title: String)] = []
+    var isGlassStyle: Bool = false
     
-    init(frame: CGRect, items: [(image: UIImage, title: String)]) {
+    init(frame: CGRect, items: [(image: UIImage, title: String)], isGlassStyle: Bool = false) {
+        self.isGlassStyle = isGlassStyle
         super.init(frame: frame)
         self.items = items
         initView()
@@ -24,7 +26,7 @@ class ActionView: UIView {
     }
     
     func initView() {
-        backgroundColor = Theme.color.content
+        backgroundColor = isGlassStyle ? .clear : Theme.color.content
         
         for (index, item) in items.enumerated() {
             let wrap = UIView(frame: CGRect(x: 0, y: 0, width: frame.width/CGFloat(items.count), height: frame.height))
@@ -46,24 +48,41 @@ class ActionView: UIView {
             }
             
             let imageView = UIImageView()
-            wrap.addSubview(imageView)
-            imageView.snp.makeConstraints { (make) in
-                make.centerX.equalToSuperview()
-                make.top.equalToSuperview().inset(8)
-                make.width.equalTo(item.image.size.width)
-                make.height.equalTo(item.image.size.height)
-            }
-            imageView.image = item.image
-            
             let titleLabel = UILabel()
-            wrap.addSubview(titleLabel)
-            titleLabel.snp.makeConstraints { (make) in
-                make.centerX.equalToSuperview()
-                make.top.equalTo(imageView.snp.bottom).offset(4)
-            }
             titleLabel.font = Theme.font.text.withSize(10)
-            titleLabel.textColor = Theme.textColor.b2
+            titleLabel.textColor = isGlassStyle ? Theme.textColor.b1 : Theme.textColor.b2
             titleLabel.text = item.title
+            imageView.image = item.image
+
+            if isGlassStyle {
+                let stack = UIStackView(arrangedSubviews: [imageView, titleLabel])
+                stack.axis = .vertical
+                stack.alignment = .center
+                stack.spacing = 3
+                stack.isUserInteractionEnabled = false
+                wrap.addSubview(stack)
+                stack.snp.makeConstraints { (make) in
+                    make.center.equalToSuperview()
+                }
+                imageView.snp.makeConstraints { (make) in
+                    make.width.equalTo(item.image.size.width)
+                    make.height.equalTo(item.image.size.height)
+                }
+            } else {
+                wrap.addSubview(imageView)
+                imageView.snp.makeConstraints { (make) in
+                    make.centerX.equalToSuperview()
+                    make.top.equalToSuperview().inset(8)
+                    make.width.equalTo(item.image.size.width)
+                    make.height.equalTo(item.image.size.height)
+                }
+                
+                wrap.addSubview(titleLabel)
+                titleLabel.snp.makeConstraints { (make) in
+                    make.centerX.equalToSuperview()
+                    make.top.equalTo(imageView.snp.bottom).offset(4)
+                }
+            }
             
             itemViews.append((wrap, imageView, titleLabel))
         }

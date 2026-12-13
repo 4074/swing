@@ -57,8 +57,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     func initView() {
         view.backgroundColor = Theme.color.background
         initNavigationBar(title: "今日", withBack: false)
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.isTranslucent = true
+        Shaper.setNavigationBarClear(navigationBar)
         
         scrollView = UIScrollView()
         view.addSubview(scrollView)
@@ -66,7 +65,14 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
             make.leading.equalToSuperview()
             make.width.equalTo(cardWidth + cardSpace)
             make.top.equalTo(navigationBar.snp.bottom).offset(8)
-            make.bottom.equalToSuperview()
+            if #available(iOS 26.0, *) {
+                make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom).offset(-8)
+            } else {
+                make.bottom.equalToSuperview()
+            }
+        }
+        if #available(iOS 26.0, *) {
+            scrollView.contentInsetAdjustmentBehavior = .never
         }
         scrollView.isPagingEnabled = true
         scrollView.clipsToBounds = false
@@ -168,7 +174,12 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func renderCardView(cards: [Any], direction: NSTextAlignment) {
-        let cardFrame = CGRect(x: 0, y: 0, width: cardWidth, height: view.frame.height - cardInset * 2 - Consts.height.navigationBar - Consts.height.tabBar)
+        let topHeight = navigationBar.frame.maxY > 0 ? navigationBar.frame.maxY : Consts.height.navigationBar
+        let bottomHeight = max(Consts.height.tabBar, view.safeAreaInsets.bottom)
+        let cardHeight = scrollView.frame.height > 0
+            ? max(0, scrollView.frame.height - cardSpace)
+            : (view.frame.height - cardInset * 2 - topHeight - bottomHeight)
+        let cardFrame = CGRect(x: 0, y: 0, width: cardWidth, height: cardHeight)
         var currentCardView: [HomeCardView] = []
         
         for (index, item) in cards.enumerated() {

@@ -19,18 +19,41 @@ class Shaper {
     
     static func setDefaultNavigationBar(bar: DefaultNavigationBar, title: String = "") {
         bar.pushItem(DefaultNavigationItem(title: title), animated: false)
-        bar.titleTextAttributes = [
-            NSAttributedString.Key.foregroundColor: Theme.textColor.navigation,
-            NSAttributedString.Key.font: Theme.font.medium.withSize(17)
+        let titleAttributes: [NSAttributedString.Key: Any] = [
+            .foregroundColor: Theme.textColor.navigation,
+            .font: Theme.font.medium.withSize(17)
         ]
-        bar.barTintColor = Theme.color.content
-        bar.tintColor = Theme.color.tint
-        bar.isTranslucent = false
-        
-        self.addDefaultNavigationBarShadow(bar)
+
+        if #available(iOS 26.0, *) {
+            let appearance = UINavigationBarAppearance()
+            appearance.configureWithTransparentBackground()
+            appearance.titleTextAttributes = titleAttributes
+            bar.standardAppearance = appearance
+            bar.scrollEdgeAppearance = appearance
+            bar.compactAppearance = appearance
+            bar.isTranslucent = true
+            bar.tintColor = Theme.textColor.b1
+        } else {
+            let appearance = UINavigationBarAppearance()
+            appearance.configureWithOpaqueBackground()
+            appearance.backgroundColor = Theme.color.content
+            appearance.shadowColor = .clear
+            appearance.titleTextAttributes = titleAttributes
+            bar.standardAppearance = appearance
+            bar.scrollEdgeAppearance = appearance
+            bar.compactAppearance = appearance
+            bar.titleTextAttributes = titleAttributes
+            bar.barTintColor = Theme.color.content
+            bar.tintColor = Theme.color.tint
+            bar.isTranslucent = false
+            self.addDefaultNavigationBarShadow(bar)
+        }
     }
     
     static func addDefaultNavigationBarShadow(_ bar: DefaultNavigationBar) {
+        if #available(iOS 26.0, *) {
+            return
+        }
         let height: CGFloat = 0.4
         let color = Theme.color.separator.dark.cgColor
         let imageRect = CGRect(x: 0, y: 0, width: bar.frame.width, height: height)
@@ -57,19 +80,33 @@ class Shaper {
             make.leading.equalToSuperview()
             make.trailing.equalToSuperview()
             make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
-            make.height.equalTo(Consts.height.navigationContent)
+            if #available(iOS 26.0, *) {
+                make.height.greaterThanOrEqualTo(Consts.height.navigationContent)
+            } else {
+                make.height.equalTo(Consts.height.navigationContent)
+            }
         }
         
         self.setDefaultNavigationBar(bar: navigationBar, title: title)
         return navigationBar
     }
     
-    static func setNavigationBarClear(_ navigationBar: UINavigationBar) {
-        navigationBar.tintColor = .clear
-        navigationBar.barTintColor = .clear
+    static func setNavigationBarClear(_ navigationBar: UINavigationBar, titleColor: UIColor? = nil) {
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithTransparentBackground()
+        appearance.titleTextAttributes = [
+            .foregroundColor: titleColor ?? Theme.textColor.navigation,
+            .font: Theme.font.medium.withSize(17)
+        ]
+        navigationBar.standardAppearance = appearance
+        navigationBar.scrollEdgeAppearance = appearance
+        navigationBar.compactAppearance = appearance
         navigationBar.isTranslucent = true
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.shadowImage = UIImage()
+        if #unavailable(iOS 26.0) {
+            navigationBar.barTintColor = .clear
+            navigationBar.setBackgroundImage(UIImage(), for: .default)
+            navigationBar.shadowImage = UIImage()
+        }
     }
     
     @discardableResult
@@ -84,7 +121,6 @@ class Shaper {
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.b1
         backButton.action = action
-        DefaultNavigationBar.removeButtonBackground(from: backButton)
         
         return backButton
     }
@@ -93,7 +129,13 @@ class Shaper {
         let iconImage = UIImage.init(icon: .ionicons(.iosArrowLeft), size: size, textColor: .red)
         UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
         
-        iconImage.draw(in: CGRect(x: -12, y: 0, width: size.width, height: size.height))
+        let xOffset: CGFloat
+        if #available(iOS 26.0, *) {
+            xOffset = 0
+        } else {
+            xOffset = -12
+        }
+        iconImage.draw(in: CGRect(x: xOffset, y: 0, width: size.width, height: size.height))
         
         let image = UIGraphicsGetImageFromCurrentImageContext()
         UIGraphicsEndImageContext()
@@ -106,7 +148,6 @@ class Shaper {
         let image = self.createCloseButtonImage(size: CGSize(width: 36, height: 36))
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.b2
-        DefaultNavigationBar.removeButtonBackground(from: backButton)
         navigationBar.topItem?.leftBarButtonItem = backButton
         backButton.action = action
         
@@ -118,7 +159,6 @@ class Shaper {
         let image = UIImage.ionicon(with: .iosMore, textColor: UIColor.orange, size: CGSize(width: 30, height: 30))
         let moreButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         moreButton.tintColor = Theme.textColor.b2
-        DefaultNavigationBar.removeButtonBackground(from: moreButton)
         navigationBar.topItem?.rightBarButtonItem = moreButton
         moreButton.action = action
         
@@ -126,7 +166,13 @@ class Shaper {
     }
     
     static func createCloseButtonImage(size: CGSize) -> UIImage {
-        return createBarButtonImage(size: size, icon: .iosClose, x: -8)
+        let xOffset: CGFloat
+        if #available(iOS 26.0, *) {
+            xOffset = 0
+        } else {
+            xOffset = -8
+        }
+        return createBarButtonImage(size: size, icon: .iosClose, x: xOffset)
     }
     
     static func createBarButtonImage(size: CGSize, icon: Ionicons, x: CGFloat = 0) -> UIImage {

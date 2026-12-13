@@ -28,21 +28,26 @@ class TabViewController: UITabBarController {
         delegate = self
         
         AuthServive.loadAdmin()
-        SocketService.onBadge { (badge) in
-            if badge.mine.has {
-                self.addDotAtTabBarItemIndex(index: 4)
-            } else {
-                self.removeDotAtTabBarItemIndex(index: 4)
+        SocketService.onBadge { [weak self] (badge) in
+            DispatchQueue.main.async {
+                self?.updateMineBadge(visible: badge.mine.has)
             }
         }
     }
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        tabBar.layer.shadowPath = UIBezierPath(rect: tabBar.bounds).cgPath
+        if #unavailable(iOS 26.0) {
+            tabBar.layer.shadowPath = UIBezierPath(rect: tabBar.bounds).cgPath
+        }
     }
     
     func configureTabBarShadow() {
+        if #available(iOS 26.0, *) {
+            tabBar.layer.shadowOpacity = 0
+            tabBar.layer.shadowPath = nil
+            return
+        }
         tabBar.clipsToBounds = false
         tabBar.layer.masksToBounds = false
         tabBar.layer.shadowColor = Theme.color.shadow.resolvedColor(with: traitCollection).cgColor
@@ -53,6 +58,15 @@ class TabViewController: UITabBarController {
     }
     
     func configureTabBarAppearance() {
+        if #available(iOS 26.0, *) {
+            tabBar.isTranslucent = true
+            tabBar.backgroundColor = nil
+            tabBar.tintColor = Theme.color.barTint
+            tabBar.unselectedItemTintColor = nil
+            tabBarMinimizeBehavior = .onScrollDown
+            return
+        }
+
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
         appearance.backgroundColor = Theme.color.content
@@ -60,14 +74,14 @@ class TabViewController: UITabBarController {
         appearance.shadowImage = UIImage()
         
         let itemAppearance = UITabBarItemAppearance()
+        itemAppearance.normal.iconColor = Theme.textColor.b2
+        itemAppearance.selected.iconColor = Theme.color.barTint
         itemAppearance.normal.titleTextAttributes = [
             .foregroundColor: Theme.textColor.b2
         ]
         itemAppearance.selected.titleTextAttributes = [
             .foregroundColor: Theme.color.barTint
         ]
-        itemAppearance.normal.titlePositionAdjustment = UIOffset(horizontal: 0, vertical: -2)
-        itemAppearance.selected.titlePositionAdjustment = UIOffset(horizontal: 0, vertical: -2)
         
         appearance.stackedLayoutAppearance = itemAppearance
         appearance.inlineLayoutAppearance = itemAppearance
@@ -89,8 +103,8 @@ class TabViewController: UITabBarController {
         
         for (index, controller) in controllers.enumerated() {
             let title = titles[index]
-            let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.b2, size: imageSize).withRenderingMode(.alwaysOriginal)
-            let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: Theme.color.barTint, size: imageSize).withRenderingMode(.alwaysOriginal)
+            let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.b2, size: imageSize).withRenderingMode(.alwaysTemplate)
+            let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: Theme.color.barTint, size: imageSize).withRenderingMode(.alwaysTemplate)
             let item = UITabBarItem(title: title, image: image, selectedImage: imageSelected)
             item.tag = index
             controller.tabBarItem = item
@@ -98,12 +112,23 @@ class TabViewController: UITabBarController {
         
         self.viewControllers = controllers
         
-        tabBar.tintColor = Theme.color.barTint
-        tabBar.unselectedItemTintColor = Theme.textColor.b2
-        tabBar.isTranslucent = false
-        tabBar.backgroundColor = Theme.color.content
-        configureTabBarAppearance()
-        configureTabBarShadow()
+        if #available(iOS 26.0, *) {
+            configureTabBarAppearance()
+            configureTabBarShadow()
+        } else {
+            tabBar.tintColor = Theme.color.barTint
+            tabBar.unselectedItemTintColor = Theme.textColor.b2
+            tabBar.isTranslucent = false
+            tabBar.backgroundColor = Theme.color.content
+            configureTabBarAppearance()
+            configureTabBarShadow()
+        }
+    }
+
+    func updateMineBadge(visible: Bool) {
+        guard let items = tabBar.items, items.count > 3 else { return }
+        items[3].badgeColor = Theme.color.tint
+        items[3].badgeValue = visible ? "" : nil
     }
     
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
@@ -114,13 +139,6 @@ class TabViewController: UITabBarController {
     }
     
     func renderTheme() {
-        for (index, item) in (tabBar.items ?? []).enumerated() {
-            let image = UIImage.ionicon(with: icons[index]["default"]!, textColor: Theme.textColor.b2, size: imageSize).withRenderingMode(.alwaysOriginal)
-            let imageSelected = UIImage.ionicon(with: icons[index]["selected"]!, textColor: Theme.color.barTint, size: imageSize).withRenderingMode(.alwaysOriginal)
-            item.image = image
-            item.selectedImage = imageSelected
-        }
-        
         configureTabBarAppearance()
         configureTabBarShadow()
     }
@@ -141,55 +159,19 @@ extension TabViewController: UITabBarControllerDelegate {
 
 public extension UITabBarController {
     func addDotAtTabBarItemIndex(index: Int, radius: CGFloat = 4, color : UIColor = UIColor.red, text : String? = nil, xOffset: CGFloat = 0, yOffset: CGFloat = 0) {
-        
-        if index >= tabBar.subviews.count {
+        let itemIndex = index >= (tabBar.items?.count ?? 0) ? index - 1 : index
+        guard let items = tabBar.items, itemIndex >= 0, itemIndex < items.count else {
             return
         }
-
-        let tag = index + 999
-
-        removeDotAtTabBarItemIndex(index: index)
-        let dotDiameter = radius * 2
-        let xOffsetBase = CGFloat(21)
-        let yOffsetBase = CGFloat(3)
-
-        if text == nil {
-            let dot = UIView(frame: CGRect(x: xOffsetBase + xOffset, y: yOffsetBase + yOffset, width: dotDiameter, height: dotDiameter))
-            dot.tag = tag
-            dot.backgroundColor = color
-            dot.layer.cornerRadius = radius
-            for sub in tabBar.subviews[index].subviews {
-                if (String(describing: sub).hasPrefix("<UITabBarSwappableImageView")) {
-                    sub.insertSubview(dot, at: 1)
-                }
-            }
-        } else {
-            let label = UILabel(frame: CGRect(x: xOffsetBase + xOffset, y: yOffsetBase + yOffset, width: dotDiameter, height: dotDiameter))
-            label.tag = tag
-            label.numberOfLines = 1
-            label.adjustsFontSizeToFitWidth = true
-            label.minimumScaleFactor = 0.3
-            label.text = text!
-            for sub in tabBar.subviews[index].subviews {
-                if (String(describing: sub).hasPrefix("<UITabBarSwappableImageView")) {
-                    sub.insertSubview(label, at: 1)
-                }
-            }
-        }
+        items[itemIndex].badgeColor = color
+        items[itemIndex].badgeValue = text ?? ""
     }
     
     func removeDotAtTabBarItemIndex(index: Int) {
-        if index >= tabBar.subviews.count {
+        let itemIndex = index >= (tabBar.items?.count ?? 0) ? index - 1 : index
+        guard let items = tabBar.items, itemIndex >= 0, itemIndex < items.count else {
             return
         }
-        let tag = index + 999
-        for sub in tabBar.subviews[index].subviews {
-            print(String(describing: sub))
-            if (String(describing: sub).hasPrefix("<UITabBarSwappableImageView")) {
-                for subview in sub.subviews where subview.tag == tag {
-                    subview.removeFromSuperview()
-                }
-            }
-        }
+        items[itemIndex].badgeValue = nil
     }
 }

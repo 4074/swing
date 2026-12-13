@@ -75,8 +75,10 @@ class HomeKr: HomeCard {
     var author: String
     var content: [String]
     var image: String
+    var side: HomeKrSide
+    var color: String
     
-    init(id: Int, pid: String, title: String, mode: HomeKrMode, description: String, author: String, content: [String], image: String = "") {
+    init(id: Int, pid: String, title: String, mode: HomeKrMode, description: String, author: String, content: [String], image: String = "", side: HomeKrSide = .right, color: String = "") {
         self.pid = pid
         self.title = title
         self.mode = mode
@@ -84,6 +86,8 @@ class HomeKr: HomeCard {
         self.author = author
         self.content = content
         self.image = image
+        self.side = side
+        self.color = color
         
         super.init(id: id)
     }
@@ -104,7 +108,9 @@ class HomeKr: HomeCard {
             description: data["description"].stringValue,
             author: data["author"].stringValue,
             content: content,
-            image: data["image"].stringValue
+            image: data["image"].stringValue,
+            side: HomeKrSide(rawValue: data["side"].stringValue.lowercased()) ?? .right,
+            color: data["color"].stringValue
         )
     }
 }
@@ -112,6 +118,11 @@ class HomeKr: HomeCard {
 enum HomeKrMode: String {
     case m = "朝"
     case e = "夕"
+}
+
+enum HomeKrSide: String {
+    case left = "left"
+    case right = "right"
 }
 
 class HomeHotPost: HomeCard {

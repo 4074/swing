@@ -174,6 +174,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     }
     
     func renderCardView(cards: [Any], direction: NSTextAlignment) {
+        let wasEmpty = cardViews.isEmpty
         let topHeight = navigationBar.frame.maxY > 0 ? navigationBar.frame.maxY : Consts.height.navigationBar
         let bottomHeight = max(Consts.height.tabBar, view.safeAreaInsets.bottom)
         let cardHeight = scrollView.frame.height > 0
@@ -265,17 +266,119 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
         contentView.snp.updateConstraints { (make) in
             make.width.equalTo(CGFloat(cardViews.count + 1) * (cardWidth + cardSpace))
         }
+        
+        updateBackgroundColorForScrollOffset(animated: wasEmpty || direction == .left)
     }
     
     override func renderTheme() {
         super.renderTheme()
+        updateBackgroundColorForScrollOffset(animated: false)
         for v in cardViews {
             v.renderTheme()
+        }
+    }
+    
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if #available(iOS 13.0, *), traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
+            updateBackgroundColorForScrollOffset(animated: false)
+        }
+    }
+    
+    private var pageWidth: CGFloat {
+        return cardWidth + cardSpace
+    }
+    
+    private func parseHexColor(_ raw: String) -> UIColor? {
+        var hex = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if hex.hasPrefix("#") {
+            hex.removeFirst()
+        }
+        guard hex.count == 6, let value = UInt64(hex, radix: 16) else {
+            return nil
+        }
+        let r = CGFloat((value & 0xFF0000) >> 16) / 255.0
+        let g = CGFloat((value & 0x00FF00) >> 8) / 255.0
+        let b = CGFloat(value & 0x0000FF) / 255.0
+        return UIColor(red: r, green: g, blue: b, alpha: 1.0)
+    }
+    
+    private func backgroundColor(forCardAt index: Int) -> UIColor {
+        guard index >= 0 && index < dataSource.count else {
+            return Theme.color.background
+        }
+        if let kr = dataSource[index] as? HomeKr, let customColor = parseHexColor(kr.color) {
+            return customColor
+        }
+        return Theme.color.background
+    }
+    
+    private func rgbaComponents(of color: UIColor) -> (r: CGFloat, g: CGFloat, b: CGFloat, a: CGFloat) {
+        let resolved: UIColor
+        if #available(iOS 13.0, *) {
+            resolved = color.resolvedColor(with: traitCollection)
+        } else {
+            resolved = color
+        }
+        var r: CGFloat = 0
+        var g: CGFloat = 0
+        var b: CGFloat = 0
+        var a: CGFloat = 1
+        if resolved.getRed(&r, green: &g, blue: &b, alpha: &a) {
+            return (r, g, b, a)
+        }
+        var w: CGFloat = 0
+        if resolved.getWhite(&w, alpha: &a) {
+            return (w, w, w, a)
+        }
+        return (0, 0, 0, 1)
+    }
+    
+    private func interpolatedColor(from: UIColor, to: UIColor, progress: CGFloat) -> UIColor {
+        let t = max(0, min(1, progress))
+        if t <= 0 { return from }
+        if t >= 1 { return to }
+        
+        let c1 = rgbaComponents(of: from)
+        let c2 = rgbaComponents(of: to)
+        return UIColor(
+            red: c1.r + (c2.r - c1.r) * t,
+            green: c1.g + (c2.g - c1.g) * t,
+            blue: c1.b + (c2.b - c1.b) * t,
+            alpha: c1.a + (c2.a - c1.a) * t
+        )
+    }
+    
+    private func updateBackgroundColorForScrollOffset(animated: Bool = false) {
+        let targetColor: UIColor
+        if dataSource.isEmpty || pageWidth <= 0 || scrollView == nil {
+            targetColor = Theme.color.background
+        } else {
+            let rawPage = scrollView.contentOffset.x / pageWidth
+            let clampedPage = max(0, min(CGFloat(dataSource.count), rawPage))
+            let lowerIndex = Int(floor(clampedPage))
+            let upperIndex = min(lowerIndex + 1, dataSource.count)
+            let progress = clampedPage - CGFloat(lowerIndex)
+            let fromColor = backgroundColor(forCardAt: lowerIndex)
+            let toColor = backgroundColor(forCardAt: upperIndex)
+            targetColor = interpolatedColor(from: fromColor, to: toColor, progress: progress)
+        }
+        
+        if animated {
+            UIView.animate(withDuration: 0.35, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState]) {
+                self.view.backgroundColor = targetColor
+            }
+        } else {
+            view.backgroundColor = targetColor
         }
     }
 }
 
 extension HomeViewController: UIScrollViewDelegate {
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        updateBackgroundColorForScrollOffset(animated: false)
+    }
     
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
         if hasMore && scrollView.contentOffset.x == (view.frame.width - cardInset * 2 - cardSpace) * CGFloat(cardViews.count) {

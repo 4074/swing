@@ -31,14 +31,14 @@ class HomeCardView: UIView {
         self.backgroundColor = Theme.color.content
         renderTheme()
         
-        self.layer.roundCornersWithShadow(radius: 8)
+        self.layer.roundCornersWithShadow(radius: 16)
         
         contentView = UIView(frame: bounds)
         self.addSubview(contentView)
         contentView.snp.makeConstraints { (make) in
             make.edges.equalToSuperview()
         }
-        contentView.layer.cornerRadius = 8
+        contentView.layer.cornerRadius = 16
         contentView.layer.masksToBounds = true
         
         if selectable {

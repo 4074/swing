@@ -7,9 +7,11 @@
 //
 
 import UIKit
+import SDWebImage
 
 class HomeCardKrView: HomeCardView {
     
+    var backgroundImageView: UIImageView!
     var headerView: UIView!
     var shadowLayer: CALayer!
     var titleLabel: UILabel!
@@ -32,6 +34,16 @@ class HomeCardKrView: HomeCardView {
     override func initView() {
         super.initView()
         
+        contentView.backgroundColor = Theme.color.content
+        backgroundImageView = UIImageView(frame: bounds)
+        backgroundImageView.contentMode = .scaleAspectFill
+        backgroundImageView.clipsToBounds = true
+        backgroundImageView.isHidden = true
+        contentView.addSubview(backgroundImageView)
+        backgroundImageView.snp.makeConstraints { (make) in
+            make.edges.equalToSuperview()
+        }
+        
         headerView = UIView(frame: CGRect(x: 0, y: 0, width: 600, height: 64))
         contentView.addSubview(headerView)
         headerView.snp.makeConstraints { (make) in
@@ -41,7 +53,6 @@ class HomeCardKrView: HomeCardView {
             make.height.equalTo(64)
         }
         
-        contentView.backgroundColor = Theme.color.content
         titleLabel = UILabel()
         contentView.addSubview(titleLabel)
         titleLabel.snp.makeConstraints { (make) in
@@ -61,6 +72,15 @@ class HomeCardKrView: HomeCardView {
     }
     
     func render() {
+        if !dataSource.image.isEmpty, let url = URL(string: dataSource.image) {
+            backgroundImageView.isHidden = false
+            backgroundImageView.sd_setImage(with: url, completed: nil)
+        } else {
+            backgroundImageView.sd_cancelCurrentImageLoad()
+            backgroundImageView.image = nil
+            backgroundImageView.isHidden = true
+        }
+        
         titleLabel.text = dataSource.title
         titleLabel.textColor = Theme.textColor.b2
         descriptionLabel.text = dataSource.description

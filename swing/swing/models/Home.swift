@@ -74,14 +74,16 @@ class HomeKr: HomeCard {
     var description: String
     var author: String
     var content: [String]
+    var image: String
     
-    init(id: Int, pid: String, title: String, mode: HomeKrMode, description: String, author: String, content: [String]) {
+    init(id: Int, pid: String, title: String, mode: HomeKrMode, description: String, author: String, content: [String], image: String = "") {
         self.pid = pid
         self.title = title
         self.mode = mode
         self.description = description
         self.author = author
         self.content = content
+        self.image = image
         
         super.init(id: id)
     }
@@ -101,7 +103,8 @@ class HomeKr: HomeCard {
             mode: data["mode"].stringValue == "朝" ? .m : .e,
             description: data["description"].stringValue,
             author: data["author"].stringValue,
-            content: content
+            content: content,
+            image: data["image"].stringValue
         )
     }
 }

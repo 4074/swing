@@ -185,7 +185,8 @@ class Theme {
     }
     
     struct font {
-        static let poem = UIFont(name: "FZFangSong-Z02T", size: 14)!
+        static let poem = UIFont(name: "FZFSK--GBK1-0", size: 14) ?? UIFont.systemFont(ofSize: 14)
+        static let kr = poem
         static let logo = UIFont(name: "FZZhengHeiS-DB-GB", size: 14)!
         static let text = UIFont.systemFont(ofSize: 14)
         static let thin = UIFont.systemFont(ofSize: 14, weight: UIFont.Weight.thin)

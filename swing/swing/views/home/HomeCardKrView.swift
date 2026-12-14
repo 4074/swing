@@ -133,7 +133,7 @@ class HomeCardKrView: HomeCardView {
                 }
             }
             
-            label.font = Theme.font.poem.withSize(28)
+            label.font = Theme.font.kr.withSize(28)
             label.textColor = Theme.textColor.b1
             label.numberOfLines = 0
             label.text = c.map { "\($0)\n" }.joined()
@@ -150,7 +150,7 @@ class HomeCardKrView: HomeCardView {
             }
             make.bottom.equalToSuperview().inset(28)
         }
-        authorLabel.font = Theme.font.poem.withSize(20)
+        authorLabel.font = Theme.font.kr.withSize(20)
         authorLabel.textAlignment = .center
         authorLabel.textColor = Theme.textColor.b1
         authorLabel.numberOfLines = 0

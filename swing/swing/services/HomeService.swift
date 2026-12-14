@@ -16,17 +16,17 @@ class HomeServive {
         "list": "home/list",
     ]
     
-    static func loadList(beforeId: Int? = nil, afterId: Int? = nil) -> Promise<[HomeCard]> {
+    static func loadList(before: Int64? = nil, after: Int64? = nil) -> Promise<[HomeCard]> {
         let url = urls["list"]!
         var params: [String: Any] = [:]
         if let user = AuthServive.user {
             params["uid"] = user.id
         }
-        if let b = beforeId {
-            params["beforeId"] = b
+        if let b = before {
+            params["before"] = b
         }
-        if let a = afterId {
-            params["afterId"] = a
+        if let a = after {
+            params["after"] = a
         }
         
         return Request.post(url, params: params).map{ data -> [HomeCard] in

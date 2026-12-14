@@ -108,16 +108,17 @@ class HomeCardKrView: HomeCardView {
         authorLabel?.removeFromSuperview()
         authorLineLabel?.removeFromSuperview()
         
-        let isLeftSide = dataSource.side == .left
+        let contentOnLeft = hasImage && dataSource.side == .left
+        let authorOnLeft = !hasImage || dataSource.side == .left
         // Preserve traditional right-to-left vertical reading order when anchoring from the leading edge.
-        let orderedContent = isLeftSide ? Array(dataSource.content.reversed()) : dataSource.content
+        let orderedContent = contentOnLeft ? Array(dataSource.content.reversed()) : dataSource.content
         
         for c in orderedContent {
             let label = UILabel()
             addSubview(label)
             label.snp.makeConstraints { (make) in
                 make.top.equalTo(headerView.snp.bottom).offset(28)
-                if isLeftSide {
+                if contentOnLeft {
                     if let last = contentLabels.last {
                         make.leading.equalTo(last.snp.trailing).offset(16)
                     } else {
@@ -142,7 +143,7 @@ class HomeCardKrView: HomeCardView {
         authorLabel = UILabel()
         addSubview(authorLabel)
         authorLabel.snp.makeConstraints { (make) in
-            if isLeftSide {
+            if authorOnLeft {
                 make.leading.equalToSuperview().inset(36)
             } else {
                 make.trailing.equalToSuperview().inset(36)

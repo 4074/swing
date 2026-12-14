@@ -10,10 +10,12 @@ import Foundation
 import SwiftyJSON
 
 class HomeCard {
-    var id: Int
+    var id: String
+    var publishAt: Int64
     
-    init(id: Int) {
+    init(id: String, publishAt: Int64 = 0) {
         self.id = id
+        self.publishAt = publishAt
     }
 }
 
@@ -26,12 +28,12 @@ class HomeReadRank: HomeCard {
     var description: String
     var data: [HomeReadRankItem]
     
-    init(id: Int, title: String, description: String, data: [HomeReadRankItem]) {
+    init(id: String, publishAt: Int64, title: String, description: String, data: [HomeReadRankItem]) {
         self.title = title
         self.description = description
         self.data = data
         
-        super.init(id: id)
+        super.init(id: id, publishAt: publishAt)
     }
     
     static func parse(json: JSON) -> HomeReadRank {
@@ -42,7 +44,8 @@ class HomeReadRank: HomeCard {
         }
         
         return HomeReadRank(
-            id: json["id"].intValue,
+            id: json["_id"].stringValue,
+            publishAt: json["publishAt"].int64Value,
             title: json["data"]["title"].stringValue,
             description: json["data"]["description"].stringValue,
             data: data
@@ -78,7 +81,7 @@ class HomeKr: HomeCard {
     var side: HomeKrSide
     var color: String
     
-    init(id: Int, pid: String, title: String, mode: HomeKrMode, description: String, author: String, content: [String], image: String = "", side: HomeKrSide = .right, color: String = "") {
+    init(id: String, publishAt: Int64, pid: String, title: String, mode: HomeKrMode, description: String, author: String, content: [String], image: String = "", side: HomeKrSide = .right, color: String = "") {
         self.pid = pid
         self.title = title
         self.mode = mode
@@ -89,7 +92,7 @@ class HomeKr: HomeCard {
         self.side = side
         self.color = color
         
-        super.init(id: id)
+        super.init(id: id, publishAt: publishAt)
     }
     
     static func parse(json: JSON) -> HomeKr {
@@ -101,7 +104,8 @@ class HomeKr: HomeCard {
         }
         
         return HomeKr(
-            id: json["id"].intValue,
+            id: json["_id"].stringValue,
+            publishAt: json["publishAt"].int64Value,
             pid: data["id"].stringValue,
             title: data["title"].stringValue,
             mode: data["mode"].stringValue == "朝" ? .m : .e,
@@ -133,7 +137,7 @@ class HomeHotPost: HomeCard {
     let date: Int
     let poetry: WikiPoetryContent?
     
-    init(id: Int, pid: Int, author: UserLite, content: String, image: String, date: Int, poetry: WikiPoetryContent?) {
+    init(id: String, publishAt: Int64, pid: Int, author: UserLite, content: String, image: String, date: Int, poetry: WikiPoetryContent?) {
         self.pid = pid
         self.author = author
         self.content = content
@@ -141,14 +145,15 @@ class HomeHotPost: HomeCard {
         self.date = date
         self.poetry = poetry
         
-        super.init(id: id)
+        super.init(id: id, publishAt: publishAt)
     }
     
     static func parse(json: JSON) -> HomeHotPost {
         let data = json["data"]
         let poetry = WikiPoetryContent.parse(json: data["poetry"])
         return HomeHotPost(
-            id: json["id"].intValue,
+            id: json["_id"].stringValue,
+            publishAt: json["publishAt"].int64Value,
             pid: data["id"].intValue,
             author: UserLite.parse(json: data["author"]),
             content: data["content"].stringValue,

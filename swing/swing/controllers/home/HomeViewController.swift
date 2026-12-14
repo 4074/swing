@@ -114,7 +114,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
     
     func refreshIfNeed(force: Bool = false) {
         if needRefresh || force {
-            loadData(beforeId: dataSource.first?.id)
+            loadData(before: dataSource.first?.publishAt)
         }
     }
     
@@ -123,13 +123,13 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
         refreshIfNeed(force: force)
     }
     
-    func loadData(beforeId: Int? = nil, afterId: Int? = nil) {
-        if beforeId == nil && afterId == nil {
+    func loadData(before: Int64? = nil, after: Int64? = nil) {
+        if before == nil && after == nil {
             view.showLoadingView()
         }
-        HomeServive.loadList(beforeId: beforeId, afterId: afterId).map{ result -> Void in
+        HomeServive.loadList(before: before, after: after).map{ result -> Void in
             self.refreshDate = Date()
-            if afterId != nil {
+            if after != nil {
                 if !result.isEmpty {
                     var needAdd = [HomeCard]()
                     for item in result {
@@ -145,7 +145,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
                     self.hasMore = false
                     self.loadingView?.contentView.showEmptyView(message: "没有更多了")
                 }
-            } else if beforeId != nil {
+            } else if before != nil {
                 if !result.isEmpty {
                     var needAdd = [HomeCard]()
                     for item in result {
@@ -167,7 +167,7 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
                     self.loadData()
                 })
             }.finally {
-                if beforeId == nil && afterId == nil {
+                if before == nil && after == nil {
                     self.view.hideLoadingView()
                 }
         }
@@ -384,7 +384,7 @@ extension HomeViewController: UIScrollViewDelegate {
         if hasMore && scrollView.contentOffset.x == (view.frame.width - cardInset * 2 - cardSpace) * CGFloat(cardViews.count) {
             loadingView?.contentView.showLoadingView()
             if let last = dataSource.last {
-                loadData(beforeId: nil, afterId: last.id)
+                loadData(before: nil, after: last.publishAt)
             }
         } else {
             if let l = loadingView?.contentView.loadingView, !l.isHidden {

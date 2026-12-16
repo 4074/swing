@@ -2,6 +2,9 @@
   <img src="./images/icon.png" alt="诗芸" width="96" />
   <h1>诗芸 (swing)</h1>
   <p>中国古典诗词阅读与交流社区 iOS 客户端</p>
+  <p>
+    <a href="https://apps.apple.com/cn/app/%E8%AF%97%E8%8A%B8/id1424887123">前往 App Store 下载</a>
+  </p>
 </div>
 
 ## 应用预览

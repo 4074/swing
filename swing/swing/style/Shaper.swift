@@ -88,6 +88,10 @@ class Shaper {
         }
         
         self.setDefaultNavigationBar(bar: navigationBar, title: title)
+        if #available(iOS 26.0, *) {
+            navigationBar.clipsToBounds = false
+            navigationBar.layer.zPosition = 1
+        }
         return navigationBar
     }
     

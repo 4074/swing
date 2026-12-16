@@ -25,14 +25,11 @@ class SettingViewController: BaseViewController {
     }
     
     func initView() {
-        initNavigationBar()
+        initNavigationBar(title: "设置")
         
         if AuthServive.user == nil {
             cellTypes.removeLast()
         }
-        
-        navigationBar = Shaper.addDefaultNavigationBar(view: view, title: "设置")
-        backButton = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
         
         tableView = UITableView(frame: CGRect.zero, style: .grouped)
         view.addSubview(tableView)

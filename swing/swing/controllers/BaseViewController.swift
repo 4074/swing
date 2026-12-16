@@ -69,6 +69,9 @@ class BaseViewController: UIViewController {
         }
         
         view.addSubview(toast)
+        if #available(iOS 26.0, *) {
+            toast.layer.zPosition = 10
+        }
         toast.render(message: message, type: type, duration: nil)
         
         return toast

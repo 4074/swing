@@ -8,7 +8,7 @@
 
 | 今日 | 发现 | 文库 | 我 |
 | :---: | :---: | :---: | :---: |
-| <img src="./images/home.jpg" alt="今日" width="180" /> | <img src="./images/discover.jpg" alt="发现" width="180" /> | <img src="./images/wiki.jpg" alt="文库" width="180" /> | <img src="./images/mine.jpg" alt="我" width="180" /> |
+| <img src="./images/home.png" alt="今日" width="180" /> | <img src="./images/discover.png" alt="发现" width="180" /> | <img src="./images/wiki.png" alt="文库" width="180" /> | <img src="./images/mine.png" alt="我" width="180" /> |
 
 ## 功能简介
 

@@ -70,6 +70,26 @@ struct HomeReadRankItem {
 }
 
 
+struct HomeKrColor {
+    var background: String
+    var text: String
+    
+    init(background: String = "", text: String = "") {
+        self.background = background
+        self.text = text
+    }
+    
+    static func parse(json: JSON) -> HomeKrColor {
+        if let legacyBackground = json.string {
+            return HomeKrColor(background: legacyBackground)
+        }
+        return HomeKrColor(
+            background: json["background"].stringValue,
+            text: json["text"].stringValue
+        )
+    }
+}
+
 class HomeKr: HomeCard {
     var pid: String
     var title: String
@@ -79,9 +99,9 @@ class HomeKr: HomeCard {
     var content: [String]
     var image: String
     var side: HomeKrSide
-    var color: String
+    var color: HomeKrColor
     
-    init(id: String, publishAt: Int64, pid: String, title: String, mode: HomeKrMode, description: String, author: String, content: [String], image: String = "", side: HomeKrSide = .right, color: String = "") {
+    init(id: String, publishAt: Int64, pid: String, title: String, mode: HomeKrMode, description: String, author: String, content: [String], image: String = "", side: HomeKrSide = .right, color: HomeKrColor = HomeKrColor()) {
         self.pid = pid
         self.title = title
         self.mode = mode
@@ -114,7 +134,7 @@ class HomeKr: HomeCard {
             content: content,
             image: data["image"].stringValue,
             side: HomeKrSide(rawValue: data["side"].stringValue.lowercased()) ?? .right,
-            color: data["color"].stringValue
+            color: HomeKrColor.parse(json: data["color"])
         )
     }
 }

@@ -110,6 +110,7 @@ class HomeCardKrView: HomeCardView {
         
         let contentOnLeft = hasImage && dataSource.side == .left
         let authorOnLeft = !hasImage || dataSource.side == .left
+        let textColor = Theme.color.parseHexColor(dataSource.color.text) ?? Theme.textColor.b1
         // Preserve traditional right-to-left vertical reading order when anchoring from the leading edge.
         let orderedContent = contentOnLeft ? Array(dataSource.content.reversed()) : dataSource.content
         
@@ -134,7 +135,7 @@ class HomeCardKrView: HomeCardView {
             }
             
             label.font = Theme.font.kr.withSize(28)
-            label.textColor = Theme.textColor.b1
+            label.textColor = textColor
             label.numberOfLines = 0
             label.text = c.map { "\($0)\n" }.joined()
             contentLabels.append(label)
@@ -152,7 +153,7 @@ class HomeCardKrView: HomeCardView {
         }
         authorLabel.font = Theme.font.kr.withSize(20)
         authorLabel.textAlignment = .center
-        authorLabel.textColor = Theme.textColor.b1
+        authorLabel.textColor = textColor
         authorLabel.numberOfLines = 0
         authorLabel.text = dataSource.author.map { "\($0)\n" }.joined()
         

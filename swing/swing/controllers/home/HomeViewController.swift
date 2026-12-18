@@ -289,26 +289,41 @@ class HomeViewController: BaseViewController, UIGestureRecognizerDelegate {
         return cardWidth + cardSpace
     }
     
-    private func parseHexColor(_ raw: String) -> UIColor? {
-        var hex = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        if hex.hasPrefix("#") {
-            hex.removeFirst()
+    private func darkModeColor(from lightColor: UIColor) -> UIColor {
+        var h: CGFloat = 0
+        var s: CGFloat = 0
+        var v: CGFloat = 0
+        var a: CGFloat = 1
+        guard lightColor.getHue(&h, saturation: &s, brightness: &v, alpha: &a) else {
+            return Theme.color.background
         }
-        guard hex.count == 6, let value = UInt64(hex, radix: 16) else {
-            return nil
+        // Convert HSB -> HSL so pastel light colors preserve their true saturation when darkened
+        // (e.g. #F9DCD7 -> #7F291A), then convert back to HSB.
+        let l = v * (1.0 - s / 2.0)
+        let sHSL: CGFloat = (l == 0 || l == 1) ? 0 : (v - l) / min(l, 1.0 - l)
+        let darkL = min(l, max(0.18, min(0.32, l * 0.33)))
+        let darkSHSL = sHSL * 0.90
+        let darkV = darkL + darkSHSL * min(darkL, 1.0 - darkL)
+        let darkS: CGFloat = darkV == 0 ? 0 : 2.0 * (1.0 - darkL / darkV)
+        return UIColor(hue: h, saturation: darkS, brightness: darkV, alpha: a)
+    }
+    
+    private func adaptiveBackgroundColor(from lightColor: UIColor) -> UIColor {
+        let darkColor = darkModeColor(from: lightColor)
+        if #available(iOS 13.0, *) {
+            return UIColor { traitCollection in
+                traitCollection.userInterfaceStyle == .dark ? darkColor : lightColor
+            }
         }
-        let r = CGFloat((value & 0xFF0000) >> 16) / 255.0
-        let g = CGFloat((value & 0x00FF00) >> 8) / 255.0
-        let b = CGFloat(value & 0x0000FF) / 255.0
-        return UIColor(red: r, green: g, blue: b, alpha: 1.0)
+        return lightColor
     }
     
     private func backgroundColor(forCardAt index: Int) -> UIColor {
         guard index >= 0 && index < dataSource.count else {
             return Theme.color.background
         }
-        if let kr = dataSource[index] as? HomeKr, let customColor = parseHexColor(kr.color) {
-            return customColor
+        if let kr = dataSource[index] as? HomeKr, let customColor = Theme.color.parseHexColor(kr.color.background) {
+            return adaptiveBackgroundColor(from: customColor)
         }
         return Theme.color.background
     }

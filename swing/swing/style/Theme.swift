@@ -152,6 +152,20 @@ class Theme {
         struct pickup {
             static let black = UIColor.fromHexString("3d374e")
         }
+        
+        static func parseHexColor(_ raw: String) -> UIColor? {
+            var hex = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            if hex.hasPrefix("#") {
+                hex.removeFirst()
+            }
+            guard hex.count == 6, let value = UInt64(hex, radix: 16) else {
+                return nil
+            }
+            let r = CGFloat((value & 0xFF0000) >> 16) / 255.0
+            let g = CGFloat((value & 0x00FF00) >> 8) / 255.0
+            let b = CGFloat(value & 0x0000FF) / 255.0
+            return UIColor(red: r, green: g, blue: b, alpha: 1.0)
+        }
     }
     
     struct textColor {

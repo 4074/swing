@@ -38,6 +38,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     var didBack: (() -> Void)?
     
     var timer: Timer?
+    private var isSwitchingMode = false
     
     static func present(parent: UIViewController? = nil, controller: LoginViewController? = nil) {
         var parent = parent
@@ -77,8 +78,6 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     
     init() {
         super.init(nibName: nil, bundle: nil)
-        modalPresentationStyle = .overFullScreen
-        modalTransitionStyle = .crossDissolve
     }
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -93,6 +92,11 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        guard isBeingDismissed || (navigationController?.isBeingDismissed ?? false) else {
+            return
+        }
+        timer?.invalidate()
+        timer = nil
         if let _ = AuthServive.user {
             SocketService.emitBadge()
             didDisappear?(true)
@@ -288,23 +292,21 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     }
     
     func renderForMode() {
-        if mode == "login" {
-            titleLabel.text = "验证码登录"
-            goLoginButton.isHidden = true
-            
-            usernameTextField.isHidden = true
-            passwordTextField.isHidden = true
-            forgetButton.isHidden = true
-            
-        } else if mode == "register" {
-            titleLabel.text = "帐号密码登录"
-            goRegisterButton.isHidden = true
-            tipsTextView.isHidden = true
-            
-            mobileView.isHidden = true
-            codeView.isHidden = true
-            socialLoginView.isHidden = true
-        }
+        let isLogin = mode == "login"
+        titleLabel.text = isLogin ? "验证码登录" : "帐号密码登录"
+        
+        goLoginButton.isHidden = isLogin
+        usernameTextField.isHidden = isLogin
+        passwordTextField.isHidden = isLogin
+        forgetButton.isHidden = isLogin
+        
+        goRegisterButton.isHidden = !isLogin
+        tipsTextView.isHidden = !isLogin
+        mobileView.isHidden = !isLogin
+        codeView.isHidden = !isLogin
+        socialLoginView.isHidden = !isLogin
+        
+        updateLoginButtonState()
     }
     
 //    func renderAppleLoginButton() {
@@ -467,23 +469,91 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     
     @objc
     func handleGoRegisterButton() {
-        let controller = LoginViewController()
-        controller.mode = "register"
-        controller.didRegister = { u in
-            self.usernameTextField.text = u.email
-        }
-        controller.didBack = {
-            controller.presentingViewController?.presentingViewController?.dismiss(animated: true, completion: nil)
-        }
-        let na = UINavigationController(rootViewController: controller)
-        na.isNavigationBarHidden = true
-        na.modalTransitionStyle = .flipHorizontal
-        present(na, animated: true, completion: nil)
+        switchMode(to: "register")
     }
     
     @objc
     func handleGoLoginButton() {
-        self.goParentController()
+        switchMode(to: "login")
+    }
+    
+    private func flipTransform(base: CATransform3D, angle: CGFloat) -> CATransform3D {
+        var perspective = base
+        perspective.m34 = -1.0 / 1000.0
+        return CATransform3DRotate(perspective, angle, 0, 1, 0)
+    }
+    
+    private func makeFlipKeyframes(base: CATransform3D, from startAngle: CGFloat, to endAngle: CGFloat, easeIn: Bool, steps: Int = 24) -> [NSValue] {
+        return (0...steps).map { i in
+            let t = CGFloat(i) / CGFloat(steps)
+            let eased = easeIn ? (t * t) : (1.0 - (1.0 - t) * (1.0 - t))
+            let angle = startAngle + (endAngle - startAngle) * eased
+            return NSValue(caTransform3D: flipTransform(base: base, angle: angle))
+        }
+    }
+    
+    private func switchMode(to nextMode: String) {
+        guard mode != nextMode, !isSwitchingMode else { return }
+        resignTextFieldsFirstResponder()
+        mode = nextMode
+        
+        // Flip the modal sheet's presentedView directly in 3D over the dimming backdrop
+        // using sampled CAKeyframeAnimations so the underlying view remains visible
+        // without CoreAnimation matrix-decomposition double-flip artifacts.
+        let container = navigationController?.presentationController?.presentedView ?? navigationController?.view ?? view!
+        let originalTransform = container.layer.transform
+        let originalZPosition = container.layer.zPosition
+        let direction: CGFloat = nextMode == "register" ? -1 : 1
+        let midAngle = direction * (.pi / 2 - 0.001)
+        let halfDuration: CFTimeInterval = 0.22
+        
+        isSwitchingMode = true
+        container.isUserInteractionEnabled = false
+        
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        container.layer.zPosition = max(container.bounds.width, 500)
+        container.layer.transform = flipTransform(base: originalTransform, angle: midAngle)
+        
+        let firstHalf = CAKeyframeAnimation(keyPath: "transform")
+        firstHalf.values = makeFlipKeyframes(base: originalTransform, from: 0, to: midAngle, easeIn: true)
+        firstHalf.duration = halfDuration
+        firstHalf.calculationMode = .linear
+        
+        CATransaction.setCompletionBlock { [weak self, weak container] in
+            guard let self = self, let container = container else {
+                self?.isSwitchingMode = false
+                return
+            }
+            
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            self.renderForMode()
+            container.layer.transform = originalTransform
+            
+            let secondHalf = CAKeyframeAnimation(keyPath: "transform")
+            secondHalf.values = self.makeFlipKeyframes(base: originalTransform, from: -midAngle, to: 0, easeIn: false)
+            secondHalf.duration = halfDuration
+            secondHalf.calculationMode = .linear
+            
+            CATransaction.setCompletionBlock { [weak self, weak container] in
+                if let container = container {
+                    CATransaction.begin()
+                    CATransaction.setDisableActions(true)
+                    container.layer.transform = originalTransform
+                    container.layer.zPosition = originalZPosition
+                    CATransaction.commit()
+                    container.isUserInteractionEnabled = true
+                }
+                self?.isSwitchingMode = false
+            }
+            
+            container.layer.add(secondHalf, forKey: "loginFlipSecondHalf")
+            CATransaction.commit()
+        }
+        
+        container.layer.add(firstHalf, forKey: "loginFlipFirstHalf")
+        CATransaction.commit()
     }
     
     @objc
@@ -601,6 +671,10 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     
     @objc
     func textFieldDidChange(_ textField: UITextField) {
+        updateLoginButtonState()
+    }
+    
+    private func updateLoginButtonState() {
         let verified = verifyTextField()
         if verified {
             loginButton.isEnabled = true
@@ -611,7 +685,6 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
             loginButton.setTitleColor(Theme.textColor.w1.withAlphaComponent(0.6), for: .normal)
             loginButton.backgroundColor = Theme.color.tint.withAlphaComponent(0.3)
         }
-        
     }
 }
 

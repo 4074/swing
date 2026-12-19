@@ -148,11 +148,15 @@ class Shaper {
     }
     
     @discardableResult
-    static func addCloseButton(_ navigationBar: UINavigationBar, action: Selector? = nil) -> UIBarButtonItem {
-        let image = self.createCloseButtonImage(size: CGSize(width: 36, height: 36))
+    static func addCloseButton(_ navigationBar: UINavigationBar, action: Selector? = nil, isRight: Bool = false) -> UIBarButtonItem {
+        let image = self.createCloseButtonImage(size: CGSize(width: 36, height: 36), isRight: isRight)
         let backButton = UIBarButtonItem(image: image, style: .plain, target: nil, action: nil)
         backButton.tintColor = Theme.textColor.b2
-        navigationBar.topItem?.leftBarButtonItem = backButton
+        if isRight {
+            navigationBar.topItem?.rightBarButtonItem = backButton
+        } else {
+            navigationBar.topItem?.leftBarButtonItem = backButton
+        }
         backButton.action = action
         
         return backButton
@@ -169,12 +173,12 @@ class Shaper {
         return moreButton
     }
     
-    static func createCloseButtonImage(size: CGSize) -> UIImage {
+    static func createCloseButtonImage(size: CGSize, isRight: Bool = false) -> UIImage {
         let xOffset: CGFloat
         if #available(iOS 26.0, *) {
             xOffset = 0
         } else {
-            xOffset = -8
+            xOffset = isRight ? 8 : -8
         }
         return createBarButtonImage(size: size, icon: .iosClose, x: xOffset)
     }

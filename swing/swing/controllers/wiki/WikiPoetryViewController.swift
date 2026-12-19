@@ -25,7 +25,7 @@ class WikiPoetryViewController: UIViewController {
     }
 
     func initView() {
-        view.backgroundColor = Theme.color.white
+        view.backgroundColor = Theme.color.content
         navigationBar = Shaper.addDefaultNavigationBar(view: view)
         _ = Shaper.addBackButton(navigationBar, action: #selector(self.goBack))
         

@@ -102,11 +102,14 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     }
     
     func initView() {
-        initNavigationBar()
+        initNavigationBar(withBack: false)
         Shaper.setNavigationBarClear(navigationBar)
+        navigationBar.snp.updateConstraints { make in
+            make.top.equalTo(view.safeAreaLayoutGuide.snp.top).offset(12)
+        }
         
-        let backButton = Shaper.addCloseButton(navigationBar)
-        backButton.action = #selector(self.goBack)
+        let backButton = Shaper.addCloseButton(navigationBar, action: #selector(self.goBack), isRight: true)
+        self.backButton = backButton
         
         initLoginBox()
 //        renderAppleLoginButton()

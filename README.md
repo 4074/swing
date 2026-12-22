@@ -22,7 +22,7 @@
 
 ## 环境要求
 
-- Xcode（iOS 13.0+，Swift 5）
+- Xcode（iOS 15.0+，Swift 5）
 - [CocoaPods](https://cocoapods.org/)
 
 ## 快速开始
@@ -61,4 +61,4 @@ swing/
 - **网络与实时通信**：`Alamofire`、`PromiseKit`、`SwiftyJSON`、`Socket.IO-Client-Swift`、`ReachabilitySwift`
 - **布局与 UI**：`SnapKit`、`IoniconsKit`、`SwiftIcons`、`VisualEffectView`、`ActiveLabel`、`KMPlaceholderTextView`、`TextFieldEffects`、`LCActionSheet`、`PullToRefresher`、`URefresher`、`UToast`、`ZLSwipeableViewSwift`
 - **媒体与图片**：`DKImagePickerController`、`HXPhotoPicker`、`ZLPhotoBrowser`、`JXPhotoBrowser`、`HanekeSwift`
-- **登录、分享与工具**：`WechatOpenSDK-XCFramework`、`RCWeibo_SDK`、`TencentOpenAPI_iOS`、`OpenShare`、`SwiftDate`、`DeviceKit`、`STRegex`、`ExtensionKit`、`Bugly`
+- **登录、分享与工具**：`WechatOpenSDK-XCFramework`、`Weibo_SDK`、`TencentOpenAPI_iOS`、`OpenShare`、`SwiftDate`、`DeviceKit`、`STRegex`、`ExtensionKit`、`Bugly`

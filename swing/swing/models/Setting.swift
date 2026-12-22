@@ -8,7 +8,8 @@
 
 import Foundation
 
-class Setting: NSObject, NSCoding {
+class Setting: NSObject, NSSecureCoding {
+    static var supportsSecureCoding: Bool { true }
     var withoutImageOnWifi: Bool = false
     
     static let DocumentsDirectory = FileManager().urls(for: .documentDirectory, in: .userDomainMask).first!
@@ -19,11 +20,30 @@ class Setting: NSObject, NSCoding {
     }
     
     func save() -> Bool {
-        return NSKeyedArchiver.archiveRootObject(self, toFile: Setting.url.path)
+        do {
+            let data = try NSKeyedArchiver.archivedData(withRootObject: self, requiringSecureCoding: true)
+            try data.write(to: Setting.url, options: .atomic)
+            return true
+        } catch {
+            return false
+        }
     }
     
     static func loadFromStore() -> Setting? {
-        return NSKeyedUnarchiver.unarchiveObject(withFile: Setting.url.path) as? Setting
+        guard let data = try? Data(contentsOf: Setting.url) else {
+            return nil
+        }
+        do {
+            let unarchiver = try NSKeyedUnarchiver(forReadingFrom: data)
+            unarchiver.requiresSecureCoding = false
+            unarchiver.setClass(Setting.self, forClassName: "yard.Setting")
+            unarchiver.setClass(Setting.self, forClassName: "huanono.Setting")
+            unarchiver.setClass(Setting.self, forClassName: "swing.Setting")
+            defer { unarchiver.finishDecoding() }
+            return unarchiver.decodeObject(forKey: NSKeyedArchiveRootObjectKey) as? Setting
+        } catch {
+            return nil
+        }
     }
     
     required convenience init?(coder decoder: NSCoder) {

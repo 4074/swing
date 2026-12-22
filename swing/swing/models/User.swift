@@ -9,7 +9,8 @@
 import Foundation
 import SwiftyJSON
 
-class User: NSObject, NSCoding {
+class User: NSObject, NSSecureCoding {
+    static var supportsSecureCoding: Bool { true }
     var id: Int
     var username: String
     var signature: String
@@ -33,7 +34,13 @@ class User: NSObject, NSCoding {
     //static let ArchiveURL = DocumentsDirectory
     
     func save() -> Bool {
-        return NSKeyedArchiver.archiveRootObject(self, toFile: User.url.path)
+        do {
+            let data = try NSKeyedArchiver.archivedData(withRootObject: self, requiringSecureCoding: true)
+            try data.write(to: User.url, options: .atomic)
+            return true
+        } catch {
+            return false
+        }
     }
     
     func toLite() -> UserLite {
@@ -72,7 +79,20 @@ class User: NSObject, NSCoding {
     }
     
     static func load() -> User? {
-        return NSKeyedUnarchiver.unarchiveObject(withFile: User.url.path) as? User
+        guard let data = try? Data(contentsOf: User.url) else {
+            return nil
+        }
+        do {
+            let unarchiver = try NSKeyedUnarchiver(forReadingFrom: data)
+            unarchiver.requiresSecureCoding = false
+            unarchiver.setClass(User.self, forClassName: "yard.User")
+            unarchiver.setClass(User.self, forClassName: "huanono.User")
+            unarchiver.setClass(User.self, forClassName: "swing.User")
+            defer { unarchiver.finishDecoding() }
+            return unarchiver.decodeObject(forKey: NSKeyedArchiveRootObjectKey) as? User
+        } catch {
+            return nil
+        }
     }
     
     init(id: Int, username: String, signature: String, avatar: String, cover: String, email: String, mobile: Int, role: Int, level: Int, sex: String, birthday: String, location: String, token: String) {
@@ -93,20 +113,20 @@ class User: NSObject, NSCoding {
         super.init()
     }
     
-    required convenience init(coder decoder: NSCoder) {
+    required convenience init?(coder decoder: NSCoder) {
         let id = decoder.decodeInteger(forKey: "id")
-        let username = decoder.decodeObject(forKey: "username") as! String
-        let signature = decoder.decodeObject(forKey: "signature") as? String ?? ""
-        let avatar = decoder.decodeObject(forKey: "avatar") as? String ?? ""
-        let cover = decoder.decodeObject(forKey: "cover") as? String ?? ""
-        let email = decoder.decodeObject(forKey: "email") as? String ?? ""
+        let username = (decoder.decodeObject(of: NSString.self, forKey: "username") as String?) ?? ""
+        let signature = (decoder.decodeObject(of: NSString.self, forKey: "signature") as String?) ?? ""
+        let avatar = (decoder.decodeObject(of: NSString.self, forKey: "avatar") as String?) ?? ""
+        let cover = (decoder.decodeObject(of: NSString.self, forKey: "cover") as String?) ?? ""
+        let email = (decoder.decodeObject(of: NSString.self, forKey: "email") as String?) ?? ""
         let mobile = decoder.decodeInteger(forKey: "mobile")
         let role = decoder.decodeInteger(forKey: "role")
         let level = decoder.decodeInteger(forKey: "level")
-        let sex = (decoder.decodeObject(forKey: "sex") as? String) ?? ""
-        let birthday = (decoder.decodeObject(forKey: "birthday") as? String) ?? ""
-        let location = (decoder.decodeObject(forKey: "location") as? String) ?? ""
-        let token = (decoder.decodeObject(forKey: "token") as? String) ?? ""
+        let sex = (decoder.decodeObject(of: NSString.self, forKey: "sex") as String?) ?? ""
+        let birthday = (decoder.decodeObject(of: NSString.self, forKey: "birthday") as String?) ?? ""
+        let location = (decoder.decodeObject(of: NSString.self, forKey: "location") as String?) ?? ""
+        let token = (decoder.decodeObject(of: NSString.self, forKey: "token") as String?) ?? ""
         
         self.init(id: id, username: username, signature: signature, avatar: avatar, cover: cover, email: email, mobile: mobile, role: role, level: level, sex: sex, birthday: birthday, location: location, token: token)
     }

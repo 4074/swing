@@ -39,6 +39,7 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     
     var timer: Timer?
     private var isSwitchingMode = false
+    private var appleAuthController: ASAuthorizationController?
     
     static func present(parent: UIViewController? = nil, controller: LoginViewController? = nil) {
         var parent = parent
@@ -330,14 +331,22 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
         let authorizationController = ASAuthorizationController(authorizationRequests: [request])
         authorizationController.delegate = self
         authorizationController.presentationContextProvider = self
+        appleAuthController = authorizationController
         authorizationController.performRequests()
     }
     
     func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
-        return self.view.window!
+        if let window = self.view.window {
+            return window
+        }
+        return UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap { $0.windows }
+            .first { $0.isKeyWindow } ?? UIWindow()
     }
     
     func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
+        appleAuthController = nil
         switch authorization.credential {
         case let appleIDCredential as ASAuthorizationAppleIDCredential:
             
@@ -345,12 +354,18 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
             var data = [String: String]()
             data["uid"] = appleIDCredential.user
             if let fullName = appleIDCredential.fullName {
-                data["username"] = fullName.givenName
+                let displayName = [fullName.familyName, fullName.givenName]
+                    .compactMap { $0 }
+                    .joined()
+                if !displayName.isEmpty {
+                    data["username"] = displayName
+                }
             }
             if let email = appleIDCredential.email {
                 data["email"] = email
             }
-            if let token = String.init(data: appleIDCredential.identityToken ?? Data(), encoding: .utf8) {
+            if let identityToken = appleIDCredential.identityToken,
+               let token = String(data: identityToken, encoding: .utf8) {
                 data["token"] = token
             }
             
@@ -370,24 +385,30 @@ class LoginViewController: BaseViewController, UIGestureRecognizerDelegate, ASAu
     }
     
     func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
-        var errorStr : String?
-        switch (error as NSError).code {
-            case ASAuthorizationError.canceled.rawValue :
-                errorStr = "用户取消了授权请求"
-            case ASAuthorizationError.failed.rawValue :
-                errorStr = "授权请求失败"
-            case ASAuthorizationError.invalidResponse.rawValue :
-                errorStr = "授权请求无响应"
-            case ASAuthorizationError.notHandled.rawValue :
-                errorStr = "未能处理授权请求"
-            case ASAuthorizationError.unknown.rawValue :
-                errorStr = "授权请求失败原因未知"
+        appleAuthController = nil
+        let nsError = error as NSError
+        print("[AppleSignIn] error domain=\(nsError.domain) code=\(nsError.code) desc=\(nsError.localizedDescription)")
+        
+        if nsError.code == ASAuthorizationError.canceled.rawValue {
+            return
+        }
+        
+        var errorStr = "Apple 登录失败，请重试"
+        switch nsError.code {
+        case ASAuthorizationError.failed.rawValue:
+            errorStr = "Apple 授权请求失败"
+        case ASAuthorizationError.invalidResponse.rawValue:
+            errorStr = "Apple 授权请求无响应"
+        case ASAuthorizationError.notHandled.rawValue:
+            errorStr = "未能处理 Apple 授权请求"
+        case ASAuthorizationError.notInteractive.rawValue:
+            errorStr = "无法弹出 Apple 授权界面，请重试"
+        case ASAuthorizationError.unknown.rawValue:
+            errorStr = "Apple 授权失败，请检查设备 Apple ID 登录状态或重试"
         default:
             break
         }
-        if let str = errorStr {
-             print(str)
-        }
+        self.toast(message: errorStr, type: .error)
     }
     
     func styleTextField(_ textField: UITextField) {
